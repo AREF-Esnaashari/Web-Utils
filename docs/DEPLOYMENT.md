@@ -16,11 +16,11 @@ npm run build
 
 Under the hood, `npm run build` runs two sequential tasks:
 1. `next build`: Invokes Next.js with Turbopack, performing TypeScript verification, bundling, tree-shaking, CSS minification, and static route pre-rendering (`/`, `/json-formatter`, `/code-visualizer`, `/sql-visualization`, `/image-editor`, etc.) into `out/`.
-2. `node scripts/submit-indexnow.js`: On Vercel **production** builds only (`VERCEL_ENV=production`), submits the URLs in `out/sitemap.xml` to IndexNow (Bing, Yandex, Seznam). Local and preview builds skip it. It never fails the build.
+2. **IndexNow** (`.github/workflows/indexnow.yml`): after each successful **production** deployment, a GitHub Action submits every URL in the live `sitemap.xml` to IndexNow (Bing, Yandex, Seznam). The build itself makes no network calls. It can also be run by hand from the Actions tab.
 
 ### IndexNow key
 
-Search engines verify submissions by fetching `https://webutils.site/<key>.txt`, so the key must be the same on every deploy. The key file is committed as `public/04a5ce9d20f4475e920fdc8b6a471ca5.txt` and the script picks it up automatically. Setting `INDEXNOW_KEY` overrides it (the script then writes the matching file into `out/`).
+Search engines verify submissions by fetching `https://webutils.site/<key>.txt`, so the key must be the same on every deploy. The key file is committed as `public/04a5ce9d20f4475e920fdc8b6a471ca5.txt` and the IndexNow workflow picks it up automatically. To change the key, replace that file with a new `<32 hex chars>.txt` whose content is its own name.
 
 ---
 
@@ -35,8 +35,7 @@ Web Utils is pre-configured for zero-configuration deployment on **Vercel**:
    - Build Command: `npm run build`
    - Output Directory: `out` (the app uses `output: 'export'`)
    - Install Command: `npm install`
-5. **Environment Variables**:
-   - `INDEXNOW_KEY`: (Optional) Overrides the committed IndexNow key. Leave unset to use `public/<key>.txt`.
+5. **Environment Variables**: none are required.
 
 ### Security headers
 

@@ -4,12 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbo",
-    "build": "next build && node scripts/submit-indexnow.js",
+    "build": "next build",
     "start": "serve out",
     "lint": "eslint",
-    "og": "node scripts/generate-og.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/run-vitest.mjs run",
+    "test": "node tests/run-vitest.mjs run",
     "test:e2e": "playwright test",
     "build:extensions": "node extension/build.mjs"
   },

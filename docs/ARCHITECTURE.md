@@ -83,8 +83,7 @@ Web-Utils/
 │   ├── constants/              # Tool registry (tools.ts) & navigation
 │   └── formats.ts              # Supported document format definitions
 ├── docs/                       # Comprehensive documentation
-├── public/                     # Static assets, wasm files, ads.txt
-└── scripts/                    # Build-time scripts (IndexNow, OG generation)
+├── public/                     # Static assets, wasm files, ads.txt
 ```
 
 ---

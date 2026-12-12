@@ -1,4 +1,4 @@
-// Runs vitest from a working directory whose Windows drive letter is upper case.
+// Runs vitest (npm test) from a working directory whose Windows drive letter is upper case.
 //
 // Some terminals (VS Code's among them) start Node in `c:\...`. Vitest then
 // loads its runtime once as `file:///c:/...` and once as `C:/...`, the two

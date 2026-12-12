@@ -1,0 +1,48 @@
+name: IndexNow
+
+# After a successful production deployment, tell IndexNow (Bing, Yandex,
+# Seznam, …) about every URL in the live sitemap. Replaces the old
+# post-build script so builds stay free of network side effects.
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: public
+
+      - name: Submit sitemap URLs
+        env:
+          HOST: webutils.site
+        run: |
+          # The key is the committed public/<32 hex>.txt file whose content is its own name.
+          key=""
+          for f in public/*.txt; do
+            name=$(basename "$f" .txt)
+            if [[ "$name" =~ ^[0-9a-f]{32}$ ]] && [[ "$(tr -d '[:space:]' < "$f")" == "$name" ]]; then key="$name"; fi
+          done
+          if [ -z "$key" ]; then echo "No IndexNow key file in public/; skipping."; exit 0; fi
+
+          urls=$(curl -fsSL "https://$HOST/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed -e 's/<loc>//' -e 's#</loc>##' | sort -u)
+          if [ -z "$urls" ]; then urls="https://$HOST/"; fi
+          echo "Submitting $(echo "$urls" | wc -l) URLs"
+
+          payload=$(jq -n --arg host "$HOST" --arg key "$key" --arg loc "https://$HOST/$key.txt" --arg urls "$urls" \
+            '{host: $host, key: $key, keyLocation: $loc, urlList: ($urls | split("\n") | map(select(length > 0)))}')
+          status=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$payload")
+          echo "IndexNow responded $status"
+          # 200 and 202 mean accepted; anything else is reported but doesn't fail the deploy.
+          if [ "$status" != "200" ] && [ "$status" != "202" ]; then echo "::warning::IndexNow returned HTTP $status"; fi
