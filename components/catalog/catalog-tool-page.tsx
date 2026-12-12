@@ -16,7 +16,7 @@ import { localizedToolName } from "@/lib/i18n";
 import { useI18n } from "@/components/layout/locale-provider";
 
 export function CatalogToolPage({ slug }: { slug: string }) {
-    const { locale, t, toolName, toolDescription } = useI18n();
+    const { locale, toolName, toolDescription } = useI18n();
     const entry = catalogEntry(slug);
     const tool = {
         name: entry?.name ?? slug,

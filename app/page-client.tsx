@@ -62,10 +62,6 @@ export default function ToolsListingPage() {
         })).filter((category) => category.tools.length > 0);
     }, [filteredTools]);
 
-    useEffect(() => {
-        setVisibleCount(HOME_INITIAL_TOOLS);
-    }, [deferredQuery, activeCategory]);
-
     const windowed = useMemo(
         () => sliceToolGroups(groupedTools, visibleCount),
         [groupedTools, visibleCount],
@@ -75,9 +71,17 @@ export default function ToolsListingPage() {
         setVisibleCount((count) => count + HOME_PAGE_TOOLS);
     }, []);
 
+    const resetWindow = () => setVisibleCount(HOME_INITIAL_TOOLS);
+
+    const selectCategory = (id: string) => {
+        setActiveCategory(id);
+        resetWindow();
+    };
+
     const clearFilters = () => {
         setSearchQuery("");
         setActiveCategory("all");
+        resetWindow();
         searchInputRef.current?.focus();
     };
 
@@ -107,7 +111,10 @@ export default function ToolsListingPage() {
                             placeholder={t("nav.search")}
                             className="h-12 rounded-xl border-border bg-background pl-10 pr-4 text-base shadow-none md:text-[15px]"
                             value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
+                            onChange={(e) => {
+                                setSearchQuery(e.target.value);
+                                resetWindow();
+                            }}
                             aria-label={t("nav.search")}
                         />
                     </div>
@@ -122,17 +129,17 @@ export default function ToolsListingPage() {
                         <FilterChip
                             label={t("home.all")}
                             active={activeCategory === "all"}
-                            onClick={() => setActiveCategory("all")}
+                            onClick={() => selectCategory("all")}
                         />
                         <FilterChip
                             label={t("home.ready")}
                             active={activeCategory === "ready"}
-                            onClick={() => setActiveCategory("ready")}
+                            onClick={() => selectCategory("ready")}
                         />
                         <FilterChip
                             label={t("nav.favorites")}
                             active={activeCategory === "favorites"}
-                            onClick={() => setActiveCategory("favorites")}
+                            onClick={() => selectCategory("favorites")}
                         />
                         {TOOL_CATEGORIES.filter((cat: Category) =>
                             TOOLS.some((tool) => tool.category === cat.id)
@@ -141,7 +148,7 @@ export default function ToolsListingPage() {
                                 key={cat.id}
                                 label={categoryLabel(cat.id)}
                                 active={activeCategory === cat.id}
-                                onClick={() => setActiveCategory(cat.id)}
+                                onClick={() => selectCategory(cat.id)}
                             />
                         ))}
                     </div>

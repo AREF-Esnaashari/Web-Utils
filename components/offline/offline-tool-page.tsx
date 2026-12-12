@@ -68,6 +68,7 @@ export function OfflineToolPage({ slug }: { slug: string }) {
 }
 
 function ToolBody({ slug }: { slug: string }) {
+    const { t } = useI18n();
     if (slug === "merge-pdf") return <MergePdfTool />;
     if (slug === "split-pdf") return <SplitPdfTool />;
     if (slug === "rotate-pdf") return <RotatePdfTool />;
@@ -83,7 +84,6 @@ function ToolBody({ slug }: { slug: string }) {
     if (slug === "xlsx-to-csv") return <XlsxToCsvTool />;
     if (slug === "excel-viewer") return <ExcelViewerTool />;
     if (slug === "excel-to-pdf") return <ExcelToPdfTool />;
-    const { t } = useI18n();
     return <p className="text-sm text-muted-foreground">{t("status.comingSoon")}</p>;
 }
 
