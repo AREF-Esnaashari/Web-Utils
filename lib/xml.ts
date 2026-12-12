@@ -53,9 +53,69 @@ export function formatXml(xml: string, indent = "  "): string {
     return lines.join("\n");
 }
 
-// Browser-only: reports the parser's first well-formedness error, or null.
+// Checks tag nesting without a DOM (Node, Cloudflare Workers): every start
+// tag is closed in order, quotes in tags are balanced, and there is exactly
+// one root element. Comments, CDATA, processing instructions and the doctype
+// are skipped. Returns the first problem found, or null.
+export function checkXmlStructure(xml: string): string | null {
+    const stack: string[] = [];
+    let roots = 0;
+    let i = 0;
+    const lineOf = (pos: number) => xml.slice(0, pos).split("\n").length;
+    while (i < xml.length) {
+        const lt = xml.indexOf("<", i);
+        if (lt === -1) {
+            if (stack.length === 0 && xml.slice(i).trim() && roots > 0) return `Text after the root element on line ${lineOf(i)}.`;
+            break;
+        }
+        if (stack.length === 0 && xml.slice(i, lt).trim()) return `Text outside the root element on line ${lineOf(i)}.`;
+        const skip = (open: string, close: string) => {
+            if (!xml.startsWith(open, lt)) return -1;
+            const end = xml.indexOf(close, lt + open.length);
+            return end === -1 ? -2 : end + close.length;
+        };
+        let next = skip("<!--", "-->");
+        if (next === -1) next = skip("<![CDATA[", "]]>");
+        if (next === -1) next = skip("<?", "?>");
+        if (next === -1 && /^<!DOCTYPE/i.test(xml.slice(lt, lt + 9))) next = skip("<!", ">");
+        if (next === -2) return `Unterminated comment, CDATA section or declaration on line ${lineOf(lt)}.`;
+        if (next > 0) {
+            i = next;
+            continue;
+        }
+        // A tag: find its end, ignoring ">" inside quoted attribute values.
+        let j = lt + 1;
+        let quote: string | null = null;
+        while (j < xml.length && (quote || xml[j] !== ">")) {
+            if (quote) {
+                if (xml[j] === quote) quote = null;
+            } else if (xml[j] === '"' || xml[j] === "'") quote = xml[j];
+            j++;
+        }
+        if (j >= xml.length) return `Unclosed tag on line ${lineOf(lt)}.`;
+        const body = xml.slice(lt + 1, j);
+        const name = body.match(/^\/?\s*([A-Za-z_][\w.:-]*)/)?.[1];
+        if (!name) return `Invalid tag "<${body.slice(0, 20)}>" on line ${lineOf(lt)}.`;
+        if (body.startsWith("/")) {
+            const open = stack.pop();
+            if (open !== name) return open ? `Expected </${open}> but found </${name}> on line ${lineOf(lt)}.` : `Unexpected </${name}> on line ${lineOf(lt)}.`;
+        } else if (!body.endsWith("/")) {
+            if (stack.length === 0 && ++roots > 1) return `More than one root element (second one on line ${lineOf(lt)}).`;
+            stack.push(name);
+        } else if (stack.length === 0 && ++roots > 1) {
+            return `More than one root element (second one on line ${lineOf(lt)}).`;
+        }
+        i = j + 1;
+    }
+    if (stack.length) return `<${stack[stack.length - 1]}> is never closed.`;
+    if (roots === 0) return "The document has no root element.";
+    return null;
+}
+
+// Reports the first well-formedness error, or null. Uses the browser's XML
+// parser when there is one, and checkXmlStructure otherwise.
 export function findXmlError(xml: string): string | null {
-    if (typeof DOMParser === "undefined") return null;
+    if (typeof DOMParser === "undefined") return checkXmlStructure(xml);
     const doc = new DOMParser().parseFromString(xml, "application/xml");
     const error = doc.getElementsByTagName("parsererror")[0];
     if (!error) return null;

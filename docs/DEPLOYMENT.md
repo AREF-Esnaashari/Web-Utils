@@ -50,6 +50,26 @@ Web Utils is pre-configured for zero-configuration deployment on **Vercel**:
 
 ---
 
+## ☁️ Hosting on Cloudflare (with the MCP endpoint)
+
+The same static export also deploys to Cloudflare Workers, which additionally serves the MCP endpoint at `/mcp`.
+
+- **`wrangler.jsonc`** uploads `out/` as static assets and runs `workers/index.ts` **only** for `/mcp`. Every other path is served straight from the assets, and missing pages get `404.html`.
+- **`public/_headers`** mirrors the security headers in `vercel.json`.
+- **`public/_redirects`** mirrors the `redirects` in `vercel.json` (the old `/view/<format>` URLs).
+
+```bash
+npx next build                 # writes out/
+npx wrangler dev               # local preview, including /mcp
+npx wrangler deploy            # needs a Cloudflare login (npx wrangler login)
+```
+
+Check the endpoint with `npx @modelcontextprotocol/inspector` pointed at `http://localhost:8787/mcp`.
+
+Vercel deployments keep working unchanged. The static export there has no `/mcp`, because Next.js static export can't host functions.
+
+---
+
 ## 🔍 SEO & Metadata Architecture
 
 ### 1. Dynamic Sitemap (`app/sitemap.ts`)

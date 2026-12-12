@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatXml } from "@/lib/xml";
+import { checkXmlStructure, formatXml } from "@/lib/xml";
 
 describe("formatXml", () => {
     it("indents nested elements and keeps text-only elements on one line", () => {
@@ -23,5 +23,23 @@ describe("formatXml", () => {
     it("re-indents already formatted input without drifting", () => {
         const once = formatXml("<svg><g><path d='M0 0'/></g></svg>");
         expect(formatXml(once)).toBe(once);
+    });
+});
+
+describe("checkXmlStructure", () => {
+    it.each([
+        ['<?xml version="1.0"?><!-- c --><!DOCTYPE r><r a="x>y"><b/><![CDATA[<not a tag>]]></r>', null],
+        ["<a><b></a>", /Expected <\/b> but found <\/a>/],
+        ["<a>", /<a> is never closed/],
+        ["</a>", /Unexpected <\/a>/],
+        ["<a/><b/>", /More than one root/],
+        ["text<a/>", /Text outside the root/],
+        ["<a/>tail", /Text after the root/],
+        ["<a><!-- open </a>", /Unterminated comment/],
+        ["", /no root element/],
+    ])("%s", (xml, expected) => {
+        const result = checkXmlStructure(xml);
+        if (expected === null) expect(result).toBeNull();
+        else expect(result).toMatch(expected);
     });
 });

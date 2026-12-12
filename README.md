@@ -77,6 +77,20 @@ Instantly visualize code execution, design ER diagrams, edit media, format data,
 
 ---
 
+## 🤖 MCP Server for AI Agents
+
+Web Utils runs a stateless [Model Context Protocol](https://modelcontextprotocol.io) server at `https://webutils.site/mcp` (Streamable HTTP). AI agents can call the same utilities the site offers: base64, SHA hashes, UUIDs, JSON and XML formatting, JSON / YAML / CSV conversion, URL encoding, Unix timestamps, text case and counts, and JWT decoding. Inputs are processed and thrown away; nothing is stored.
+
+Add it to an MCP client as a remote server, for example:
+
+```json
+{ "mcpServers": { "web-utils": { "type": "http", "url": "https://webutils.site/mcp" } } }
+```
+
+The tools live in [`lib/mcp/server.ts`](lib/mcp/server.ts) and the HTTP endpoint in [`workers/index.ts`](workers/index.ts).
+
+---
+
 ## 🛠️ Tech Stack
 
 - **Core Framework**: [Next.js 16](https://nextjs.org/) (App Router, Turbopack)
