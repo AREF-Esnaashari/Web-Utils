@@ -64,6 +64,7 @@ Instantly visualize code execution, design ER diagrams, edit media, format data,
 | **API Client** | [`/api-client`](https://webutils.site/api-client) | Send GET, POST, PUT, PATCH and DELETE requests from the browser, edit params, headers and body, inspect the response, and copy the request as cURL. |
 | **Digital Signature** | [`/signature`](https://webutils.site/signature) | Generate ECDSA, Ed25519 or RSA-PSS key pairs, sign text or files, and verify signatures with the browser's Web Crypto API. Keys never leave your device. |
 | **AI Image Checker** | [`/ai-image-checker`](https://webutils.site/ai-image-checker) | See whether an image carries AI-generation metadata: C2PA Content Credentials, IPTC digital source type, and Stable Diffusion / ComfyUI parameters. Runs in the browser. |
+| **System Design** | [`/system-design`](https://webutils.site/system-design) | Drag-and-drop architecture diagrams with 22 system components, labelled sync/async connections, templates, and SVG/JSON export. |
 | **Dummy File Generator** | [`/dummy`](https://webutils.site/dummy) | Generate mock placeholder files of any size (KB, MB, GB) or extension for testing file upload limits and pipelines. |
 
 ---

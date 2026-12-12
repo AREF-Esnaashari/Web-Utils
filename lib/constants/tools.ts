@@ -17,7 +17,8 @@ import {
     QrCode,
     Waypoints,
     FileSignature,
-    FileSearch
+    FileSearch,
+    Network
 } from 'lucide-react';
 import { PREVIEWABLE_FORMATS } from '@/lib/formats';
 
@@ -265,6 +266,16 @@ export const TOOLS: Tool[] = [
         category: "media",
         status: "Available",
         icon: FileSearch,
+        isNew: true
+    },
+    {
+        id: "system-design",
+        name: "System Design",
+        description: "Drag load balancers, services, databases, caches and queues onto a canvas, connect them, and export architecture diagrams as SVG",
+        href: "/system-design",
+        category: "core",
+        status: "Available",
+        icon: Network,
         isNew: true
     }
 ];

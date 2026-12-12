@@ -23,6 +23,14 @@ Transform raw database SQL queries and schema definitions into visual artifacts.
 - **Query Flow Pipeline**: Visualizes complex `SELECT` queries with `JOIN`, `WHERE`, `GROUP BY`, and `ORDER BY` clauses into step-by-step data transformation flowcharts.
 - **Export**: Download generated diagrams as high-resolution PNG images.
 
+### 🏗️ System Design (`/system-design`)
+Drag-and-drop architecture and system-design diagrams.
+
+- **Components**: 22 building blocks in five groups (clients & edge, compute, data, messaging, platform), each with its own icon.
+- **Connections**: Drag between any two sides of two boxes; label each connection and mark it asynchronous (dashed).
+- **Templates**: Three-tier web app, URL shortener, chat / messaging, and media upload pipeline.
+- **Files**: Autosaves in `localStorage`, saves and opens JSON, and exports a standalone SVG in the current light or dark theme.
+
 ### 💻 Code Editor (`/editor`)
 Full-featured in-browser code editor powered by Monaco Editor.
 
