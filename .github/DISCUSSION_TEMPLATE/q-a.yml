@@ -1,0 +1,13 @@
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Which tool or page?
+      placeholder: e.g. JSON Formatter, /api-client, the VS Code extension
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What are you trying to do, what did you try, and what happened?
+    validations:
+      required: true

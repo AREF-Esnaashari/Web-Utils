@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Ask a question
+    url: https://github.com/nishanth-kj/Web-Utils/discussions/categories/q-a
+    about: Questions about using a tool or the project. Please ask here instead of opening an issue.
+  - name: 💡 Discuss an idea
+    url: https://github.com/nishanth-kj/Web-Utils/discussions/categories/ideas
+    about: Talk through a new tool or a bigger change before it becomes an issue.
+  - name: 🔒 Report a security vulnerability
+    url: https://github.com/nishanth-kj/Web-Utils/security/advisories/new
+    about: Report security problems privately. Please don't open a public issue.
+  - name: 📚 Documentation
+    url: https://github.com/nishanth-kj/Web-Utils/tree/main/docs
+    about: Guides for every tool, the architecture, deployment and contributing.

@@ -1,124 +1,123 @@
 # Contributing to Web Utils 🤝
 
-Thank you for your interest in contributing to **Web Utils**! We welcome bug fixes, documentation improvements, new developer utilities, and performance enhancements.
+Thank you for helping out. Web Utils welcomes bug reports, fixes, new tools, documentation and performance work. This guide covers everything you need, from your first question to a merged pull request.
 
 ---
 
-## 📋 Code of Conduct
+## 💬 Where to start
 
-Please help maintain a welcoming, respectful, and inclusive community for all contributors.
+| You want to… | Go to |
+| :--- | :--- |
+| Ask a question or get help using a tool | [Discussions → Q&A](https://github.com/nishanth-kj/Web-Utils/discussions/categories/q-a) |
+| Suggest an idea or a new tool, or talk it through first | [Discussions → Ideas](https://github.com/nishanth-kj/Web-Utils/discussions/categories/ideas) |
+| Report a bug you can reproduce | [New issue → Bug report](https://github.com/nishanth-kj/Web-Utils/issues/new?template=bug_report.yml) |
+| Request a specific, agreed feature | [New issue → Feature request](https://github.com/nishanth-kj/Web-Utils/issues/new?template=feature_request.yml) |
+| Report a security problem | [Private security advisory](https://github.com/nishanth-kj/Web-Utils/security/advisories/new). Please don't open a public issue. See [SECURITY.md](../.github/SECURITY.md) |
+| Show something you built with Web Utils | [Discussions → Show and tell](https://github.com/nishanth-kj/Web-Utils/discussions/categories/show-and-tell) |
+
+Discussions are for open-ended conversation. Issues are for work that someone will do. When an idea in Discussions is agreed, it becomes an issue.
+
+If Web Utils helps you, please ⭐ **[star the repository](https://github.com/nishanth-kj/Web-Utils)**. It helps other developers find it.
+
+Everyone taking part follows the [Code of Conduct](../CODE_OF_CONDUCT.md).
 
 ---
 
-## 🛠️ Local Development Setup
+## 🛠️ Local setup
 
-### 1. Prerequisites
-- **Node.js**: Version 20.x or higher
-- **Package Manager**: `npm` (recommended), `pnpm`, or `yarn`
-- **Git**: Installed and configured
+**Requirements:** Node.js 22 or later, npm, and Git.
 
-### 2. Fork and Clone
 ```bash
-# Fork the repository on GitHub, then clone your fork:
+# Fork on GitHub, then:
 git clone https://github.com/<your-username>/Web-Utils.git
 cd Web-Utils
-
-# Add upstream remote
 git remote add upstream https://github.com/nishanth-kj/Web-Utils.git
-```
-
-### 3. Install Dependencies
-```bash
 npm install
+npm run dev            # http://localhost:3000
 ```
 
-### 4. Run Development Server
+| Command | What it does |
+| :--- | :--- |
+| `npm run dev` | Development server with hot reload |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript, no emit |
+| `npm test` | Vitest unit tests (`tests/unit/`) |
+| `npm run build` | Static export to `out/` |
+| `npm run test:e2e` | Playwright smoke tests against the built `out/` |
+| `npm run build:extensions` | Builds the Claude Desktop, Chrome and VS Code extensions (`extension/`) |
+
+On Windows, `npm test` goes through `tests/run-vitest.mjs`, which fixes a vitest crash when the terminal starts in a lower-case drive path (`c:\…`). Use `npm test` rather than calling `vitest` directly.
+
+---
+
+## 🌿 Issues, branches, commits and pull requests
+
+Every change starts from an issue, and everything is named after it with the **`WU-#<issue>`** prefix:
+
+| What | Format | Example |
+| :--- | :--- | :--- |
+| Branch | `WU-#<issue>-<short-slug>` | `WU-#27-api-client` |
+| Commit subject | `WU-#<issue> <description>` | `WU-#27 Add API client tool` |
+| PR title | `WU-#<issue> <description>` | `WU-#29 Fix vitest crash on Windows drive paths` |
+| PR body | ends with `Closes #<issue>` | `Closes #27` |
+
+Write the description in the imperative ("Add…", "Fix…", "Remove…"). Branch from the latest `main`:
+
 ```bash
-npm run dev
+git switch main && git pull upstream main
+git switch -c "WU-#123-short-slug"
 ```
-Open [http://localhost:3000](http://localhost:3000) to view the application with hot reloading.
+
+**Pull requests:** pick the template that fits by adding `?template=…` to the compare URL:
+[`new_tool.md`](../.github/PULL_REQUEST_TEMPLATE/new_tool.md) · [`bug_fix.md`](../.github/PULL_REQUEST_TEMPLATE/bug_fix.md) · [`feature.md`](../.github/PULL_REQUEST_TEMPLATE/feature.md) · [`docs.md`](../.github/PULL_REQUEST_TEMPLATE/docs.md).
+Keep one issue per PR. PRs are **squash-merged**, so the PR title becomes the commit on `main`.
 
 ---
 
-## 🌿 Branching Strategy
+## 📐 Project rules
 
-To keep repository history clean and traceable:
-- If working on a GitHub issue, name your branch: `issues/<number>` (e.g. `issues/44`)
-- For new features without an issue: `feature/<feature-name>`
-- For bug fixes: `fix/<bug-name>`
-- For documentation updates: `docs/<topic>`
+These come from how the site is built and what users rely on. Pull requests that break them are sent back.
 
-Always create your working branch from the latest `main`:
-```bash
-git checkout main
-git pull upstream main
-git checkout -b issues/123
-```
+1. **Client-side only.** User input and files never leave the browser. Don't add a backend for processing. The only server code is the stateless MCP endpoint in `workers/`.
+2. **One top-level route per tool.** Every tool has its own URL (`/api-client`, `/json-formatter`). Don't nest tools under a parent route, and don't add a `/tools/[slug]` catch-all. If a URL ever moves, add a 301 in **both** `vercel.json` (`redirects`) and `public/_redirects`.
+3. **Pure logic in `lib/`, with tests.** Parsing, converting and computing go in a DOM-free module under `lib/`, unit-tested in `tests/unit/`. Components only render and wire up events.
+4. **Load heavy things on demand.** Large libraries (Monaco, Mermaid, Pyodide, ffmpeg, PDF engines) are loaded with dynamic `import()` when a tool needs them, never in a shared bundle.
+5. **SVG only for icons and artwork.** Don't add PNG or ICO icons.
+6. **No AI attribution** in code, comments, docs, commit messages or PR descriptions.
 
----
+### Adding a new tool
 
-## 📐 Coding Standards & Guidelines
+A tool is registered in seven places. The [`new_tool.md`](../.github/PULL_REQUEST_TEMPLATE/new_tool.md) PR template has the same list as a checklist.
 
-### Architecture & Folder Placement
-- **Routes**: Add pages under `app/<route-name>/page.tsx` and `app/<route-name>/layout.tsx`.
-- **Feature Components**: Place reusable components under `components/<feature-name>/` (e.g., `components/image-editor/`).
-- **Shared Components**: Shared UI elements go in `components/shared/` or `components/ui/`.
-- **Pure Functions & Algorithmic Logic**: Place utilities in `lib/<feature-name>/`.
-- **Tool Registry**: When adding a new utility, register it in `lib/constants/tools.ts`, `app/sitemap.ts`, and `app/layout.tsx`.
+1. `app/<route>/layout.tsx`: `metadata` (title, description, keywords, `alternates.canonical`, Open Graph) and `SoftwareApplication` JSON-LD. Copy an existing tool such as `app/api-client/layout.tsx`.
+2. `app/<route>/page.tsx`: render your component inside `ToolPageShell`.
+3. `lib/constants/tools.ts`: the entry that drives the sidebar, homepage, search and breadcrumbs.
+4. `app/sitemap.ts`: add the route to `TOOL_ROUTES`.
+5. `app/layout.tsx`: add the route to the speculation-rules exclusion list.
+6. `README.md`: a row in the tool table.
+7. `docs/TOOLS.md`: a section describing the tool.
 
-### Code Style
-- **TypeScript**: Strive for explicit typing; avoid `any`.
-- **Client Components**: Mark interactive client-only components with `"use client"` at the very top.
-- **Client-Side Privacy**: Never transmit user inputs or uploaded files across the network. All processing must execute locally in the browser.
+If the tool is useful to AI agents and is pure text-in, text-out, also add it to `TOOLS` in `lib/mcp/server.ts`. It then becomes available through the MCP endpoint and all three extensions automatically.
 
----
+### Code style
 
-## 📝 Commit Conventions
-
-We follow the [Conventional Commits](https://www.conventionalcommits.org/) specification:
-
-- `feat:` Adds a new user-facing feature or tool (e.g. `feat(video-editor): add trimming support`)
-- `fix:` Fixes a bug (e.g. `fix(preview): resolve SVG canvas scaling bug`)
-- `docs:` Documentation-only changes (e.g. `docs: update setup instructions in README`)
-- `refactor:` Code improvements that do not alter behavior
-- `perf:` Performance optimizations
-- `style:` Formatting or UI styling adjustments
+- TypeScript strict mode. Avoid `any`, and type props and return values.
+- Put `"use client"` only in components that need it.
+- Use the shadcn/ui components in `components/ui/` and the existing Tailwind tokens. Follow the visual rules in [DESIGN.md](./DESIGN.md).
+- Make it accessible: labelled controls, keyboard support, visible focus, and `aria-live` for results.
+- Write error messages that tell the user what to do next.
 
 ---
 
-## 🧪 Verification Before Committing
-
-Before creating a commit or opening a Pull Request, ensure your changes pass all checks:
+## 🧪 Before you open a pull request
 
 ```bash
-# 1. Run ESLint and the type checker
 npm run lint
 npm run typecheck
-
-# 2. Run the unit tests
 npm test
-
-# 3. Verify the production build, then smoke-test it in a browser
-npm run build
-npm run test:e2e
+npm run build && npm run test:e2e
 ```
 
-The same checks run in GitHub Actions on every pull request (`.github/workflows/ci.yml`). Add a unit test in `tests/unit/` when you change a parser, formatter or converter in `lib/`.
+CI (`.github/workflows/ci.yml`) runs the same checks on every pull request. Add or update a unit test whenever you change something in `lib/`. A bug fix should come with a test that fails without the fix.
 
----
-
-## 🚀 Submitting a Pull Request
-
-1. Push your branch to GitHub:
-   ```bash
-   git push -u origin issues/123
-   ```
-2. Open a Pull Request targeting `main`.
-3. In your PR description, describe the changes made and reference any relevant issue:
-   ```markdown
-   ## Description
-   Brief summary of changes.
-
-   Fixes #123
-   ```
-4. PRs are reviewed and merged using **Squash and Merge** to maintain a clean git history.
+Thank you for contributing! 💙

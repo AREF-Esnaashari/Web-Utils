@@ -11,8 +11,14 @@ Instantly visualize code execution, design ER diagrams, edit media, format data,
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 [![Website](https://img.shields.io/badge/Live_Site-webutils.site-emerald?style=flat-square&logo=google-chrome)](https://webutils.site)
+[![CI](https://img.shields.io/github/actions/workflow/status/nishanth-kj/Web-Utils/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/nishanth-kj/Web-Utils/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/nishanth-kj/Web-Utils?style=flat-square&logo=github)](https://github.com/nishanth-kj/Web-Utils/stargazers)
+[![Discussions](https://img.shields.io/github/discussions/nishanth-kj/Web-Utils?style=flat-square&logo=github)](https://github.com/nishanth-kj/Web-Utils/discussions)
+[![Open issues](https://img.shields.io/github/issues/nishanth-kj/Web-Utils?style=flat-square)](https://github.com/nishanth-kj/Web-Utils/issues)
 
-[**Explore Live Demo**](https://webutils.site) • [**Documentation**](docs/README.md) • [**Report a Bug**](https://github.com/nishanth-kj/Web-Utils/issues) • [**Request a Feature**](https://github.com/nishanth-kj/Web-Utils/issues)
+[**Explore Live Demo**](https://webutils.site) • [**Documentation**](docs/README.md) • [**Discussions**](https://github.com/nishanth-kj/Web-Utils/discussions) • [**Report a Bug**](https://github.com/nishanth-kj/Web-Utils/issues/new?template=bug_report.yml) • [**Request a Feature**](https://github.com/nishanth-kj/Web-Utils/issues/new?template=feature_request.yml)
+
+**If Web Utils saves you time, please ⭐ [star the repo](https://github.com/nishanth-kj/Web-Utils). It helps other developers find it.**
 
 </div>
 
@@ -150,15 +156,15 @@ The tools live in [`lib/mcp/server.ts`](lib/mcp/server.ts) and the HTTP endpoint
 
 ---
 
-## 🤝 Contributing
+## 🤝 Community & Contributing
 
-Contributions are always welcome! Please read our [Contributing Guide](docs/CONTRIBUTING.md) for full details. Whether it's adding a new developer utility, improving documentation, or fixing a bug:
+- **⭐ Star** the repository to follow along and help others discover it.
+- **💬 [Discussions](https://github.com/nishanth-kj/Web-Utils/discussions)**: ask questions (Q&A), suggest tools (Ideas), and share what you built (Show and tell).
+- **🐛 [Issues](https://github.com/nishanth-kj/Web-Utils/issues)**: reproducible bugs and agreed features. Issue forms guide you through it.
+- **🔀 Pull requests**: read the [Contributing Guide](docs/CONTRIBUTING.md). Every change starts from an issue and is named `WU-#<issue> <description>`, and PRs are squash-merged.
+- **🔒 Security**: report privately as described in [SECURITY.md](.github/SECURITY.md).
 
-1. **Fork** the repository.
-2. **Create a branch** for your feature or fix (`git checkout -b feature/amazing-tool` or `git checkout -b issues/<number>`).
-3. **Commit** your changes following conventional commit syntax (`git commit -m "feat: add awesome new tool"`).
-4. **Push** to your branch (`git push origin feature/amazing-tool`).
-5. **Open a Pull Request** describing your changes.
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) in all project spaces.
 
 ---
 
