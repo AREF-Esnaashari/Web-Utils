@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { PREVIEWABLE_FORMATS } from '@/lib/formats';
+import { PREVIEWABLE_FORMATS, routeForFormat } from '@/lib/formats';
 
 export const dynamic = 'force-static';
 
@@ -11,7 +11,6 @@ const baseUrl = 'https://webutils.site';
 // part of the site's real navigation and shouldn't be promoted for indexing.
 const TOOL_ROUTES = [
   '/editor',
-  '/view',
   '/draw',
   '/time',
   '/crypto',
@@ -29,7 +28,7 @@ const TOOL_ROUTES = [
   '/signature',
   '/ai-image-checker',
   '/system-design',
-  ...PREVIEWABLE_FORMATS.map((format) => `/view/${format}`),
+  ...PREVIEWABLE_FORMATS.map((format) => routeForFormat(format)),
 ];
 
 // /settings (per-browser preferences) and /documentation (overlaps /docs)

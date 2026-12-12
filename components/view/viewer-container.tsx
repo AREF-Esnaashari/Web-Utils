@@ -45,7 +45,7 @@ import { useEditor, writeEditorFormat, writeSessionContent } from '@/lib/hooks/u
 import { CONVERSIONS, type Conversion } from '@/lib/convert';
 import { useLocalStorage } from '@/lib/hooks/use-local-storage';
 import { useIsMobile } from '@/lib/hooks/use-mobile';
-import { getLanguage, PREVIEWABLE_FORMATS } from '@/lib/formats';
+import { getLanguage, PREVIEWABLE_FORMATS, routeForFormat } from '@/lib/formats';
 import { buildPreviewDocument, openSandboxedPreview, svgToDataUrl } from '@/lib/preview-document';
 import { Separator } from '@/components/ui/separator';
 
@@ -143,7 +143,7 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
             writeSessionContent(fmt, content);
         }
         setFormat(fmt);
-        router.push(`/view/${fmt}`);
+        router.push(routeForFormat(fmt));
     };
 
     // The code editor opens with this text and format instead of its own
@@ -166,7 +166,7 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
             return;
         }
         toast.success(`Converted to ${labelForFormat(conversion.to)}`);
-        router.push(`/view/${conversion.to}`);
+        router.push(routeForFormat(conversion.to));
     };
 
     const handleCopy = () => {
@@ -198,7 +198,7 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" className="min-w-[150px]">
-                            {/* Only formats with a statically generated /view/[type] page. */}
+                            {/* Only formats that have their own tool page. */}
                             {PREVIEWABLE_FORMATS.map((fmt) => (
                                 <DropdownMenuItem key={fmt} onClick={() => handleFormatSwitch(fmt)} className="text-[10px] font-bold uppercase">
                                     {labelForFormat(fmt)}

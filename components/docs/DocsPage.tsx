@@ -30,7 +30,7 @@ const DOCS_SECTIONS = [
             {
                 icon: Terminal,
                 label: "Quick Start",
-                content: "Navigate to the /view route, paste your code into the editor, and watch as it instantly renders in the preview pane. Use the sidebar to switch between output formats."
+                content: "Open the tool for your format (for example /html-preview or /json-formatter), paste your code into the editor, and watch it render in the preview pane. Use the format menu to switch between formats."
             }
         ]
     },

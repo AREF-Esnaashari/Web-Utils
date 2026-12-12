@@ -51,7 +51,15 @@ Instantly visualize code execution, design ER diagrams, edit media, format data,
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
-| **Live Previewer** | [`/view`](https://webutils.site/view) | Unified viewer and editor supporting live preview and beautification for HTML5, Bootstrap 5.3, Markdown, JSON, YAML, XML, CSV, and SVG. |
+| **HTML Preview** | [`/html-preview`](https://webutils.site/html-preview) | Live HTML preview with one-click Bootstrap 5 and Tailwind CSS, in a sandboxed frame. |
+| **JSON Formatter & Validator** | [`/json-formatter`](https://webutils.site/json-formatter) | Format, validate and repair JSON; explore it as a tree or an editable table. |
+| **YAML Formatter & Validator** | [`/yaml-formatter`](https://webutils.site/yaml-formatter) | Validate and re-indent YAML with syntax highlighting. |
+| **XML Formatter** | [`/xml-formatter`](https://webutils.site/xml-formatter) | Pretty-print and inspect XML. |
+| **Markdown Preview** | [`/markdown-preview`](https://webutils.site/markdown-preview) | Live GitHub-flavored Markdown preview with tables, task lists and code blocks. |
+| **React JSX Preview** | [`/react-preview`](https://webutils.site/react-preview) | View and format React JSX/TSX components. |
+| **SVG Viewer** | [`/svg-viewer`](https://webutils.site/svg-viewer) | Preview SVG code next to the highlighted markup and download it. |
+| **CSV Viewer & Editor** | [`/csv-viewer`](https://webutils.site/csv-viewer) | Open CSV as a sortable, editable table and download the result. |
+| **Android XML Viewer** | [`/android-xml-viewer`](https://webutils.site/android-xml-viewer) | Preview Android XML layouts with attribute-aware highlighting. |
 
 ### 🔐 Security, Time & Utilities
 

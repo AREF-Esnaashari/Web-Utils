@@ -1,0 +1,11 @@
+# Cloudflare redirects. The old /view pages became one tool per format.
+/view /json-formatter 301
+/view/html /html-preview 301
+/view/json /json-formatter 301
+/view/yaml /yaml-formatter 301
+/view/react /react-preview 301
+/view/markdown /markdown-preview 301
+/view/xml /xml-formatter 301
+/view/svg /svg-viewer 301
+/view/csv /csv-viewer 301
+/view/android-xml /android-xml-viewer 301

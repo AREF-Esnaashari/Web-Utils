@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { routeForFormat } from "../../lib/formats";
 
 // The viewer restores each format's draft from sessionStorage on load, which
 // lets a test start a page with specific content without typing into Monaco.
@@ -7,7 +8,7 @@ async function openViewerWith(page: Page, format: string, content: string) {
         ([key, value]) => window.sessionStorage.setItem(key, value),
         [`web-viewer-content-${format}`, content]
     );
-    await page.goto(`/view/${format}`);
+    await page.goto(routeForFormat(format));
 }
 
 test.describe("preview isolation", () => {
@@ -51,7 +52,7 @@ test("CSV preview keeps quoted commas in one cell", async ({ page }) => {
 });
 
 test("format menu only links to generated pages", async ({ page }) => {
-    await page.goto("/view/json");
+    await page.goto("/json-formatter");
     await page.getByRole("button", { name: "json", exact: true }).click();
     await expect(page.getByRole("menuitem", { name: "TypeScript" })).toHaveCount(0);
     await expect(page.getByRole("menuitem", { name: "YAML" })).toBeVisible();
@@ -67,7 +68,7 @@ test.describe("keeps the user's text (issue #37)", () => {
         await page.getByRole("button", { name: "json", exact: true }).click();
         await page.getByRole("menuitem", { name: "YAML" }).click();
 
-        await expect(page).toHaveURL(/\/view\/yaml$/);
+        await expect(page).toHaveURL(/\/yaml-formatter$/);
         await expect(editorText(page)).toContainText("kept_marker", { timeout: 15_000 });
     });
 

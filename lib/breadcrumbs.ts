@@ -31,7 +31,7 @@ function titleCaseSegment(segment: string): string {
 }
 
 // Builds the trail after "Home" for the current path — a tool's own page,
-// one of its sub-options (e.g. /view/json under Live Previewer), a known
+// one of its sub-options, a known
 // informational page, or a best-effort label derived from the URL itself.
 export function getBreadcrumbs(pathname: string): BreadcrumbSegment[] {
     if (pathname === "/") return [];

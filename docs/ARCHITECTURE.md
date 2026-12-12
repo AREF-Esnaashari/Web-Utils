@@ -62,7 +62,7 @@ Web-Utils/
 │   ├── code-video/             # /code-video route
 │   ├── image-editor/           # /image-editor route
 │   ├── video-editor/           # /video-editor route
-│   ├── view/                   # /view route & format subpaths
+│   ├── json-formatter/ …       # one route per format (html-preview, csv-viewer, …)
 │   ├── editor/                 # /editor route
 │   ├── draw/                   # /draw canvas route
 │   ├── crypto/                 # /crypto cryptographic tools

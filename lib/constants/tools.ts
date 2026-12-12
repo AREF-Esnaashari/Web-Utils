@@ -18,9 +18,31 @@ import {
     Waypoints,
     FileSignature,
     FileSearch,
-    Network
+    Network,
+    Globe,
+    Braces,
+    FileText,
+    Table,
+    Image as ImageIcon,
+    Smartphone,
+    Atom,
+    FileCode2,
+    ListTree
 } from 'lucide-react';
-import { PREVIEWABLE_FORMATS } from '@/lib/formats';
+import { PREVIEWABLE_FORMATS, routeForFormat } from '@/lib/formats';
+import { seoForFormat } from '@/lib/format-labels';
+
+const FORMAT_ICONS: Record<string, LucideIcon> = {
+    html: Globe,
+    json: Braces,
+    yaml: ListTree,
+    react: Atom,
+    markdown: FileText,
+    xml: FileCode2,
+    svg: ImageIcon,
+    csv: Table,
+    'android-xml': Smartphone,
+};
 
 export interface ToolSubOption {
     name: string;
@@ -107,19 +129,16 @@ export const TOOLS: Tool[] = [
     //     status: "Available",
     //     icon: Rocket
     // },
-    {
-        id: "live-previewer",
-        name: "Live Previewer",
-        description: "Unified all-in-one viewer and editor for HTML, JSON, Markdown, CSV, SVG, and more formats",
-        href: "/view",
+    // One tool per format, each at its own top-level URL (see FORMAT_ROUTES).
+    ...PREVIEWABLE_FORMATS.map((fmt): Tool => ({
+        id: `format-${fmt}`,
+        name: seoForFormat(fmt).title,
+        description: seoForFormat(fmt).description,
+        href: routeForFormat(fmt),
         category: "formats",
         status: "Available",
-        icon: Eye,
-        subOptions: PREVIEWABLE_FORMATS.map(fmt => ({
-            name: fmt,
-            href: `/view/${fmt}`
-        }))
-    },
+        icon: FORMAT_ICONS[fmt] ?? Eye,
+    })),
     {
         id: "epoch-converter",
         name: "Epoch Converter",

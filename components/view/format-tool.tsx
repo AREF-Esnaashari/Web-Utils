@@ -1,0 +1,60 @@
+import type { Metadata } from "next";
+import { ViewerContainer } from "@/components/view/viewer-container";
+import { ToolPageShell } from "@/components/shared/tool-page-shell";
+import { DEFAULT_CONTENT } from "@/data/default-content";
+import { labelForFormat, seoForFormat } from "@/lib/format-labels";
+import { routeForFormat } from "@/lib/formats";
+import type { Format } from "@/types";
+
+// Shared page, layout and metadata for the per-format tools
+// (/json-formatter, /html-preview, …). Each route folder is a two-line file
+// that picks its format, so every format keeps its own crawlable URL.
+
+export function formatMetadata(format: Format): Metadata {
+    const label = labelForFormat(format);
+    const { title, description } = seoForFormat(format);
+    const path = routeForFormat(format);
+    return {
+        title,
+        description,
+        keywords: [`${label} viewer`, `${label} formatter`, `${label} preview`, `${label} online`, "online viewer", "syntax highlighting"],
+        openGraph: { title: `${title} | Web Utils`, description, url: `https://webutils.site${path}` },
+        alternates: { canonical: path },
+    };
+}
+
+export function FormatToolLayout({ format, children }: { format: Format; children: React.ReactNode }) {
+    const { title, description } = seoForFormat(format);
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: `${title} | Web Utils`,
+        description,
+        url: `https://webutils.site${routeForFormat(format)}`,
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Any",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    };
+    return (
+        <>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+            {children}
+        </>
+    );
+}
+
+export function FormatToolPage({ format }: { format: Format }) {
+    const content = (DEFAULT_CONTENT as Record<string, string>)[format] || "";
+    return (
+        <ToolPageShell
+            toolSlot={
+                <div className="flex h-full w-full overflow-hidden">
+                    <h1 className="sr-only">{seoForFormat(format).title}</h1>
+                    <main className="relative flex-1 overflow-auto bg-zinc-50/50 dark:bg-zinc-950/50">
+                        <ViewerContainer initialContent={content} initialFormat={format} />
+                    </main>
+                </div>
+            }
+        />
+    );
+}

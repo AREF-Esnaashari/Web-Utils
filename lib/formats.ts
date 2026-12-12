@@ -2,6 +2,25 @@ import { Format } from "@/types";
 
 export const PREVIEWABLE_FORMATS: Format[] = ['html', 'json', 'yaml', 'react', 'markdown', 'xml', 'svg', 'csv', 'android-xml'];
 
+// Each previewable format is its own top-level tool, at the URL people search
+// for. These replaced the old /view/<format> pages, which now redirect here
+// (vercel.json and public/_redirects).
+export const FORMAT_ROUTES: Record<string, string> = {
+    html: '/html-preview',
+    json: '/json-formatter',
+    yaml: '/yaml-formatter',
+    react: '/react-preview',
+    markdown: '/markdown-preview',
+    xml: '/xml-formatter',
+    svg: '/svg-viewer',
+    csv: '/csv-viewer',
+    'android-xml': '/android-xml-viewer',
+};
+
+export function routeForFormat(format: string): string {
+    return FORMAT_ROUTES[format] ?? '/json-formatter';
+}
+
 export const ALL_FORMATS: Format[] = [
     'html',
     'json',

@@ -15,7 +15,7 @@ npm run build
 ```
 
 Under the hood, `npm run build` runs two sequential tasks:
-1. `next build`: Invokes Next.js with Turbopack, performing TypeScript verification, bundling, tree-shaking, CSS minification, and static route pre-rendering (`/`, `/view`, `/code-visualizer`, `/sql-visualization`, `/image-editor`, etc.) into `out/`.
+1. `next build`: Invokes Next.js with Turbopack, performing TypeScript verification, bundling, tree-shaking, CSS minification, and static route pre-rendering (`/`, `/json-formatter`, `/code-visualizer`, `/sql-visualization`, `/image-editor`, etc.) into `out/`.
 2. `node scripts/submit-indexnow.js`: On Vercel **production** builds only (`VERCEL_ENV=production`), submits the URLs in `out/sitemap.xml` to IndexNow (Bing, Yandex, Seznam). Local and preview builds skip it. It never fails the build.
 
 ### IndexNow key

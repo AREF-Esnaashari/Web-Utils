@@ -94,15 +94,15 @@ A lightweight, high-performance canvas sketching tool.
 
 ## 3. Document Formats & Previewers
 
-### 👁️ Live Previewer (`/view`)
+### 👁️ Format Previewers (one tool per format)
 Unified live rendering workspace with multi-format tabs.
 
-- **HTML & Bootstrap (`/view/html`)**: Sandboxed iframe preview with Bootstrap 5.3 CDN integration.
-- **JSON (`/view/json`)**: Syntax-highlighted tree view, validation error markers, and beautification.
-- **YAML (`/view/yaml`)**: Two-way validation and formatting for configuration files.
-- **Markdown (`/view/markdown`)**: Real-time GitHub-flavored Markdown rendering with syntax-highlighted code blocks.
-- **SVG (`/view/svg`)**: Live rendering of vector graphics side-by-side with raw XML markup.
-- **CSV & XML (`/view/csv`, `/view/xml`)**: Formatted inspection and tabular layout.
+- **HTML & Bootstrap (`/html-preview`)**: Sandboxed iframe preview with Bootstrap 5.3 CDN integration.
+- **JSON (`/json-formatter`)**: Syntax-highlighted tree view, validation error markers, and beautification.
+- **YAML (`/yaml-formatter`)**: Two-way validation and formatting for configuration files.
+- **Markdown (`/markdown-preview`)**: Real-time GitHub-flavored Markdown rendering with syntax-highlighted code blocks.
+- **SVG (`/svg-viewer`)**: Live rendering of vector graphics side-by-side with raw XML markup.
+- **CSV & XML (`/csv-viewer`, `/xml-formatter`)**: Formatted inspection and tabular layout.
 
 ---
 
