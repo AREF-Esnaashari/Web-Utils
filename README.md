@@ -10,9 +10,9 @@
 
 <p>
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/github/license/nishanth-kj/Web-Utils?logo=opensourceinitiative&amp;logoColor=white&amp;color=00ADD8" /></a>
-  <a href="https://nextjs.org/"><img alt="Next.js" src="https://img.shields.io/github/package-json/dependency-version/nishanth-kj/Web-Utils/next?logo=nextdotjs&amp;logoColor=white&amp;label=Web&amp;color=000" /></a>
-  <a href="https://www.typescriptlang.org/"><img alt="TypeScript" src="https://img.shields.io/github/package-json/dependency-version/nishanth-kj/Web-Utils/dev/typescript?logo=typescript&amp;logoColor=white&amp;label=Lang&amp;color=3178C6" /></a>
-  <a href="https://tailwindcss.com/"><img alt="Tailwind CSS" src="https://img.shields.io/github/package-json/dependency-version/nishanth-kj/Web-Utils/dev/tailwindcss?logo=tailwindcss&amp;logoColor=white&amp;label=CSS&amp;color=06B6D4" /></a>
+  <a href="https://nextjs.org/"><img alt="Next.js 16" src="https://img.shields.io/badge/Web-Next.js%2016-black?logo=nextdotjs&amp;logoColor=white" /></a>
+  <a href="https://www.typescriptlang.org/"><img alt="TypeScript 5" src="https://img.shields.io/badge/Lang-TypeScript%205-3178C6?logo=typescript&amp;logoColor=white" /></a>
+  <a href="https://tailwindcss.com/"><img alt="Tailwind CSS 4" src="https://img.shields.io/badge/CSS-Tailwind%204-06B6D4?logo=tailwindcss&amp;logoColor=white" /></a>
   <a href="https://webutils.site"><img alt="Website" src="https://img.shields.io/badge/Website-webutils.site-0ea5e9?logo=googlechrome&amp;logoColor=white" /></a>
   <a href="https://github.com/nishanth-kj/Web-Utils/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/nishanth-kj/Web-Utils/ci.yml?branch=main&amp;logo=githubactions&amp;logoColor=white&amp;label=CI" /></a>
   <a href="https://github.com/nishanth-kj/Web-Utils"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/nishanth-kj/Web-Utils?logo=github&amp;label=Stars" /></a>
