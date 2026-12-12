@@ -15,7 +15,7 @@ describe("getBreadcrumbs", () => {
 
     it("labels known info pages", () => {
         expect(getBreadcrumbs("/about")).toEqual([{ label: "About", href: "/about" }]);
-        expect(getBreadcrumbs("/privacy")).toEqual([{ label: "Privacy Policy", href: "/privacy" }]);
+        expect(getBreadcrumbs("/privacy")).toEqual([{ label: "Privacy", href: "/privacy" }]);
     });
 
     it("title-cases unknown paths and keeps format acronyms", () => {
@@ -25,7 +25,7 @@ describe("getBreadcrumbs", () => {
 
     it("prefixes locale URLs and strips the locale for matching", () => {
         expect(getBreadcrumbs("/es/json-formatter")).toEqual([
-            { label: "JSON Formatter & Validator", href: "/es/json-formatter" },
+            { label: "Formateador y validador JSON", href: "/es/json-formatter" },
         ]);
         expect(getBreadcrumbs("/hi")).toEqual([]);
     });

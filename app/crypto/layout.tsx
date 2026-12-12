@@ -1,21 +1,22 @@
-export default function Layout({ children }: { children: React.ReactNode }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "UUID Generator | Web Utils",
-    "description": "Generate secure UUIDs (v4) instantly. Free online developer tool for cryptographic identifiers.",
-    "url": "https://webutils.site/crypto",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any"
-  };
+import type { Metadata } from "next";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      {children}
-    </>
-  );
+const SPEC: ToolSeoSpec = {
+    path: "/crypto",
+    title: "UUID Generator",
+    description: "Generate secure UUIDs (v4) instantly. Free online developer tool for cryptographic identifiers.",
+    keywords: ["uuid generator", "guid generator", "crypto tools", "random string", "developer tools"],
+    applicationCategory: "DeveloperApplication",
+    featureList: [
+        "Generate UUID v4 identifiers",
+        "Runs entirely in your browser",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
+};
+
+export const metadata: Metadata = toolMetadata(SPEC);
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

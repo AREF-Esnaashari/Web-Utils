@@ -1,33 +1,23 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
+const SPEC: ToolSeoSpec = {
+    path: "/url-encoder",
     title: "URL Encoder",
     description: "Encode or decode URL components without sending them anywhere.",
-    keywords: ["url","encoder"],
-    alternates: metadataAlternates("/url-encoder"),
-    openGraph: {
-        title: "URL Encoder | Web Utils",
-        description: "Encode or decode URL components without sending them anywhere.",
-        url: "https://webutils.site/url-encoder",
-    },
+    keywords: ["url encoder", "url decoder", "percent encoding", "encodeuri component"],
+    applicationCategory: "DeveloperApplication",
+    featureList: [
+        "Encode URL components",
+        "Decode percent-encoded text",
+        "Runs entirely in your browser",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "URL Encoder | Web Utils",
-        description: "Encode or decode URL components without sending them anywhere.",
-        url: "https://webutils.site/url-encoder",
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Any",
-    };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-    return (
-        <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            {children}
-        </>
-    );
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

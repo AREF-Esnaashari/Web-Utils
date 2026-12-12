@@ -6,7 +6,6 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { ClientLayout } from "@/components/layout/client-layout";
 import { Toaster } from "@/components/ui/sonner";
-import { CookieConsent } from "@/components/common/CookieConsent";
 import { DeferOnPrerender } from "@/components/common/DeferOnPrerender";
 import { ConsentGate } from "@/components/common/ConsentGate";
 
@@ -106,7 +105,7 @@ export default function RootLayout({
             page that was only hovered, never visited. */}
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased h-full overflow-hidden`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased h-full overflow-hidden overscroll-none`}
       >
         <Script
           id="speculation-rules"
@@ -184,9 +183,8 @@ export default function RootLayout({
         <DeferOnPrerender>
           <ConsentGate>
             <GoogleTagManager gtmId="GTM-WN2W26ZP" />
-            <Script
-              id="adsense-script"
-              strategy="afterInteractive"
+            <script
+              async
               src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2215957287486434"
               crossOrigin="anonymous"
             />
@@ -232,7 +230,6 @@ export default function RootLayout({
           <ClientLayout>{children}</ClientLayout>
           <Toaster position="bottom-center" />
         </ThemeProvider>
-        <CookieConsent />
       </body>
     </html>
   );

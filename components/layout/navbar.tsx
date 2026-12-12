@@ -7,7 +7,7 @@ import { ChevronRight, Moon, Sun } from "lucide-react";
 import { Logo } from "@/components/common/logo";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
-import { SidebarTrigger } from "@/components/ui/sidebar";
+import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { CommandMenu } from "@/components/layout/command-menu";
 import { FavoriteToggle } from "@/components/layout/favorite-toggle";
 import { GithubLinks } from "@/components/layout/github-links";
@@ -16,12 +16,14 @@ import { toolByPath, useFavorites } from "@/lib/hooks/use-favorites";
 import { JsonLdSchema } from "@/components/seo/Schema";
 import { getBreadcrumbs } from "@/lib/breadcrumbs";
 import { useI18n } from "@/components/layout/locale-provider";
+import { cn } from "@/lib/utils";
 
 export function Navbar() {
     const pathname = usePathname();
     const { resolvedTheme, setTheme } = useTheme();
-    const breadcrumbs = getBreadcrumbs(pathname);
-    const { t, hrefFor } = useI18n();
+    const { t, hrefFor, locale } = useI18n();
+    const breadcrumbs = getBreadcrumbs(pathname, locale);
+    const { open } = useSidebar();
     const currentTool = toolByPath(pathname);
     const { isFavorite, setFavorite } = useFavorites();
 
@@ -30,13 +32,16 @@ export function Navbar() {
             <div className="flex h-full w-full items-center justify-between gap-3 px-3 sm:px-4">
                 <div className="flex min-w-0 shrink items-center gap-2.5">
                     <SidebarTrigger
-                        className="size-8 shrink-0 text-muted-foreground hover:text-foreground md:hidden"
+                        className="size-8 shrink-0 text-muted-foreground hover:text-foreground"
                         aria-label={t("nav.toggleSidebar")}
                     />
 
                     <Link
                         href={hrefFor("/")}
-                        className="flex min-w-0 shrink-0 items-center gap-2.5 rounded-md outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+                        className={cn(
+                            "flex min-w-0 shrink-0 items-center gap-2.5 rounded-md outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring",
+                            open && "md:hidden",
+                        )}
                     >
                         <Logo className="size-8" />
                         <span className="truncate text-[15px] font-semibold tracking-tight">

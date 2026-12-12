@@ -19,6 +19,8 @@ describe("locale URLs", () => {
         expect(pathForLocale("es", "/json-formatter")).toBe("/es/json-formatter");
         expect(pathForLocale("ta", "/")).toBe("/ta");
         expect(pathForLocale("en", "/")).toBe("/");
+        expect(pathForLocale("es", "/bmi-calculator")).toBe("/bmi-calculator");
+        expect(pathForLocale("pt", "/merge-pdf")).toBe("/merge-pdf");
     });
 
     it("reads locale from the path and never treats English as a prefix", () => {
@@ -50,5 +52,7 @@ describe("locale URLs", () => {
         expect(pathFromSlug(undefined)).toBe("/");
         expect(pathFromSlug(["docs"])).toBe("/docs");
         expect(INDEXABLE_PATHS).toContain("/");
+        expect(localeStaticParams()).toBe(localeStaticParams());
+        expect(params.some((item) => item.slug[0] === "bmi-calculator")).toBe(false);
     });
 });

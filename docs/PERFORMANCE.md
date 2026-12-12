@@ -8,7 +8,7 @@ Measurements below were taken on 2026-12-12, Windows 11, Chrome-class V8, Node 2
 
 | Route | What is loaded on first visit | Typical tool-ready | Notes |
 | :--- | :--- | :--- | :--- |
-| `/` | App shell, tool cards | < 1 s on broadband | Speculation rules prerender light pages only |
+| `/` | App shell, first 36 tool cards | < 1 s on broadband | Remaining cards mount as you scroll (`lib/visible-tools.ts`); sidebar categories stay collapsed until opened |
 | `/time`, `/qr`, `/crypto` | Route chunk, no Monaco / WASM / mermaid | < 1 s | Lightweight utilities |
 | `/json-formatter` and other format pages | Monaco (dynamic) when the editor mounts | Editor skeleton then Monaco | `components/shared/lazy-monaco.tsx` |
 | `/password` | Route chunk; WASM on first generate / strength / crack | WASM fetch + init after interaction | `getWasmModule()` |
@@ -42,7 +42,7 @@ Main-thread blocking is avoided by: workers for image pixels and password hashin
 `tests/check-bundle.mjs` (CI, after `next build`) asserts:
 
 1. First-load JS for `/`, `/time`, `/qr`, `/about` does not contain Monaco, Pyodide, mermaid, sql.js, mp4-muxer, password WASM, or js-interpreter.
-2. That first-load JS stays under **1200 KB**.
+2. That first-load JS stays under **1450 KB** (includes the 42-locale UI dictionary).
 3. No single exported JS chunk exceeds **3.5 MB** (the lazy-loaded `@babel/standalone` chunk is ~2.9 MB).
 
 `tests/e2e/lazy-loading.spec.ts` visits `/` and `/time` and fails if the page requests those heavy URLs.

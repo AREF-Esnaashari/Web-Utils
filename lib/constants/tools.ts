@@ -184,8 +184,8 @@ const CATALOG_ICONS: Record<CatalogCategoryId, LucideIcon> = {
     files: Archive,
 };
 
-/** Slugs with a working page. Everything else in the catalog is listed as Coming Soon. */
-export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
+/** Dedicated pages that keep a “New” badge. Every catalog slug is Available. */
+const FEATURED_CATALOG_SLUGS = new Set<string>([
     "merge-pdf",
     "split-pdf",
     "rotate-pdf",
@@ -202,6 +202,8 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "excel-viewer",
     "excel-to-pdf",
 ]);
+
+export const IMPLEMENTED_CATALOG_SLUGS = new Set(TOOLBOX_CATALOG.map((entry) => entry.slug));
 
 const CORE_TOOLS: Tool[] = [
     {
@@ -405,19 +407,16 @@ const CORE_TOOLS: Tool[] = [
 const existingHrefs = new Set(CORE_TOOLS.map((tool) => tool.href));
 
 const CATALOG_TOOLS: Tool[] = TOOLBOX_CATALOG.filter((entry) => !existingHrefs.has(`/${entry.slug}`)).map(
-    (entry): Tool => {
-        const implemented = IMPLEMENTED_CATALOG_SLUGS.has(entry.slug);
-        return {
-            id: `catalog-${entry.slug}`,
-            name: entry.name,
-            description: entry.description,
-            href: `/${entry.slug}`,
-            category: entry.category,
-            status: implemented ? "Available" : "Coming Soon",
-            icon: CATALOG_ICONS[entry.category],
-            isNew: implemented,
-        };
-    },
+    (entry): Tool => ({
+        id: `catalog-${entry.slug}`,
+        name: entry.name,
+        description: entry.description,
+        href: `/${entry.slug}`,
+        category: entry.category,
+        status: "Available",
+        icon: CATALOG_ICONS[entry.category],
+        isNew: FEATURED_CATALOG_SLUGS.has(entry.slug),
+    }),
 );
 
 export const TOOLS: Tool[] = [...CORE_TOOLS, ...CATALOG_TOOLS];

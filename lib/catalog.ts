@@ -1,0 +1,170 @@
+import type { Metadata } from "next";
+import { LOCALES } from "@/lib/i18n";
+import { TOOLBOX_CATALOG, type CatalogEntry } from "@/lib/constants/toolbox-catalog";
+import { metadataAlternates } from "@/lib/locale-url";
+
+const BY_SLUG = new Map(TOOLBOX_CATALOG.map((entry) => [entry.slug, entry]));
+
+
+const DEDICATED_CATALOG_PAGES = new Set([
+    "merge-pdf",
+    "split-pdf",
+    "rotate-pdf",
+    "images-to-pdf",
+    "word-counter",
+    "case-converter",
+    "base64",
+    "hash-generator",
+    "url-encoder",
+    "zip-maker",
+    "zip-extractor",
+    "csv-to-xlsx",
+    "xlsx-to-csv",
+    "excel-viewer",
+    "excel-to-pdf",
+]);
+
+const TAKEN_SLUGS = new Set([
+    "editor",
+    "draw",
+    "time",
+    "crypto",
+    "password",
+    "dummy",
+    "sql-visualization",
+    "uml",
+    "circuit",
+    "code-video",
+    "code-visualizer",
+    "video-editor",
+    "image-editor",
+    "qr",
+    "api-client",
+    "signature",
+    "ai-image-checker",
+    "system-design",
+    "html-preview",
+    "json-formatter",
+    "yaml-formatter",
+    "react-preview",
+    "markdown-preview",
+    "xml-formatter",
+    "svg-viewer",
+    "csv-viewer",
+    "android-xml-viewer",
+    "settings",
+    "documentation",
+    "ide",
+    "docs",
+    "about",
+    "faq",
+    "contact",
+    "privacy",
+    "terms",
+    ...LOCALES.map((locale) => locale.id),
+]);
+
+export function catalogEntry(slug: string): CatalogEntry | undefined {
+    return BY_SLUG.get(slug);
+}
+
+export function isCatalogSlug(slug: string): boolean {
+    return BY_SLUG.has(slug);
+}
+
+export function isCatalogPath(path: string): boolean {
+    if (!path.startsWith("/") || path === "/") return false;
+    const slug = path.slice(1);
+    if (!slug || slug.includes("/")) return false;
+    if (TAKEN_SLUGS.has(slug)) return false;
+    return BY_SLUG.has(slug);
+}
+
+export function catalogStaticSlugs(): string[] {
+    return TOOLBOX_CATALOG.map((entry) => entry.slug).filter(
+        (slug) => !TAKEN_SLUGS.has(slug) && !DEDICATED_CATALOG_PAGES.has(slug),
+    );
+}
+
+/** First URL segment is a catalog slug with no extra path (`/bmi-calculator`). */
+export function isCatalogCatchAll(locale: string, slug?: string[]): boolean {
+    return (!slug || slug.length === 0) && isCatalogPath(`/${locale}`);
+}
+
+export function catalogStaticParams(): { locale: string; slug: string[] }[] {
+    return catalogStaticSlugs().map((slug) => ({ locale: slug, slug: [] }));
+}
+
+const CATEGORY_KEYWORDS: Record<string, string[]> = {
+    pdf: ["pdf tool", "online pdf", "browser pdf editor", "no upload pdf"],
+    images: ["image tool", "online image editor", "browser image converter", "no upload"],
+    audio: ["audio video tool", "online media converter", "browser media editor"],
+    developer: ["developer tool", "online dev utility", "browser code tool"],
+    data: ["data converter", "spreadsheet tool", "csv json tool"],
+    text: ["text utility", "online text tool", "word text processor"],
+    design: ["design tool", "color tool", "ui generator"],
+    calc: ["online calculator", "free calculator", "instant math tool"],
+    security: ["security tool", "privacy utility", "client-side crypto"],
+    business: ["business tool", "finance calculator", "invoice helper"],
+    social: ["social media tool", "marketing utility", "link generator"],
+    files: ["file utility", "archive tool", "local file processor"],
+};
+
+export function catalogMetadata(slug: string): Metadata {
+    return catalogLayoutMetadata(slug);
+}
+
+export function catalogLayoutMetadata(slug: string): Metadata {
+    const entry = catalogEntry(slug);
+    const title = entry?.name ?? slug;
+    const baseDesc = entry?.description ?? `${title} — free online tool.`;
+    const description = baseDesc.endsWith(".")
+        ? `${baseDesc} Free, private, runs 100% in your browser with no file uploads.`
+        : `${baseDesc}. Free, private, runs 100% in your browser with no file uploads.`;
+    const slugWords = slug.split("-").filter(Boolean);
+    const catKeywords = entry ? (CATEGORY_KEYWORDS[entry.category] ?? []) : [];
+    const keywords = Array.from(
+        new Set([
+            title.toLowerCase(),
+            ...slugWords,
+            ...catKeywords,
+            "free online tool",
+            "client-side",
+            "privacy first",
+            "no signup",
+            "web utils",
+        ]),
+    );
+    const url = `https://webutils.site/${slug}`;
+
+    return {
+        title,
+        description,
+        keywords,
+        alternates: metadataAlternates(`/${slug}`),
+        openGraph: {
+            type: "website",
+            locale: "en_US",
+            siteName: "Web Utils",
+            title: `${title} | Web Utils`,
+            description,
+            url,
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: `${title} | Web Utils`,
+            description,
+        },
+        robots: {
+            index: true,
+            follow: true,
+            googleBot: {
+                index: true,
+                follow: true,
+                "max-image-preview": "large",
+                "max-snippet": -1,
+                "max-video-preview": -1,
+            },
+        },
+    };
+}

@@ -14,7 +14,7 @@ import Footer from "@/components/common/Footer";
 import { useLocalStorage } from '@/lib/hooks/use-local-storage';
 import { useHasMounted } from '@/lib/hooks/use-has-mounted';
 import { useI18n } from '@/components/layout/locale-provider';
-import { LOCALES } from '@/lib/i18n';
+import { filterLocales } from '@/lib/i18n';
 
 export default function SettingsPage() {
     const { theme, setTheme } = useTheme();
@@ -25,6 +25,8 @@ export default function SettingsPage() {
     const [timeFormat, setTimeFormat] = useLocalStorage('timeFormat', 'seconds');
     const [clockFormat, setClockFormat] = useLocalStorage('clockFormat', '12h');
     const { locale, setLocale, t } = useI18n();
+    const [languageQuery, setLanguageQuery] = React.useState("");
+    const languageOptions = React.useMemo(() => filterLocales(languageQuery), [languageQuery]);
 
     return (
         <div className="h-full overflow-auto bg-background custom-scrollbar w-full flex flex-col">
@@ -33,10 +35,10 @@ export default function SettingsPage() {
                 <div className="space-y-2">
                     <h1 className="text-3xl font-bold tracking-tight text-foreground flex items-center gap-3">
                         <Settings className="size-8 text-primary" />
-                        Settings
+                        {t("settings.title")}
                     </h1>
                     <p className="text-muted-foreground">
-                        Manage your preferences, workspace configuration, and themes.
+                        {t("settings.description")}
                     </p>
                 </div>
 
@@ -44,8 +46,8 @@ export default function SettingsPage() {
                     {/* Appearance */}
                     <Card className="border-border/50 shadow-sm">
                         <CardHeader>
-                            <CardTitle className="text-lg">Appearance</CardTitle>
-                            <CardDescription>Customize the look and feel of Web Utils.</CardDescription>
+                            <CardTitle className="text-lg">{t("settings.appearance")}</CardTitle>
+                            <CardDescription>{t("settings.appearanceDescription")}</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="flex items-center gap-2">
@@ -54,21 +56,21 @@ export default function SettingsPage() {
                                     className="flex-1 gap-2 transition-all"
                                     onClick={() => setTheme('light')}
                                 >
-                                    <Sun className="size-4" /> Light
+                                    <Sun className="size-4" /> {t("settings.light")}
                                 </Button>
                                 <Button
                                     variant={hasMounted && theme === 'dark' ? 'default' : 'outline'}
                                     className="flex-1 gap-2 transition-all"
                                     onClick={() => setTheme('dark')}
                                 >
-                                    <Moon className="size-4" /> Dark
+                                    <Moon className="size-4" /> {t("settings.dark")}
                                 </Button>
                                 <Button
                                     variant={hasMounted && theme === 'system' ? 'default' : 'outline'}
                                     className="flex-1 gap-2 transition-all"
                                     onClick={() => setTheme('system')}
                                 >
-                                    <Monitor className="size-4" /> System
+                                    <Monitor className="size-4" /> {t("settings.system")}
                                 </Button>
                             </div>
                         </CardContent>
@@ -80,31 +82,48 @@ export default function SettingsPage() {
                             <CardDescription>{t("settings.languageDescription")}</CardDescription>
                         </CardHeader>
                         <CardContent className="flex flex-col gap-2">
-                            {LOCALES.map((option) => (
-                                <Button
-                                    key={option.id}
-                                    type="button"
-                                    variant={locale === option.id ? "secondary" : "outline"}
-                                    className="justify-between"
-                                    onClick={() => setLocale(option.id)}
-                                >
-                                    <span>{option.label}</span>
-                                    {locale === option.id ? <Check className="size-4" /> : null}
-                                </Button>
-                            ))}
+                            <Input
+                                value={languageQuery}
+                                onChange={(event) => setLanguageQuery(event.target.value)}
+                                placeholder={t("nav.languageSearch")}
+                                aria-label={t("nav.languageSearch")}
+                            />
+                            <div className="flex max-h-80 flex-col gap-2 overflow-y-auto pr-1 custom-scrollbar">
+                                {languageOptions.length === 0 ? (
+                                    <p className="py-6 text-center text-sm text-muted-foreground">{t("command.empty")}</p>
+                                ) : (
+                                    languageOptions.map((option) => (
+                                        <Button
+                                            key={option.id}
+                                            type="button"
+                                            variant={locale === option.id ? "secondary" : "outline"}
+                                            className="justify-between"
+                                            onClick={() => setLocale(option.id)}
+                                        >
+                                            <span className="truncate">{option.label}</span>
+                                            <span className="flex shrink-0 items-center gap-2">
+                                                <span className="font-mono text-xs uppercase text-muted-foreground">
+                                                    {option.id}
+                                                </span>
+                                                {locale === option.id ? <Check className="size-4" /> : null}
+                                            </span>
+                                        </Button>
+                                    ))
+                                )}
+                            </div>
                         </CardContent>
                     </Card>
 
                     {/* Editor Preferences */}
                     <Card className="border-border/50 shadow-sm">
                         <CardHeader>
-                            <CardTitle className="text-lg">Editor Configuration</CardTitle>
-                            <CardDescription>Default settings for Monaco Editor workspaces.</CardDescription>
+                            <CardTitle className="text-lg">{t("settings.editor")}</CardTitle>
+                            <CardDescription>{t("settings.editorDescription")}</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-6">
                             <div className="space-y-2">
                                 <label className="text-sm font-medium flex items-center gap-2">
-                                    <Type className="size-4 text-muted-foreground" /> Default Font Size
+                                    <Type className="size-4 text-muted-foreground" /> {t("settings.fontSize")}
                                 </label>
                                 <Input 
                                     type="number" 
@@ -116,7 +135,7 @@ export default function SettingsPage() {
                             <Separator className="bg-border/50" />
                             <div className="space-y-2">
                                 <label className="text-sm font-medium flex items-center gap-2">
-                                    <Code className="size-4 text-muted-foreground" /> Tab Size
+                                    <Code className="size-4 text-muted-foreground" /> {t("settings.tabSize")}
                                 </label>
                                 <Input 
                                     type="number" 
@@ -133,15 +152,15 @@ export default function SettingsPage() {
                         <CardHeader>
                             <CardTitle className="text-lg flex items-center gap-2">
                                 <Clock className="size-5 text-primary" />
-                                Time & Date Configuration
+                                {t("settings.time")}
                             </CardTitle>
-                            <CardDescription>Default preferences for epoch conversion and time display.</CardDescription>
+                            <CardDescription>{t("settings.timeDescription")}</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-6">
                             <div className="flex flex-col gap-8">
                                 <div className="space-y-3">
                                     <label className="text-sm font-semibold flex items-center gap-2">
-                                        <Globe className="size-4 text-muted-foreground" /> Default Time Zone
+                                        <Globe className="size-4 text-muted-foreground" /> {t("settings.timeZone")}
                                     </label>
                                     <div className="flex gap-2 p-1 bg-muted/30 rounded-lg w-fit">
                                         <Button 
@@ -158,7 +177,7 @@ export default function SettingsPage() {
                                             className="h-8 text-xs font-bold"
                                             onClick={() => setTimeZone('Local')}
                                         >
-                                            Local Time
+                                            {t("settings.localTime")}
                                         </Button>
                                     </div>
                                     <p className="text-[10px] text-muted-foreground">Sets the primary display format for human-readable dates.</p>
@@ -166,7 +185,7 @@ export default function SettingsPage() {
 
                                 <div className="space-y-3">
                                     <label className="text-sm font-semibold flex items-center gap-2">
-                                        <Timer className="size-4 text-muted-foreground" /> Default Epoch Format
+                                        <Timer className="size-4 text-muted-foreground" /> {t("settings.epochFormat")}
                                     </label>
                                     <div className="flex gap-2 p-1 bg-muted/30 rounded-lg w-fit">
                                         <Button 
@@ -175,7 +194,7 @@ export default function SettingsPage() {
                                             className="h-8 text-xs font-bold"
                                             onClick={() => setTimeFormat('seconds')}
                                         >
-                                            Seconds (10 digits)
+                                            {t("settings.seconds")}
                                         </Button>
                                         <Button 
                                             variant={timeFormat === 'millis' ? 'secondary' : 'ghost'} 
@@ -183,7 +202,7 @@ export default function SettingsPage() {
                                             className="h-8 text-xs font-bold"
                                             onClick={() => setTimeFormat('millis')}
                                         >
-                                            Millis (13 digits)
+                                            {t("settings.millis")}
                                         </Button>
                                     </div>
                                     <p className="text-[10px] text-muted-foreground">Default precision when using &quot;Now&quot; or generating timestamps.</p>
@@ -191,7 +210,7 @@ export default function SettingsPage() {
 
                                 <div className="space-y-3">
                                     <label className="text-sm font-semibold flex items-center gap-2">
-                                        <Clock className="size-4 text-muted-foreground" /> Clock Format
+                                        <Clock className="size-4 text-muted-foreground" /> {t("settings.clockFormat")}
                                     </label>
                                     <div className="flex gap-2 p-1 bg-muted/30 rounded-lg w-fit">
                                         <Button 
@@ -200,7 +219,7 @@ export default function SettingsPage() {
                                             className="h-8 text-xs font-bold"
                                             onClick={() => setClockFormat('12h')}
                                         >
-                                            12-Hour
+                                            {t("settings.hour12")}
                                         </Button>
                                         <Button 
                                             variant={clockFormat === '24h' ? 'secondary' : 'ghost'} 
@@ -208,7 +227,7 @@ export default function SettingsPage() {
                                             className="h-8 text-xs font-bold"
                                             onClick={() => setClockFormat('24h')}
                                         >
-                                            24-Hour
+                                            {t("settings.hour24")}
                                         </Button>
                                     </div>
                                     <p className="text-[10px] text-muted-foreground">Display format for local time.</p>
@@ -219,9 +238,9 @@ export default function SettingsPage() {
 
                     <Card className="border-border/50 shadow-sm md:col-span-2">
                         <CardHeader>
-                            <CardTitle className="text-lg">Your data</CardTitle>
+                            <CardTitle className="text-lg">{t("settings.data")}</CardTitle>
                             <CardDescription>
-                                Export or import everything stored in this browser: favorites, language, theme, editor preferences, and tool workspace data. Nothing is uploaded.
+                                {t("settings.dataDescription")}
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="flex flex-wrap gap-4">
@@ -237,10 +256,10 @@ export default function SettingsPage() {
                                     a.download = exportLocalDataFilename();
                                     a.click();
                                     URL.revokeObjectURL(url);
-                                    toast.success("Exported all local data.");
+                                    toast.success(t("settings.exported"));
                                 }}
                             >
-                                <Download className="size-4" /> Export all data
+                                <Download className="size-4" /> {t("settings.export")}
                             </Button>
 
                             <div className="relative">
@@ -258,10 +277,10 @@ export default function SettingsPage() {
                                             try {
                                                 const data = JSON.parse(String(event.target?.result ?? ""));
                                                 applyLocalStorage(localStorage, data);
-                                                toast.success("Imported local data.");
+                                                toast.success(t("settings.imported"));
                                                 window.location.reload();
                                             } catch {
-                                                toast.error("That file is not a valid Web Utils backup.");
+                                                toast.error(t("settings.importError"));
                                             }
                                         };
                                         reader.readAsText(file);
@@ -272,7 +291,7 @@ export default function SettingsPage() {
                                     className="gap-2"
                                     onClick={() => document.getElementById("import-settings")?.click()}
                                 >
-                                    <Upload className="size-4" /> Import all data
+                                    <Upload className="size-4" /> {t("settings.import")}
                                 </Button>
                             </div>
 
@@ -280,13 +299,13 @@ export default function SettingsPage() {
                                 variant="destructive"
                                 className="gap-2"
                                 onClick={() => {
-                                    if (confirm("Clear all Web Utils data stored in this browser? The page will reload.")) {
+                                    if (confirm(t("settings.resetConfirm"))) {
                                         localStorage.clear();
                                         window.location.reload();
                                     }
                                 }}
                             >
-                                <Settings className="size-4" /> Reset all data
+                                <Settings className="size-4" /> {t("settings.reset")}
                             </Button>
                         </CardContent>
                     </Card>

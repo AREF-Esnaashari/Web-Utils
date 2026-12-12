@@ -1,33 +1,23 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
+const SPEC: ToolSeoSpec = {
+    path: "/word-counter",
     title: "Word Counter",
-    description: "Count words, characters, lines and reading time locally.",
-    keywords: ["word","counter"],
-    alternates: metadataAlternates("/word-counter"),
-    openGraph: {
-        title: "Word Counter | Web Utils",
-        description: "Count words, characters, lines and reading time locally.",
-        url: "https://webutils.site/word-counter",
-    },
+    description: "Count words, characters, lines and reading time in this tab. Nothing is uploaded.",
+    keywords: ["word counter", "character counter", "line counter", "reading time calculator"],
+    applicationCategory: "UtilitiesApplication",
+    featureList: [
+        "Count words, characters and lines",
+        "Estimate reading time",
+        "Runs entirely in your browser",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Word Counter | Web Utils",
-        description: "Count words, characters, lines and reading time locally.",
-        url: "https://webutils.site/word-counter",
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Any",
-    };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-    return (
-        <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            {children}
-        </>
-    );
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

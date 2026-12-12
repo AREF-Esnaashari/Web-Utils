@@ -1,33 +1,22 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
+const SPEC: ToolSeoSpec = {
+    path: "/xlsx-to-csv",
     title: "Excel to CSV",
-    description: "Export every sheet of an Excel workbook as CSV, locally.",
-    keywords: ["xlsx","to","csv"],
-    alternates: metadataAlternates("/xlsx-to-csv"),
-    openGraph: {
-        title: "Excel to CSV | Web Utils",
-        description: "Export every sheet of an Excel workbook as CSV, locally.",
-        url: "https://webutils.site/xlsx-to-csv",
-    },
+    description: "Export every sheet of a workbook as CSV, locally. Nothing is uploaded.",
+    keywords: ["xlsx to csv", "excel to csv", "export spreadsheet csv"],
+    applicationCategory: "BusinessApplication",
+    featureList: [
+        "Export every Excel sheet as CSV",
+        "Runs entirely in your browser",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Excel to CSV | Web Utils",
-        description: "Export every sheet of an Excel workbook as CSV, locally.",
-        url: "https://webutils.site/xlsx-to-csv",
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Any",
-    };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-    return (
-        <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            {children}
-        </>
-    );
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

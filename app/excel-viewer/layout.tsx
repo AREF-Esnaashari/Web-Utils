@@ -1,33 +1,23 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
+const SPEC: ToolSeoSpec = {
+    path: "/excel-viewer",
     title: "Excel Viewer",
-    description: "Open an .xlsx workbook and browse each sheet as a table.",
-    keywords: ["excel","viewer"],
-    alternates: metadataAlternates("/excel-viewer"),
-    openGraph: {
-        title: "Excel Viewer | Web Utils",
-        description: "Open an .xlsx workbook and browse each sheet as a table.",
-        url: "https://webutils.site/excel-viewer",
-    },
+    description: "Open an .xlsx workbook and browse each sheet as a table. Nothing is uploaded.",
+    keywords: ["excel viewer", "xlsx viewer", "open excel in browser", "spreadsheet viewer"],
+    applicationCategory: "BusinessApplication",
+    featureList: [
+        "Open .xlsx workbooks as tables",
+        "Switch between sheets",
+        "Runs entirely in your browser",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Excel Viewer | Web Utils",
-        description: "Open an .xlsx workbook and browse each sheet as a table.",
-        url: "https://webutils.site/excel-viewer",
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Any",
-    };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-    return (
-        <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            {children}
-        </>
-    );
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

@@ -47,7 +47,7 @@ import {
 export function AppSidebar() {
     const pathname = usePathname();
     const { setOpenMobile } = useSidebar();
-    const { t, hrefFor } = useI18n();
+    const { t, hrefFor, toolDescription, toolName } = useI18n();
     const currentPath = stripLocalePrefix(pathname);
     const [searchQuery, setSearchQuery] = React.useState("");
     const { isFavorite, setFavorite, favoriteTools } = useFavorites();
@@ -64,6 +64,7 @@ export function AppSidebar() {
     }, [pathname, setOpenMobile]);
 
     const query = searchQuery.trim().toLowerCase();
+    const activeToolCategory = TOOLS.find((tool) => tool.href === currentPath)?.category;
     const visibleCategories = TOOL_CATEGORIES.map((cat: Category) => ({
         ...cat,
         label: t(`category.${cat.id}`),
@@ -71,8 +72,10 @@ export function AppSidebar() {
             if (tool.category !== cat.id) return false;
             const matchesSearch =
                 !query ||
+                toolName(tool).toLowerCase().includes(query) ||
                 tool.name.toLowerCase().includes(query) ||
-                tool.description.toLowerCase().includes(query);
+                tool.description.toLowerCase().includes(query) ||
+                toolDescription(tool).toLowerCase().includes(query);
             if (!matchesSearch) return false;
             return true;
         }),
@@ -129,8 +132,10 @@ export function AppSidebar() {
                                         tool={tool}
                                         currentPath={currentPath}
                                         hrefFor={hrefFor}
+                                        toolName={toolName}
                                         closeMobile={closeMobile}
                                         favoriteLabel={t("nav.unfavorite")}
+                                        soonLabel={t("status.comingSoon")}
                                         isFavorite
                                         onToggleFavorite={() => setFavorite(tool.id, false)}
                                     />
@@ -144,11 +149,24 @@ export function AppSidebar() {
                         {t("sidebar.noMatch", { query: searchQuery })}
                     </p>
                 ) : (
-                    visibleCategories.map((cat) => (
-                        <SidebarGroup key={cat.id}>
-                            <SidebarGroupLabel className="px-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                                {cat.label}
+                    visibleCategories.map((cat, index) => (
+                        <Collapsible
+                            key={`${cat.id}-${query ? "q" : activeToolCategory ?? "home"}`}
+                            defaultOpen={
+                                Boolean(query) ||
+                                cat.id === activeToolCategory ||
+                                (index === 0 && !activeToolCategory)
+                            }
+                            className="group/cat"
+                        >
+                        <SidebarGroup>
+                            <SidebarGroupLabel asChild>
+                                <CollapsibleTrigger className="flex w-full cursor-pointer items-center justify-between px-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground">
+                                    <span>{cat.label}</span>
+                                    <ChevronRight className="size-3.5 transition-transform group-data-[state=open]/cat:rotate-90 rtl:rotate-180" />
+                                </CollapsibleTrigger>
                             </SidebarGroupLabel>
+                            <CollapsibleContent>
                             <SidebarGroupContent>
                                 <SidebarMenu>
                                     {cat.tools.map((tool: Tool) => (
@@ -157,15 +175,19 @@ export function AppSidebar() {
                                             tool={tool}
                                             currentPath={currentPath}
                                             hrefFor={hrefFor}
+                                            toolName={toolName}
                                             closeMobile={closeMobile}
                                             favoriteLabel={isFavorite(tool.id) ? t("nav.unfavorite") : t("nav.favorite")}
+                                            soonLabel={t("status.comingSoon")}
                                             isFavorite={isFavorite(tool.id)}
                                             onToggleFavorite={() => setFavorite(tool.id, !isFavorite(tool.id))}
                                         />
                                     ))}
                                 </SidebarMenu>
                             </SidebarGroupContent>
+                            </CollapsibleContent>
                         </SidebarGroup>
+                        </Collapsible>
                     ))
                 )}
             </SidebarContent>
@@ -237,19 +259,24 @@ function ToolSidebarItem({
     tool,
     currentPath,
     hrefFor,
+    toolName,
     closeMobile,
     favoriteLabel,
+    soonLabel,
     isFavorite,
     onToggleFavorite,
 }: {
     tool: Tool;
     currentPath: string;
     hrefFor: (path: string) => string;
+    toolName: (tool: Pick<Tool, "name">) => string;
     closeMobile: () => void;
     favoriteLabel: string;
+    soonLabel: string;
     isFavorite: boolean;
     onToggleFavorite: () => void;
 }) {
+    const name = toolName(tool);
     const hasSubOptions = Boolean(tool.subOptions && tool.subOptions.length > 0);
     const isActive =
         currentPath === tool.href ||
@@ -260,10 +287,10 @@ function ToolSidebarItem({
         return (
             <Collapsible asChild defaultOpen={isActive} className="group/collapsible">
                 <SidebarMenuItem>
-                    <SidebarMenuButton tooltip={tool.name} isActive={isActive} asChild className="h-9 rounded-md">
+                    <SidebarMenuButton tooltip={name} isActive={isActive} asChild className="h-9 rounded-md">
                         <Link href={hrefFor(tool.href)} onClick={closeMobile}>
                             <tool.icon className="size-4" />
-                            <span className="flex-1">{tool.name}</span>
+                            <span className="flex-1">{name}</span>
                         </Link>
                     </SidebarMenuButton>
                     <CollapsibleTrigger asChild>
@@ -296,7 +323,7 @@ function ToolSidebarItem({
     return (
         <SidebarMenuItem>
             <SidebarMenuButton
-                tooltip={comingSoon ? `${tool.name} (coming soon)` : tool.name}
+                tooltip={comingSoon ? `${name} (${soonLabel})` : name}
                 isActive={isActive}
                 asChild={!comingSoon}
                 disabled={comingSoon}
@@ -305,15 +332,15 @@ function ToolSidebarItem({
                 {comingSoon ? (
                     <>
                         <tool.icon className="size-4" />
-                        <span className="flex-1">{tool.name}</span>
+                        <span className="flex-1">{name}</span>
                         <span className="rounded bg-muted px-1 py-px text-[9px] font-medium uppercase tracking-wide text-muted-foreground">
-                            Soon
+                            {soonLabel}
                         </span>
                     </>
                 ) : (
                     <Link href={hrefFor(tool.href)} onClick={closeMobile}>
                         <tool.icon className="size-4" />
-                        <span className="flex-1">{tool.name}</span>
+                        <span className="flex-1">{name}</span>
                         {tool.isNew ? (
                             <span className="rounded bg-foreground px-1 py-px text-[9px] font-semibold uppercase tracking-wide text-background">
                                 New

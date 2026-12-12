@@ -24,7 +24,7 @@ export function CommandMenu() {
     const [open, setOpen] = React.useState(false);
     const [isMac, setIsMac] = React.useState(false);
     const router = useRouter();
-    const { t, hrefFor } = useI18n();
+    const { t, hrefFor, toolName, toolDescription, categoryLabel } = useI18n();
     const { favoriteTools } = useFavorites();
 
     React.useEffect(() => {
@@ -73,16 +73,16 @@ export function CommandMenu() {
                 <CommandInput placeholder={t("nav.search")} />
                 <CommandList>
                     <CommandEmpty>{t("command.empty")}</CommandEmpty>
-                    {favoriteTools.length > 0 ? (
+                    {open && favoriteTools.length > 0 ? (
                         <CommandGroup heading={t("nav.favorites")}>
                             {favoriteTools.map((tool: Tool) => (
                                 <CommandItem
                                     key={`fav-${tool.id}`}
-                                    value={`favorite ${tool.name} ${tool.description}`}
+                                    value={`favorite ${toolName(tool)} ${tool.name} ${toolDescription(tool)}`}
                                     onSelect={() =>
                                         runCommand(() => {
                                             if (tool.status !== "Available") {
-                                                toast.message(`${tool.name} is coming soon.`);
+                                                toast.message(`${toolName(tool)} ${t("status.comingSoon")}`);
                                                 return;
                                             }
                                             router.push(hrefFor(tool.href));
@@ -90,24 +90,25 @@ export function CommandMenu() {
                                     }
                                 >
                                     <tool.icon className="size-4" />
-                                    <span>{tool.name}</span>
+                                    <span>{toolName(tool)}</span>
                                 </CommandItem>
                             ))}
                         </CommandGroup>
                     ) : null}
-                    {TOOL_CATEGORIES.map((category) => {
+                    {open
+                        ? TOOL_CATEGORIES.map((category) => {
                         const tools = sortToolsByAccess(TOOLS.filter((tool: Tool) => tool.category === category.id));
                         if (tools.length === 0) return null;
                         return (
-                            <CommandGroup key={category.id} heading={t(`category.${category.id}`)}>
+                            <CommandGroup key={category.id} heading={categoryLabel(category.id)}>
                                 {tools.map((tool: Tool) => (
                                     <CommandItem
                                         key={tool.id}
-                                        value={`${tool.name} ${tool.description}`}
+                                        value={`${toolName(tool)} ${tool.name} ${toolDescription(tool)}`}
                                         onSelect={() =>
                                             runCommand(() => {
                                                 if (tool.status !== "Available") {
-                                                    toast.message(`${tool.name} is coming soon.`);
+                                                    toast.message(`${toolName(tool)} ${t("status.comingSoon")}`);
                                                     return;
                                                 }
                                                 router.push(hrefFor(tool.href));
@@ -115,12 +116,13 @@ export function CommandMenu() {
                                         }
                                     >
                                         <tool.icon className="size-4" />
-                                        <span>{tool.name}</span>
+                                        <span>{toolName(tool)}</span>
                                     </CommandItem>
                                 ))}
                             </CommandGroup>
                         );
-                    })}
+                    })
+                        : null}
                     <CommandSeparator />
                     <CommandGroup heading={t("command.pages")}>
                         <CommandItem onSelect={() => runCommand(() => router.push(hrefFor("/documentation")))}>

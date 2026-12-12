@@ -1,33 +1,23 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
+const SPEC: ToolSeoSpec = {
+    path: "/merge-pdf",
     title: "Merge PDF",
-    description: "Combine PDF files in your browser. Nothing is uploaded.",
-    keywords: ["merge","pdf"],
-    alternates: metadataAlternates("/merge-pdf"),
-    openGraph: {
-        title: "Merge PDF | Web Utils",
-        description: "Combine PDF files in your browser. Nothing is uploaded.",
-        url: "https://webutils.site/merge-pdf",
-    },
+    description: "Combine PDF files in the order you pick. Nothing is uploaded. Free, private, runs in your browser.",
+    keywords: ["merge pdf", "combine pdf", "join pdf files", "pdf merger online", "merge pdf no upload"],
+    applicationCategory: "UtilitiesApplication",
+    featureList: [
+        "Combine multiple PDF files in the order you choose",
+        "Runs entirely in your browser",
+        "Nothing is uploaded",
+        "Download a single merged PDF",
+        "Free, no signup",
+    ],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Merge PDF | Web Utils",
-        description: "Combine PDF files in your browser. Nothing is uploaded.",
-        url: "https://webutils.site/merge-pdf",
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Any",
-    };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-    return (
-        <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            {children}
-        </>
-    );
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

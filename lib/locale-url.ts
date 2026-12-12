@@ -38,6 +38,8 @@ export const INDEXABLE_PATHS = ["/", ...TOOL_ROUTES, ...INFO_ROUTES] as const;
 
 export type IndexablePath = (typeof INDEXABLE_PATHS)[number];
 
+const LOCALE_PREFIX_PATHS = new Set<string>([...INDEXABLE_PATHS, "/settings", "/documentation", "/ide"]);
+
 /** hreflang uses zh-Hans; the URL prefix stays /zh. */
 export function hreflangCode(locale: Locale): string {
     return locale === "zh" ? "zh-Hans" : locale;
@@ -58,6 +60,10 @@ export function stripLocalePrefix(pathname: string): string {
 
 export function pathForLocale(locale: Locale, path: string): string {
     const canonical = path.startsWith("/") ? path : `/${path}`;
+    const slug = canonical.slice(1);
+    if (slug && !slug.includes("/") && !LOCALE_PREFIX_PATHS.has(canonical) && !isLocale(slug)) {
+        return canonical;
+    }
     if (locale === "en") return canonical;
     return canonical === "/" ? `/${locale}` : `/${locale}${canonical}`;
 }
@@ -98,7 +104,10 @@ export const RANKING_LOCALES = LOCALES.filter((locale) => locale.id !== "en").ma
 /** Indexed routes plus chrome pages that still need a locale URL for the switcher. */
 export const LOCALIZED_PATHS = [...INDEXABLE_PATHS, "/settings", "/documentation", "/ide"] as const;
 
+let localeStaticParamsCache: { locale: string; slug: string[] }[] | undefined;
+
 export function localeStaticParams(): { locale: string; slug: string[] }[] {
+    if (localeStaticParamsCache) return localeStaticParamsCache;
     const params: { locale: string; slug: string[] }[] = [];
     for (const locale of RANKING_LOCALES) {
         for (const path of LOCALIZED_PATHS) {
@@ -108,6 +117,7 @@ export function localeStaticParams(): { locale: string; slug: string[] }[] {
             });
         }
     }
+    localeStaticParamsCache = params;
     return params;
 }
 

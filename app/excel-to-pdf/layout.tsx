@@ -1,33 +1,22 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
+const SPEC: ToolSeoSpec = {
+    path: "/excel-to-pdf",
     title: "Excel to PDF",
     description: "Print a CSV or Excel sheet as a PDF table. Nothing is uploaded.",
-    keywords: ["excel","to","pdf"],
-    alternates: metadataAlternates("/excel-to-pdf"),
-    openGraph: {
-        title: "Excel to PDF | Web Utils",
-        description: "Print a CSV or Excel sheet as a PDF table. Nothing is uploaded.",
-        url: "https://webutils.site/excel-to-pdf",
-    },
+    keywords: ["excel to pdf", "csv to pdf", "spreadsheet to pdf"],
+    applicationCategory: "BusinessApplication",
+    featureList: [
+        "Print a CSV or Excel sheet as a PDF table",
+        "Runs entirely in your browser",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Excel to PDF | Web Utils",
-        description: "Print a CSV or Excel sheet as a PDF table. Nothing is uploaded.",
-        url: "https://webutils.site/excel-to-pdf",
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Any",
-    };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-    return (
-        <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            {children}
-        </>
-    );
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

@@ -87,4 +87,129 @@ export async function tableToPdf(rows: string[][], title = "Sheet"): Promise<Uin
     return doc.save();
 }
 
+export async function inspectPdf(file: PdfBytes): Promise<string> {
+    const doc = await PDFDocument.load(file);
+    const pages = doc.getPages();
+    const lines = [
+        `Pages: ${pages.length}`,
+        `Title: ${doc.getTitle() || "—"}`,
+        `Author: ${doc.getAuthor() || "—"}`,
+        `Producer: ${doc.getProducer() || "—"}`,
+    ];
+    pages.slice(0, 20).forEach((page, index) => {
+        const { width, height } = page.getSize();
+        lines.push(`Page ${index + 1}: ${width.toFixed(1)} × ${height.toFixed(1)} pt`);
+    });
+    if (pages.length > 20) lines.push(`…and ${pages.length - 20} more pages`);
+    return lines.join("\n");
+}
+
+export async function reversePdf(file: PdfBytes): Promise<Uint8Array> {
+    const src = await PDFDocument.load(file);
+    const out = await PDFDocument.create();
+    const indices = src.getPageIndices().slice().reverse();
+    const copied = await out.copyPages(src, indices);
+    copied.forEach((page) => out.addPage(page));
+    return out.save();
+}
+
+export async function extractPdfPages(file: PdfBytes, start = 1, end?: number): Promise<Uint8Array> {
+    const src = await PDFDocument.load(file);
+    const last = src.getPageCount();
+    const from = Math.max(1, start);
+    const to = Math.min(last, end ?? last);
+    if (from > to) throw new Error("Page range is empty.");
+    const out = await PDFDocument.create();
+    const copied = await out.copyPages(
+        src,
+        Array.from({ length: to - from + 1 }, (_, index) => from - 1 + index),
+    );
+    copied.forEach((page) => out.addPage(page));
+    return out.save();
+}
+
+export async function watermarkPdf(file: PdfBytes, text: string): Promise<Uint8Array> {
+    const doc = await PDFDocument.load(file);
+    const font = await doc.embedFont(StandardFonts.Helvetica);
+    const mark = text.trim() || "Web Utils";
+    for (const page of doc.getPages()) {
+        const { width, height } = page.getSize();
+        page.drawText(mark, {
+            x: width / 2 - Math.min(width * 0.4, mark.length * 6),
+            y: height / 2,
+            size: 24,
+            font,
+            opacity: 0.18,
+        });
+    }
+    return doc.save();
+}
+
+export async function numberPdfPages(file: PdfBytes): Promise<Uint8Array> {
+    const doc = await PDFDocument.load(file);
+    const font = await doc.embedFont(StandardFonts.Helvetica);
+    const pages = doc.getPages();
+    pages.forEach((page, index) => {
+        const { width } = page.getSize();
+        const label = `${index + 1} / ${pages.length}`;
+        page.drawText(label, { x: width / 2 - 12, y: 18, size: 10, font, opacity: 0.8 });
+    });
+    return doc.save();
+}
+
+export async function textToPdf(text: string, title = "Document"): Promise<Uint8Array> {
+    const doc = await PDFDocument.create();
+    const font = await doc.embedFont(StandardFonts.Helvetica);
+    const pageWidth = 595.28;
+    const pageHeight = 841.89;
+    const margin = 48;
+    const fontSize = 11;
+    const lineHeight = 14;
+    const maxWidth = pageWidth - margin * 2;
+    const words = text.replace(/\r\n/g, "\n").split(/(\s+)/);
+    let page = doc.addPage([pageWidth, pageHeight]);
+    let y = pageHeight - margin;
+    page.drawText(title.slice(0, 80), { x: margin, y, size: 14, font });
+    y -= 24;
+    let line = "";
+    const flush = () => {
+        if (!line) return;
+        if (y < margin + lineHeight) {
+            page = doc.addPage([pageWidth, pageHeight]);
+            y = pageHeight - margin;
+        }
+        page.drawText(line, { x: margin, y, size: fontSize, font, maxWidth });
+        y -= lineHeight;
+        line = "";
+    };
+    for (const word of words) {
+        if (word === "\n") {
+            flush();
+            continue;
+        }
+        const next = line + word;
+        if (font.widthOfTextAtSize(next, fontSize) > maxWidth) flush();
+        line += word;
+    }
+    flush();
+    return doc.save();
+}
+
+export async function resavePdf(file: PdfBytes): Promise<Uint8Array> {
+    const doc = await PDFDocument.load(file);
+    doc.setProducer("Web Utils");
+    return doc.save({ useObjectStreams: true });
+}
+
+export async function stripPdfMetadata(file: PdfBytes): Promise<Uint8Array> {
+    const doc = await PDFDocument.load(file);
+    doc.setTitle("");
+    doc.setAuthor("");
+    doc.setSubject("");
+    doc.setKeywords([]);
+    doc.setProducer("Web Utils");
+    doc.setCreator("");
+    return doc.save();
+}
+
 

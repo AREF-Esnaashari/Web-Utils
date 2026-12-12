@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --turbo",
     "build": "next build",
+    "catalog:pages": "node scripts/generate-catalog-pages.mjs",
     "start": "serve out",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

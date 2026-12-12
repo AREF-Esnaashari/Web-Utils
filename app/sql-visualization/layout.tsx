@@ -1,36 +1,23 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
-  title: "SQL Visualizer",
-  description: "Turn CREATE TABLE statements into ER diagrams and SELECT queries into readable execution pipelines, plus SQL formatting.",
-  keywords: ["sql visualization", "sql visualizer", "er diagram generator", "database schema diagram", "sql query visualizer", "sql formatter", "foreign key diagram", "database design tool"],
-  openGraph: {
-    title: "SQL Visualizer | Web Utils",
-    description: "Turn CREATE TABLE statements into ER diagrams and SELECT queries into readable execution pipelines.",
-    url: "https://webutils.site/sql-visualization",
-  },
-  alternates: metadataAlternates("/sql-visualization")
+const SPEC: ToolSeoSpec = {
+    path: "/sql-visualization",
+    title: "SQL Visualizer",
+    description: "Turn CREATE TABLE statements into ER diagrams and SELECT queries into readable execution pipelines, plus SQL formatting.",
+    keywords: ["sql visualization", "sql visualizer", "er diagram generator", "database schema diagram", "sql query visualizer", "sql formatter", "foreign key diagram", "database design tool"],
+    applicationCategory: "DeveloperApplication",
+    featureList: [
+        "Turn CREATE TABLE into ER diagrams",
+        "Visualize SELECT as a readable pipeline",
+        "Format SQL in this browser",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "SQL Visualizer | Web Utils",
-    "description": "Turn CREATE TABLE statements into ER diagrams and SELECT queries into readable execution pipelines, plus SQL formatting.",
-    "url": "https://webutils.site/sql-visualization",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any"
-  };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      {children}
-    </>
-  );
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

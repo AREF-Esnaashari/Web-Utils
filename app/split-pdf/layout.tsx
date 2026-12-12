@@ -1,33 +1,23 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
+const SPEC: ToolSeoSpec = {
+    path: "/split-pdf",
     title: "Split PDF",
-    description: "Save each page of a PDF as its own file, packed in a zip.",
-    keywords: ["split","pdf"],
-    alternates: metadataAlternates("/split-pdf"),
-    openGraph: {
-        title: "Split PDF | Web Utils",
-        description: "Save each page of a PDF as its own file, packed in a zip.",
-        url: "https://webutils.site/split-pdf",
-    },
+    description: "Save every page of a PDF as its own file, packed in a zip. Nothing is uploaded.",
+    keywords: ["split pdf", "extract pdf pages", "pdf splitter", "split pdf online", "pdf to zip"],
+    applicationCategory: "UtilitiesApplication",
+    featureList: [
+        "Split a PDF into one file per page",
+        "Download pages as a zip",
+        "Runs entirely in your browser",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Split PDF | Web Utils",
-        description: "Save each page of a PDF as its own file, packed in a zip.",
-        url: "https://webutils.site/split-pdf",
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Any",
-    };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-    return (
-        <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            {children}
-        </>
-    );
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

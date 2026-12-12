@@ -1,33 +1,23 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
+const SPEC: ToolSeoSpec = {
+    path: "/hash-generator",
     title: "Hash Generator",
-    description: "Hash text with SHA-1, SHA-256, SHA-384 or SHA-512 locally.",
-    keywords: ["hash","generator"],
-    alternates: metadataAlternates("/hash-generator"),
-    openGraph: {
-        title: "Hash Generator | Web Utils",
-        description: "Hash text with SHA-1, SHA-256, SHA-384 or SHA-512 locally.",
-        url: "https://webutils.site/hash-generator",
-    },
+    description: "Hash text with SHA-1, SHA-256, SHA-384 or SHA-512 in this browser. Nothing is uploaded.",
+    keywords: ["hash generator", "sha256 hash", "sha1 hash", "sha512 hash", "text hash online"],
+    applicationCategory: "SecurityApplication",
+    featureList: [
+        "SHA-1, SHA-256, SHA-384 and SHA-512",
+        "Hashes text with Web Crypto",
+        "Runs entirely in your browser",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Hash Generator | Web Utils",
-        description: "Hash text with SHA-1, SHA-256, SHA-384 or SHA-512 locally.",
-        url: "https://webutils.site/hash-generator",
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Any",
-    };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-    return (
-        <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            {children}
-        </>
-    );
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

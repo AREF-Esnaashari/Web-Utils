@@ -1,36 +1,22 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
-  title: "Diagram & Drawing Tool",
-  description: "Create flowcharts, architecture diagrams, and whiteboards instantly in your browser.",
-  keywords: ["drawing tool", "whiteboarding", "diagramming", "developer diagrams", "flowcharts", "architecture diagrams", "system design", "sketch"],
-  openGraph: {
-    title: "Diagram & Drawing Tool | Web Utils",
+const SPEC: ToolSeoSpec = {
+    path: "/draw",
+    title: "Diagram & Drawing Tool",
     description: "Create flowcharts, architecture diagrams, and whiteboards instantly in your browser.",
-    url: "https://webutils.site/draw",
-  },
-  alternates: metadataAlternates("/draw")
+    keywords: ["drawing tool", "whiteboarding", "diagramming", "developer diagrams", "flowcharts", "architecture diagrams", "system design", "sketch"],
+    applicationCategory: "DeveloperApplication",
+    featureList: [
+        "Draw flowcharts, architecture diagrams and whiteboards",
+        "Runs entirely in your browser",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Diagram & Drawing Tool | Web Utils",
-    "description": "Create flowcharts, architecture diagrams, and whiteboards instantly in your browser.",
-    "url": "https://webutils.site/draw",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any"
-  };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      {children}
-    </>
-  );
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

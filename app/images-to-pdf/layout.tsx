@@ -1,33 +1,23 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
+const SPEC: ToolSeoSpec = {
+    path: "/images-to-pdf",
     title: "Images to PDF",
-    description: "Turn JPG and PNG images into a PDF in this browser.",
-    keywords: ["images","to","pdf"],
-    alternates: metadataAlternates("/images-to-pdf"),
-    openGraph: {
-        title: "Images to PDF | Web Utils",
-        description: "Turn JPG and PNG images into a PDF in this browser.",
-        url: "https://webutils.site/images-to-pdf",
-    },
+    description: "Put JPG or PNG images on their own pages in one PDF. Nothing is uploaded.",
+    keywords: ["images to pdf", "jpg to pdf", "png to pdf", "photo to pdf", "convert images to pdf"],
+    applicationCategory: "UtilitiesApplication",
+    featureList: [
+        "Turn JPG and PNG images into a PDF",
+        "One image per page",
+        "Runs entirely in your browser",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Images to PDF | Web Utils",
-        description: "Turn JPG and PNG images into a PDF in this browser.",
-        url: "https://webutils.site/images-to-pdf",
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Any",
-    };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-    return (
-        <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            {children}
-        </>
-    );
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

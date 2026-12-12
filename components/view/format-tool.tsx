@@ -25,6 +25,7 @@ export function formatMetadata(format: Format): Metadata {
 }
 
 export function FormatToolLayout({ format, children }: { format: Format; children: React.ReactNode }) {
+    const label = labelForFormat(format);
     const { title, description } = seoForFormat(format);
     const jsonLd = {
         "@context": "https://schema.org",
@@ -35,6 +36,14 @@ export function FormatToolLayout({ format, children }: { format: Format; childre
         applicationCategory: "DeveloperApplication",
         operatingSystem: "Any",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        isAccessibleForFree: true,
+        featureList: [
+            `Format and preview ${label} in this browser`,
+            "Syntax highlighting",
+            "Nothing is uploaded",
+            "Free, no signup",
+            "Runs entirely client-side",
+        ],
     };
     return (
         <>

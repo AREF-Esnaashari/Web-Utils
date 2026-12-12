@@ -1,33 +1,22 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
+const SPEC: ToolSeoSpec = {
+    path: "/zip-maker",
     title: "Zip Maker",
-    description: "Pack files into a zip archive on this device.",
-    keywords: ["zip","maker"],
-    alternates: metadataAlternates("/zip-maker"),
-    openGraph: {
-        title: "Zip Maker | Web Utils",
-        description: "Pack files into a zip archive on this device.",
-        url: "https://webutils.site/zip-maker",
-    },
+    description: "Pack files into a zip archive on this device. Nothing is uploaded.",
+    keywords: ["zip maker", "create zip", "zip files online", "compress files zip"],
+    applicationCategory: "UtilitiesApplication",
+    featureList: [
+        "Pack files into a zip archive",
+        "Runs entirely in your browser",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Zip Maker | Web Utils",
-        description: "Pack files into a zip archive on this device.",
-        url: "https://webutils.site/zip-maker",
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Any",
-    };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-    return (
-        <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            {children}
-        </>
-    );
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

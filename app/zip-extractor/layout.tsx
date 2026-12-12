@@ -1,33 +1,23 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
+const SPEC: ToolSeoSpec = {
+    path: "/zip-extractor",
     title: "Zip Extractor",
-    description: "Unpack a zip archive and save each file locally.",
-    keywords: ["zip","extractor"],
-    alternates: metadataAlternates("/zip-extractor"),
-    openGraph: {
-        title: "Zip Extractor | Web Utils",
-        description: "Unpack a zip archive and save each file locally.",
-        url: "https://webutils.site/zip-extractor",
-    },
+    description: "Unpack a zip archive and download each file locally. Nothing is uploaded.",
+    keywords: ["zip extractor", "unzip online", "extract zip", "open zip in browser"],
+    applicationCategory: "UtilitiesApplication",
+    featureList: [
+        "Unpack a zip archive",
+        "Download each file locally",
+        "Runs entirely in your browser",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Zip Extractor | Web Utils",
-        description: "Unpack a zip archive and save each file locally.",
-        url: "https://webutils.site/zip-extractor",
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Any",
-    };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-    return (
-        <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            {children}
-        </>
-    );
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

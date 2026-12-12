@@ -1,33 +1,22 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
+const SPEC: ToolSeoSpec = {
+    path: "/case-converter",
     title: "Case Converter",
-    description: "Convert text between upper, lower, title, camel, snake and kebab case.",
-    keywords: ["case","converter"],
-    alternates: metadataAlternates("/case-converter"),
-    openGraph: {
-        title: "Case Converter | Web Utils",
-        description: "Convert text between upper, lower, title, camel, snake and kebab case.",
-        url: "https://webutils.site/case-converter",
-    },
+    description: "Switch text between upper, lower, title, camel, snake and kebab case. Nothing is uploaded.",
+    keywords: ["case converter", "uppercase converter", "camel case", "snake case", "kebab case"],
+    applicationCategory: "UtilitiesApplication",
+    featureList: [
+        "Convert upper, lower, title, camel, snake and kebab case",
+        "Runs entirely in your browser",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Case Converter | Web Utils",
-        description: "Convert text between upper, lower, title, camel, snake and kebab case.",
-        url: "https://webutils.site/case-converter",
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Any",
-    };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-    return (
-        <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            {children}
-        </>
-    );
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

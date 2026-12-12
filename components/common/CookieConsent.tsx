@@ -4,6 +4,7 @@ import React, { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Info } from "lucide-react";
 import { CONSENT_CHANGE_EVENT, getStoredConsent, setStoredConsent } from "@/lib/consent";
+import { useI18n } from "@/components/layout/locale-provider";
 
 function subscribe(callback: () => void) {
   window.addEventListener(CONSENT_CHANGE_EVENT, callback);
@@ -26,6 +27,7 @@ function getServerSnapshot() {
 
 export function CookieConsent() {
   const isVisible = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const { t, hrefFor } = useI18n();
 
   const handleChoice = (accepted: boolean) => {
     setStoredConsent(accepted ? "accepted" : "declined");
@@ -47,9 +49,9 @@ export function CookieConsent() {
         <p className="flex items-start gap-2 text-xs text-muted-foreground leading-relaxed">
           <Info className="size-4 shrink-0 mt-0.5 text-primary" />
           <span>
-            Tools run in your browser — nothing you paste is uploaded. We use cookies for analytics and ads;{" "}
-            <Link href="/privacy" className="text-primary hover:underline font-medium">
-              Privacy Policy
+            {t("home.cookieBanner")}{" "}
+            <Link href={hrefFor("/privacy")} className="text-primary hover:underline font-medium">
+              {t("home.cookiePrivacy")}
             </Link>.
           </span>
         </p>
@@ -58,13 +60,13 @@ export function CookieConsent() {
             onClick={() => handleChoice(false)}
             className="flex-1 py-1.5 bg-muted text-foreground text-sm font-semibold rounded-lg hover:bg-muted/70 transition-colors"
           >
-            Decline
+            {t("home.cookieDecline")}
           </button>
           <button
             onClick={() => handleChoice(true)}
             className="flex-1 py-1.5 bg-primary text-primary-foreground text-sm font-semibold rounded-lg hover:bg-primary/90 transition-colors"
           >
-            Accept
+            {t("home.cookieAccept")}
           </button>
         </div>
       </div>

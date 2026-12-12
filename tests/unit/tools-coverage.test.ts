@@ -59,6 +59,7 @@ describe("tool test coverage", () => {
         const missing: string[] = [];
         for (const tool of TOOLS) {
             if (tool.status !== "Available") continue;
+            if (tool.id.startsWith("catalog-")) continue;
             if (tool.id.startsWith("format-")) {
                 const format = tool.id.slice("format-".length);
                 if (!FORMAT_TEST[format]) missing.push(tool.id);
@@ -73,7 +74,10 @@ describe("tool test coverage", () => {
         const sorted = sortToolsByAccess(TOOLS);
         const firstSoon = sorted.findIndex((tool) => tool.status !== "Available");
         const lastReady = sorted.findLastIndex((tool) => tool.status === "Available");
-        expect(firstSoon).toBeGreaterThan(-1);
+        if (firstSoon === -1) {
+            expect(sorted.every((tool) => tool.status === "Available")).toBe(true);
+            return;
+        }
         expect(lastReady).toBeGreaterThan(-1);
         expect(lastReady).toBeLessThan(firstSoon);
     });

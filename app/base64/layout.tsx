@@ -1,33 +1,23 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
+const SPEC: ToolSeoSpec = {
+    path: "/base64",
     title: "Base64 Encoder",
-    description: "Encode and decode UTF-8 text as base64 in your browser.",
-    keywords: ["base64"],
-    alternates: metadataAlternates("/base64"),
-    openGraph: {
-        title: "Base64 Encoder | Web Utils",
-        description: "Encode and decode UTF-8 text as base64 in your browser.",
-        url: "https://webutils.site/base64",
-    },
+    description: "Encode or decode UTF-8 text as base64 locally. Nothing is uploaded.",
+    keywords: ["base64 encoder", "base64 decoder", "utf-8 base64", "base64 online"],
+    applicationCategory: "DeveloperApplication",
+    featureList: [
+        "Encode UTF-8 text as base64",
+        "Decode base64 back to text",
+        "Runs entirely in your browser",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Base64 Encoder | Web Utils",
-        description: "Encode and decode UTF-8 text as base64 in your browser.",
-        url: "https://webutils.site/base64",
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Any",
-    };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-    return (
-        <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            {children}
-        </>
-    );
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

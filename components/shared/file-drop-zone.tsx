@@ -10,9 +10,11 @@ export interface FileDropZoneProps {
     accept: string;
     label: string;
     description: string;
+    chooseLabel?: string;
     icon?: React.ReactNode;
     warnBytes?: number;
     multiple?: boolean;
+    className?: string;
     onFile: (file: File) => void;
     onFiles?: (files: File[]) => void;
 }
@@ -21,9 +23,11 @@ export function FileDropZone({
     accept,
     label,
     description,
+    chooseLabel = "Choose file",
     icon,
     warnBytes,
     multiple = false,
+    className,
     onFile,
     onFiles,
 }: FileDropZoneProps) {
@@ -51,7 +55,7 @@ export function FileDropZone({
     const oversized = file && warnBytes ? file.size >= warnBytes : false;
 
     return (
-        <div className="flex w-full max-w-md flex-col items-center gap-3">
+        <div className={cn("flex w-full max-w-md flex-col items-center gap-3", className)}>
             <div
                 className={cn(
                     "flex w-full flex-col items-center gap-3 rounded-xl border-2 border-dashed p-10 text-center transition-colors",
@@ -81,7 +85,7 @@ export function FileDropZone({
                 <p className="text-sm font-semibold text-foreground">{label}</p>
                 <p className="text-xs text-muted-foreground">{description}</p>
                 <Button size="sm" className="mt-1 gap-1.5" type="button">
-                    <Upload className="size-3.5" /> Choose file
+                    <Upload className="size-3.5" /> {chooseLabel}
                 </Button>
                 <input
                     ref={inputRef}

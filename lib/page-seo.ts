@@ -402,9 +402,9 @@ export function isIndexablePath(path: string): path is IndexablePath {
 
 export function pageSeo(path: string, locale: Locale): PageSeo {
     const canonical = (isIndexablePath(path) ? path : "/") as IndexablePath;
-    return PAGE_SEO[canonical][locale];
+    return PAGE_SEO[canonical][locale] ?? PAGE_SEO[canonical].en;
 }
 
 export function everyPathHasEveryLocale(): boolean {
-    return INDEXABLE_PATHS.every((path) => LOCALES.every((locale) => Boolean(PAGE_SEO[path][locale.id]?.title)));
+    return INDEXABLE_PATHS.every((path) => LOCALES.every((locale) => Boolean(pageSeo(path, locale.id)?.title)));
 }

@@ -1,44 +1,23 @@
-import type { Metadata } from 'next'
-import { metadataAlternates } from '@/lib/locale-url';
+import type { Metadata } from "next";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
-  title: 'Advanced Password Generator & Checker',
-  description: 'Generate highly secure passwords and check their strength against leaked databases using high-performance Rust WebAssembly. Ensure your digital safety client-side.',
-  keywords: ["password generator", "password strength checker", "secure password", "leaked password check", "wasm", "rust webassembly", "client side security"],
-  openGraph: {
-    title: 'Advanced Password Generator & Checker | Web Utils',
-    description: 'Generate highly secure passwords and check their strength against leaked databases using high-performance Rust WebAssembly.',
-    url: 'https://webutils.site/password',
-  },
-  twitter: {
-    title: 'Advanced Password Generator & Checker | Web Utils',
-    description: 'Generate highly secure passwords and check their strength against leaked databases.',
-  },
-  alternates: metadataAlternates("/password")
-}
+const SPEC: ToolSeoSpec = {
+    path: "/password",
+    title: "Advanced Password Generator & Checker",
+    description: "Generate highly secure passwords and check their strength against leaked databases using high-performance Rust WebAssembly. Ensure your digital safety client-side.",
+    keywords: ["password generator", "password strength checker", "secure password", "leaked password check", "wasm", "rust webassembly", "client side security"],
+    applicationCategory: "SecurityApplication",
+    featureList: [
+        "Generate strong passwords in this browser",
+        "Check strength against leaked password lists",
+        "Uses WebAssembly on this device",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
+};
 
-export default function PasswordLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Advanced Password Generator & Checker",
-    "description": "Generate highly secure passwords and check their strength against leaked databases using high-performance Rust WebAssembly.",
-    "url": "https://webutils.site/password",
-    "applicationCategory": "SecurityApplication",
-    "operatingSystem": "Any"
-  };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      {children}
-    </>
-  )
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }

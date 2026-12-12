@@ -1,3 +1,15 @@
+import {
+    UI_PACKS,
+    catalogEn,
+    categoryDescEn,
+    homeEn,
+    settingsExtraEn,
+    statusEn,
+} from "@/lib/i18n-ui";
+import { localizedToolName } from "@/lib/i18n-tools";
+
+export { localizedToolName } from "@/lib/i18n-tools";
+
 export const LOCALES = [
     { id: "en", label: "English" },
     { id: "es", label: "Español" },
@@ -31,6 +43,16 @@ export const LOCALES = [
     { id: "vi", label: "Tiếng Việt" },
     { id: "th", label: "ไทย" },
     { id: "id", label: "Bahasa Indonesia" },
+    { id: "da", label: "Dansk" },
+    { id: "no", label: "Norsk" },
+    { id: "fi", label: "Suomi" },
+    { id: "ro", label: "Română" },
+    { id: "hu", label: "Magyar" },
+    { id: "el", label: "Ελληνικά" },
+    { id: "ms", label: "Bahasa Melayu" },
+    { id: "tl", label: "Filipino" },
+    { id: "sw", label: "Kiswahili" },
+    { id: "ne", label: "नेपाली" },
 ] as const;
 
 export type Locale = (typeof LOCALES)[number]["id"];
@@ -40,6 +62,16 @@ export const LOCALE_STORAGE_KEY = "locale";
 
 export function isLocale(value: string | null | undefined): value is Locale {
     return LOCALES.some((locale) => locale.id === value);
+}
+
+export function filterLocales(query: string) {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return LOCALES;
+    return LOCALES.filter(
+        (locale) =>
+            locale.id.toLowerCase().includes(needle) ||
+            locale.label.toLowerCase().includes(needle),
+    );
 }
 
 const RTL_LOCALES = new Set<Locale>(["ar", "ur", "fa", "he"]);
@@ -65,7 +97,7 @@ const extraCategory = {
     business: "Business & Finance",
     social: "Social & Marketing",
     files: "Files & Archives",
-} as const;
+};
 
 const extraNav = {
     github: "GitHub",
@@ -74,7 +106,8 @@ const extraNav = {
     favorite: "Favorite",
     unfavorite: "Remove favorite",
     favorites: "Favorites",
-} as const;
+    languageSearch: "Search languages",
+};
 
 const en = {
     nav: {
@@ -119,11 +152,15 @@ const en = {
     },
     settings: {
         languageTitle: "Language",
-        languageDescription: "Choose the language for menus, the sidebar and chrome.",
+        ...settingsExtraEn,
     },
+    home: homeEn,
+    status: statusEn,
+    catalog: catalogEn,
+    categoryDesc: categoryDescEn,
 };
 
-const es: typeof en = {
+const es = {
     nav: {
         search: "Buscar herramientas...",
         toggleTheme: "Cambiar tema",
@@ -170,7 +207,7 @@ const es: typeof en = {
     },
 };
 
-const hi: typeof en = {
+const hi = {
     nav: {
         search: "टूल्स खोजें...",
         toggleTheme: "थीम बदलें",
@@ -217,7 +254,7 @@ const hi: typeof en = {
     },
 };
 
-const de: typeof en = {
+const de = {
     nav: {
         search: "Tools suchen...",
         toggleTheme: "Design umschalten",
@@ -264,7 +301,7 @@ const de: typeof en = {
     },
 };
 
-const fr: typeof en = {
+const fr = {
     nav: {
         search: "Rechercher des outils...",
         toggleTheme: "Changer de thème",
@@ -311,7 +348,7 @@ const fr: typeof en = {
     },
 };
 
-const ja: typeof en = {
+const ja = {
     nav: {
         search: "ツールを検索...",
         toggleTheme: "テーマを切り替え",
@@ -358,7 +395,7 @@ const ja: typeof en = {
     },
 };
 
-const zh: typeof en = {
+const zh = {
     nav: {
         search: "搜索工具...",
         toggleTheme: "切换主题",
@@ -405,7 +442,7 @@ const zh: typeof en = {
     },
 };
 
-const ko: typeof en = {
+const ko = {
     nav: {
         search: "도구 검색...",
         toggleTheme: "테마 전환",
@@ -452,7 +489,7 @@ const ko: typeof en = {
     },
 };
 
-const ar: typeof en = {
+const ar = {
     nav: {
         search: "ابحث عن الأدوات...",
         toggleTheme: "تبديل المظهر",
@@ -499,7 +536,7 @@ const ar: typeof en = {
     },
 };
 
-const pt: typeof en = {
+const pt = {
     nav: {
         search: "Pesquisar ferramentas...",
         toggleTheme: "Alternar tema",
@@ -546,7 +583,7 @@ const pt: typeof en = {
     },
 };
 
-const it: typeof en = {
+const it = {
     nav: {
         search: "Cerca strumenti...",
         toggleTheme: "Cambia tema",
@@ -593,7 +630,7 @@ const it: typeof en = {
     },
 };
 
-const nl: typeof en = {
+const nl = {
     nav: {
         search: "Hulpmiddelen zoeken...",
         toggleTheme: "Thema wisselen",
@@ -640,7 +677,7 @@ const nl: typeof en = {
     },
 };
 
-const pl: typeof en = {
+const pl = {
     nav: {
         search: "Szukaj narzędzi...",
         toggleTheme: "Przełącz motyw",
@@ -687,7 +724,7 @@ const pl: typeof en = {
     },
 };
 
-const cs: typeof en = {
+const cs = {
     nav: {
         search: "Hledat nástroje...",
         toggleTheme: "Přepnout motiv",
@@ -734,7 +771,7 @@ const cs: typeof en = {
     },
 };
 
-const sv: typeof en = {
+const sv = {
     nav: {
         search: "Sök verktyg...",
         toggleTheme: "Växla tema",
@@ -781,7 +818,7 @@ const sv: typeof en = {
     },
 };
 
-const tr: typeof en = {
+const tr = {
     nav: {
         search: "Araç ara...",
         toggleTheme: "Temayı değiştir",
@@ -828,7 +865,7 @@ const tr: typeof en = {
     },
 };
 
-const ru: typeof en = {
+const ru = {
     nav: {
         search: "Поиск инструментов...",
         toggleTheme: "Сменить тему",
@@ -875,7 +912,7 @@ const ru: typeof en = {
     },
 };
 
-const uk: typeof en = {
+const uk = {
     nav: {
         search: "Пошук інструментів...",
         toggleTheme: "Змінити тему",
@@ -922,7 +959,7 @@ const uk: typeof en = {
     },
 };
 
-const bn: typeof en = {
+const bn = {
     nav: {
         search: "টুল খুঁজুন...",
         toggleTheme: "থিম বদলান",
@@ -969,7 +1006,7 @@ const bn: typeof en = {
     },
 };
 
-const ur: typeof en = {
+const ur = {
     nav: {
         search: "اوزار تلاش کریں...",
         toggleTheme: "تھیم تبدیل کریں",
@@ -1016,7 +1053,7 @@ const ur: typeof en = {
     },
 };
 
-const fa: typeof en = {
+const fa = {
     nav: {
         search: "جستجوی ابزارها...",
         toggleTheme: "تغییر پوسته",
@@ -1063,7 +1100,7 @@ const fa: typeof en = {
     },
 };
 
-const he: typeof en = {
+const he = {
     nav: {
         search: "חיפוש כלים...",
         toggleTheme: "החלפת ערכת נושא",
@@ -1110,7 +1147,7 @@ const he: typeof en = {
     },
 };
 
-const vi: typeof en = {
+const vi = {
     nav: {
         search: "Tìm công cụ...",
         toggleTheme: "Đổi giao diện",
@@ -1157,7 +1194,7 @@ const vi: typeof en = {
     },
 };
 
-const th: typeof en = {
+const th = {
     nav: {
         search: "ค้นหาเครื่องมือ...",
         toggleTheme: "สลับธีม",
@@ -1204,7 +1241,7 @@ const th: typeof en = {
     },
 };
 
-const id: typeof en = {
+const id = {
     nav: {
         search: "Cari alat...",
         toggleTheme: "Ganti tema",
@@ -1251,7 +1288,7 @@ const id: typeof en = {
     },
 };
 
-const ta: typeof en = {
+const ta = {
     nav: { search: "கருவிகளைத் தேடு...", toggleTheme: "தீம் மாற்று", toggleSidebar: "பக்கப்பட்டியைக் காட்டு அல்லது மறை", language: "மொழி", home: "முகப்பு", ...extraNav },
     sidebar: { tools: "கருவிகள்", filter: "கருவிகளை வடிகட்டு...", noMatch: "“{query}” உடன் பொருந்தும் கருவி இல்லை.", docs: "ஆவணங்கள்", settings: "அமைப்புகள்", close: "பக்கப்பட்டியை மூடு" },
     command: { title: "கருவிகளைத் தேடு", description: "Web Utils கருவிக்குச் செல்", empty: "கருவிகள் இல்லை.", pages: "பக்கங்கள்" },
@@ -1260,7 +1297,7 @@ const ta: typeof en = {
     settings: { languageTitle: "மொழி", languageDescription: "மெனு, பக்கப்பட்டி மற்றும் இடைமுக மொழியைத் தேர்ந்தெடுக்கவும்." },
 };
 
-const te: typeof en = {
+const te = {
     nav: { search: "టూల్స్ వెతకండి...", toggleTheme: "థీమ్ మార్చు", toggleSidebar: "సైడ్‌బార్ చూపు లేదా దాచు", language: "భాష", home: "హోమ్", ...extraNav },
     sidebar: { tools: "టూల్స్", filter: "టూల్స్ ఫిల్టర్...", noMatch: "“{query}”కి సరిపోయే టూల్ లేదు.", docs: "డాక్యుమెంటేషన్", settings: "సెట్టింగ్‌లు", close: "సైడ్‌బార్ మూసివేయి" },
     command: { title: "టూల్స్ వెతకండి", description: "Web Utils టూల్‌కు వెళ్లండి", empty: "టూల్స్ కనబడలేదు.", pages: "పేజీలు" },
@@ -1269,7 +1306,7 @@ const te: typeof en = {
     settings: { languageTitle: "భాష", languageDescription: "మెనూలు, సైడ్‌బార్ మరియు ఇంటర్‌ఫేస్ భాషను ఎంచుకోండి." },
 };
 
-const mr: typeof en = {
+const mr = {
     nav: { search: "साधने शोधा...", toggleTheme: "थीम बदला", toggleSidebar: "साइडबार दाखवा किंवा लपवा", language: "भाषा", home: "मुख्यपृष्ठ", ...extraNav },
     sidebar: { tools: "साधने", filter: "साधने फिल्टर...", noMatch: "“{query}” शी जुळणारे साधन नाही.", docs: "दस्तऐवज", settings: "सेटिंग्ज", close: "साइडबार बंद करा" },
     command: { title: "साधने शोधा", description: "Web Utils साधनावर जा", empty: "साधने सापडली नाहीत.", pages: "पृष्ठे" },
@@ -1278,7 +1315,7 @@ const mr: typeof en = {
     settings: { languageTitle: "भाषा", languageDescription: "मेनू, साइडबार आणि इंटरफेसची भाषा निवडा." },
 };
 
-const gu: typeof en = {
+const gu = {
     nav: { search: "સાધનો શોધો...", toggleTheme: "થીમ બદલો", toggleSidebar: "સાઇડબાર બતાવો કે છુપાવો", language: "ભાષા", home: "હોમ", ...extraNav },
     sidebar: { tools: "સાધનો", filter: "સાધનો ફિલ્ટર...", noMatch: "“{query}” સાથે મેળ ખાતું સાધન નથી.", docs: "દસ્તાવેજીકરણ", settings: "સેટિંગ્સ", close: "સાઇડબાર બંધ કરો" },
     command: { title: "સાધનો શોધો", description: "Web Utils સાધન પર જાઓ", empty: "સાધનો મળ્યાં નહીં.", pages: "પૃષ્ઠો" },
@@ -1287,7 +1324,7 @@ const gu: typeof en = {
     settings: { languageTitle: "ભાષા", languageDescription: "મેનૂ, સાઇડબાર અને ઇન્ટરફેસની ભાષા પસંદ કરો." },
 };
 
-const kn: typeof en = {
+const kn = {
     nav: { search: "ಉಪಕರಣಗಳನ್ನು ಹುಡುಕಿ...", toggleTheme: "ಥೀಮ್ ಬದಲಿಸಿ", toggleSidebar: "ಸೈಡ್‌ಬಾರ್ ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ", language: "ಭಾಷೆ", home: "ಮುಖಪುಟ", ...extraNav },
     sidebar: { tools: "ಉಪಕರಣಗಳು", filter: "ಉಪಕರಣಗಳನ್ನು ಫಿಲ್ಟರ್...", noMatch: "“{query}” ಗೆ ಹೊಂದುವ ಉಪಕರಣವಿಲ್ಲ.", docs: "ದಾಖಲೆ", settings: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು", close: "ಸೈಡ್‌ಬಾರ್ ಮುಚ್ಚಿ" },
     command: { title: "ಉಪಕರಣಗಳನ್ನು ಹುಡುಕಿ", description: "Web Utils ಉಪಕರಣಕ್ಕೆ ಹೋಗಿ", empty: "ಉಪಕರಣಗಳು ಸಿಗಲಿಲ್ಲ.", pages: "ಪುಟಗಳು" },
@@ -1296,7 +1333,7 @@ const kn: typeof en = {
     settings: { languageTitle: "ಭಾಷೆ", languageDescription: "ಮೆನು, ಸೈಡ್‌ಬಾರ್ ಮತ್ತು ಇಂಟರ್‌ಫೇಸ್ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ." },
 };
 
-const ml: typeof en = {
+const ml = {
     nav: { search: "ടൂളുകൾ തിരയുക...", toggleTheme: "തീം മാറ്റുക", toggleSidebar: "സൈഡ്‌ബാർ കാണിക്കുകയോ മറയ്ക്കുകയോ ചെയ്യുക", language: "ഭാഷ", home: "ഹോം", ...extraNav },
     sidebar: { tools: "ടൂളുകൾ", filter: "ടൂളുകൾ ഫിൽട്ടർ...", noMatch: "“{query}” ആയി ചേരുന്ന ടൂൾ ഇല്ല.", docs: "ഡോക്യുമെന്റേഷൻ", settings: "ക്രമീകരണങ്ങൾ", close: "സൈഡ്‌ബാർ അടയ്ക്കുക" },
     command: { title: "ടൂളുകൾ തിരയുക", description: "Web Utils ടൂളിലേക്ക് പോകുക", empty: "ടൂളുകൾ കണ്ടെത്തിയില്ല.", pages: "പേജുകൾ" },
@@ -1305,7 +1342,7 @@ const ml: typeof en = {
     settings: { languageTitle: "ഭാഷ", languageDescription: "മെനു, സൈഡ്‌ബാർ, ഇന്റർഫേസ് ഭാഷ തിരഞ്ഞെടുക്കുക." },
 };
 
-const pa: typeof en = {
+const pa = {
     nav: { search: "ਟੂਲ ਖੋਜੋ...", toggleTheme: "ਥੀਮ ਬਦਲੋ", toggleSidebar: "ਸਾਈਡਬਾਰ ਵਿਖਾਓ ਜਾਂ ਲੁਕਾਓ", language: "ਭਾਸ਼ਾ", home: "ਘਰ", ...extraNav },
     sidebar: { tools: "ਟੂਲ", filter: "ਟੂਲ ਫਿਲਟਰ...", noMatch: "“{query}” ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਟੂਲ ਨਹੀਂ।", docs: "ਦਸਤਾਵੇਜ਼", settings: "ਸੈਟਿੰਗਾਂ", close: "ਸਾਈਡਬਾਰ ਬੰਦ ਕਰੋ" },
     command: { title: "ਟੂਲ ਖੋਜੋ", description: "Web Utils ਟੂਲ ਤੇ ਜਾਓ", empty: "ਕੋਈ ਟੂਲ ਨਹੀਂ ਮਿਲਿਆ।", pages: "ਪੰਨੇ" },
@@ -1314,9 +1351,166 @@ const pa: typeof en = {
     settings: { languageTitle: "ਭਾਸ਼ਾ", languageDescription: "ਮੀਨੂ, ਸਾਈਡਬਾਰ ਅਤੇ ਇੰਟਰਫੇਸ ਦੀ ਭਾਸ਼ਾ ਚੁਣੋ." },
 };
 
-export const DICTIONARIES: Record<Locale, typeof en> = {
-    en, es, pt, de, fr, it, nl, pl, cs, sv, tr, ru, uk, hi, bn, ta, te, mr, gu, kn, ml, pa, ar, ur, fa, he, ja, zh, ko, vi, th, id,
+const da = {
+    nav: { search: "Søg værktøjer...", toggleTheme: "Skift tema", toggleSidebar: "Vis eller skjul sidepanel", language: "Sprog", home: "Hjem", ...extraNav },
+    sidebar: { tools: "Værktøjer", filter: "Filtrer værktøjer...", noMatch: "Ingen værktøjer matcher “{query}”.", docs: "Dokumentation", settings: "Indstillinger", close: "Luk sidepanel" },
+    command: { title: "Søg værktøjer", description: "Gå til et Web Utils-værktøj", empty: "Ingen værktøjer fundet.", pages: "Sider" },
+    category: { core: "Arbejdsområde", formats: "Dokumentformater", time: "Tid og dato", crypto: "Kryptografi", media: "Medier og filer", utilities: "Hjælpeværktøjer", ...extraCategory },
+    footer: { docs: "Dokumenter", faq: "FAQ", about: "Om", contact: "Kontakt", privacy: "Privatliv", terms: "Vilkår", cookies: "Cookieindstillinger" },
+    settings: { languageTitle: "Sprog", languageDescription: "Vælg sprog for menuer, sidepanel og brugerflade." },
 };
+
+const no = {
+    nav: { search: "Søk verktøy...", toggleTheme: "Bytt tema", toggleSidebar: "Vis eller skjul sidepanel", language: "Språk", home: "Hjem", ...extraNav },
+    sidebar: { tools: "Verktøy", filter: "Filtrer verktøy...", noMatch: "Ingen verktøy passer til “{query}”.", docs: "Dokumentasjon", settings: "Innstillinger", close: "Lukk sidepanel" },
+    command: { title: "Søk verktøy", description: "Gå til et Web Utils-verktøy", empty: "Ingen verktøy funnet.", pages: "Sider" },
+    category: { core: "Arbeidsområde", formats: "Dokumentformater", time: "Tid og dato", crypto: "Kryptografi", media: "Medier og filer", utilities: "Verktøy", ...extraCategory },
+    footer: { docs: "Dokumenter", faq: "FAQ", about: "Om", contact: "Kontakt", privacy: "Personvern", terms: "Vilkår", cookies: "Cookie-innstillinger" },
+    settings: { languageTitle: "Språk", languageDescription: "Velg språk for menyer, sidepanel og grensesnitt." },
+};
+
+const fi = {
+    nav: { search: "Etsi työkaluja...", toggleTheme: "Vaihda teema", toggleSidebar: "Näytä tai piilota sivupalkki", language: "Kieli", home: "Etusivu", ...extraNav },
+    sidebar: { tools: "Työkalut", filter: "Suodata työkaluja...", noMatch: "Haulla “{query}” ei löytynyt työkaluja.", docs: "Dokumentaatio", settings: "Asetukset", close: "Sulje sivupalkki" },
+    command: { title: "Etsi työkaluja", description: "Siirry Web Utils -työkaluun", empty: "Työkaluja ei löytynyt.", pages: "Sivut" },
+    category: { core: "Työtila", formats: "Asiakirjamuodot", time: "Aika ja päivämäärä", crypto: "Salaus", media: "Media ja tiedostot", utilities: "Apuvälineet", ...extraCategory },
+    footer: { docs: "Ohjeet", faq: "UKK", about: "Tietoja", contact: "Yhteystiedot", privacy: "Tietosuoja", terms: "Käyttöehdot", cookies: "Evästeasetukset" },
+    settings: { languageTitle: "Kieli", languageDescription: "Valitse valikoiden, sivupalkin ja käyttöliittymän kieli." },
+};
+
+const ro = {
+    nav: { search: "Caută instrumente...", toggleTheme: "Schimbă tema", toggleSidebar: "Afișează sau ascunde bara laterală", language: "Limbă", home: "Acasă", ...extraNav },
+    sidebar: { tools: "Instrumente", filter: "Filtrează instrumente...", noMatch: "Niciun instrument nu se potrivește cu “{query}”.", docs: "Documentație", settings: "Setări", close: "Închide bara laterală" },
+    command: { title: "Caută instrumente", description: "Deschide un instrument Web Utils", empty: "Nu s-au găsit instrumente.", pages: "Pagini" },
+    category: { core: "Spațiu de lucru", formats: "Formate documente", time: "Timp și dată", crypto: "Criptografie", media: "Media și fișiere", utilities: "Utilitare", ...extraCategory },
+    footer: { docs: "Documente", faq: "Întrebări", about: "Despre", contact: "Contact", privacy: "Confidențialitate", terms: "Termeni", cookies: "Setări cookie" },
+    settings: { languageTitle: "Limbă", languageDescription: "Alege limba pentru meniuri, bara laterală și interfață." },
+};
+
+const hu = {
+    nav: { search: "Eszközök keresése...", toggleTheme: "Téma váltása", toggleSidebar: "Oldalsáv megjelenítése vagy elrejtése", language: "Nyelv", home: "Kezdőlap", ...extraNav },
+    sidebar: { tools: "Eszközök", filter: "Eszközök szűrése...", noMatch: "Nincs a(z) “{query}” keresésnek megfelelő eszköz.", docs: "Dokumentáció", settings: "Beállítások", close: "Oldalsáv bezárása" },
+    command: { title: "Eszközök keresése", description: "Ugrás egy Web Utils eszközhöz", empty: "Nem található eszköz.", pages: "Oldalak" },
+    category: { core: "Munkaterület", formats: "Dokumentumformátumok", time: "Idő és dátum", crypto: "Kriptográfia", media: "Média és fájlok", utilities: "Segédprogramok", ...extraCategory },
+    footer: { docs: "Dokumentumok", faq: "GYIK", about: "Névjegy", contact: "Kapcsolat", privacy: "Adatvédelem", terms: "Feltételek", cookies: "Sütibeállítások" },
+    settings: { languageTitle: "Nyelv", languageDescription: "Válaszd ki a menük, az oldalsáv és a felület nyelvét." },
+};
+
+const el = {
+    nav: { search: "Αναζήτηση εργαλείων...", toggleTheme: "Εναλλαγή θέματος", toggleSidebar: "Εμφάνιση ή απόκρυψη πλευρικής μπάρας", language: "Γλώσσα", home: "Αρχική", ...extraNav },
+    sidebar: { tools: "Εργαλεία", filter: "Φιλτράρισμα εργαλείων...", noMatch: "Κανένα εργαλείο δεν ταιριάζει με “{query}”.", docs: "Τεκμηρίωση", settings: "Ρυθμίσεις", close: "Κλείσιμο πλευρικής μπάρας" },
+    command: { title: "Αναζήτηση εργαλείων", description: "Μετάβαση σε εργαλείο Web Utils", empty: "Δεν βρέθηκαν εργαλεία.", pages: "Σελίδες" },
+    category: { core: "Χώρος εργασίας", formats: "Μορφές εγγράφων", time: "Ώρα και ημερομηνία", crypto: "Κρυπτογραφία", media: "Πολυμέσα και αρχεία", utilities: "Βοηθήματα", ...extraCategory },
+    footer: { docs: "Έγγραφα", faq: "Συχνές ερωτήσεις", about: "Σχετικά", contact: "Επικοινωνία", privacy: "Απόρρητο", terms: "Όροι", cookies: "Ρυθμίσεις cookie" },
+    settings: { languageTitle: "Γλώσσα", languageDescription: "Επιλέξτε τη γλώσσα για τα μενού, την πλευρική μπάρα και τη διεπαφή." },
+};
+
+const ms = {
+    nav: { search: "Cari alat...", toggleTheme: "Tukar tema", toggleSidebar: "Tunjuk atau sembunyikan bar sisi", language: "Bahasa", home: "Utama", ...extraNav },
+    sidebar: { tools: "Alat", filter: "Tapis alat...", noMatch: "Tiada alat sepadan dengan “{query}”.", docs: "Dokumentasi", settings: "Tetapan", close: "Tutup bar sisi" },
+    command: { title: "Cari alat", description: "Pergi ke alat Web Utils", empty: "Tiada alat ditemui.", pages: "Halaman" },
+    category: { core: "Ruang Kerja", formats: "Format Dokumen", time: "Masa & Tarikh", crypto: "Kriptografi", media: "Media & Fail", utilities: "Utiliti", ...extraCategory },
+    footer: { docs: "Dokumen", faq: "Soalan Lazim", about: "Perihal", contact: "Hubungi", privacy: "Privasi", terms: "Terma", cookies: "Tetapan kuki" },
+    settings: { languageTitle: "Bahasa", languageDescription: "Pilih bahasa untuk menu, bar sisi dan antara muka." },
+};
+
+const tl = {
+    nav: { search: "Maghanap ng tool...", toggleTheme: "Palitan ang tema", toggleSidebar: "Ipakita o itago ang sidebar", language: "Wika", home: "Home", ...extraNav },
+    sidebar: { tools: "Mga Tool", filter: "Salain ang mga tool...", noMatch: "Walang tool na tumutugma sa “{query}”.", docs: "Dokumentasyon", settings: "Mga Setting", close: "Isara ang sidebar" },
+    command: { title: "Maghanap ng tool", description: "Pumunta sa isang tool ng Web Utils", empty: "Walang nakitang tool.", pages: "Mga Pahina" },
+    category: { core: "Workspace", formats: "Mga Format ng Dokumento", time: "Oras at Petsa", crypto: "Kriptograpiya", media: "Media at File", utilities: "Mga Utility", ...extraCategory },
+    footer: { docs: "Docs", faq: "FAQ", about: "Tungkol", contact: "Makipag-ugnayan", privacy: "Privacy", terms: "Mga Tuntunin", cookies: "Mga setting ng cookie" },
+    settings: { languageTitle: "Wika", languageDescription: "Piliin ang wika para sa mga menu, sidebar at interface." },
+};
+
+const sw = {
+    nav: { search: "Tafuta zana...", toggleTheme: "Badili mandhari", toggleSidebar: "Onyesha au ficha upau wa pembeni", language: "Lugha", home: "Mwanzo", ...extraNav },
+    sidebar: { tools: "Zana", filter: "Chuja zana...", noMatch: "Hakuna zana inayolingana na “{query}”.", docs: "Nyaraka", settings: "Mipangilio", close: "Funga upau wa pembeni" },
+    command: { title: "Tafuta zana", description: "Nenda kwenye zana ya Web Utils", empty: "Hakuna zana iliyopatikana.", pages: "Kurasa" },
+    category: { core: "Eneo la Kazi", formats: "Miundo ya Nyaraka", time: "Muda na Tarehe", crypto: "Kriptografia", media: "Vyombo na Faili", utilities: "Zana Saidizi", ...extraCategory },
+    footer: { docs: "Nyaraka", faq: "Maswali", about: "Kuhusu", contact: "Wasiliana", privacy: "Faragha", terms: "Masharti", cookies: "Mipangilio ya vidakuzi" },
+    settings: { languageTitle: "Lugha", languageDescription: "Chagua lugha ya menyu, upau wa pembeni na kiolesura." },
+};
+
+const ne = {
+    nav: { search: "उपकरण खोज्नुहोस्...", toggleTheme: "थिम बदल्नुहोस्", toggleSidebar: "साइडबार देखाउनुहोस् वा लुकाउनुहोस्", language: "भाषा", home: "गृहपृष्ठ", ...extraNav },
+    sidebar: { tools: "उपकरणहरू", filter: "उपकरण फिल्टर...", noMatch: "“{query}” सँग मिल्ने उपकरण छैन।", docs: "दस्तावेज", settings: "सेटिङहरू", close: "साइडबार बन्द गर्नुहोस्" },
+    command: { title: "उपकरण खोज्नुहोस्", description: "Web Utils उपकरणमा जानुहोस्", empty: "कुनै उपकरण भेटिएन।", pages: "पृष्ठहरू" },
+    category: { core: "कार्यक्षेत्र", formats: "कागजात ढाँचा", time: "समय र मिति", crypto: "क्रिप्टोग्राफी", media: "मिडिया र फाइलहरू", utilities: "उपयोगिताहरू", ...extraCategory },
+    footer: { docs: "दस्तावेज", faq: "प्रश्नोत्तर", about: "बारेमा", contact: "सम्पर्क", privacy: "गोपनीयता", terms: "सर्तहरू", cookies: "कुकी सेटिङहरू" },
+    settings: { languageTitle: "भाषा", languageDescription: "मेनु, साइडबार र इन्टरफेसको भाषा छान्नुहोस्।" },
+};
+
+function complete(locale: Locale, chrome: typeof es): typeof en {
+    const ui = UI_PACKS[locale];
+    return {
+        nav: { ...chrome.nav, ...ui.nav },
+        sidebar: chrome.sidebar,
+        command: chrome.command,
+        category: { ...chrome.category, ...ui.category },
+        footer: chrome.footer,
+        settings: { ...en.settings, ...chrome.settings, ...ui.settings },
+        home: ui.home,
+        status: ui.status,
+        catalog: ui.catalog,
+        categoryDesc: ui.categoryDesc,
+    };
+}
+
+export const DICTIONARIES: Record<Locale, typeof en> = {
+    en,
+    es: complete("es", es),
+    pt: complete("pt", pt),
+    de: complete("de", de),
+    fr: complete("fr", fr),
+    it: complete("it", it),
+    nl: complete("nl", nl),
+    pl: complete("pl", pl),
+    cs: complete("cs", cs),
+    sv: complete("sv", sv),
+    tr: complete("tr", tr),
+    ru: complete("ru", ru),
+    uk: complete("uk", uk),
+    hi: complete("hi", hi),
+    bn: complete("bn", bn),
+    ta: complete("ta", ta),
+    te: complete("te", te),
+    mr: complete("mr", mr),
+    gu: complete("gu", gu),
+    kn: complete("kn", kn),
+    ml: complete("ml", ml),
+    pa: complete("pa", pa),
+    ar: complete("ar", ar),
+    ur: complete("ur", ur),
+    fa: complete("fa", fa),
+    he: complete("he", he),
+    ja: complete("ja", ja),
+    zh: complete("zh", zh),
+    ko: complete("ko", ko),
+    vi: complete("vi", vi),
+    th: complete("th", th),
+    id: complete("id", id),
+    da: complete("da", da),
+    no: complete("no", no),
+    fi: complete("fi", fi),
+    ro: complete("ro", ro),
+    hu: complete("hu", hu),
+    el: complete("el", el),
+    ms: complete("ms", ms),
+    tl: complete("tl", tl),
+    sw: complete("sw", sw),
+    ne: complete("ne", ne),
+};
+
+const GENERIC_CATALOG = / runs in your browser\. Files stay on this device\.$/;
+
+export function localizedToolDescription(locale: Locale, name: string, description: string): string {
+    const localizedName = localizedToolName(locale, name);
+    if (GENERIC_CATALOG.test(description)) {
+        return translate(locale, "catalog.generic", { name: localizedName });
+    }
+    return description;
+}
 
 export type MessageKey = string;
 

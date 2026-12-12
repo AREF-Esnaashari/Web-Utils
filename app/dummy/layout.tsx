@@ -1,36 +1,23 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
-export const metadata: Metadata = {
-  title: "Mock Data Generator",
-  description: "Generate realistic mock data, JSON payloads, and dummy information for testing and API development.",
-  keywords: ["mock data", "dummy data generator", "JSON generator", "fake API data", "test data", "database seeding", "lorem ipsum", "random data"],
-  openGraph: {
-    title: "Mock Data Generator | Web Utils",
-    description: "Generate realistic mock data, JSON payloads, and dummy information.",
-    url: "https://webutils.site/dummy",
-  },
-  alternates: metadataAlternates("/dummy")
+const SPEC: ToolSeoSpec = {
+    path: "/dummy",
+    title: "Mock Data Generator",
+    description: "Generate realistic mock data, JSON payloads, and dummy information for testing and API development.",
+    keywords: ["mock data", "dummy data generator", "JSON generator", "fake API data", "test data", "database seeding", "lorem ipsum", "random data"],
+    applicationCategory: "DeveloperApplication",
+    featureList: [
+        "Generate mock JSON and dummy files",
+        "Choose size and type on this device",
+        "Runs entirely in your browser",
+        "Nothing is uploaded",
+        "Free, no signup",
+    ],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) { 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Mock Data Generator | Web Utils",
-    "description": "Generate realistic mock data, JSON payloads, and dummy information for testing and API development.",
-    "url": "https://webutils.site/dummy",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any"
-  };
+export const metadata: Metadata = toolMetadata(SPEC);
 
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      {children}
-    </>
-  ); 
+export default function Layout({ children }: { children: React.ReactNode }) {
+    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
 }
