@@ -94,7 +94,27 @@ A lightweight, high-performance canvas sketching tool.
 
 ---
 
-## 3. Document Formats & Previewers
+## 3. PDF, text, encoding and files
+
+These tools run in the tab. Files are not uploaded.
+
+- **Merge PDF** (`/merge-pdf`): Combine PDFs in the order you add them.
+- **Split PDF** (`/split-pdf`): One PDF per page, downloaded as a zip.
+- **Rotate PDF** (`/rotate-pdf`): Rotate every page 90, 180 or 270 degrees.
+- **Images to PDF** (`/images-to-pdf`): JPG and PNG images, one page each.
+- **Word Counter** (`/word-counter`): Words, characters, lines, sentences, paragraphs and reading time.
+- **Case Converter** (`/case-converter`): Upper, lower, title, sentence, camel, pascal, snake, kebab and constant case.
+- **Base64** (`/base64`): Encode and decode UTF-8 text.
+- **Hash Generator** (`/hash-generator`): SHA-1, SHA-256, SHA-384 and SHA-512.
+- **URL Encoder** (`/url-encoder`): Encode or decode URL components.
+- **Zip Maker** (`/zip-maker`) / **Zip Extractor** (`/zip-extractor`): Pack and unpack archives with fflate.
+- **CSV to Excel** (`/csv-to-xlsx`), **Excel to CSV** (`/xlsx-to-csv`), **Excel Viewer** (`/excel-viewer`), **Excel to PDF** (`/excel-to-pdf`): Spreadsheet files stay in the tab. Drawing stays on `/draw`.
+
+The homepage lists 800+ tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
+
+---
+
+## 4. Document Formats & Previewers
 
 ### 👁️ Format Previewers (one tool per format)
 Unified live rendering workspace with multi-format tabs.
@@ -108,7 +128,7 @@ Unified live rendering workspace with multi-format tabs.
 
 ---
 
-## 4. Security, Time & Utilities
+## 5. Security, Time & Utilities
 
 ### 🔑 Password Generator & Checker (`/password`)
 A complete password security workspace.

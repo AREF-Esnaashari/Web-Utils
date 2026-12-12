@@ -12,10 +12,21 @@ export interface FileDropZoneProps {
     description: string;
     icon?: React.ReactNode;
     warnBytes?: number;
+    multiple?: boolean;
     onFile: (file: File) => void;
+    onFiles?: (files: File[]) => void;
 }
 
-export function FileDropZone({ accept, label, description, icon, warnBytes, onFile }: FileDropZoneProps) {
+export function FileDropZone({
+    accept,
+    label,
+    description,
+    icon,
+    warnBytes,
+    multiple = false,
+    onFile,
+    onFiles,
+}: FileDropZoneProps) {
     const [isDragging, setIsDragging] = useState(false);
     const [file, setFile] = useState<File | null>(null);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -23,6 +34,18 @@ export function FileDropZone({ accept, label, description, icon, warnBytes, onFi
     const handle = (next: File) => {
         setFile(next);
         onFile(next);
+        onFiles?.([next]);
+    };
+
+    const handleMany = (list: File[]) => {
+        if (list.length === 0) return;
+        if (!multiple) {
+            handle(list[0]);
+            return;
+        }
+        setFile(list[0]);
+        onFile(list[0]);
+        onFiles?.(list);
     };
 
     const oversized = file && warnBytes ? file.size >= warnBytes : false;
@@ -42,8 +65,7 @@ export function FileDropZone({ accept, label, description, icon, warnBytes, onFi
                 onDrop={(e) => {
                     e.preventDefault();
                     setIsDragging(false);
-                    const dropped = e.dataTransfer.files?.[0];
-                    if (dropped) handle(dropped);
+                    handleMany(Array.from(e.dataTransfer.files ?? []));
                 }}
                 onClick={() => inputRef.current?.click()}
                 onKeyDown={(e) => {
@@ -65,10 +87,10 @@ export function FileDropZone({ accept, label, description, icon, warnBytes, onFi
                     ref={inputRef}
                     type="file"
                     accept={accept}
+                    multiple={multiple}
                     className="hidden"
                     onChange={(e) => {
-                        const next = e.target.files?.[0];
-                        if (next) handle(next);
+                        handleMany(Array.from(e.target.files ?? []));
                     }}
                 />
             </div>

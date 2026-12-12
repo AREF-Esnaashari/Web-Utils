@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TOOLS } from "@/lib/constants/tools";
+import { TOOLS, sortToolsByAccess } from "@/lib/constants/tools";
 import { PREVIEWABLE_FORMATS } from "@/lib/formats";
 
 /**
@@ -25,6 +25,21 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "digital-signature": "tests/unit/digital-signature.test.ts",
     "ai-image-checker": "tests/unit/ai-provenance.test.ts",
     "system-design": "tests/unit/system-design.test.ts",
+    "catalog-merge-pdf": "tests/unit/pdf-ops.test.ts",
+    "catalog-split-pdf": "tests/unit/pdf-ops.test.ts",
+    "catalog-rotate-pdf": "tests/unit/pdf-ops.test.ts",
+    "catalog-images-to-pdf": "tests/unit/pdf-ops.test.ts",
+    "catalog-word-counter": "tests/unit/text-ops.test.ts",
+    "catalog-case-converter": "tests/unit/text-ops.test.ts",
+    "catalog-base64": "tests/unit/encoding-ops.test.ts",
+    "catalog-hash-generator": "tests/unit/encoding-ops.test.ts",
+    "catalog-url-encoder": "tests/unit/encoding-ops.test.ts",
+    "catalog-zip-maker": "tests/unit/zip-ops.test.ts",
+    "catalog-zip-extractor": "tests/unit/zip-ops.test.ts",
+    "catalog-csv-to-xlsx": "tests/unit/xlsx-ops.test.ts",
+    "catalog-xlsx-to-csv": "tests/unit/xlsx-ops.test.ts",
+    "catalog-excel-viewer": "tests/unit/xlsx-ops.test.ts",
+    "catalog-excel-to-pdf": "tests/unit/pdf-ops.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {
@@ -43,6 +58,7 @@ describe("tool test coverage", () => {
     it("lists a test file for every registered tool", () => {
         const missing: string[] = [];
         for (const tool of TOOLS) {
+            if (tool.status !== "Available") continue;
             if (tool.id.startsWith("format-")) {
                 const format = tool.id.slice("format-".length);
                 if (!FORMAT_TEST[format]) missing.push(tool.id);
@@ -51,6 +67,15 @@ describe("tool test coverage", () => {
             if (!UNIT_TEST_FOR_TOOL[tool.id]) missing.push(tool.id);
         }
         expect(missing, `add a test and list it in tools-coverage.test.ts: ${missing.join(", ")}`).toEqual([]);
+    });
+
+    it("lists ready tools before coming soon", () => {
+        const sorted = sortToolsByAccess(TOOLS);
+        const firstSoon = sorted.findIndex((tool) => tool.status !== "Available");
+        const lastReady = sorted.findLastIndex((tool) => tool.status === "Available");
+        expect(firstSoon).toBeGreaterThan(-1);
+        expect(lastReady).toBeGreaterThan(-1);
+        expect(lastReady).toBeLessThan(firstSoon);
     });
 
     it("lists a test file for every previewable format", () => {

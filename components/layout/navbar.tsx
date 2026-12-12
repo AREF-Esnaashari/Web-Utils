@@ -9,7 +9,10 @@ import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { CommandMenu } from "@/components/layout/command-menu";
+import { FavoriteToggle } from "@/components/layout/favorite-toggle";
+import { GithubLinks } from "@/components/layout/github-links";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { toolByPath, useFavorites } from "@/lib/hooks/use-favorites";
 import { JsonLdSchema } from "@/components/seo/Schema";
 import { getBreadcrumbs } from "@/lib/breadcrumbs";
 import { useI18n } from "@/components/layout/locale-provider";
@@ -19,6 +22,8 @@ export function Navbar() {
     const { resolvedTheme, setTheme } = useTheme();
     const breadcrumbs = getBreadcrumbs(pathname);
     const { t, hrefFor } = useI18n();
+    const currentTool = toolByPath(pathname);
+    const { isFavorite, setFavorite } = useFavorites();
 
     return (
         <header className="sticky top-0 z-40 h-16 shrink-0 border-b border-border/80 bg-background/80 backdrop-blur-xl">
@@ -85,6 +90,13 @@ export function Navbar() {
                 </div>
 
                 <div className="flex shrink-0 items-center gap-1.5">
+                    {currentTool ? (
+                        <FavoriteToggle
+                            isFavorite={isFavorite(currentTool.id)}
+                            onToggle={() => setFavorite(currentTool.id, !isFavorite(currentTool.id))}
+                        />
+                    ) : null}
+                    <GithubLinks />
                     <CommandMenu />
                     <LanguageSwitcher />
                     <Button

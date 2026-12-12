@@ -15,14 +15,17 @@ import {
 } from "@/components/ui/command";
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
-import { TOOLS, TOOL_CATEGORIES, type Tool } from "@/lib/constants/tools";
+import { TOOLS, TOOL_CATEGORIES, type Tool, sortToolsByAccess } from "@/lib/constants/tools";
 import { useI18n } from "@/components/layout/locale-provider";
+import { useFavorites } from "@/lib/hooks/use-favorites";
+import { toast } from "sonner";
 
 export function CommandMenu() {
     const [open, setOpen] = React.useState(false);
     const [isMac, setIsMac] = React.useState(false);
     const router = useRouter();
     const { t, hrefFor } = useI18n();
+    const { favoriteTools } = useFavorites();
 
     React.useEffect(() => {
         setIsMac(/Mac|iPhone|iPad/.test(navigator.platform));
@@ -70,8 +73,30 @@ export function CommandMenu() {
                 <CommandInput placeholder={t("nav.search")} />
                 <CommandList>
                     <CommandEmpty>{t("command.empty")}</CommandEmpty>
+                    {favoriteTools.length > 0 ? (
+                        <CommandGroup heading={t("nav.favorites")}>
+                            {favoriteTools.map((tool: Tool) => (
+                                <CommandItem
+                                    key={`fav-${tool.id}`}
+                                    value={`favorite ${tool.name} ${tool.description}`}
+                                    onSelect={() =>
+                                        runCommand(() => {
+                                            if (tool.status !== "Available") {
+                                                toast.message(`${tool.name} is coming soon.`);
+                                                return;
+                                            }
+                                            router.push(hrefFor(tool.href));
+                                        })
+                                    }
+                                >
+                                    <tool.icon className="size-4" />
+                                    <span>{tool.name}</span>
+                                </CommandItem>
+                            ))}
+                        </CommandGroup>
+                    ) : null}
                     {TOOL_CATEGORIES.map((category) => {
-                        const tools = TOOLS.filter((tool: Tool) => tool.category === category.id);
+                        const tools = sortToolsByAccess(TOOLS.filter((tool: Tool) => tool.category === category.id));
                         if (tools.length === 0) return null;
                         return (
                             <CommandGroup key={category.id} heading={t(`category.${category.id}`)}>
@@ -79,7 +104,15 @@ export function CommandMenu() {
                                     <CommandItem
                                         key={tool.id}
                                         value={`${tool.name} ${tool.description}`}
-                                        onSelect={() => runCommand(() => router.push(hrefFor(tool.href)))}
+                                        onSelect={() =>
+                                            runCommand(() => {
+                                                if (tool.status !== "Available") {
+                                                    toast.message(`${tool.name} is coming soon.`);
+                                                    return;
+                                                }
+                                                router.push(hrefFor(tool.href));
+                                            })
+                                        }
                                     >
                                         <tool.icon className="size-4" />
                                         <span>{tool.name}</span>

@@ -27,10 +27,19 @@ import {
     Smartphone,
     Atom,
     FileCode2,
-    ListTree
+    ListTree,
+    Type,
+    Palette,
+    Calculator,
+    Briefcase,
+    Share2,
+    Archive,
+    Music,
+    Code2,
 } from 'lucide-react';
 import { PREVIEWABLE_FORMATS, routeForFormat } from '@/lib/formats';
 import { seoForFormat } from '@/lib/format-labels';
+import { TOOLBOX_CATALOG, type CatalogCategoryId } from '@/lib/constants/toolbox-catalog';
 
 const FORMAT_ICONS: Record<string, LucideIcon> = {
     html: Globe,
@@ -97,10 +106,104 @@ export const TOOL_CATEGORIES: Category[] = [
         id: "utilities",
         label: "Utilities",
         description: "Practical generators and everyday developer utilities"
+    },
+    {
+        id: "pdf",
+        label: "PDF & Documents",
+        description: "Merge, split, rotate, convert and stamp PDFs in this tab"
+    },
+    {
+        id: "images",
+        label: "Images",
+        description: "Resize, convert, compress and edit pictures locally"
+    },
+    {
+        id: "audio",
+        label: "Audio & Video",
+        description: "Trim, convert and inspect audio and video files on this device"
+    },
+    {
+        id: "developer",
+        label: "Developer",
+        description: "Encoders, hashers, formatters and other programming utilities"
+    },
+    {
+        id: "data",
+        label: "Data & Spreadsheets",
+        description: "CSV, JSON and table tools that never leave the browser"
+    },
+    {
+        id: "text",
+        label: "Text & Writing",
+        description: "Count, convert case, compare and generate text locally"
+    },
+    {
+        id: "design",
+        label: "Design & Color",
+        description: "Palettes, contrast, mockups and visual helpers"
+    },
+    {
+        id: "calc",
+        label: "Calculators",
+        description: "Unit, finance and everyday calculators"
+    },
+    {
+        id: "security",
+        label: "Security & Privacy",
+        description: "Hashing, encoding and privacy checks that stay on this device"
+    },
+    {
+        id: "business",
+        label: "Business & Finance",
+        description: "Invoices, interest, payroll and office helpers"
+    },
+    {
+        id: "social",
+        label: "Social & Marketing",
+        description: "Preview cards, UTM links and social image helpers"
+    },
+    {
+        id: "files",
+        label: "Files & Archives",
+        description: "Zip, unzip and inspect files without uploading them"
     }
 ];
 
-export const TOOLS: Tool[] = [
+const CATALOG_ICONS: Record<CatalogCategoryId, LucideIcon> = {
+    pdf: FileText,
+    images: ImageIcon,
+    audio: Music,
+    developer: Code2,
+    data: Table,
+    text: Type,
+    design: Palette,
+    calc: Calculator,
+    security: Shield,
+    business: Briefcase,
+    social: Share2,
+    files: Archive,
+};
+
+/** Slugs with a working page. Everything else in the catalog is listed as Coming Soon. */
+export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
+    "merge-pdf",
+    "split-pdf",
+    "rotate-pdf",
+    "images-to-pdf",
+    "word-counter",
+    "case-converter",
+    "base64",
+    "hash-generator",
+    "url-encoder",
+    "zip-maker",
+    "zip-extractor",
+    "csv-to-xlsx",
+    "xlsx-to-csv",
+    "excel-viewer",
+    "excel-to-pdf",
+]);
+
+const CORE_TOOLS: Tool[] = [
     {
         id: "draw-tool",
         name: "Quick Draw",
@@ -298,3 +401,28 @@ export const TOOLS: Tool[] = [
         isNew: true
     }
 ];
+
+const existingHrefs = new Set(CORE_TOOLS.map((tool) => tool.href));
+
+const CATALOG_TOOLS: Tool[] = TOOLBOX_CATALOG.filter((entry) => !existingHrefs.has(`/${entry.slug}`)).map(
+    (entry): Tool => {
+        const implemented = IMPLEMENTED_CATALOG_SLUGS.has(entry.slug);
+        return {
+            id: `catalog-${entry.slug}`,
+            name: entry.name,
+            description: entry.description,
+            href: `/${entry.slug}`,
+            category: entry.category,
+            status: implemented ? "Available" : "Coming Soon",
+            icon: CATALOG_ICONS[entry.category],
+            isNew: implemented,
+        };
+    },
+);
+
+export const TOOLS: Tool[] = [...CORE_TOOLS, ...CATALOG_TOOLS];
+
+/** Ready tools first, original order otherwise — keeps the catalog easy to scan. */
+export function sortToolsByAccess(tools: Tool[]): Tool[] {
+    return [...tools].sort((a, b) => Number(b.status === "Available") - Number(a.status === "Available"));
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="32" role="img" aria-label="GitHub Discussions">
+  <title>GitHub: Discussions</title>
+  <defs>
+    <clipPath id="pill"><rect width="190" height="32" rx="16" ry="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#pill)">
+    <rect width="86" height="32" fill="#27272a"/>
+    <rect x="86" width="104" height="32" fill="#6d28d9"/>
+    <g transform="translate(10, 9)" fill="#fff"><path d="M2 3.2h10a1.6 1.6 0 0 1 1.6 1.6v4.2A1.6 1.6 0 0 1 12 10.6H7.2L4 13.2v-2.6H2A1.6 1.6 0 0 1 .4 9V4.8A1.6 1.6 0 0 1 2 3.2z" fill="#fff"/></g>
+    <text x="30" y="21" fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="12" font-weight="700">GitHub</text>
+    <text x="96" y="21" fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="12" font-weight="700">Discussions</text>
+  </g>
+</svg>

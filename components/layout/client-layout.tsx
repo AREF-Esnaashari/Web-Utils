@@ -5,15 +5,35 @@ import { stripLocalePrefix } from "@/lib/locale-url";
 import { SidebarInset, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { Navbar } from "@/components/layout/navbar";
 import { AppSidebar } from "@/components/layout/app-sidebar";
+import { FavoriteToggle } from "@/components/layout/favorite-toggle";
+import { GithubLinks } from "@/components/layout/github-links";
 import { LocaleProvider } from "@/components/layout/locale-provider";
+import { toolByPath, useFavorites } from "@/lib/hooks/use-favorites";
 
 function ImmersiveMenu() {
+    const pathname = usePathname();
     const { isMobile, openMobile } = useSidebar();
-    if (!isMobile || openMobile) return null;
+    const currentTool = toolByPath(pathname);
+    const { isFavorite, setFavorite } = useFavorites();
     return (
-        <div className="fixed top-4 left-4 z-40">
-            <SidebarTrigger className="size-10 rounded-xl border bg-background/80 shadow-md backdrop-blur" />
-        </div>
+        <>
+            {isMobile && !openMobile ? (
+                <div className="fixed top-4 left-4 z-40">
+                    <SidebarTrigger className="size-10 rounded-xl border bg-background/80 shadow-md backdrop-blur" />
+                </div>
+            ) : null}
+            <div className="fixed top-4 right-4 z-40 flex items-center gap-1">
+                {currentTool ? (
+                    <div className="rounded-xl border bg-background/80 p-0.5 shadow-md backdrop-blur">
+                        <FavoriteToggle
+                            isFavorite={isFavorite(currentTool.id)}
+                            onToggle={() => setFavorite(currentTool.id, !isFavorite(currentTool.id))}
+                        />
+                    </div>
+                ) : null}
+                <GithubLinks variant="immersive" />
+            </div>
+        </>
     );
 }
 
@@ -23,14 +43,14 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
 
     return (
         <LocaleProvider>
-            <SidebarProvider defaultOpen open>
+            <SidebarProvider defaultOpen open className="h-svh max-h-svh overflow-hidden">
                 <AppSidebar />
                 <SidebarInset className="min-h-0 min-w-0 overflow-hidden bg-background">
                     {isImmersivePage ? <ImmersiveMenu /> : <Navbar />}
                     <div
                         id="main-content"
                         tabIndex={-1}
-                        className="relative flex min-h-0 flex-1 flex-col overflow-hidden outline-none"
+                        className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden outline-none custom-scrollbar"
                     >
                         {children}
                     </div>

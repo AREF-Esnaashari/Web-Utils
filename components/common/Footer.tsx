@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { CookieSettingsButton } from "@/components/common/CookieSettingsButton";
+import { GithubLinks } from "@/components/layout/github-links";
 import { useI18n } from "@/components/layout/locale-provider";
 
 const FOOTER_LINKS = [
@@ -34,6 +35,7 @@ export default function Footer() {
                             {t(link.key)}
                         </Link>
                     ))}
+                    <GithubLinks variant="footer" />
                     <CookieSettingsButton className="transition-colors hover:text-foreground" />
                 </nav>
             </div>

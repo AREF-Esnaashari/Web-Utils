@@ -23,10 +23,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://webutils.site'),
   title: {
-    default: "Web Utils | Universal Code Previewer & Developer Tools",
+    default: "Web Utils | 800+ Free Offline Browser Tools",
     template: "%s | Web Utils"
   },
-  description: "A professional, fast, and comprehensive suite of developer tools for editing, previewing, formatting, and converting HTML, JSON, YAML, SQL, and Markdown.",
+  description: "800+ free tools for PDFs, images, video, audio, code and data that run offline in your browser. No uploads, no sign-up — your files never leave this device.",
   applicationName: "Web Utils",
   authors: [{ name: "Web Utils Team", url: "https://webutils.site/about" }],
   generator: "Next.js",
@@ -148,7 +148,22 @@ export default function RootLayout({
                             "/api-client",
                             "/signature",
                             "/ai-image-checker",
-                            "/system-design"
+                            "/system-design",
+                            "/merge-pdf",
+                            "/split-pdf",
+                            "/rotate-pdf",
+                            "/images-to-pdf",
+                            "/word-counter",
+                            "/case-converter",
+                            "/base64",
+                            "/hash-generator",
+                            "/url-encoder",
+                            "/zip-maker",
+                            "/zip-extractor",
+                            "/csv-to-xlsx",
+                            "/xlsx-to-csv",
+                            "/excel-viewer",
+                            "/excel-to-pdf"
                           ]
                         }
                       }

@@ -52,6 +52,30 @@ export function localeMeta(id: Locale) {
     return LOCALES.find((item) => item.id === id) ?? LOCALES[0];
 }
 
+const extraCategory = {
+    pdf: "PDF & Documents",
+    images: "Images",
+    audio: "Audio & Video",
+    developer: "Developer",
+    data: "Data & Spreadsheets",
+    text: "Text & Writing",
+    design: "Design & Color",
+    calc: "Calculators",
+    security: "Security & Privacy",
+    business: "Business & Finance",
+    social: "Social & Marketing",
+    files: "Files & Archives",
+} as const;
+
+const extraNav = {
+    github: "GitHub",
+    star: "Star",
+    discussions: "Discussions",
+    favorite: "Favorite",
+    unfavorite: "Remove favorite",
+    favorites: "Favorites",
+} as const;
+
 const en = {
     nav: {
         search: "Search tools...",
@@ -59,6 +83,7 @@ const en = {
         toggleSidebar: "Toggle sidebar",
         language: "Language",
         home: "Home",
+        ...extraNav,
     },
     sidebar: {
         tools: "Tools",
@@ -81,6 +106,7 @@ const en = {
         crypto: "Cryptography",
         media: "Media & Assets",
         utilities: "Utilities",
+        ...extraCategory,
     },
     footer: {
         docs: "Docs",
@@ -104,6 +130,7 @@ const es: typeof en = {
         toggleSidebar: "Mostrar u ocultar el menú",
         language: "Idioma",
         home: "Inicio",
+        ...extraNav,
     },
     sidebar: {
         tools: "Herramientas",
@@ -126,6 +153,7 @@ const es: typeof en = {
         crypto: "Criptografía",
         media: "Medios y recursos",
         utilities: "Utilidades",
+        ...extraCategory,
     },
     footer: {
         docs: "Docs",
@@ -149,6 +177,7 @@ const hi: typeof en = {
         toggleSidebar: "साइडबार खोलें या बंद करें",
         language: "भाषा",
         home: "होम",
+        ...extraNav,
     },
     sidebar: {
         tools: "टूल्स",
@@ -171,6 +200,7 @@ const hi: typeof en = {
         crypto: "क्रिप्टोग्राफ़ी",
         media: "मीडिया और फ़ाइलें",
         utilities: "उपयोगिताएँ",
+        ...extraCategory,
     },
     footer: {
         docs: "डॉक्स",
@@ -194,6 +224,7 @@ const de: typeof en = {
         toggleSidebar: "Seitenleiste ein- oder ausblenden",
         language: "Sprache",
         home: "Startseite",
+        ...extraNav,
     },
     sidebar: {
         tools: "Tools",
@@ -216,6 +247,7 @@ const de: typeof en = {
         crypto: "Kryptografie",
         media: "Medien und Dateien",
         utilities: "Dienstprogramme",
+        ...extraCategory,
     },
     footer: {
         docs: "Doku",
@@ -239,6 +271,7 @@ const fr: typeof en = {
         toggleSidebar: "Afficher ou masquer le menu",
         language: "Langue",
         home: "Accueil",
+        ...extraNav,
     },
     sidebar: {
         tools: "Outils",
@@ -261,6 +294,7 @@ const fr: typeof en = {
         crypto: "Cryptographie",
         media: "Médias et fichiers",
         utilities: "Utilitaires",
+        ...extraCategory,
     },
     footer: {
         docs: "Docs",
@@ -284,6 +318,7 @@ const ja: typeof en = {
         toggleSidebar: "サイドバーを開閉",
         language: "言語",
         home: "ホーム",
+        ...extraNav,
     },
     sidebar: {
         tools: "ツール",
@@ -306,6 +341,7 @@ const ja: typeof en = {
         crypto: "暗号",
         media: "メディアとファイル",
         utilities: "ユーティリティ",
+        ...extraCategory,
     },
     footer: {
         docs: "ドキュメント",
@@ -329,6 +365,7 @@ const zh: typeof en = {
         toggleSidebar: "打开或关闭侧边栏",
         language: "语言",
         home: "首页",
+        ...extraNav,
     },
     sidebar: {
         tools: "工具",
@@ -351,6 +388,7 @@ const zh: typeof en = {
         crypto: "加密",
         media: "媒体与资源",
         utilities: "实用工具",
+        ...extraCategory,
     },
     footer: {
         docs: "文档",
@@ -374,6 +412,7 @@ const ko: typeof en = {
         toggleSidebar: "사이드바 열기 또는 닫기",
         language: "언어",
         home: "홈",
+        ...extraNav,
     },
     sidebar: {
         tools: "도구",
@@ -396,6 +435,7 @@ const ko: typeof en = {
         crypto: "암호화",
         media: "미디어 및 자산",
         utilities: "유틸리티",
+        ...extraCategory,
     },
     footer: {
         docs: "문서",
@@ -419,6 +459,7 @@ const ar: typeof en = {
         toggleSidebar: "إظهار أو إخفاء الشريط الجانبي",
         language: "اللغة",
         home: "الرئيسية",
+        ...extraNav,
     },
     sidebar: {
         tools: "الأدوات",
@@ -441,6 +482,7 @@ const ar: typeof en = {
         crypto: "التشفير",
         media: "الوسائط والملفات",
         utilities: "أدوات مساعدة",
+        ...extraCategory,
     },
     footer: {
         docs: "المستندات",
@@ -464,6 +506,7 @@ const pt: typeof en = {
         toggleSidebar: "Mostrar ou ocultar o menu",
         language: "Idioma",
         home: "Início",
+        ...extraNav,
     },
     sidebar: {
         tools: "Ferramentas",
@@ -486,6 +529,7 @@ const pt: typeof en = {
         crypto: "Criptografia",
         media: "Média e ficheiros",
         utilities: "Utilitários",
+        ...extraCategory,
     },
     footer: {
         docs: "Docs",
@@ -509,6 +553,7 @@ const it: typeof en = {
         toggleSidebar: "Mostra o nascondi il menu",
         language: "Lingua",
         home: "Home",
+        ...extraNav,
     },
     sidebar: {
         tools: "Strumenti",
@@ -531,6 +576,7 @@ const it: typeof en = {
         crypto: "Crittografia",
         media: "Media e file",
         utilities: "Utilità",
+        ...extraCategory,
     },
     footer: {
         docs: "Docs",
@@ -554,6 +600,7 @@ const nl: typeof en = {
         toggleSidebar: "Zijbalk tonen of verbergen",
         language: "Taal",
         home: "Home",
+        ...extraNav,
     },
     sidebar: {
         tools: "Hulpmiddelen",
@@ -576,6 +623,7 @@ const nl: typeof en = {
         crypto: "Cryptografie",
         media: "Media en bestanden",
         utilities: "Hulpmiddelen",
+        ...extraCategory,
     },
     footer: {
         docs: "Docs",
@@ -599,6 +647,7 @@ const pl: typeof en = {
         toggleSidebar: "Pokaż lub ukryj menu",
         language: "Język",
         home: "Strona główna",
+        ...extraNav,
     },
     sidebar: {
         tools: "Narzędzia",
@@ -621,6 +670,7 @@ const pl: typeof en = {
         crypto: "Kryptografia",
         media: "Media i pliki",
         utilities: "Narzędzia",
+        ...extraCategory,
     },
     footer: {
         docs: "Docs",
@@ -644,6 +694,7 @@ const cs: typeof en = {
         toggleSidebar: "Zobrazit nebo skrýt nabídku",
         language: "Jazyk",
         home: "Domů",
+        ...extraNav,
     },
     sidebar: {
         tools: "Nástroje",
@@ -666,6 +717,7 @@ const cs: typeof en = {
         crypto: "Kryptografie",
         media: "Média a soubory",
         utilities: "Nástroje",
+        ...extraCategory,
     },
     footer: {
         docs: "Docs",
@@ -689,6 +741,7 @@ const sv: typeof en = {
         toggleSidebar: "Visa eller dölj menyn",
         language: "Språk",
         home: "Hem",
+        ...extraNav,
     },
     sidebar: {
         tools: "Verktyg",
@@ -711,6 +764,7 @@ const sv: typeof en = {
         crypto: "Kryptografi",
         media: "Media och filer",
         utilities: "Verktyg",
+        ...extraCategory,
     },
     footer: {
         docs: "Docs",
@@ -734,6 +788,7 @@ const tr: typeof en = {
         toggleSidebar: "Kenar çubuğunu aç veya kapat",
         language: "Dil",
         home: "Ana sayfa",
+        ...extraNav,
     },
     sidebar: {
         tools: "Araçlar",
@@ -756,6 +811,7 @@ const tr: typeof en = {
         crypto: "Kriptografi",
         media: "Medya ve dosyalar",
         utilities: "Yardımcı araçlar",
+        ...extraCategory,
     },
     footer: {
         docs: "Belgeler",
@@ -779,6 +835,7 @@ const ru: typeof en = {
         toggleSidebar: "Показать или скрыть меню",
         language: "Язык",
         home: "Главная",
+        ...extraNav,
     },
     sidebar: {
         tools: "Инструменты",
@@ -801,6 +858,7 @@ const ru: typeof en = {
         crypto: "Криптография",
         media: "Медиа и файлы",
         utilities: "Утилиты",
+        ...extraCategory,
     },
     footer: {
         docs: "Документы",
@@ -824,6 +882,7 @@ const uk: typeof en = {
         toggleSidebar: "Показати або сховати меню",
         language: "Мова",
         home: "Головна",
+        ...extraNav,
     },
     sidebar: {
         tools: "Інструменти",
@@ -846,6 +905,7 @@ const uk: typeof en = {
         crypto: "Криптографія",
         media: "Медіа та файли",
         utilities: "Утиліти",
+        ...extraCategory,
     },
     footer: {
         docs: "Документи",
@@ -869,6 +929,7 @@ const bn: typeof en = {
         toggleSidebar: "সাইডবার খুলুন বা বন্ধ করুন",
         language: "ভাষা",
         home: "হোম",
+        ...extraNav,
     },
     sidebar: {
         tools: "টুল",
@@ -891,6 +952,7 @@ const bn: typeof en = {
         crypto: "ক্রিপ্টোগ্রাফি",
         media: "মিডিয়া ও ফাইল",
         utilities: "ইউটিলিটি",
+        ...extraCategory,
     },
     footer: {
         docs: "ডক্স",
@@ -914,6 +976,7 @@ const ur: typeof en = {
         toggleSidebar: "سائیڈ بار دکھائیں یا چھپائیں",
         language: "زبان",
         home: "ہوم",
+        ...extraNav,
     },
     sidebar: {
         tools: "اوزار",
@@ -936,6 +999,7 @@ const ur: typeof en = {
         crypto: "کرپٹوگرافی",
         media: "میڈیا اور فائلیں",
         utilities: "یوٹیلیٹیز",
+        ...extraCategory,
     },
     footer: {
         docs: "دستاویزات",
@@ -959,6 +1023,7 @@ const fa: typeof en = {
         toggleSidebar: "نمایش یا پنهان کردن نوار کناری",
         language: "زبان",
         home: "خانه",
+        ...extraNav,
     },
     sidebar: {
         tools: "ابزارها",
@@ -981,6 +1046,7 @@ const fa: typeof en = {
         crypto: "رمزنگاری",
         media: "رسانه و فایل",
         utilities: "ابزارهای کمکی",
+        ...extraCategory,
     },
     footer: {
         docs: "مستندات",
@@ -1004,6 +1070,7 @@ const he: typeof en = {
         toggleSidebar: "הצגה או הסתרה של התפריט",
         language: "שפה",
         home: "דף הבית",
+        ...extraNav,
     },
     sidebar: {
         tools: "כלים",
@@ -1026,6 +1093,7 @@ const he: typeof en = {
         crypto: "קריפטוגרפיה",
         media: "מדיה וקבצים",
         utilities: "כלי עזר",
+        ...extraCategory,
     },
     footer: {
         docs: "מסמכים",
@@ -1049,6 +1117,7 @@ const vi: typeof en = {
         toggleSidebar: "Hiện hoặc ẩn thanh bên",
         language: "Ngôn ngữ",
         home: "Trang chủ",
+        ...extraNav,
     },
     sidebar: {
         tools: "Công cụ",
@@ -1071,6 +1140,7 @@ const vi: typeof en = {
         crypto: "Mật mã",
         media: "Media và tệp",
         utilities: "Tiện ích",
+        ...extraCategory,
     },
     footer: {
         docs: "Tài liệu",
@@ -1094,6 +1164,7 @@ const th: typeof en = {
         toggleSidebar: "แสดงหรือซ่อนแถบด้านข้าง",
         language: "ภาษา",
         home: "หน้าแรก",
+        ...extraNav,
     },
     sidebar: {
         tools: "เครื่องมือ",
@@ -1116,6 +1187,7 @@ const th: typeof en = {
         crypto: "วิทยาการเข้ารหัส",
         media: "สื่อและไฟล์",
         utilities: "ยูทิลิตี้",
+        ...extraCategory,
     },
     footer: {
         docs: "เอกสาร",
@@ -1139,6 +1211,7 @@ const id: typeof en = {
         toggleSidebar: "Tampilkan atau sembunyikan bilah sisi",
         language: "Bahasa",
         home: "Beranda",
+        ...extraNav,
     },
     sidebar: {
         tools: "Alat",
@@ -1161,6 +1234,7 @@ const id: typeof en = {
         crypto: "Kriptografi",
         media: "Media dan berkas",
         utilities: "Utilitas",
+        ...extraCategory,
     },
     footer: {
         docs: "Docs",
@@ -1178,64 +1252,64 @@ const id: typeof en = {
 };
 
 const ta: typeof en = {
-    nav: { search: "கருவிகளைத் தேடு...", toggleTheme: "தீம் மாற்று", toggleSidebar: "பக்கப்பட்டியைக் காட்டு அல்லது மறை", language: "மொழி", home: "முகப்பு" },
+    nav: { search: "கருவிகளைத் தேடு...", toggleTheme: "தீம் மாற்று", toggleSidebar: "பக்கப்பட்டியைக் காட்டு அல்லது மறை", language: "மொழி", home: "முகப்பு", ...extraNav },
     sidebar: { tools: "கருவிகள்", filter: "கருவிகளை வடிகட்டு...", noMatch: "“{query}” உடன் பொருந்தும் கருவி இல்லை.", docs: "ஆவணங்கள்", settings: "அமைப்புகள்", close: "பக்கப்பட்டியை மூடு" },
     command: { title: "கருவிகளைத் தேடு", description: "Web Utils கருவிக்குச் செல்", empty: "கருவிகள் இல்லை.", pages: "பக்கங்கள்" },
-    category: { core: "பணிவெளி", formats: "ஆவண வடிவங்கள்", time: "தேதி மற்றும் நேரம்", crypto: "மறையீடு", media: "ஊடகம் மற்றும் கோப்புகள்", utilities: "பயன்பாடுகள்" },
+    category: { core: "பணிவெளி", formats: "ஆவண வடிவங்கள்", time: "தேதி மற்றும் நேரம்", crypto: "மறையீடு", media: "ஊடகம் மற்றும் கோப்புகள்", utilities: "பயன்பாடுகள்", ...extraCategory },
     footer: { docs: "ஆவணம்", faq: "கேள்விகள்", about: "பற்றி", contact: "தொடர்பு", privacy: "தனியுரிமை", terms: "விதிகள்", cookies: "குக்கீ அமைப்புகள்" },
     settings: { languageTitle: "மொழி", languageDescription: "மெனு, பக்கப்பட்டி மற்றும் இடைமுக மொழியைத் தேர்ந்தெடுக்கவும்." },
 };
 
 const te: typeof en = {
-    nav: { search: "టూల్స్ వెతకండి...", toggleTheme: "థీమ్ మార్చు", toggleSidebar: "సైడ్‌బార్ చూపు లేదా దాచు", language: "భాష", home: "హోమ్" },
+    nav: { search: "టూల్స్ వెతకండి...", toggleTheme: "థీమ్ మార్చు", toggleSidebar: "సైడ్‌బార్ చూపు లేదా దాచు", language: "భాష", home: "హోమ్", ...extraNav },
     sidebar: { tools: "టూల్స్", filter: "టూల్స్ ఫిల్టర్...", noMatch: "“{query}”కి సరిపోయే టూల్ లేదు.", docs: "డాక్యుమెంటేషన్", settings: "సెట్టింగ్‌లు", close: "సైడ్‌బార్ మూసివేయి" },
     command: { title: "టూల్స్ వెతకండి", description: "Web Utils టూల్‌కు వెళ్లండి", empty: "టూల్స్ కనబడలేదు.", pages: "పేజీలు" },
-    category: { core: "వర్క్‌స్పేస్", formats: "డాక్యుమెంట్ ఫార్మాట్లు", time: "తేదీ మరియు సమయం", crypto: "క్రిప్టోగ్రఫీ", media: "మీడియా మరియు ఫైళ్లు", utilities: "యుటిలిటీలు" },
+    category: { core: "వర్క్‌స్పేస్", formats: "డాక్యుమెంట్ ఫార్మాట్లు", time: "తేదీ మరియు సమయం", crypto: "క్రిప్టోగ్రఫీ", media: "మీడియా మరియు ఫైళ్లు", utilities: "యుటిలిటీలు", ...extraCategory },
     footer: { docs: "డాక్స్", faq: "ప్రశ్నలు", about: "గురించి", contact: "సంప్రదించండి", privacy: "గోప్యత", terms: "నిబంధనలు", cookies: "కుకీ సెట్టింగ్‌లు" },
     settings: { languageTitle: "భాష", languageDescription: "మెనూలు, సైడ్‌బార్ మరియు ఇంటర్‌ఫేస్ భాషను ఎంచుకోండి." },
 };
 
 const mr: typeof en = {
-    nav: { search: "साधने शोधा...", toggleTheme: "थीम बदला", toggleSidebar: "साइडबार दाखवा किंवा लपवा", language: "भाषा", home: "मुख्यपृष्ठ" },
+    nav: { search: "साधने शोधा...", toggleTheme: "थीम बदला", toggleSidebar: "साइडबार दाखवा किंवा लपवा", language: "भाषा", home: "मुख्यपृष्ठ", ...extraNav },
     sidebar: { tools: "साधने", filter: "साधने फिल्टर...", noMatch: "“{query}” शी जुळणारे साधन नाही.", docs: "दस्तऐवज", settings: "सेटिंग्ज", close: "साइडबार बंद करा" },
     command: { title: "साधने शोधा", description: "Web Utils साधनावर जा", empty: "साधने सापडली नाहीत.", pages: "पृष्ठे" },
-    category: { core: "कार्यक्षेत्र", formats: "दस्तऐवज स्वरूप", time: "दिनांक आणि वेळ", crypto: "क्रिप्टोग्राफी", media: "मीडिया आणि फाइल्स", utilities: "युटिलिटीज" },
+    category: { core: "कार्यक्षेत्र", formats: "दस्तऐवज स्वरूप", time: "दिनांक आणि वेळ", crypto: "क्रिप्टोग्राफी", media: "मीडिया आणि फाइल्स", utilities: "युटिलिटीज", ...extraCategory },
     footer: { docs: "डॉक्स", faq: "प्रश्न", about: "विषयी", contact: "संपर्क", privacy: "गोपनीयता", terms: "अटी", cookies: "कुकी सेटिंग्ज" },
     settings: { languageTitle: "भाषा", languageDescription: "मेनू, साइडबार आणि इंटरफेसची भाषा निवडा." },
 };
 
 const gu: typeof en = {
-    nav: { search: "સાધનો શોધો...", toggleTheme: "થીમ બદલો", toggleSidebar: "સાઇડબાર બતાવો કે છુપાવો", language: "ભાષા", home: "હોમ" },
+    nav: { search: "સાધનો શોધો...", toggleTheme: "થીમ બદલો", toggleSidebar: "સાઇડબાર બતાવો કે છુપાવો", language: "ભાષા", home: "હોમ", ...extraNav },
     sidebar: { tools: "સાધનો", filter: "સાધનો ફિલ્ટર...", noMatch: "“{query}” સાથે મેળ ખાતું સાધન નથી.", docs: "દસ્તાવેજીકરણ", settings: "સેટિંગ્સ", close: "સાઇડબાર બંધ કરો" },
     command: { title: "સાધનો શોધો", description: "Web Utils સાધન પર જાઓ", empty: "સાધનો મળ્યાં નહીં.", pages: "પૃષ્ઠો" },
-    category: { core: "વર્કસ્પેસ", formats: "દસ્તાવેજ ફોર્મેટ", time: "તારીખ અને સમય", crypto: "ક્રિપ્ટોગ્રાફી", media: "મીડિયા અને ફાઇલો", utilities: "યુટિલિટીઝ" },
+    category: { core: "વર્કસ્પેસ", formats: "દસ્તાવેજ ફોર્મેટ", time: "તારીખ અને સમય", crypto: "ક્રિપ્ટોગ્રાફી", media: "મીડિયા અને ફાઇલો", utilities: "યુટિલિટીઝ", ...extraCategory },
     footer: { docs: "ડૉક્સ", faq: "પ્રશ્નો", about: "વિશે", contact: "સંપર્ક", privacy: "ગોપનીયતા", terms: "શરતો", cookies: "કુકી સેટિંગ્સ" },
     settings: { languageTitle: "ભાષા", languageDescription: "મેનૂ, સાઇડબાર અને ઇન્ટરફેસની ભાષા પસંદ કરો." },
 };
 
 const kn: typeof en = {
-    nav: { search: "ಉಪಕರಣಗಳನ್ನು ಹುಡುಕಿ...", toggleTheme: "ಥೀಮ್ ಬದಲಿಸಿ", toggleSidebar: "ಸೈಡ್‌ಬಾರ್ ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ", language: "ಭಾಷೆ", home: "ಮುಖಪುಟ" },
+    nav: { search: "ಉಪಕರಣಗಳನ್ನು ಹುಡುಕಿ...", toggleTheme: "ಥೀಮ್ ಬದಲಿಸಿ", toggleSidebar: "ಸೈಡ್‌ಬಾರ್ ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ", language: "ಭಾಷೆ", home: "ಮುಖಪುಟ", ...extraNav },
     sidebar: { tools: "ಉಪಕರಣಗಳು", filter: "ಉಪಕರಣಗಳನ್ನು ಫಿಲ್ಟರ್...", noMatch: "“{query}” ಗೆ ಹೊಂದುವ ಉಪಕರಣವಿಲ್ಲ.", docs: "ದಾಖಲೆ", settings: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು", close: "ಸೈಡ್‌ಬಾರ್ ಮುಚ್ಚಿ" },
     command: { title: "ಉಪಕರಣಗಳನ್ನು ಹುಡುಕಿ", description: "Web Utils ಉಪಕರಣಕ್ಕೆ ಹೋಗಿ", empty: "ಉಪಕರಣಗಳು ಸಿಗಲಿಲ್ಲ.", pages: "ಪುಟಗಳು" },
-    category: { core: "ಕಾರ್ಯಕ್ಷೇತ್ರ", formats: "ದಾಖಲೆ ಸ್ವರೂಪಗಳು", time: "ದಿನಾಂಕ ಮತ್ತು ಸಮಯ", crypto: "ಕ್ರಿಪ್ಟೋಗ್ರಫಿ", media: "ಮಾಧ್ಯಮ ಮತ್ತು ಫೈಲ್‌ಗಳು", utilities: "ಉಪಯುಕ್ತತೆಗಳು" },
+    category: { core: "ಕಾರ್ಯಕ್ಷೇತ್ರ", formats: "ದಾಖಲೆ ಸ್ವರೂಪಗಳು", time: "ದಿನಾಂಕ ಮತ್ತು ಸಮಯ", crypto: "ಕ್ರಿಪ್ಟೋಗ್ರಫಿ", media: "ಮಾಧ್ಯಮ ಮತ್ತು ಫೈಲ್‌ಗಳು", utilities: "ಉಪಯುಕ್ತತೆಗಳು", ...extraCategory },
     footer: { docs: "ಡಾಕ್ಸ್", faq: "ಪ್ರಶ್ನೆಗಳು", about: "ಬಗ್ಗೆ", contact: "ಸಂಪರ್ಕ", privacy: "ಗೌಪ್ಯತೆ", terms: "ನಿಯಮಗಳು", cookies: "ಕುಕೀ ಸೆಟ್ಟಿಂಗ್‌ಗಳು" },
     settings: { languageTitle: "ಭಾಷೆ", languageDescription: "ಮೆನು, ಸೈಡ್‌ಬಾರ್ ಮತ್ತು ಇಂಟರ್‌ಫೇಸ್ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ." },
 };
 
 const ml: typeof en = {
-    nav: { search: "ടൂളുകൾ തിരയുക...", toggleTheme: "തീം മാറ്റുക", toggleSidebar: "സൈഡ്‌ബാർ കാണിക്കുകയോ മറയ്ക്കുകയോ ചെയ്യുക", language: "ഭാഷ", home: "ഹോം" },
+    nav: { search: "ടൂളുകൾ തിരയുക...", toggleTheme: "തീം മാറ്റുക", toggleSidebar: "സൈഡ്‌ബാർ കാണിക്കുകയോ മറയ്ക്കുകയോ ചെയ്യുക", language: "ഭാഷ", home: "ഹോം", ...extraNav },
     sidebar: { tools: "ടൂളുകൾ", filter: "ടൂളുകൾ ഫിൽട്ടർ...", noMatch: "“{query}” ആയി ചേരുന്ന ടൂൾ ഇല്ല.", docs: "ഡോക്യുമെന്റേഷൻ", settings: "ക്രമീകരണങ്ങൾ", close: "സൈഡ്‌ബാർ അടയ്ക്കുക" },
     command: { title: "ടൂളുകൾ തിരയുക", description: "Web Utils ടൂളിലേക്ക് പോകുക", empty: "ടൂളുകൾ കണ്ടെത്തിയില്ല.", pages: "പേജുകൾ" },
-    category: { core: "വർക്ക്‌സ്പേസ്", formats: "ഡോക്യുമെന്റ് ഫോർമാറ്റുകൾ", time: "തീയതിയും സമയവും", crypto: "ക്രിപ്‌റ്റോഗ്രഫി", media: "മീഡിയയും ഫയലുകളും", utilities: "യൂട്ടിലിറ്റികൾ" },
+    category: { core: "വർക്ക്‌സ്പേസ്", formats: "ഡോക്യുമെന്റ് ഫോർമാറ്റുകൾ", time: "തീയതിയും സമയവും", crypto: "ക്രിപ്‌റ്റോഗ്രഫി", media: "മീഡിയയും ഫയലുകളും", utilities: "യൂട്ടിലിറ്റികൾ", ...extraCategory },
     footer: { docs: "ഡോക്‌സ്", faq: "ചോദ്യങ്ങൾ", about: "കുറിച്ച്", contact: "ബന്ധപ്പെടുക", privacy: "സ്വകാര്യത", terms: "നിബന്ധനകൾ", cookies: "കുക്കി ക്രമീകരണങ്ങൾ" },
     settings: { languageTitle: "ഭാഷ", languageDescription: "മെനു, സൈഡ്‌ബാർ, ഇന്റർഫേസ് ഭാഷ തിരഞ്ഞെടുക്കുക." },
 };
 
 const pa: typeof en = {
-    nav: { search: "ਟੂਲ ਖੋਜੋ...", toggleTheme: "ਥੀਮ ਬਦਲੋ", toggleSidebar: "ਸਾਈਡਬਾਰ ਵਿਖਾਓ ਜਾਂ ਲੁਕਾਓ", language: "ਭਾਸ਼ਾ", home: "ਘਰ" },
+    nav: { search: "ਟੂਲ ਖੋਜੋ...", toggleTheme: "ਥੀਮ ਬਦਲੋ", toggleSidebar: "ਸਾਈਡਬਾਰ ਵਿਖਾਓ ਜਾਂ ਲੁਕਾਓ", language: "ਭਾਸ਼ਾ", home: "ਘਰ", ...extraNav },
     sidebar: { tools: "ਟੂਲ", filter: "ਟੂਲ ਫਿਲਟਰ...", noMatch: "“{query}” ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਟੂਲ ਨਹੀਂ।", docs: "ਦਸਤਾਵੇਜ਼", settings: "ਸੈਟਿੰਗਾਂ", close: "ਸਾਈਡਬਾਰ ਬੰਦ ਕਰੋ" },
     command: { title: "ਟੂਲ ਖੋਜੋ", description: "Web Utils ਟੂਲ ਤੇ ਜਾਓ", empty: "ਕੋਈ ਟੂਲ ਨਹੀਂ ਮਿਲਿਆ।", pages: "ਪੰਨੇ" },
-    category: { core: "ਵਰਕਸਪੇਸ", formats: "ਦਸਤਾਵੇਜ਼ ਫਾਰਮੈਟ", time: "ਮਿਤੀ ਅਤੇ ਸਮਾਂ", crypto: "ਕ੍ਰਿਪਟੋਗ੍ਰਾਫੀ", media: "ਮੀਡੀਆ ਅਤੇ ਫਾਈਲਾਂ", utilities: "ਯੂਟਿਲਿਟੀਆਂ" },
+    category: { core: "ਵਰਕਸਪੇਸ", formats: "ਦਸਤਾਵੇਜ਼ ਫਾਰਮੈਟ", time: "ਮਿਤੀ ਅਤੇ ਸਮਾਂ", crypto: "ਕ੍ਰਿਪਟੋਗ੍ਰਾਫੀ", media: "ਮੀਡੀਆ ਅਤੇ ਫਾਈਲਾਂ", utilities: "ਯੂਟਿਲਿਟੀਆਂ", ...extraCategory },
     footer: { docs: "ਡੌਕਸ", faq: "ਸਵਾਲ", about: "ਬਾਰੇ", contact: "ਸੰਪਰਕ", privacy: "ਪਰਦੇਦਾਰੀ", terms: "ਸ਼ਰਤਾਂ", cookies: "ਕੂਕੀ ਸੈਟਿੰਗਾਂ" },
     settings: { languageTitle: "ਭਾਸ਼ਾ", languageDescription: "ਮੀਨੂ, ਸਾਈਡਬਾਰ ਅਤੇ ਇੰਟਰਫੇਸ ਦੀ ਭਾਸ਼ਾ ਚੁਣੋ." },
 };

@@ -1,20 +1,26 @@
 <div align="center">
 
-# Web Utils 🛠️
+<img src="public/logo.svg" alt="Web Utils logo" width="96" height="96" />
 
-**A modern, high-performance, privacy-first developer utility suite running 100% in your browser.**
+# Web Utils
 
-Instantly visualize code execution, design ER diagrams, edit media, format data, and convert files — with zero server uploads and zero configuration.
+**A modern, high-performance, privacy-first utility suite running 100% in your browser.**
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.2-black?style=flat-square&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
-[![Website](https://img.shields.io/badge/Live_Site-webutils.site-emerald?style=flat-square&logo=google-chrome)](https://webutils.site)
-[![CI](https://img.shields.io/github/actions/workflow/status/nishanth-kj/Web-Utils/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/nishanth-kj/Web-Utils/actions/workflows/ci.yml)
-[![GitHub stars](https://img.shields.io/github/stars/nishanth-kj/Web-Utils?style=flat-square&logo=github)](https://github.com/nishanth-kj/Web-Utils/stargazers)
-[![Discussions](https://img.shields.io/github/discussions/nishanth-kj/Web-Utils?style=flat-square&logo=github)](https://github.com/nishanth-kj/Web-Utils/discussions)
-[![Open issues](https://img.shields.io/github/issues/nishanth-kj/Web-Utils?style=flat-square)](https://github.com/nishanth-kj/Web-Utils/issues)
+800+ free tools for PDFs, images, video, audio, code and data. They run offline in this tab — no uploads, no sign-up, files stay on your device.
+
+<p>
+  <a href="https://nextjs.org/"><img src="docs/badges/nextjs.svg" alt="Next.js 16.2" height="32" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="docs/badges/typescript.svg" alt="TypeScript 5.0+" height="32" /></a>
+  <a href="https://tailwindcss.com/"><img src="docs/badges/tailwind.svg" alt="Tailwind CSS 3.4" height="32" /></a>
+  <a href="LICENSE"><img src="docs/badges/license.svg" alt="License MIT" height="32" /></a>
+  <a href="https://webutils.site"><img src="docs/badges/website.svg" alt="Live site webutils.site" height="32" /></a>
+</p>
+<p>
+  <a href="https://github.com/nishanth-kj/Web-Utils/actions/workflows/ci.yml"><img src="docs/badges/ci.svg" alt="CI passing" height="32" /></a>
+  <a href="https://github.com/nishanth-kj/Web-Utils"><img src="docs/badges/stars.svg" alt="Star Web Utils on GitHub" height="32" /></a>
+  <a href="https://github.com/nishanth-kj/Web-Utils/discussions"><img src="docs/badges/discussions.svg" alt="GitHub Discussions" height="32" /></a>
+  <a href="https://github.com/nishanth-kj/Web-Utils/issues"><img src="docs/badges/issues.svg" alt="GitHub Issues" height="32" /></a>
+</p>
 
 [**Explore Live Demo**](https://webutils.site) • [**Documentation**](docs/README.md) • [**Discussions**](https://github.com/nishanth-kj/Web-Utils/discussions) • [**Report a Bug**](https://github.com/nishanth-kj/Web-Utils/issues/new?template=bug_report.yml) • [**Request a Feature**](https://github.com/nishanth-kj/Web-Utils/issues/new?template=feature_request.yml)
 
@@ -80,6 +86,28 @@ Instantly visualize code execution, design ER diagrams, edit media, format data,
 | **AI Image Checker** | [`/ai-image-checker`](https://webutils.site/ai-image-checker) | See whether an image carries AI-generation metadata: C2PA Content Credentials, IPTC digital source type, and Stable Diffusion / ComfyUI parameters. Runs in the browser. |
 | **System Design** | [`/system-design`](https://webutils.site/system-design) | Drag-and-drop architecture diagrams with 22 system components, labelled sync/async connections, templates, and SVG/JSON export. |
 | **Dummy File Generator** | [`/dummy`](https://webutils.site/dummy) | Generate mock placeholder files of any size (KB, MB, GB) or extension for testing file upload limits and pipelines. |
+
+### 📄 PDF, Text, Encoding & Files
+
+| Tool | Route | Description |
+| :--- | :--- | :--- |
+| **Merge PDF** | [`/merge-pdf`](https://webutils.site/merge-pdf) | Combine PDF files in the order you choose. Runs in the browser. |
+| **Split PDF** | [`/split-pdf`](https://webutils.site/split-pdf) | Save every page as its own PDF, packed in a zip. |
+| **Rotate PDF** | [`/rotate-pdf`](https://webutils.site/rotate-pdf) | Rotate every page 90, 180 or 270 degrees. |
+| **Images to PDF** | [`/images-to-pdf`](https://webutils.site/images-to-pdf) | Put JPG or PNG images on their own pages in one PDF. |
+| **Word Counter** | [`/word-counter`](https://webutils.site/word-counter) | Count words, characters, lines and reading time. |
+| **Case Converter** | [`/case-converter`](https://webutils.site/case-converter) | Switch text between upper, lower, title, camel, snake and kebab case. |
+| **Base64** | [`/base64`](https://webutils.site/base64) | Encode and decode UTF-8 text as base64. |
+| **Hash Generator** | [`/hash-generator`](https://webutils.site/hash-generator) | SHA-1, SHA-256, SHA-384 and SHA-512 hashes. |
+| **URL Encoder** | [`/url-encoder`](https://webutils.site/url-encoder) | Encode or decode URL components. |
+| **Zip Maker** | [`/zip-maker`](https://webutils.site/zip-maker) | Pack files into a zip archive on this device. |
+| **Zip Extractor** | [`/zip-extractor`](https://webutils.site/zip-extractor) | Unpack a zip and save each file locally. |
+| **CSV to Excel** | [`/csv-to-xlsx`](https://webutils.site/csv-to-xlsx) | Turn CSV into an .xlsx workbook in the browser. |
+| **Excel to CSV** | [`/xlsx-to-csv`](https://webutils.site/xlsx-to-csv) | Export each workbook sheet as CSV. |
+| **Excel Viewer** | [`/excel-viewer`](https://webutils.site/excel-viewer) | Open .xlsx sheets as tables locally. |
+| **Excel to PDF** | [`/excel-to-pdf`](https://webutils.site/excel-to-pdf) | Print a CSV or Excel sheet as a PDF table. |
+
+The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 
 ---
 

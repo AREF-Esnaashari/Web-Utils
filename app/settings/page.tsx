@@ -2,7 +2,9 @@
 
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Settings, Moon, Sun, Monitor, Type, Code, Clock, Globe, Timer, Check } from 'lucide-react';
+import { Settings, Moon, Sun, Monitor, Type, Code, Clock, Globe, Timer, Check, Download, Upload } from 'lucide-react';
+import { toast } from "sonner";
+import { applyLocalStorage, collectLocalStorage, exportLocalDataFilename } from "@/lib/user-data";
 import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -215,74 +217,76 @@ export default function SettingsPage() {
                         </CardContent>
                     </Card>
 
-                    {/* Data Management */}
                     <Card className="border-border/50 shadow-sm md:col-span-2">
                         <CardHeader>
-                            <CardTitle className="text-lg">Data Management</CardTitle>
-                            <CardDescription>Export or import your application settings and workspace data.</CardDescription>
+                            <CardTitle className="text-lg">Your data</CardTitle>
+                            <CardDescription>
+                                Export or import everything stored in this browser: favorites, language, theme, editor preferences, and tool workspace data. Nothing is uploaded.
+                            </CardDescription>
                         </CardHeader>
                         <CardContent className="flex flex-wrap gap-4">
-                            <Button 
-                                variant="secondary" 
+                            <Button
+                                variant="secondary"
                                 className="gap-2"
                                 onClick={() => {
-                                    const data = { ...localStorage };
-                                    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                                    const data = collectLocalStorage(localStorage);
+                                    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
                                     const url = URL.createObjectURL(blob);
-                                    const a = document.createElement('a');
+                                    const a = document.createElement("a");
                                     a.href = url;
-                                    a.download = `web-utils-settings-${new Date().toISOString().split('T')[0]}.json`;
+                                    a.download = exportLocalDataFilename();
                                     a.click();
+                                    URL.revokeObjectURL(url);
+                                    toast.success("Exported all local data.");
                                 }}
                             >
-                                <Code className="size-4" /> Export Settings
+                                <Download className="size-4" /> Export all data
                             </Button>
-                            
+
                             <div className="relative">
-                                <Input 
-                                    type="file" 
-                                    accept=".json"
-                                    className="hidden" 
+                                <Input
+                                    type="file"
+                                    accept=".json,application/json"
+                                    className="hidden"
                                     id="import-settings"
                                     onChange={(e) => {
                                         const file = e.target.files?.[0];
-                                        if (file) {
-                                            const reader = new FileReader();
-                                            reader.onload = (event) => {
-                                                try {
-                                                    const data = JSON.parse(event.target?.result as string);
-                                                    Object.entries(data).forEach(([key, value]) => {
-                                                        localStorage.setItem(key, value as string);
-                                                    });
-                                                    window.location.reload();
-                                                } catch {
-                                                    alert('Invalid settings file');
-                                                }
-                                            };
-                                            reader.readAsText(file);
-                                        }
+                                        e.target.value = "";
+                                        if (!file) return;
+                                        const reader = new FileReader();
+                                        reader.onload = (event) => {
+                                            try {
+                                                const data = JSON.parse(String(event.target?.result ?? ""));
+                                                applyLocalStorage(localStorage, data);
+                                                toast.success("Imported local data.");
+                                                window.location.reload();
+                                            } catch {
+                                                toast.error("That file is not a valid Web Utils backup.");
+                                            }
+                                        };
+                                        reader.readAsText(file);
                                     }}
                                 />
-                                <Button 
-                                    variant="outline" 
+                                <Button
+                                    variant="outline"
                                     className="gap-2"
-                                    onClick={() => document.getElementById('import-settings')?.click()}
+                                    onClick={() => document.getElementById("import-settings")?.click()}
                                 >
-                                    <Monitor className="size-4" /> Import Settings
+                                    <Upload className="size-4" /> Import all data
                                 </Button>
                             </div>
 
-                            <Button 
-                                variant="destructive" 
+                            <Button
+                                variant="destructive"
                                 className="gap-2"
                                 onClick={() => {
-                                    if (confirm('Are you sure you want to reset all settings? This will reload the page.')) {
+                                    if (confirm("Clear all Web Utils data stored in this browser? The page will reload.")) {
                                         localStorage.clear();
                                         window.location.reload();
                                     }
                                 }}
                             >
-                                <Settings className="size-4" /> Reset All
+                                <Settings className="size-4" /> Reset all data
                             </Button>
                         </CardContent>
                     </Card>

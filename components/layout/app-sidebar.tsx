@@ -8,6 +8,10 @@ import {
     HelpCircle,
     ChevronRight,
     Search,
+    Github,
+    Star,
+    MessagesSquare,
+    Heart,
 } from "lucide-react";
 import { Logo } from "@/components/common/logo";
 
@@ -30,9 +34,15 @@ import {
 } from "@/components/ui/sidebar";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
 import { Input } from "@/components/ui/input";
-import { TOOLS, TOOL_CATEGORIES, type Tool, type Category } from "@/lib/constants/tools";
+import { TOOLS, TOOL_CATEGORIES, type Tool, type Category, sortToolsByAccess } from "@/lib/constants/tools";
 import { useI18n } from "@/components/layout/locale-provider";
 import { stripLocalePrefix } from "@/lib/locale-url";
+import { useFavorites } from "@/lib/hooks/use-favorites";
+import {
+    GITHUB_DISCUSSIONS_URL,
+    GITHUB_REPO_URL,
+    GITHUB_STAR_URL,
+} from "@/lib/constants/github";
 
 export function AppSidebar() {
     const pathname = usePathname();
@@ -40,6 +50,7 @@ export function AppSidebar() {
     const { t, hrefFor } = useI18n();
     const currentPath = stripLocalePrefix(pathname);
     const [searchQuery, setSearchQuery] = React.useState("");
+    const { isFavorite, setFavorite, favoriteTools } = useFavorites();
 
     const closeMobile = React.useCallback(() => {
         setOpenMobile(false);
@@ -52,15 +63,22 @@ export function AppSidebar() {
         setOpenMobile(false);
     }, [pathname, setOpenMobile]);
 
+    const query = searchQuery.trim().toLowerCase();
     const visibleCategories = TOOL_CATEGORIES.map((cat: Category) => ({
         ...cat,
         label: t(`category.${cat.id}`),
-        tools: TOOLS.filter(
-            (tool: Tool) =>
-                tool.category === cat.id &&
-                (tool.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                    tool.description.toLowerCase().includes(searchQuery.toLowerCase()))
-        ),
+        tools: TOOLS.filter((tool: Tool) => {
+            if (tool.category !== cat.id) return false;
+            const matchesSearch =
+                !query ||
+                tool.name.toLowerCase().includes(query) ||
+                tool.description.toLowerCase().includes(query);
+            if (!matchesSearch) return false;
+            return true;
+        }),
+    })).map((cat) => ({
+        ...cat,
+        tools: sortToolsByAccess(cat.tools),
     })).filter((cat) => cat.tools.length > 0);
 
     return (
@@ -98,6 +116,29 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent className="flex-1 overflow-y-auto pt-1 custom-scrollbar">
+                {favoriteTools.length > 0 && !searchQuery.trim() ? (
+                    <SidebarGroup>
+                        <SidebarGroupLabel className="px-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                            {t("nav.favorites")}
+                        </SidebarGroupLabel>
+                        <SidebarGroupContent>
+                            <SidebarMenu>
+                                {favoriteTools.map((tool) => (
+                                    <ToolSidebarItem
+                                        key={`fav-${tool.id}`}
+                                        tool={tool}
+                                        currentPath={currentPath}
+                                        hrefFor={hrefFor}
+                                        closeMobile={closeMobile}
+                                        favoriteLabel={t("nav.unfavorite")}
+                                        isFavorite
+                                        onToggleFavorite={() => setFavorite(tool.id, false)}
+                                    />
+                                ))}
+                            </SidebarMenu>
+                        </SidebarGroupContent>
+                    </SidebarGroup>
+                ) : null}
                 {visibleCategories.length === 0 ? (
                     <p className="px-4 py-10 text-center text-sm text-muted-foreground">
                         {t("sidebar.noMatch", { query: searchQuery })}
@@ -110,89 +151,18 @@ export function AppSidebar() {
                             </SidebarGroupLabel>
                             <SidebarGroupContent>
                                 <SidebarMenu>
-                                    {cat.tools.map((tool: Tool) => {
-                                        const hasSubOptions = tool.subOptions && tool.subOptions.length > 0;
-                                        const isActive =
-                                            currentPath === tool.href ||
-                                            (hasSubOptions &&
-                                                tool.subOptions!.some((sub) => currentPath.startsWith(sub.href)));
-
-                                        if (hasSubOptions) {
-                                            return (
-                                                <Collapsible
-                                                    key={tool.id}
-                                                    asChild
-                                                    defaultOpen={isActive}
-                                                    className="group/collapsible"
-                                                >
-                                                    <SidebarMenuItem>
-                                                        <SidebarMenuButton
-                                                            tooltip={tool.name}
-                                                            isActive={isActive}
-                                                            asChild
-                                                            className="h-9 rounded-md"
-                                                        >
-                                                            <Link href={hrefFor(tool.href)} onClick={closeMobile}>
-                                                                <tool.icon className="size-4" />
-                                                                <span className="flex-1">{tool.name}</span>
-                                                            </Link>
-                                                        </SidebarMenuButton>
-                                                        <CollapsibleTrigger asChild>
-                                                            <SidebarMenuAction
-                                                                showOnHover={false}
-                                                                className="mt-0.5"
-                                                            >
-                                                                <ChevronRight className="size-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90 rtl:rotate-180" />
-                                                                <span className="sr-only">Toggle</span>
-                                                            </SidebarMenuAction>
-                                                        </CollapsibleTrigger>
-                                                        <CollapsibleContent>
-                                                            <SidebarMenuSub>
-                                                                {tool.subOptions!.map((sub) => {
-                                                                    const isSubActive = currentPath === sub.href;
-                                                                    return (
-                                                                        <SidebarMenuSubItem key={sub.name}>
-                                                                            <SidebarMenuSubButton
-                                                                                asChild
-                                                                                isActive={isSubActive}
-                                                                            >
-                                                                                <Link href={hrefFor(sub.href)} onClick={closeMobile}>
-                                                                                    <span className="text-xs">
-                                                                                        {sub.name}
-                                                                                    </span>
-                                                                                </Link>
-                                                                            </SidebarMenuSubButton>
-                                                                        </SidebarMenuSubItem>
-                                                                    );
-                                                                })}
-                                                            </SidebarMenuSub>
-                                                        </CollapsibleContent>
-                                                    </SidebarMenuItem>
-                                                </Collapsible>
-                                            );
-                                        }
-
-                                        return (
-                                            <SidebarMenuItem key={tool.id}>
-                                                <SidebarMenuButton
-                                                    tooltip={tool.name}
-                                                    isActive={isActive}
-                                                    asChild
-                                                    className="h-9 rounded-md"
-                                                >
-                                                    <Link href={hrefFor(tool.href)} onClick={closeMobile}>
-                                                        <tool.icon className="size-4" />
-                                                        <span className="flex-1">{tool.name}</span>
-                                                        {tool.isNew ? (
-                                                            <span className="rounded bg-foreground px-1 py-px text-[9px] font-semibold uppercase tracking-wide text-background">
-                                                                New
-                                                            </span>
-                                                        ) : null}
-                                                    </Link>
-                                                </SidebarMenuButton>
-                                            </SidebarMenuItem>
-                                        );
-                                    })}
+                                    {cat.tools.map((tool: Tool) => (
+                                        <ToolSidebarItem
+                                            key={tool.id}
+                                            tool={tool}
+                                            currentPath={currentPath}
+                                            hrefFor={hrefFor}
+                                            closeMobile={closeMobile}
+                                            favoriteLabel={isFavorite(tool.id) ? t("nav.unfavorite") : t("nav.favorite")}
+                                            isFavorite={isFavorite(tool.id)}
+                                            onToggleFavorite={() => setFavorite(tool.id, !isFavorite(tool.id))}
+                                        />
+                                    ))}
                                 </SidebarMenu>
                             </SidebarGroupContent>
                         </SidebarGroup>
@@ -201,6 +171,35 @@ export function AppSidebar() {
             </SidebarContent>
 
             <SidebarFooter className="border-t border-sidebar-border p-2">
+                <div className="mb-1 flex items-center justify-around px-1">
+                    <a
+                        href={GITHUB_REPO_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t("nav.github")}
+                        className="flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
+                    >
+                        <Github className="size-4" />
+                    </a>
+                    <a
+                        href={GITHUB_STAR_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t("nav.star")}
+                        className="flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
+                    >
+                        <Star className="size-4 fill-current" />
+                    </a>
+                    <a
+                        href={GITHUB_DISCUSSIONS_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t("nav.discussions")}
+                        className="flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
+                    >
+                        <MessagesSquare className="size-4" />
+                    </a>
+                </div>
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton
@@ -231,5 +230,110 @@ export function AppSidebar() {
                 </SidebarMenu>
             </SidebarFooter>
         </Sidebar>
+    );
+}
+
+function ToolSidebarItem({
+    tool,
+    currentPath,
+    hrefFor,
+    closeMobile,
+    favoriteLabel,
+    isFavorite,
+    onToggleFavorite,
+}: {
+    tool: Tool;
+    currentPath: string;
+    hrefFor: (path: string) => string;
+    closeMobile: () => void;
+    favoriteLabel: string;
+    isFavorite: boolean;
+    onToggleFavorite: () => void;
+}) {
+    const hasSubOptions = Boolean(tool.subOptions && tool.subOptions.length > 0);
+    const isActive =
+        currentPath === tool.href ||
+        (hasSubOptions && tool.subOptions!.some((sub) => currentPath.startsWith(sub.href)));
+    const comingSoon = tool.status !== "Available";
+
+    if (hasSubOptions) {
+        return (
+            <Collapsible asChild defaultOpen={isActive} className="group/collapsible">
+                <SidebarMenuItem>
+                    <SidebarMenuButton tooltip={tool.name} isActive={isActive} asChild className="h-9 rounded-md">
+                        <Link href={hrefFor(tool.href)} onClick={closeMobile}>
+                            <tool.icon className="size-4" />
+                            <span className="flex-1">{tool.name}</span>
+                        </Link>
+                    </SidebarMenuButton>
+                    <CollapsibleTrigger asChild>
+                        <SidebarMenuAction showOnHover={false} className="mt-0.5">
+                            <ChevronRight className="size-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90 rtl:rotate-180" />
+                            <span className="sr-only">Toggle</span>
+                        </SidebarMenuAction>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent>
+                        <SidebarMenuSub>
+                            {tool.subOptions!.map((sub) => {
+                                const isSubActive = currentPath === sub.href;
+                                return (
+                                    <SidebarMenuSubItem key={sub.name}>
+                                        <SidebarMenuSubButton asChild isActive={isSubActive}>
+                                            <Link href={hrefFor(sub.href)} onClick={closeMobile}>
+                                                <span className="text-xs">{sub.name}</span>
+                                            </Link>
+                                        </SidebarMenuSubButton>
+                                    </SidebarMenuSubItem>
+                                );
+                            })}
+                        </SidebarMenuSub>
+                    </CollapsibleContent>
+                </SidebarMenuItem>
+            </Collapsible>
+        );
+    }
+
+    return (
+        <SidebarMenuItem>
+            <SidebarMenuButton
+                tooltip={comingSoon ? `${tool.name} (coming soon)` : tool.name}
+                isActive={isActive}
+                asChild={!comingSoon}
+                disabled={comingSoon}
+                className="h-9 rounded-md"
+            >
+                {comingSoon ? (
+                    <>
+                        <tool.icon className="size-4" />
+                        <span className="flex-1">{tool.name}</span>
+                        <span className="rounded bg-muted px-1 py-px text-[9px] font-medium uppercase tracking-wide text-muted-foreground">
+                            Soon
+                        </span>
+                    </>
+                ) : (
+                    <Link href={hrefFor(tool.href)} onClick={closeMobile}>
+                        <tool.icon className="size-4" />
+                        <span className="flex-1">{tool.name}</span>
+                        {tool.isNew ? (
+                            <span className="rounded bg-foreground px-1 py-px text-[9px] font-semibold uppercase tracking-wide text-background">
+                                New
+                            </span>
+                        ) : null}
+                    </Link>
+                )}
+            </SidebarMenuButton>
+            <SidebarMenuAction
+                showOnHover={false}
+                aria-label={favoriteLabel}
+                aria-pressed={isFavorite}
+                onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    onToggleFavorite();
+                }}
+            >
+                <Heart className={isFavorite ? "size-3.5 fill-current" : "size-3.5"} />
+            </SidebarMenuAction>
+        </SidebarMenuItem>
     );
 }

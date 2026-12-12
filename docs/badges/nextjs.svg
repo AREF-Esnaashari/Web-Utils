@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="139" height="32" role="img" aria-label="Next.js 16.2">
+  <title>Next.js: 16.2</title>
+  <defs>
+    <clipPath id="pill"><rect width="139" height="32" rx="16" ry="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#pill)">
+    <rect width="91" height="32" fill="#27272a"/>
+    <rect x="91" width="48" height="32" fill="#111111"/>
+    <g transform="translate(10, 9)" fill="#fff"><circle cx="7" cy="7" r="7" fill="#fff"/><text x="7" y="11" text-anchor="middle" font-size="9" font-weight="800" font-family="Verdana,sans-serif" fill="#111">N</text></g>
+    <text x="30" y="21" fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="12" font-weight="700">Next.js</text>
+    <text x="101" y="21" fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="12" font-weight="700">16.2</text>
+  </g>
+</svg>
