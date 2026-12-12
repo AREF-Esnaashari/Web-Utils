@@ -135,7 +135,8 @@ export default function RootLayout({
                             "/circuit",
                             "/video-editor",
                             "/image-editor",
-                            "/api-client"
+                            "/api-client",
+                            "/signature"
                           ]
                         }
                       }

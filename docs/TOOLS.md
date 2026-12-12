@@ -105,6 +105,14 @@ Cryptographic hashing and unique identifier generators.
 - **Hashing**: Instant calculation of SHA-1, SHA-256, SHA-512, and MD5 checksums.
 - **AES Encryption**: Client-side symmetric encryption and decryption with custom passphrases.
 
+### ✍️ Digital Signature (`/signature`)
+Sign and verify text or files with the browser's Web Crypto API.
+
+- **Algorithms**: ECDSA P-256 / SHA-256, ECDSA P-384 / SHA-384, Ed25519 and RSA-PSS 2048 / SHA-256. Options the browser lacks are disabled.
+- **Keys**: Generate a key pair or paste PEM keys (SPKI public, PKCS#8 private), with a SHA-256 public-key fingerprint, copy and download.
+- **Sign / Verify**: Sign a message or any file to a base64 signature, and check a signature against a public key with a clear valid / not-valid result.
+- **Privacy**: Keys and files are processed only in the page; nothing is uploaded or stored.
+
 ### ⏰ Epoch & Time Converter (`/time`)
 Comprehensive timestamp and timezone utility.
 

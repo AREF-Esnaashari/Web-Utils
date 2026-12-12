@@ -15,7 +15,8 @@ import {
     Workflow,
     CircuitBoard,
     QrCode,
-    Waypoints
+    Waypoints,
+    FileSignature
 } from 'lucide-react';
 import { PREVIEWABLE_FORMATS } from '@/lib/formats';
 
@@ -243,6 +244,16 @@ export const TOOLS: Tool[] = [
         category: "core",
         status: "Available",
         icon: Waypoints,
+        isNew: true
+    },
+    {
+        id: "digital-signature",
+        name: "Digital Signature",
+        description: "Generate a key pair, sign text or files, and verify signatures with ECDSA, Ed25519 or RSA-PSS using Web Crypto",
+        href: "/signature",
+        category: "crypto",
+        status: "Available",
+        icon: FileSignature,
         isNew: true
     }
 ];

@@ -26,6 +26,7 @@ const TOOL_ROUTES = [
   '/image-editor',
   '/qr',
   '/api-client',
+  '/signature',
   ...PREVIEWABLE_FORMATS.map((format) => `/view/${format}`),
 ];
 
