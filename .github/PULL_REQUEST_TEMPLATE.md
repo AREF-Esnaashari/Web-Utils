@@ -1,3 +1,8 @@
+<!--
+  PR title: WU-#<issue> <description>, e.g. "WU-#27 Add API client tool".
+  Typed templates: add ?template=new_tool.md, bug_fix.md, feature.md or docs.md to the compare URL.
+-->
+
 ## Description
 
 <!-- Provide a clear summary of your changes and the motivation behind them. -->
