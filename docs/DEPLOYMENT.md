@@ -60,9 +60,10 @@ The same static export also deploys to Cloudflare Workers, which additionally se
 - **`wrangler.jsonc`** uploads `out/` as static assets and runs `lib/mcp/http.ts` **only** for `/mcp`. Every other path is served straight from the assets, and missing pages get `404.html`.
 - **`public/_headers`** mirrors the security headers in `vercel.json`.
 - **`public/_redirects`** mirrors the `redirects` in `vercel.json` (the old `/view/<format>` URLs).
+- Cloudflare Workers **Free** allows 20,000 static files per version. `npm run build` prunes Next.js 16 duplicate RSC segment files (`__next._full.txt`, `__next._head.txt`, `__next._index.txt`) after `next build` so an 800-tool export stays under that cap. HTML, per-route `.txt` payloads, and `_next/static` stay.
 
 ```bash
-npx next build                 # writes out/
+npm run build                  # next build, then prune duplicate RSC files
 npx wrangler dev               # local preview, including /mcp
 npx wrangler deploy            # needs a Cloudflare login (npx wrangler login)
 ```

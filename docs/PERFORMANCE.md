@@ -2,7 +2,7 @@
 
 Client-side tools must stay responsive while they chew through large files. This page is the benchmark matrix, bundle policy, and CI hooks for that work.
 
-Measurements below were taken on 2026-12-12, Windows 11, Chrome-class V8, Node 22, this repository at `WU-#80`. Re-run `npm test` (logs the image-ops sample) and `npx next build && node tests/check-bundle.mjs` to refresh numbers. CI records pass/fail, not the exact milliseconds — runner hardware varies too much for hard duration thresholds.
+Measurements below were taken on 2026-12-12, Windows 11, Chrome-class V8, Node 22, this repository at `WU-#80`. Re-run `npm test` (logs the image-ops sample) and `npm run build && node tests/check-bundle.mjs` to refresh numbers. CI records pass/fail, not the exact milliseconds — runner hardware varies too much for hard duration thresholds.
 
 ## Routes and tool-ready time
 

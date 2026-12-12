@@ -32,9 +32,8 @@ jobs:
       - name: Unit tests
         run: npm test
 
-      # `next build` directly: `npm run build` also submits URLs to IndexNow.
       - name: Build static export
-        run: npx next build
+        run: npm run build
 
       - name: Bundle budgets
         run: npm run test:bundle
