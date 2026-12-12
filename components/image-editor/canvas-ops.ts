@@ -111,6 +111,26 @@ export function exportCanvas(canvas: HTMLCanvasElement, format: ExportFormat, qu
     });
 }
 
+export function copyCanvasPixels(source: HTMLCanvasElement): ArrayBuffer {
+    const ctx = source.getContext("2d");
+    if (!ctx) throw new Error("Canvas is not supported in this browser.");
+    return ctx.getImageData(0, 0, source.width, source.height).data.buffer.slice(0);
+}
+
+export function canvasFromPixels(width: number, height: number, pixels: ArrayBuffer): HTMLCanvasElement {
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas is not supported in this browser.");
+    ctx.putImageData(new ImageData(new Uint8ClampedArray(pixels), width, height), 0, 0);
+    return canvas;
+}
+
+export function blobFromEncoded(encoded: ArrayBuffer, mimeType: string): Blob {
+    return new Blob([encoded], { type: mimeType });
+}
+
 export function downloadBlob(blob: Blob, filename: string) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

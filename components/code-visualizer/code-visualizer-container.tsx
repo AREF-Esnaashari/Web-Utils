@@ -198,6 +198,12 @@ export function CodeVisualizerContainer() {
 
     const handleLoadSample = () => setCode(SAMPLES[language]);
 
+    const handleCancelTrace = () => {
+        runToken.current += 1;
+        setIsTracing(false);
+        setIsPlaying(false);
+    };
+
     // --- step playback ---
     const stepCount = trace.steps.length;
     const clampedIndex = Math.min(stepIndex, Math.max(stepCount - 1, 0));
@@ -278,8 +284,12 @@ export function CodeVisualizerContainer() {
                 </Button>
                 <div className="ml-auto flex items-center gap-2 text-[10px] text-muted-foreground">
                     {isTracing && (
-                        <span className="flex items-center gap-1.5">
-                            <Loader2 className="size-3 animate-spin" /> Running…
+                        <span className="flex items-center gap-1.5" role="status" aria-live="polite">
+                            <Loader2 className="size-3 animate-spin" />
+                            {language === "python" ? "Loading Python runtime / tracing…" : "Tracing JavaScript…"}
+                            <Button variant="ghost" size="sm" className="h-6 px-2 text-[10px]" onClick={handleCancelTrace}>
+                                Cancel
+                            </Button>
                         </span>
                     )}
                     {!isTracing && stepCount > 0 && (

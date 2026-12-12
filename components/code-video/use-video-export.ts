@@ -1,4 +1,3 @@
-import { Muxer, ArrayBufferTarget } from "mp4-muxer";
 import { renderFrame, measureStaticSize, RenderModel, FontInfo } from "./renderer";
 import { CodeTheme, BackgroundPreset } from "./themes";
 import { CodeVideoConfig } from "./types";
@@ -76,6 +75,7 @@ export async function exportMp4(params: ExportParams): Promise<Blob> {
         throw new UnsupportedExportError(`This browser can't hardware-encode ${width}×${height} @ ${fps}fps H.264.`);
     }
 
+    const { Muxer, ArrayBufferTarget } = await import("mp4-muxer");
     const muxer = new Muxer({
         target: new ArrayBufferTarget(),
         video: { codec: "avc", width, height, frameRate: fps },

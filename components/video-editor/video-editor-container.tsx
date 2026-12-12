@@ -2,11 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Film, Pause, Play, RotateCcw, Upload, X } from "lucide-react";
+import { Film, Pause, Play, RotateCcw, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
-import { Progress } from "@/components/ui/progress";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
+import { FileDropZone } from "@/components/shared/file-drop-zone";
+import { OperationStatus } from "@/components/shared/operation-status";
+import { VIDEO_SIZE_WARN_BYTES, formatBytes } from "@/lib/files";
 import { FilterControls } from "./filter-controls";
 import { DEFAULT_FILTERS, VideoFilters, buildCanvasFilter, formatTime, withExtension } from "./types";
 import { ExportCancelledError, downloadBlob, exportTrimmedVideo, supportsVideoExport } from "./use-video-export";
@@ -15,7 +17,6 @@ export function VideoEditorContainer() {
     const [file, setFile] = useState<File | null>(null);
     const [objectUrl, setObjectUrl] = useState<string | null>(null);
     const [fileName, setFileName] = useState("video");
-    const [isDragging, setIsDragging] = useState(false);
 
     const [duration, setDuration] = useState(0);
     const [currentTime, setCurrentTime] = useState(0);
@@ -28,16 +29,23 @@ export function VideoEditorContainer() {
 
     const [exportState, setExportState] = useState<"idle" | "exporting">("idle");
     const [exportProgress, setExportProgress] = useState(0);
+    const [exportElapsedMs, setExportElapsedMs] = useState(0);
     const abortRef = useRef<AbortController | null>(null);
+    const exportStartedAt = useRef(0);
 
     const [canExport, setCanExport] = useState(true);
     useEffect(() => {
         setCanExport(supportsVideoExport());
     }, []);
 
+    useEffect(() => {
+        if (exportState !== "exporting") return;
+        const timer = window.setInterval(() => setExportElapsedMs(Date.now() - exportStartedAt.current), 250);
+        return () => window.clearInterval(timer);
+    }, [exportState]);
+
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
 
     const drawFrame = useCallback(() => {
         const video = videoRef.current;
@@ -180,6 +188,8 @@ export function VideoEditorContainer() {
 
         const controller = new AbortController();
         abortRef.current = controller;
+        exportStartedAt.current = Date.now();
+        setExportElapsedMs(0);
         setExportState("exporting");
         setExportProgress(0);
         try {
@@ -217,45 +227,17 @@ export function VideoEditorContainer() {
 
     const handleCancelExport = () => abortRef.current?.abort();
 
-    const onDrop = (e: React.DragEvent) => {
-        e.preventDefault();
-        setIsDragging(false);
-        const dropped = e.dataTransfer.files?.[0];
-        if (dropped) loadFile(dropped);
-    };
-
     if (!file || !objectUrl) {
         return (
             <div className="flex h-full w-full items-center justify-center bg-background p-6">
-                <div
-                    className={`flex w-full max-w-md flex-col items-center gap-3 rounded-xl border-2 border-dashed p-10 text-center transition-colors ${isDragging ? "border-primary bg-primary/5" : "border-border"}`}
-                    onDragOver={(e) => {
-                        e.preventDefault();
-                        setIsDragging(true);
-                    }}
-                    onDragLeave={() => setIsDragging(false)}
-                    onDrop={onDrop}
-                    onClick={() => fileInputRef.current?.click()}
-                    role="button"
-                    tabIndex={0}
-                >
-                    <Film className="size-8 text-muted-foreground" />
-                    <p className="text-sm font-semibold text-foreground">Drop a video file here, or click to upload</p>
-                    <p className="text-xs text-muted-foreground">Trim, adjust, and export — everything stays in your browser.</p>
-                    <Button size="sm" className="mt-1 gap-1.5">
-                        <Upload className="size-3.5" /> Choose video
-                    </Button>
-                    <input
-                        ref={fileInputRef}
-                        type="file"
-                        accept="video/*"
-                        className="hidden"
-                        onChange={(e) => {
-                            const f = e.target.files?.[0];
-                            if (f) loadFile(f);
-                        }}
-                    />
-                </div>
+                <FileDropZone
+                    accept="video/*"
+                    label="Drop a video file here, or click to upload"
+                    description="Trim, adjust, and export — everything stays in your browser."
+                    icon={<Film className="size-8 text-muted-foreground" />}
+                    warnBytes={VIDEO_SIZE_WARN_BYTES}
+                    onFile={loadFile}
+                />
             </div>
         );
     }
@@ -281,7 +263,9 @@ export function VideoEditorContainer() {
                     <ResizablePanel defaultSize={70} minSize={40} className="min-h-0 min-w-0">
                         <div className="flex h-full flex-col bg-background">
                             <div className="flex h-11 shrink-0 items-center justify-between border-b bg-muted/10 px-4">
-                                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Preview</span>
+                                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                                    Preview{file ? ` · ${formatBytes(file.size)}` : ""}
+                                </span>
                                 <Button variant="ghost" size="sm" className="h-6 gap-1.5 px-2 text-[10px] font-semibold" onClick={() => { setFile(null); setObjectUrl((p) => { if (p) URL.revokeObjectURL(p); return null; }); }}>
                                     <X className="size-3" /> New file
                                 </Button>
@@ -339,13 +323,18 @@ export function VideoEditorContainer() {
                                 </div>
 
                                 {exportState === "exporting" ? (
-                                    <div className="flex items-center gap-3">
-                                        <Progress value={exportProgress * 100} className="h-1.5 flex-1" />
-                                        <span className="w-10 shrink-0 text-right text-[11px] tabular-nums text-muted-foreground">{Math.round(exportProgress * 100)}%</span>
-                                        <Button variant="ghost" size="icon-sm" onClick={handleCancelExport} title="Cancel export">
-                                            <X className="size-3.5" />
-                                        </Button>
-                                    </div>
+                                    <OperationStatus
+                                        phase="processing"
+                                        progress={exportProgress}
+                                        message="Encoding the trimmed range as WebM…"
+                                        elapsedMs={exportElapsedMs}
+                                        etaMs={
+                                            exportProgress >= 0.15 && exportElapsedMs > 800
+                                                ? Math.max(0, exportElapsedMs / exportProgress - exportElapsedMs)
+                                                : undefined
+                                        }
+                                        onCancel={handleCancelExport}
+                                    />
                                 ) : (
                                     <div className="flex flex-wrap items-center gap-2">
                                         <Button size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={handleExport} disabled={!canExport || trimRange[1] - trimRange[0] < 0.1}>
@@ -353,7 +342,7 @@ export function VideoEditorContainer() {
                                             Export trimmed video
                                         </Button>
                                         <span className="text-[10px] text-muted-foreground">
-                                            {canExport ? "Exports the trimmed range as WebM, in real time." : "Your browser doesn't support in-browser video export."}
+                                            {canExport ? "Exports the trimmed range as WebM, in real time. The video element stays on this thread; filters are drawn per frame." : "Your browser doesn't support in-browser video export (MediaRecorder + canvas.captureStream)."}
                                         </span>
                                     </div>
                                 )}

@@ -65,7 +65,8 @@ Comprehensive in-browser photo and image manipulator.
 - **Transformations**: 90° clockwise/counter-clockwise rotations and horizontal/vertical flips.
 - **Visual Adjustments**: Real-time sliders for Brightness, Contrast, Saturation, and Blur.
 - **Filters**: Grayscale, Sepia, and Invert presets.
-- **Export**: Save edited images as PNG or JPEG with a quality compression slider.
+- **Export**: Save edited images as PNG or JPEG with a quality compression slider. Large rasters (about 4 megapixels and up) run rotate, crop, resize and export in a Web Worker so the rest of the page stays responsive; smaller images stay on the canvas path that matches the live preview.
+- **Files**: Drag-and-drop shows name, type and size, and warns when a file is large enough to strain the tab.
 
 ### 🎥 Video Editor (`/video-editor`)
 Client-side video trimmer and filter processor.
@@ -73,7 +74,7 @@ Client-side video trimmer and filter processor.
 - **Timeline Scrubber**: Drag dual in/out trim handles to select the exact clip to keep.
 - **Live Video Preview**: Canvas-rendered playback preview applying active adjustments in real time.
 - **Visual Filters**: Brightness, contrast, saturation, rotation, and flip transforms.
-- **WebM Export**: Direct browser-based clip encoding via `MediaRecorder` without uploading large files.
+- **WebM Export**: Direct browser-based clip encoding via `MediaRecorder` without uploading large files. Progress, elapsed time and a remaining-time estimate (once the rate is stable) sit in the shared operation status control; cancel stops the recorder. Export stays on the window thread because it needs `HTMLVideoElement` and `captureStream`.
 
 ### 🔍 AI Image Checker (`/ai-image-checker`)
 Shows whether an image carries AI-generation or provenance metadata.
@@ -111,8 +112,9 @@ Unified live rendering workspace with multi-format tabs.
 ### 🔑 Password Generator & Checker (`/password`)
 A complete password security workspace.
 
-- **Generator**: Configurable length and character sets (uppercase, lowercase, numbers, symbols) utilizing `crypto.getRandomValues`.
+- **Generator**: Configurable length and character sets (uppercase, lowercase, numbers, symbols) using the lazy-loaded Rust WASM module.
 - **Strength Analyzer**: Evaluates password entropy, structural weaknesses, and checks against breached databases using WebAssembly.
+- **Offline cracker**: Dictionary and brute-force attacks run in a Web Worker so the tab stays interactive; cancel aborts the job.
 
 ### 🛡️ Crypto & UUID Utilities (`/crypto`)
 Cryptographic hashing and unique identifier generators.

@@ -8,6 +8,10 @@ This document details the build pipeline, static site generation, SEO tooling, a
 
 Web Utils is designed to compile into an optimized production build that can be hosted on any modern static hosting provider or CDN edge network.
 
+CI also runs `npm run test:bundle` after the static export, which fails if Monaco, Pyodide, mermaid, sql.js, mp4-muxer or password WASM leaked into homepage first-load JavaScript. See [Performance](./PERFORMANCE.md).
+
+The Rust crate in `wasm/` is not rebuilt in CI. If you change `wasm/src`, run `wasm-pack build --target web --out-dir pkg` from `wasm/` and commit `wasm/pkg`. Details: [WASM](./WASM.md).
+
 ### Build Command
 
 ```bash

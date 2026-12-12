@@ -8,34 +8,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { TabsContent } from "@/components/ui/tabs";
 import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
-import { getWasmModule } from "@/lib/wasm-loader";
-const HASH_ALGORITHMS = ["MD5", "SHA-1", "SHA-224", "SHA-256", "SHA-384", "SHA-512", "SHA3-224", "SHA3-256", "SHA3-384", "SHA3-512", "RIPEMD-160", "BLAKE3"];
+import { HASH_ALGORITHMS } from "@/lib/password/crack";
+import { disposePasswordWorker, runPasswordCrack } from "@/lib/password/process";
+import { OperationStatus } from "@/components/shared/operation-status";
+import { WorkerCancelledError } from "@/lib/workers";
 
 interface CrackerTabProps {
   dbContent: string | null;
-}
-
-type WasmModule = typeof import("@/wasm/pkg/wasm.js");
-
-function indexToPassword(idx: bigint, charset: string): string {
-  const base = BigInt(charset.length);
-  let length = 1;
-  let maxForLength = base;
-  let i = idx;
-
-  while (i >= maxForLength) {
-    i -= maxForLength;
-    length += 1;
-    maxForLength *= base;
-  }
-
-  let result = "";
-  for (let j = 0; j < length; j++) {
-    const remainder = Number(i % base);
-    result += charset[remainder];
-    i /= base;
-  }
-  return result.split("").reverse().join("");
 }
 
 function getStartIndexForLength(length: number, charsetLength: number): bigint {
@@ -66,11 +45,9 @@ function formatEstimatedTime(combinations: number, hashesPerSecond: number = 1_0
 }
 
 export function CrackerTab({ dbContent }: CrackerTabProps) {
-  const [wasmModule, setWasmModule] = useState<WasmModule | null>(null);
-
   const [crackMode, setCrackMode] = useState<"dictionary" | "bruteforce">("dictionary");
   const [targetHash, setTargetHash] = useState("");
-  const [crackAlgo, setCrackAlgo] = useState(HASH_ALGORITHMS[0]);
+  const [crackAlgo, setCrackAlgo] = useState<string>(HASH_ALGORITHMS[0]);
   const [bruteCharset, setBruteCharset] = useState("abcdefghijklmnopqrstuvwxyz0123456789");
   const [bruteMinLen, setBruteMinLen] = useState([1]);
   
@@ -78,23 +55,12 @@ export function CrackerTab({ dbContent }: CrackerTabProps) {
   const [crackProgress, setCrackProgress] = useState(0);
   const [currentAttempt, setCurrentAttempt] = useState<string>("");
   const [isCracking, setIsCracking] = useState(false);
-  const crackRef = useRef<boolean>(false);
+  const abortRef = useRef<AbortController | null>(null);
   
   const [customDictionary, setCustomDictionary] = useState<string | null>(null);
   const [customDictName, setCustomDictName] = useState<string | null>(null);
 
-  // Initialize WASM
-  useEffect(() => {
-    async function init() {
-      try {
-        const mod = await getWasmModule();
-        setWasmModule(mod);
-      } catch (err) {
-        console.error("WASM Init error:", err);
-      }
-    }
-    init();
-  }, []);
+  useEffect(() => () => disposePasswordWorker(), []);
 
   const handleDictUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -109,79 +75,77 @@ export function CrackerTab({ dbContent }: CrackerTabProps) {
   };
 
   const handleCrack = async () => {
-    if (!targetHash || !wasmModule) return;
+    if (!targetHash) return;
+    const targetClean = targetHash.trim().toLowerCase();
+    if (!/^[0-9a-f]+$/.test(targetClean)) {
+      setCrackResult("Error: Hash must be a valid hexadecimal string.");
+      return;
+    }
+
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
     setIsCracking(true);
-    crackRef.current = true;
     setCrackResult(null);
     setCrackProgress(0);
     setCurrentAttempt("");
 
-    const targetClean = targetHash.trim().toLowerCase();
-    
-    // Ensure the hash is valid hex
-    if (!/^[0-9a-f]+$/.test(targetClean)) {
-      setCrackResult("Error: Hash must be a valid hexadecimal string.");
+    try {
+      const result = crackMode === "dictionary"
+        ? await runPasswordCrack(
+            {
+              kind: "dictionary",
+              algorithm: crackAlgo,
+              targetHex: targetClean,
+              words: customDictionary || dbContent || "",
+            },
+            {
+              signal: controller.signal,
+              onProgress: (info) => {
+                setCrackProgress(Math.floor(info.progress * 100));
+                if (info.message) setCurrentAttempt(info.message);
+              },
+            }
+          )
+        : await runPasswordCrack(
+            {
+              kind: "bruteforce",
+              algorithm: crackAlgo,
+              targetHex: targetClean,
+              charset: bruteCharset,
+              startIdx: Number(getStartIndexForLength(bruteMinLen[0], bruteCharset.length)),
+              limit: Number(getStartIndexForLength(bruteMinLen[0], bruteCharset.length)) + 1_000_000_000,
+              batchSize: 100_000,
+            },
+            {
+              signal: controller.signal,
+              onProgress: (info) => {
+                setCrackProgress(Math.floor(info.progress * 100));
+                if (info.message) setCurrentAttempt(info.message);
+              },
+            }
+          );
+
+      if (result.found) {
+        setCrackResult(result.password);
+        setCrackProgress(100);
+      } else {
+        setCrackResult("NOT_FOUND");
+      }
+    } catch (err) {
+      if (err instanceof WorkerCancelledError || controller.signal.aborted) {
+        setCrackResult(null);
+      } else {
+        setCrackResult(err instanceof Error ? `Error: ${err.message}` : "Error: Worker execution failed.");
+      }
+    } finally {
+      if (abortRef.current === controller) abortRef.current = null;
       setIsCracking(false);
-      return;
     }
-
-    if (crackMode === "dictionary") {
-      const dictToUse = customDictionary || dbContent;
-      if (!dictToUse) return;
-      const words = dictToUse.split("\n").map(w => w.trim()).filter(Boolean);
-      const total = words.length;
-      const batchSize = 1000;
-
-      for (let i = 0; i < total; i += batchSize) {
-        if (!crackRef.current) break;
-
-        const batch = words.slice(i, i + batchSize);
-
-        for (let j = 0; j < batch.length; j++) {
-          const h = wasmModule.compute_hash(crackAlgo, batch[j]).toLowerCase();
-          if (h === targetClean) {
-            setCrackResult(batch[j]);
-            setIsCracking(false);
-            setCrackProgress(100);
-            return;
-          }
-        }
-
-        setCrackProgress(Math.floor((i / total) * 100));
-        setCurrentAttempt(batch[batch.length - 1]);
-        await new Promise(r => setTimeout(r, 0)); // Yield to UI
-      }
-    } else {
-      // Brute Force Mode
-      const batchSize = 100_000;
-      let currentIdx = getStartIndexForLength(bruteMinLen[0], bruteCharset.length);
-      const limit = currentIdx + BigInt(1_000_000_000); // 1 Billion limit for demo purposes
-
-      while (crackRef.current && currentIdx < limit) {
-        const res = wasmModule.brute_force_batch(targetClean, crackAlgo, bruteCharset, currentIdx, batchSize);
-
-        if (res.found) {
-          setCrackResult(res.password);
-          setIsCracking(false);
-          setCrackProgress(100);
-          return;
-        }
-
-        currentIdx += BigInt(batchSize);
-        setCrackProgress(Math.floor(Number(currentIdx) / Number(limit) * 100));
-        setCurrentAttempt(indexToPassword(currentIdx, bruteCharset));
-        await new Promise(r => setTimeout(r, 0));
-      }
-    }
-
-    if (crackRef.current) {
-      setCrackResult("NOT_FOUND");
-    }
-    setIsCracking(false);
   };
 
   const stopCracking = () => {
-    crackRef.current = false;
+    abortRef.current?.abort();
     setIsCracking(false);
   };
 
@@ -339,22 +303,12 @@ export function CrackerTab({ dbContent }: CrackerTabProps) {
           </div>
 
           {isCracking && (
-            <div className="space-y-2 pt-4">
-              <div className="flex justify-between items-center text-xs">
-                <span className="font-bold text-muted-foreground uppercase tracking-widest animate-pulse">Cracking in progress...</span>
-                <span className="font-mono">{crackProgress}%</span>
-              </div>
-              <div className="h-2 w-full bg-secondary rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-primary transition-all duration-300"
-                  style={{ width: `${crackProgress}%` }}
-                />
-              </div>
-              <div className="flex items-center gap-2 mt-2 px-1 text-xs text-muted-foreground font-mono truncate">
-                <span className="font-bold uppercase tracking-widest text-[10px]">Testing:</span>
-                <span className="truncate">{currentAttempt}</span>
-              </div>
-            </div>
+            <OperationStatus
+              phase="processing"
+              progress={crackProgress / 100}
+              message={currentAttempt ? `Testing: ${currentAttempt}` : "Cracking in progress…"}
+              onCancel={stopCracking}
+            />
           )}
 
           {crackResult && (

@@ -15,11 +15,14 @@ Traditional web utility sites often rely on server-side processing, introducing 
   │     ├── Pyodide (Python in WebAssembly)
   │     ├── JS-Interpreter (Sandboxed AST interpreter)
   │     └── sql-wasm (SQLite WASM)
+  ├── Background workers (`lib/workers`)
+  │     ├── Image pixel ops / export
+  │     └── Password cracker (Rust WASM)
   ├── Rendering & Graphics Subsystem
   │     ├── React Flow (@xyflow/react for ER diagrams & Call Stack)
   │     ├── HTML5 Canvas 2D Context (Image, Video & Draw)
   │     └── MediaRecorder API (WebM/MP4 exports)
-  └── Cryptography Engine (Native Web Crypto API)
+  └── Cryptography Engine (Native Web Crypto API + password WASM)
 ```
 
 No code, database schemas, uploaded images, or credentials ever leave the client machine.
@@ -79,17 +82,25 @@ Web-Utils/
 │   ├── shared/                 # ToolPageShell, resizable panes
 │   └── ui/                     # Radix & Tailwind UI primitives
 ├── lib/                        # Core algorithmic libraries & constants
+│   ├── workers/                # Typed worker protocol, client, image & password workers
+│   ├── image/                  # Pixel kernels and worker-backed processImage()
+│   ├── password/               # Hash-cracker jobs (WASM in a worker)
 │   ├── code-visualizer/        # JS/Python tracers and layout engines
 │   ├── constants/              # Tool registry (tools.ts) & navigation
 │   └── formats.ts              # Supported document format definitions
-├── docs/                       # Comprehensive documentation
-├── public/                     # Static assets, wasm files, ads.txt
+├── wasm/                       # Rust crate + wasm-pack output (password/hash)
+├── docs/                       # Architecture, workers, WASM, performance
+├── public/                     # Static assets, sql-wasm, ads.txt
 ```
 
 ---
 
 ## 🚀 Performance Optimizations
 
-1. **Dynamic Code Splitting**: Heavy dependencies such as Monaco Editor, Pyodide WASM, and Prettier formatters are loaded on-demand only when their respective tool is accessed.
-2. **Speculation Rules API**: The root layout configures native browser prerendering and prefetching for instant page transitions.
-3. **Canvas Offscreen Operations**: Image transformations and video trimming operate on in-memory `HTMLCanvasElement` buffers before flushing to the DOM.
+1. **Dynamic Code Splitting**: Heavy dependencies such as Monaco Editor, Pyodide WASM, Prettier, mermaid, sql.js, `mp4-muxer`, and `html-to-image` are loaded on-demand only when their respective tool is accessed. CI (`tests/check-bundle.mjs`) fails if they appear in homepage first-load JS.
+2. **Speculation Rules API**: The root layout prerenders light pages and excludes tool routes so hover does not fetch Monaco or WASM.
+3. **Web Workers**: Image export/transforms on large rasters and the password cracker run in Dedicated Workers with transferable buffers and a main-thread fallback. See [Workers](./WORKERS.md).
+4. **Rust/WASM**: Used only for password hashing/generation, lazy-loaded. See [WASM](./WASM.md).
+5. **Long-running UX**: `OperationStatus` and `FileDropZone` standardise progress, cancel, retry, and file-size warnings.
+
+Benchmarks, bundle budgets, and how to profile: [Performance](./PERFORMANCE.md).

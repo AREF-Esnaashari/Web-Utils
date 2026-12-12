@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 import { ExportFormat, ImageAdjustments } from "./types";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
@@ -48,6 +49,7 @@ export function AdjustmentControls({
     exportQuality,
     onExportQualityChange,
     onExport,
+    disabled = false,
 }: {
     cropMode: boolean;
     onToggleCrop: () => void;
@@ -70,9 +72,10 @@ export function AdjustmentControls({
     exportQuality: number;
     onExportQualityChange: (q: number) => void;
     onExport: () => void;
+    disabled?: boolean;
 }) {
     return (
-        <div className="h-full overflow-y-auto custom-scrollbar bg-background">
+        <div className={cn("h-full overflow-y-auto custom-scrollbar bg-background", disabled && "pointer-events-none opacity-60")}>
             <div className="flex h-11 items-center justify-between border-b bg-muted/10 px-4">
                 <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Tools &amp; adjustments</span>
                 <Button variant="ghost" size="sm" className="h-6 px-2 text-[10px] font-semibold" onClick={onResetAll}>

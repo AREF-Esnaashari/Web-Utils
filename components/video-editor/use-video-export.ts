@@ -13,6 +13,11 @@ export function supportsVideoExport(): boolean {
     );
 }
 
+// Video decode, `HTMLVideoElement`, and `canvas.captureStream()` + MediaRecorder
+// all require the window thread. OffscreenCanvas/WebCodecs would not remove that
+// DOM dependency for trim-and-export, so export stays here and yields every frame
+// via requestAnimationFrame.
+
 interface ExportParams {
     video: HTMLVideoElement;
     canvas: HTMLCanvasElement;

@@ -48,7 +48,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
     const isImmersivePage = pathname.startsWith("/draw");
 
     return (
-        <SidebarProvider defaultOpen={false}>
+        <SidebarProvider defaultOpen={true}>
             <AppSidebar />
             <LayoutContent isImmersivePage={isImmersivePage}>
                 {children}

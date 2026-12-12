@@ -9,6 +9,9 @@ Welcome to the **Web Utils** documentation. This directory provides comprehensiv
 | Document | Description |
 | :--- | :--- |
 | **[Architecture](./ARCHITECTURE.md)** | Technical design, client-side privacy philosophy, WebAssembly runtimes, and application layout. |
+| **[Workers](./WORKERS.md)** | Typed Web Worker protocol, client, fallbacks, and how to add a worker. |
+| **[WebAssembly](./WASM.md)** | WASM decision matrix, JS API, `wasm-pack` build, and CI policy. |
+| **[Performance](./PERFORMANCE.md)** | Benchmark matrix, bundle budgets, and profiling notes. |
 | **[Tools Guide](./TOOLS.md)** | In-depth feature breakdown for all developer utilities, visualizers, editors, and formatters. |
 | **[Contributing](./CONTRIBUTING.md)** | How to set up local development, follow commit conventions, and open pull requests. |
 | **[Deployment & Builds](./DEPLOYMENT.md)** | Production build, hosting on Vercel and Cloudflare (with the MCP endpoint), IndexNow, and SEO. |

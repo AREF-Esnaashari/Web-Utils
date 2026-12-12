@@ -159,6 +159,7 @@ The tools live in [`lib/mcp/server.ts`](lib/mcp/server.ts) and the HTTP endpoint
 ## 🤝 Community & Contributing
 
 - **⭐ Star** the repository to follow along and help others discover it.
+- **💛 [Sponsor](https://github.com/sponsors/nishanth-kj)** via GitHub Sponsors (see [`.github/FUNDING.yml`](.github/FUNDING.yml)).
 - **💬 [Discussions](https://github.com/nishanth-kj/Web-Utils/discussions)**: ask questions (Q&A), suggest tools (Ideas), and share what you built (Show and tell).
 - **🐛 [Issues](https://github.com/nishanth-kj/Web-Utils/issues)**: reproducible bugs and agreed features. Issue forms guide you through it.
 - **🔀 Pull requests**: read the [Contributing Guide](docs/CONTRIBUTING.md). Every change starts from an issue and is named `WU-#<issue> <description>`, and PRs are squash-merged.

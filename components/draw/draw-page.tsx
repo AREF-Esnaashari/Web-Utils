@@ -17,7 +17,7 @@ import ReactFlow, {
 import 'reactflow/dist/style.css';
 import { Sun, Moon } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import { toPng } from 'html-to-image';
+
 import { Button } from "../ui/button";
 import { Toolbar } from './toolbar';
 import { StylePanel } from './style-panel';
@@ -244,6 +244,7 @@ function FlowContent() {
         const container = document.querySelector('.react-flow') as HTMLElement;
         if (!container) return;
 
+        void import("html-to-image").then(({ toPng }) =>
         toPng(container, {
             backgroundColor: theme === 'dark' ? '#09090b' : '#fafafa',
             filter: (node) => {
@@ -260,7 +261,8 @@ function FlowContent() {
         }).catch((err) => {
             console.error('Failed to export image', err);
             toast.error("Couldn't export the diagram as an image. Try again, or remove embedded external images.");
-        });
+        })
+        );
     }, [theme]);
 
     useEffect(() => {

@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node tests/run-vitest.mjs run",
     "test:e2e": "playwright test",
+    "test:bundle": "node tests/check-bundle.mjs",
     "build:extensions": "node extension/build.mjs"
   },
   "dependencies": {
