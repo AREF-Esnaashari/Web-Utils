@@ -134,7 +134,8 @@ export default function RootLayout({
                             "/uml",
                             "/circuit",
                             "/video-editor",
-                            "/image-editor"
+                            "/image-editor",
+                            "/api-client"
                           ]
                         }
                       }

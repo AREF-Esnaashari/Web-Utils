@@ -36,6 +36,15 @@ Turn code snippets into animated typing recordings.
 - **Customization**: Select programming languages, syntax highlighting themes, typing speed, and background styles.
 - **Export Options**: Export as high-resolution MP4 video (up to 4K / 120 FPS) or take high-DPI PNG snapshots.
 
+### 🔀 API Client (`/api-client`)
+Send HTTP requests straight from the browser and inspect the response.
+
+- **Requests**: GET, POST, PUT, PATCH, DELETE, HEAD and OPTIONS with query-param and header editors; pasting a URL with a query string splits it into params.
+- **Body**: JSON (validated before sending), plain text, or form-encoded (`key=value` per line); the matching `Content-Type` is added unless you set one.
+- **Response**: Status, time, size, headers and a pretty-printed JSON body, with copy buttons.
+- **Extras**: Copy any request as a cURL command, `Ctrl + Enter` to send, cancel in-flight requests, and a history kept only in `localStorage`.
+- **Limits**: Requests go directly from the browser with no proxy, so the target server must allow CORS.
+
 ---
 
 ## 2. Creative & Media Tools

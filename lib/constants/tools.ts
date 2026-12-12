@@ -14,7 +14,8 @@ import {
     ImagePlus,
     Workflow,
     CircuitBoard,
-    QrCode
+    QrCode,
+    Waypoints
 } from 'lucide-react';
 import { PREVIEWABLE_FORMATS } from '@/lib/formats';
 
@@ -232,6 +233,16 @@ export const TOOLS: Tool[] = [
         category: "utilities",
         status: "Available",
         icon: QrCode,
+        isNew: true
+    },
+    {
+        id: "api-client",
+        name: "API Client",
+        description: "Send GET, POST, PUT, PATCH and DELETE requests, edit params, headers and body, inspect the response and copy it as cURL",
+        href: "/api-client",
+        category: "core",
+        status: "Available",
+        icon: Waypoints,
         isNew: true
     }
 ];

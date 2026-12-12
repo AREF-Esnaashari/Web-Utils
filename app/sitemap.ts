@@ -25,6 +25,7 @@ const TOOL_ROUTES = [
   '/video-editor',
   '/image-editor',
   '/qr',
+  '/api-client',
   ...PREVIEWABLE_FORMATS.map((format) => `/view/${format}`),
 ];
 
