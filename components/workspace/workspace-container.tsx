@@ -20,7 +20,7 @@ import {
     Trash
 } from "lucide-react";
 import { PreviewPane } from '@/components/view/preview-pane';
-import { ContainerProps, Format } from '@/types';
+import { ContainerProps, Format } from '@/lib/formats';
 import yaml from 'js-yaml';
 import {
     DropdownMenu,
@@ -40,9 +40,10 @@ import { ALL_FORMATS, getLanguage } from '@/lib/formats';
 import { Separator } from '@/components/ui/separator';
 import { formatSql, formatWithPrettier } from '@/lib/format-code';
 import { formatXml, findXmlError } from '@/lib/xml';
+import { copyAsCode } from '@/lib/copy-as-code';
 import { toast } from 'sonner';
 
-export function WorkspaceContainer({ initialContent, initialFormat }: ContainerProps) {
+export function WorkspaceContainer({ initialContent, initialFormat, showPreview = true }: ContainerProps) {
     const { resolvedTheme } = useTheme();
     // Side-by-side panes leave each about 180px wide on a phone; stack them instead.
     const isMobile = useIsMobile();
@@ -133,7 +134,7 @@ export function WorkspaceContainer({ initialContent, initialFormat }: ContainerP
     };
 
     const handleCopy = () => {
-        navigator.clipboard.writeText(content).then(
+        navigator.clipboard.writeText(copyAsCode(content, format)).then(
             () => toast.success('Copied to clipboard'),
             () => toast.error("Couldn't copy: the browser blocked clipboard access.")
         );
@@ -215,14 +216,17 @@ export function WorkspaceContainer({ initialContent, initialFormat }: ContainerP
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        className="size-8 rounded-md text-muted-foreground"
-                        onClick={() => setShowEditor(!showEditor)}
-                    >
-                        {showEditor ? <PanelLeftClose className="size-4" /> : <PanelLeftOpen className="size-4" />}
-                    </Button>
+                    {showPreview && (
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            className="size-8 rounded-md text-muted-foreground"
+                            onClick={() => setShowEditor(!showEditor)}
+                            title={showEditor ? "Hide editor" : "Show editor"}
+                        >
+                            {showEditor ? <PanelLeftClose className="size-4" /> : <PanelLeftOpen className="size-4" />}
+                        </Button>
+                    )}
                     <Button variant="ghost" size="icon" className="size-8 rounded-md text-muted-foreground" onClick={() => setIsFullscreen(!isFullscreen)}>
                         <Maximize2 className="size-4" />
                     </Button>
@@ -280,7 +284,7 @@ export function WorkspaceContainer({ initialContent, initialFormat }: ContainerP
                 <ResizablePanelGroup direction={isMobile ? "vertical" : "horizontal"} className="min-w-0">
                     {showEditor && (
                         <>
-                            <ResizablePanel defaultSize={50} minSize={20} className="min-w-0">
+                            <ResizablePanel defaultSize={showPreview ? 50 : 100} minSize={20} className="min-w-0">
                                 <div className="flex flex-col h-full min-w-0 border-b md:border-b-0 md:border-r bg-muted/5">
                                     <div className="flex items-center justify-between px-4 h-11 border-b bg-muted/10">
                                         <div className="flex items-center gap-2">
@@ -333,10 +337,11 @@ export function WorkspaceContainer({ initialContent, initialFormat }: ContainerP
                                     </div>
                                 </div>
                             </ResizablePanel>
-                            <ResizableHandle withHandle />
+                            {showPreview && <ResizableHandle withHandle />}
                         </>
                     )}
 
+                    {showPreview && (
                     <ResizablePanel defaultSize={showEditor ? 50 : 100} className="min-w-0">
                         <div className="flex flex-col h-full min-w-0 bg-background border-l">
                             <div className="flex items-center justify-between px-4 h-11 border-b bg-muted/10">
@@ -358,6 +363,7 @@ export function WorkspaceContainer({ initialContent, initialFormat }: ContainerP
                             </div>
                         </div>
                     </ResizablePanel>
+                    )}
                 </ResizablePanelGroup>
             </div>
         </div>

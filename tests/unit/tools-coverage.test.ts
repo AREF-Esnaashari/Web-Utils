@@ -1,0 +1,61 @@
+import { describe, expect, it } from "vitest";
+import { TOOLS } from "@/lib/constants/tools";
+import { PREVIEWABLE_FORMATS } from "@/lib/formats";
+
+/**
+ * Every sidebar tool must have a unit test (or, for UI-only tools, an e2e spec).
+ * Add a row here when you add a tool — this file is the checklist for issue #29.
+ */
+const UNIT_TEST_FOR_TOOL: Record<string, string> = {
+    "draw-tool": "tests/e2e/smoke.spec.ts",
+    editor: "tests/unit/copy-as-code.test.ts",
+    "epoch-converter": "tests/unit/time-utils.test.ts",
+    "password-tool": "tests/unit/password-crack.test.ts",
+    "uuid-generator": "tests/unit/mcp-server.test.ts",
+    "dummy-file": "tests/unit/dummy.test.ts",
+    "sql-visualizer": "tests/unit/sql-visu.test.ts",
+    "code-video": "tests/unit/code-video.test.ts",
+    "uml-editor": "tests/unit/uml.test.ts",
+    "circuit-simulator": "tests/unit/circuit-analog.test.ts",
+    "code-visualizer": "tests/unit/code-visualizer.test.ts",
+    "video-editor": "tests/unit/video-editor.test.ts",
+    "image-editor": "tests/unit/image-ops.test.ts",
+    "qr-code-generator": "tests/unit/qr-code.test.ts",
+    "api-client": "tests/unit/api-client.test.ts",
+    "digital-signature": "tests/unit/digital-signature.test.ts",
+    "ai-image-checker": "tests/unit/ai-provenance.test.ts",
+    "system-design": "tests/unit/system-design.test.ts",
+};
+
+const FORMAT_TEST: Record<string, string> = {
+    html: "tests/unit/preview-document.test.ts",
+    json: "tests/unit/json-parser.test.ts",
+    yaml: "tests/unit/convert.test.ts",
+    react: "tests/unit/format-code.test.ts",
+    markdown: "tests/unit/format-code.test.ts",
+    xml: "tests/unit/xml.test.ts",
+    svg: "tests/unit/preview-document.test.ts",
+    csv: "tests/unit/csv.test.ts",
+    "android-xml": "tests/unit/xml.test.ts",
+};
+
+describe("tool test coverage", () => {
+    it("lists a test file for every registered tool", () => {
+        const missing: string[] = [];
+        for (const tool of TOOLS) {
+            if (tool.id.startsWith("format-")) {
+                const format = tool.id.slice("format-".length);
+                if (!FORMAT_TEST[format]) missing.push(tool.id);
+                continue;
+            }
+            if (!UNIT_TEST_FOR_TOOL[tool.id]) missing.push(tool.id);
+        }
+        expect(missing, `add a test and list it in tools-coverage.test.ts: ${missing.join(", ")}`).toEqual([]);
+    });
+
+    it("lists a test file for every previewable format", () => {
+        for (const format of PREVIEWABLE_FORMATS) {
+            expect(FORMAT_TEST[format], format).toBeTruthy();
+        }
+    });
+});

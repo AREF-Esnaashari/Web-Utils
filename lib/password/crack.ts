@@ -1,4 +1,4 @@
-import type { WorkerHandlerContext } from "@/lib/workers/handler";
+import type { WorkerHandlerContext } from "@/lib/tool-worker-handler";
 
 export const HASH_ALGORITHMS = [
     "MD5",

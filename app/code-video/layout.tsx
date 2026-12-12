@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 const DESCRIPTION = "Turn any code snippet into a typing-animation video. Pick a theme, speed, and resolution, then export as 4K/120fps MP4 or a PNG — all in your browser.";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "https://webutils.site/code-video",
   },
-  alternates: { canonical: "/code-video" }
+  alternates: metadataAlternates("/code-video")
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

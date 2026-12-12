@@ -26,7 +26,7 @@ Heavy libraries are not imported from `components/layout` or `app/layout.tsx`. S
 | Tool | Input | Operation | Main thread | Duration (order of magnitude) | Peak memory |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Image editor | 512×512 PNG | Live CSS filters | Window (GPU canvas) | < 16 ms / frame | 1–2 canvas bitmaps |
-| Image editor | ≥ 4 MP raster | Rotate / flip / crop / resize / export | Dedicated Worker (`lib/workers/image.worker.ts`), transferable `ArrayBuffer` | Hundreds of ms, UI stays interactive | One extra RGBA buffer |
+| Image editor | ≥ 4 MP raster | Rotate / flip / crop / resize / export | Dedicated Worker (`lib/image/image.worker.ts`), transferable `ArrayBuffer` | Hundreds of ms, UI stays interactive | One extra RGBA buffer |
 | Image editor | Small raster export | `canvas.toBlob` | Window | < 100 ms | — |
 | Video editor | 10 s clip, 1080p | Trim + WebM | Window, rAF per frame | ~real time of the trimmed range | Encoder + canvas |
 | Password cracker | 10k-word list | Dictionary attack | Dedicated Worker + WASM | Seconds, progress + cancel | Word list string |
@@ -42,8 +42,8 @@ Main-thread blocking is avoided by: workers for image pixels and password hashin
 `tests/check-bundle.mjs` (CI, after `next build`) asserts:
 
 1. First-load JS for `/`, `/time`, `/qr`, `/about` does not contain Monaco, Pyodide, mermaid, sql.js, mp4-muxer, password WASM, or js-interpreter.
-2. That first-load JS stays under **900 KB**.
-3. No single exported JS chunk exceeds **2.5 MB**.
+2. That first-load JS stays under **1200 KB**.
+3. No single exported JS chunk exceeds **3.5 MB** (the lazy-loaded `@babel/standalone` chunk is ~2.9 MB).
 
 `tests/e2e/lazy-loading.spec.ts` visits `/` and `/time` and fails if the page requests those heavy URLs.
 

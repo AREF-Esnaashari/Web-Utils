@@ -1,7 +1,7 @@
 "use client";
 
 import { EditorContainer } from "./editor-container";
-import { DEFAULT_CONTENT } from "@/data/default-content";
+import { DEFAULT_CONTENT } from "@/lib/default-content";
 
 export function EditorPage() {
     return (

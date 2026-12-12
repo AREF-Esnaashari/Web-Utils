@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/accordion";
 
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     description: "Answers to common questions about using Web Utils tools.",
     url: "https://webutils.site/faq",
   },
-  alternates: { canonical: "/faq" }
+  alternates: metadataAlternates("/faq")
 };
 
 const FAQS = [

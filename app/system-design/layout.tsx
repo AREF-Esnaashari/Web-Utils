@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 const DESCRIPTION = "Draw system design and software architecture diagrams: drag load balancers, services, databases, caches, queues and CDNs onto a canvas, connect them, start from templates, and export SVG or JSON. Runs in your browser.";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "https://webutils.site/system-design",
   },
-  alternates: { canonical: "/system-design" }
+  alternates: metadataAlternates("/system-design")
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

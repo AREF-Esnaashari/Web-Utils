@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 const DESCRIPTION = "Check if an image carries AI-generation metadata: C2PA Content Credentials, the IPTC digital source type, Stable Diffusion, ComfyUI and other generator parameters, and EXIF generator names. Runs in your browser; nothing is uploaded.";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "https://webutils.site/ai-image-checker",
   },
-  alternates: { canonical: "/ai-image-checker" }
+  alternates: metadataAlternates("/ai-image-checker")
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

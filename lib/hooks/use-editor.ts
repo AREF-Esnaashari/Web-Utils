@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Format } from '@/types';
+import { Format } from '@/lib/formats';
 import { ALL_FORMATS } from '@/lib/formats';
 
 interface UseEditorOptions {

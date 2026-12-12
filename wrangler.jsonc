@@ -1,10 +1,10 @@
 // Cloudflare Workers deployment for webutils.site.
 // `npm run build` writes the static site to out/; `npx wrangler deploy`
-// uploads it as static assets and deploys workers/index.ts, which only
+// uploads it as static assets and deploys lib/mcp/http.ts, which only
 // handles /mcp (the MCP endpoint). Vercel deployments keep using vercel.json.
 {
   "name": "web-utils",
-  "main": "workers/index.ts",
+  "main": "lib/mcp/http.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./out",

@@ -57,7 +57,7 @@ Web Utils is pre-configured for zero-configuration deployment on **Vercel**:
 
 The same static export also deploys to Cloudflare Workers, which additionally serves the MCP endpoint at `/mcp`.
 
-- **`wrangler.jsonc`** uploads `out/` as static assets and runs `workers/index.ts` **only** for `/mcp`. Every other path is served straight from the assets, and missing pages get `404.html`.
+- **`wrangler.jsonc`** uploads `out/` as static assets and runs `lib/mcp/http.ts` **only** for `/mcp`. Every other path is served straight from the assets, and missing pages get `404.html`.
 - **`public/_headers`** mirrors the security headers in `vercel.json`.
 - **`public/_redirects`** mirrors the `redirects` in `vercel.json` (the old `/view/<format>` URLs).
 

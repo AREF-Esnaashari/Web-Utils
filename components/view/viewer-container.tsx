@@ -3,12 +3,13 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { PreviewPane } from '@/components/view/preview-pane';
-import { ContainerProps, Format } from '@/types';
+import { ContainerProps, Format } from '@/lib/formats';
 import yaml from 'js-yaml';
 import { formatSql, formatWithPrettier } from '@/lib/format-code';
 import { parseMultipleJson } from '@/lib/json-parser';
 import { formatXml, findXmlError } from '@/lib/xml';
 import { labelForFormat } from '@/lib/format-labels';
+import { copyAsCode } from '@/lib/copy-as-code';
 import { toast } from 'sonner';
 import { Button } from "@/components/ui/button";
 import { MonacoEditor as Editor } from '@/components/shared/lazy-monaco';
@@ -170,7 +171,7 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
     };
 
     const handleCopy = () => {
-        navigator.clipboard.writeText(content).then(
+        navigator.clipboard.writeText(copyAsCode(content, format)).then(
             () => toast.success('Copied to clipboard'),
             () => toast.error("Couldn't copy: the browser blocked clipboard access.")
         );

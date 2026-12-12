@@ -4,7 +4,7 @@
 //
 // Transport-agnostic: `handleMcpMessage` takes a parsed JSON-RPC message and
 // returns the response (or null for notifications). The Cloudflare Worker in
-// workers/index.ts wires it to HTTP.
+// lib/mcp/http.ts wires it to HTTP.
 
 import { csvToJson, jsonToCsv, jsonToYaml, yamlToJson } from "@/lib/convert";
 import { parseMultipleJson } from "@/lib/json-parser";

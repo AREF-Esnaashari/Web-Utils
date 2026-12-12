@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 const DESCRIPTION = "Generate a key pair, digitally sign text or files, and verify signatures with ECDSA, Ed25519 or RSA-PSS. Uses the browser's Web Crypto API; keys and files never leave your device.";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "https://webutils.site/signature",
   },
-  alternates: { canonical: "/signature" }
+  alternates: metadataAlternates("/signature")
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

@@ -8,8 +8,11 @@ import {
     type WorkerOutboundMessage,
     type WorkerProgressInfo,
     type WorkerSerializedError,
-} from "./protocol";
-import type { WorkerHandlerContext, WorkerTaskHandler } from "./handler";
+} from "./tool-worker-protocol";
+import type { WorkerHandlerContext, WorkerTaskHandler } from "./tool-worker-handler";
+
+export * from "./tool-worker-protocol";
+export * from "./tool-worker-handler";
 
 export function workersSupported(): boolean {
     return typeof Worker !== "undefined";

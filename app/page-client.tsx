@@ -10,8 +10,10 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { type Category, type Tool, TOOL_CATEGORIES, TOOLS } from "@/lib/constants/tools";
 import Footer from "@/components/common/Footer";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/components/layout/locale-provider";
 
 export default function ToolsListingPage() {
+    const { hrefFor } = useI18n();
     const [searchQuery, setSearchQuery] = useState("");
     const [activeCategory, setActiveCategory] = useState("all");
     const searchInputRef = useRef<HTMLInputElement>(null);
@@ -149,7 +151,7 @@ export default function ToolsListingPage() {
                     <AdsCard
                         variant="horizontal"
                         className="mt-4 mb-8"
-                        href="/about"
+                        href={hrefFor("/about")}
                         title="Most tools run entirely in your browser"
                         description="No signup required. Web Utils processes your data locally instead of sending it to a server."
                         ctaLabel="Read our approach"
@@ -230,11 +232,12 @@ function FilterChip({
 }
 
 function ToolCard({ tool }: { tool: Tool }) {
+    const { hrefFor } = useI18n();
     const category = TOOL_CATEGORIES.find((item) => item.id === tool.category);
 
     return (
         <Link
-            href={tool.href}
+            href={hrefFor(tool.href)}
             className="group flex flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-foreground/15 hover:bg-accent/40"
         >
             <div className="flex items-start justify-between gap-3">

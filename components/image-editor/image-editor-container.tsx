@@ -8,7 +8,7 @@ import { FileDropZone } from "@/components/shared/file-drop-zone";
 import { OperationStatus, type OperationPhase } from "@/components/shared/operation-status";
 import { IMAGE_PIXEL_WORKER_THRESHOLD, IMAGE_SIZE_WARN_BYTES, formatBytes } from "@/lib/files";
 import { disposeImageWorker, processImage } from "@/lib/image/process";
-import { WorkerCancelledError } from "@/lib/workers";
+import { WorkerCancelledError } from "@/lib/tool-worker";
 import { AdjustmentControls } from "./adjustment-controls";
 import { CropOverlay } from "./crop-overlay";
 import {

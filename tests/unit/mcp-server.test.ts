@@ -117,8 +117,8 @@ describe("tools", () => {
     });
 });
 
-describe("HTTP transport (workers/index.ts)", async () => {
-    const { handleMcpHttp, default: worker } = await import("@/workers/index");
+describe("HTTP transport (lib/mcp/http.ts)", async () => {
+    const { handleMcpHttp, default: worker } = await import("@/lib/mcp/http");
     const post = (body: unknown) =>
         handleMcpHttp(new Request("https://x/mcp", { method: "POST", headers: { "Content-Type": "application/json" }, body: typeof body === "string" ? body : JSON.stringify(body) }));
 

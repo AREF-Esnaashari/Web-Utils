@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ALL_FORMATS, getLanguage, PREVIEWABLE_FORMATS } from "@/lib/formats";
-import { labelForFormat } from "@/lib/format-labels";
+import { labelForFormat, seoForFormat } from "@/lib/format-labels";
 
 describe("getLanguage", () => {
     it.each([
@@ -25,6 +25,14 @@ describe("formats", () => {
     it("has a human label for every previewable format", () => {
         for (const format of PREVIEWABLE_FORMATS) {
             expect(labelForFormat(format)).not.toBe(format);
+        }
+    });
+
+    it("has a unique SEO title for every previewable format", () => {
+        const titles = PREVIEWABLE_FORMATS.map((format) => seoForFormat(format).title);
+        expect(new Set(titles).size).toBe(titles.length);
+        for (const format of PREVIEWABLE_FORMATS) {
+            expect(seoForFormat(format).description.length).toBeGreaterThan(40);
         }
     });
 });

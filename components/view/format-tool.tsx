@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { ViewerContainer } from "@/components/view/viewer-container";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
-import { DEFAULT_CONTENT } from "@/data/default-content";
+import { DEFAULT_CONTENT } from "@/lib/default-content";
 import { labelForFormat, seoForFormat } from "@/lib/format-labels";
 import { routeForFormat } from "@/lib/formats";
-import type { Format } from "@/types";
+import { metadataAlternates } from "@/lib/locale-url";
+import type { Format } from "@/lib/formats";
 
 // Shared page, layout and metadata for the per-format tools
 // (/json-formatter, /html-preview, …). Each route folder is a two-line file
@@ -19,7 +20,7 @@ export function formatMetadata(format: Format): Metadata {
         description,
         keywords: [`${label} viewer`, `${label} formatter`, `${label} preview`, `${label} online`, "online viewer", "syntax highlighting"],
         openGraph: { title: `${title} | Web Utils`, description, url: `https://webutils.site${path}` },
-        alternates: { canonical: path },
+        alternates: metadataAlternates(path),
     };
 }
 
@@ -43,13 +44,13 @@ export function FormatToolLayout({ format, children }: { format: Format; childre
     );
 }
 
-export function FormatToolPage({ format }: { format: Format }) {
+export function FormatToolPage({ format, heading }: { format: Format; heading?: string }) {
     const content = (DEFAULT_CONTENT as Record<string, string>)[format] || "";
     return (
         <ToolPageShell
             toolSlot={
                 <div className="flex h-full w-full overflow-hidden">
-                    <h1 className="sr-only">{seoForFormat(format).title}</h1>
+                    <h1 className="sr-only">{heading ?? seoForFormat(format).title}</h1>
                     <main className="relative flex-1 overflow-auto bg-zinc-50/50 dark:bg-zinc-950/50">
                         <ViewerContainer initialContent={content} initialFormat={format} />
                     </main>

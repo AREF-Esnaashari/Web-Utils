@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { runCrackJob, type PasswordWasm } from "@/lib/password/crack";
-import type { WorkerHandlerContext } from "@/lib/workers/handler";
+import type { WorkerHandlerContext } from "@/lib/tool-worker-handler";
 
 function ctx(): WorkerHandlerContext {
     const controller = new AbortController();

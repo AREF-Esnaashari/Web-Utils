@@ -3,6 +3,7 @@ import Link from "next/link";
 import Footer from "@/components/common/Footer";
 
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     description: "Read the Web Utils Privacy Policy.",
     url: "https://webutils.site/privacy",
   },
-  alternates: { canonical: "/privacy" }
+  alternates: metadataAlternates("/privacy")
 };
 
 // Update this date whenever the policy text changes.

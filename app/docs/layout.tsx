@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 export const metadata: Metadata = {
   title: "API & System Docs",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
     description: "Technical API documentation and system architecture references.",
     url: "https://webutils.site/docs",
   },
-  alternates: { canonical: "/docs" }
+  alternates: metadataAlternates("/docs")
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

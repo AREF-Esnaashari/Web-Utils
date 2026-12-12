@@ -10,7 +10,7 @@ import remarkGfm from 'remark-gfm';
 import { LayoutIcon } from "lucide-react";
 import { PREVIEWABLE_FORMATS } from '@/lib/formats';
 import { csvToRecords, recordsToCsv } from '@/lib/csv';
-import { Format } from '@/types';
+import { Format } from '@/lib/formats';
 
 interface PreviewPaneProps {
     format: Format;

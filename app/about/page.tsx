@@ -2,6 +2,7 @@ import React from 'react';
 import Footer from "@/components/common/Footer";
 
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 export const metadata: Metadata = {
   title: "About",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
     description: "Learn about the mission, features, and privacy-first architecture behind Web Utils.",
     url: "https://webutils.site/about",
   },
-  alternates: { canonical: "/about" }
+  alternates: metadataAlternates("/about")
 };
 
 export default function AboutPage() {

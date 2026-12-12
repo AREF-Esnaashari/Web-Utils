@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Settings, Moon, Sun, Monitor, Type, Code, Clock, Globe, Timer } from 'lucide-react';
+import { Settings, Moon, Sun, Monitor, Type, Code, Clock, Globe, Timer, Check } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,6 +11,8 @@ import Footer from "@/components/common/Footer";
 
 import { useLocalStorage } from '@/lib/hooks/use-local-storage';
 import { useHasMounted } from '@/lib/hooks/use-has-mounted';
+import { useI18n } from '@/components/layout/locale-provider';
+import { LOCALES } from '@/lib/i18n';
 
 export default function SettingsPage() {
     const { theme, setTheme } = useTheme();
@@ -20,6 +22,7 @@ export default function SettingsPage() {
     const [timeZone, setTimeZone] = useLocalStorage('timeZone', 'UTC');
     const [timeFormat, setTimeFormat] = useLocalStorage('timeFormat', 'seconds');
     const [clockFormat, setClockFormat] = useLocalStorage('clockFormat', '12h');
+    const { locale, setLocale, t } = useI18n();
 
     return (
         <div className="h-full overflow-auto bg-background custom-scrollbar w-full flex flex-col">
@@ -66,6 +69,27 @@ export default function SettingsPage() {
                                     <Monitor className="size-4" /> System
                                 </Button>
                             </div>
+                        </CardContent>
+                    </Card>
+
+                    <Card className="border-border/50 shadow-sm">
+                        <CardHeader>
+                            <CardTitle className="text-lg">{t("settings.languageTitle")}</CardTitle>
+                            <CardDescription>{t("settings.languageDescription")}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="flex flex-col gap-2">
+                            {LOCALES.map((option) => (
+                                <Button
+                                    key={option.id}
+                                    type="button"
+                                    variant={locale === option.id ? "secondary" : "outline"}
+                                    className="justify-between"
+                                    onClick={() => setLocale(option.id)}
+                                >
+                                    <span>{option.label}</span>
+                                    {locale === option.id ? <Check className="size-4" /> : null}
+                                </Button>
+                            ))}
                         </CardContent>
                     </Card>
 

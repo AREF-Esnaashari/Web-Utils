@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 const DESCRIPTION = "Build circuits with batteries, resistors, bulbs, LEDs, switches and capacitors, and see voltages and currents live. Free circuit simulator in your browser.";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "https://webutils.site/circuit",
   },
-  alternates: { canonical: "/circuit" },
+  alternates: metadataAlternates("/circuit"),
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

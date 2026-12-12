@@ -15,7 +15,7 @@ Traditional web utility sites often rely on server-side processing, introducing 
   │     ├── Pyodide (Python in WebAssembly)
   │     ├── JS-Interpreter (Sandboxed AST interpreter)
   │     └── sql-wasm (SQLite WASM)
-  ├── Background workers (`lib/workers`)
+  ├── Background workers (`lib/tool-worker.ts`)
   │     ├── Image pixel ops / export
   │     └── Password cracker (Rust WASM)
   ├── Rendering & Graphics Subsystem
@@ -82,7 +82,7 @@ Web-Utils/
 │   ├── shared/                 # ToolPageShell, resizable panes
 │   └── ui/                     # Radix & Tailwind UI primitives
 ├── lib/                        # Core algorithmic libraries & constants
-│   ├── workers/                # Typed worker protocol, client, image & password workers
+│   ├── tool-worker.ts          # Typed worker protocol, client, image & password workers
 │   ├── image/                  # Pixel kernels and worker-backed processImage()
 │   ├── password/               # Hash-cracker jobs (WASM in a worker)
 │   ├── code-visualizer/        # JS/Python tracers and layout engines

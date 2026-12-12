@@ -1,8 +1,8 @@
-import { ToolWorker, type RunOptions } from "@/lib/workers";
+import { ToolWorker, type RunOptions } from "@/lib/tool-worker";
 import { applyImageJob, type ImageJob, type ImageJobResult } from "./ops";
 
 function createImageWorker(): Worker {
-    return new Worker(new URL("../workers/image.worker.ts", import.meta.url), { type: "module" });
+    return new Worker(new URL("./image.worker.ts", import.meta.url), { type: "module" });
 }
 
 let client: ToolWorker<ImageJob, ImageJobResult> | null = null;

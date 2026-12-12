@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 const DESCRIPTION = "Crop, resize, rotate, and color-adjust an image, then export it as PNG or JPEG. Runs entirely in your browser, nothing is uploaded.";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "https://webutils.site/image-editor",
   },
-  alternates: { canonical: "/image-editor" }
+  alternates: metadataAlternates("/image-editor")
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

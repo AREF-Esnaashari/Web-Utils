@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 const DESCRIPTION = "Write UML class, sequence, activity, state and use case diagrams as text and see them render live. Export SVG or PNG. Free, runs in your browser.";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "https://webutils.site/uml",
   },
-  alternates: { canonical: "/uml" },
+  alternates: metadataAlternates("/uml"),
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

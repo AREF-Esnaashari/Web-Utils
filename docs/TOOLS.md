@@ -32,11 +32,12 @@ Drag-and-drop architecture and system-design diagrams.
 - **Files**: Autosaves in `localStorage`, saves and opens JSON, and exports a standalone SVG in the current light or dark theme.
 
 ### 💻 Code Editor (`/editor`)
-Full-featured in-browser code editor powered by Monaco Editor.
+Full-featured in-browser code editor powered by Monaco Editor. Source only — live previews live on the format pages (`/html-preview`, `/markdown-preview`, …).
 
 - **Syntax Support**: JavaScript, TypeScript, HTML, CSS, JSON, Python, Markdown, SQL, and more.
 - **Productivity**: Multiple cursors, minimap navigation, bracket pair colorization, and code folding.
 - **Formatting**: Format document via `Shift + Alt + F` or the top toolbar.
+- **Copy**: Copies a markdown fenced code block (pretty-printed when the file is JSON) so pasting in Telegram and other chats shows as code.
 
 ### 🎬 Code Typing Video (`/code-video`)
 Turn code snippets into animated typing recordings.

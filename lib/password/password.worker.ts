@@ -1,4 +1,4 @@
-import { registerWorkerHandler } from "./handler";
+import { registerWorkerHandler } from "@/lib/tool-worker-handler";
 import { runCrackJob, type CrackJob, type CrackResult } from "@/lib/password/crack";
 import { getWasmModule } from "@/lib/wasm-loader";
 

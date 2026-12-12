@@ -11,6 +11,7 @@ export function EditorTool() {
                     // An expression, not a quoted attribute: JSX attribute strings don't process \n escapes.
                     initialContent={'{\n  "name": "Web Utils Workspace",\n  "status": "Ready"\n}'}
                     initialFormat="json"
+                    showPreview={false}
                 />
             </main>
         </div>

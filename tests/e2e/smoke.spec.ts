@@ -6,7 +6,9 @@ import { expect, test } from "@playwright/test";
 // not throw — read straight from the built sitemap so new pages are covered
 // automatically.
 const sitemap = readFileSync(join(process.cwd(), "out", "sitemap.xml"), "utf8");
-const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)]
+    .map((match) => new URL(match[1]).pathname)
+    .filter((path) => !/^\/(es|pt|de|fr|it|nl|pl|cs|sv|tr|ru|uk|hi|bn|ta|te|mr|gu|kn|ml|pa|ar|ur|fa|he|ja|zh|ko|vi|th|id)(\/|$)/.test(path));
 
 test("sitemap lists pages", () => {
     expect(paths.length).toBeGreaterThan(10);

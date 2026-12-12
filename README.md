@@ -93,7 +93,7 @@ Add it to an MCP client as a remote server, for example:
 { "mcpServers": { "web-utils": { "type": "http", "url": "https://webutils.site/mcp" } } }
 ```
 
-The tools live in [`lib/mcp/server.ts`](lib/mcp/server.ts) and the HTTP endpoint in [`workers/index.ts`](workers/index.ts).
+The tools live in [`lib/mcp/server.ts`](lib/mcp/server.ts) and the HTTP endpoint in [`lib/mcp/http.ts`](lib/mcp/http.ts).
 
 ---
 

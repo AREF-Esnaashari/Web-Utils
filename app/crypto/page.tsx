@@ -1,12 +1,13 @@
 import { UuidPage } from "@/components/crypto/uuid-page";
 import type { Metadata } from "next";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
+import { metadataAlternates } from "@/lib/locale-url";
 
 export const metadata: Metadata = {
   title: "UUID Generator",
   description: "Generate secure UUIDs (v4) instantly. Free online developer tool for cryptographic identifiers.",
   keywords: ["uuid generator", "guid generator", "crypto tools", "random string", "developer tools"],
-  alternates: { canonical: '/crypto' },
+  alternates: metadataAlternates("/crypto"),
 };
 
 export default function Page() {

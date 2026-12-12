@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 export const metadata: Metadata = {
   title: "SQL Visualizer",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
     description: "Turn CREATE TABLE statements into ER diagrams and SELECT queries into readable execution pipelines.",
     url: "https://webutils.site/sql-visualization",
   },
-  alternates: { canonical: "/sql-visualization" }
+  alternates: metadataAlternates("/sql-visualization")
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

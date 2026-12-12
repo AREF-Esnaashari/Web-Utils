@@ -2,6 +2,7 @@ import React from 'react';
 import Footer from "@/components/common/Footer";
 
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 // Update this date whenever the terms change.
 const EFFECTIVE_DATE = "October 14, 2026";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     description: "Read the Terms of Service.",
     url: "https://webutils.site/terms",
   },
-  alternates: { canonical: "/terms" }
+  alternates: metadataAlternates("/terms")
 };
 
 export default function TermsOfServicePage() {

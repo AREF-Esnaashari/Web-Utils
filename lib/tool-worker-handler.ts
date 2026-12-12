@@ -4,7 +4,7 @@ import {
     WorkerCancelledError,
     type WorkerInboundMessage,
     type WorkerOutboundMessage,
-} from "./protocol";
+} from "./tool-worker-protocol";
 
 export interface WorkerHandlerContext {
     signal: AbortSignal;

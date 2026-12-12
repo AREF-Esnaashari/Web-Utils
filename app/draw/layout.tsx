@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 export const metadata: Metadata = {
   title: "Diagram & Drawing Tool",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
     description: "Create flowcharts, architecture diagrams, and whiteboards instantly in your browser.",
     url: "https://webutils.site/draw",
   },
-  alternates: { canonical: "/draw" }
+  alternates: metadataAlternates("/draw")
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

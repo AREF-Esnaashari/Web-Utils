@@ -16,11 +16,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import { TOOLS, TOOL_CATEGORIES, type Tool } from "@/lib/constants/tools";
+import { useI18n } from "@/components/layout/locale-provider";
 
 export function CommandMenu() {
     const [open, setOpen] = React.useState(false);
     const [isMac, setIsMac] = React.useState(false);
     const router = useRouter();
+    const { t, hrefFor } = useI18n();
 
     React.useEffect(() => {
         setIsMac(/Mac|iPhone|iPad/.test(navigator.platform));
@@ -49,11 +51,11 @@ export function CommandMenu() {
                 variant="outline"
                 size="sm"
                 onClick={() => setOpen(true)}
-                className="h-9 w-9 justify-center px-0 text-muted-foreground md:w-56 md:justify-start md:px-3"
+                className="h-8 w-8 justify-center px-0 text-muted-foreground md:h-8 md:w-56 md:justify-start md:px-3"
             >
                 <Search className="size-4" />
-                <span className="hidden flex-1 text-left text-sm font-normal md:inline">
-                    Search tools...
+                <span className="hidden flex-1 text-start text-sm font-normal md:inline">
+                    {t("nav.search")}
                 </span>
                 <Kbd className="ml-auto hidden md:inline-flex">
                     {isMac ? "⌘" : "Ctrl"}K
@@ -62,22 +64,22 @@ export function CommandMenu() {
             <CommandDialog
                 open={open}
                 onOpenChange={setOpen}
-                title="Search tools"
-                description="Jump to a Web Utils tool"
+                title={t("command.title")}
+                description={t("command.description")}
             >
-                <CommandInput placeholder="Search tools..." />
+                <CommandInput placeholder={t("nav.search")} />
                 <CommandList>
-                    <CommandEmpty>No tools found.</CommandEmpty>
+                    <CommandEmpty>{t("command.empty")}</CommandEmpty>
                     {TOOL_CATEGORIES.map((category) => {
                         const tools = TOOLS.filter((tool: Tool) => tool.category === category.id);
                         if (tools.length === 0) return null;
                         return (
-                            <CommandGroup key={category.id} heading={category.label}>
+                            <CommandGroup key={category.id} heading={t(`category.${category.id}`)}>
                                 {tools.map((tool: Tool) => (
                                     <CommandItem
                                         key={tool.id}
                                         value={`${tool.name} ${tool.description}`}
-                                        onSelect={() => runCommand(() => router.push(tool.href))}
+                                        onSelect={() => runCommand(() => router.push(hrefFor(tool.href)))}
                                     >
                                         <tool.icon className="size-4" />
                                         <span>{tool.name}</span>
@@ -87,14 +89,14 @@ export function CommandMenu() {
                         );
                     })}
                     <CommandSeparator />
-                    <CommandGroup heading="Pages">
-                        <CommandItem onSelect={() => runCommand(() => router.push("/documentation"))}>
+                    <CommandGroup heading={t("command.pages")}>
+                        <CommandItem onSelect={() => runCommand(() => router.push(hrefFor("/documentation")))}>
                             <BookOpen className="size-4" />
-                            <span>Documentation</span>
+                            <span>{t("sidebar.docs")}</span>
                         </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => router.push("/settings"))}>
+                        <CommandItem onSelect={() => runCommand(() => router.push(hrefFor("/settings")))}>
                             <Settings className="size-4" />
-                            <span>Settings</span>
+                            <span>{t("sidebar.settings")}</span>
                         </CommandItem>
                     </CommandGroup>
                 </CommandList>

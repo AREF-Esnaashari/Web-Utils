@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { metadataAlternates } from '@/lib/locale-url';
 
 export const metadata: Metadata = {
   title: 'Advanced Password Generator & Checker',
@@ -13,9 +14,7 @@ export const metadata: Metadata = {
     title: 'Advanced Password Generator & Checker | Web Utils',
     description: 'Generate highly secure passwords and check their strength against leaked databases.',
   },
-  alternates: {
-    canonical: '/password',
-  }
+  alternates: metadataAlternates("/password")
 }
 
 export default function PasswordLayout({

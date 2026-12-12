@@ -1,18 +1,22 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { CookieSettingsButton } from "@/components/common/CookieSettingsButton";
+import { useI18n } from "@/components/layout/locale-provider";
 
 const FOOTER_LINKS = [
-    { href: "/docs", label: "Docs" },
-    { href: "/faq", label: "FAQ" },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
-    { href: "/privacy", label: "Privacy" },
-    { href: "/terms", label: "Terms" },
-];
+    { href: "/docs", key: "footer.docs" },
+    { href: "/faq", key: "footer.faq" },
+    { href: "/about", key: "footer.about" },
+    { href: "/contact", key: "footer.contact" },
+    { href: "/privacy", key: "footer.privacy" },
+    { href: "/terms", key: "footer.terms" },
+] as const;
 
 export default function Footer() {
     const year = new Date().getFullYear();
+    const { t, hrefFor } = useI18n();
 
     return (
         <footer className="w-full border-t bg-background">
@@ -24,10 +28,10 @@ export default function Footer() {
                     {FOOTER_LINKS.map((link) => (
                         <Link
                             key={link.href}
-                            href={link.href}
+                            href={hrefFor(link.href)}
                             className="transition-colors hover:text-foreground"
                         >
-                            {link.label}
+                            {t(link.key)}
                         </Link>
                     ))}
                     <CookieSettingsButton className="transition-colors hover:text-foreground" />

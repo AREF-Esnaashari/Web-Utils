@@ -1,21 +1,20 @@
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 export const metadata: Metadata = {
   title: "Code Editor & Formatter",
-  description: "Advanced browser-based code editor, JSON formatter, YAML parser, and HTML previewer. Edit code quickly with syntax highlighting.",
-  keywords: ["code editor", "JSON formatter", "YAML parser", "HTML preview", "browser IDE", "syntax highlighter", "online coding", "developer sandbox", "code formatter"],
+  description: "Browser-based code editor with syntax highlighting and formatting for JSON, YAML, HTML, JavaScript, TypeScript, SQL, Markdown and more. Runs entirely in your browser.",
+  keywords: ["code editor", "online editor", "JSON formatter", "syntax highlighter", "Monaco editor", "browser IDE", "code formatter"],
   openGraph: {
     title: "Code Editor & Formatter | Web Utils",
-    description: "Advanced browser-based code editor, JSON formatter, YAML parser, and HTML previewer. Edit code quickly with syntax highlighting.",
+    description: "Browser-based code editor with syntax highlighting and formatting. Runs entirely in your browser.",
     url: "https://webutils.site/editor",
   },
   twitter: {
     title: "Code Editor & Formatter | Web Utils",
-    description: "Advanced browser-based code editor, JSON formatter, YAML parser, and HTML previewer.",
+    description: "Browser-based code editor with syntax highlighting and formatting.",
   },
-  alternates: {
-    canonical: "/editor",
-  }
+  alternates: metadataAlternates("/editor"),
 };
 
 export default function Layout({
@@ -27,7 +26,7 @@ export default function Layout({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Code Editor & Formatter | Web Utils",
-    "description": "Advanced browser-based code editor, JSON formatter, YAML parser, and HTML previewer. Edit code quickly with syntax highlighting.",
+    "description": "Browser-based code editor with syntax highlighting and formatting. Runs entirely in your browser.",
     "url": "https://webutils.site/editor",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Any"

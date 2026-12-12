@@ -4,7 +4,7 @@ CPU-heavy tool work runs in a Dedicated Worker when the browser supports it, and
 
 ## Protocol
 
-Messages are defined in `lib/workers/protocol.ts`.
+Messages are defined in `lib/tool-worker-protocol.ts`.
 
 | Direction | `kind` | Purpose |
 | :--- | :--- | :--- |
@@ -19,7 +19,7 @@ Messages are defined in `lib/workers/protocol.ts`.
 ## Client
 
 ```ts
-import { ToolWorker, workersSupported } from "@/lib/workers";
+import { ToolWorker, workersSupported } from "@/lib/tool-worker";
 
 const worker = new ToolWorker({
     createWorker: () => new Worker(new URL("./my.worker.ts", import.meta.url), { type: "module" }),
@@ -39,12 +39,12 @@ If `Worker` is missing, `createWorker` throws, or `postMessage` fails, the clien
 ## Adding a worker
 
 1. Put the algorithm in `lib/<tool>/` as a DOM-free function `(payload, ctx) => result`. `ctx.throwIfAborted()` and `ctx.reportProgress()` keep cancellation and UI updates honest.
-2. Create `lib/workers/<name>.worker.ts` that calls `registerWorkerHandler(handler)`.
+2. Create `lib/<tool>/<name>.worker.ts` that calls `registerWorkerHandler(handler)`.
 3. Wrap it with `ToolWorker` in `lib/<tool>/process.ts`, passing the same handler as `fallback`.
 4. Unit-test the algorithm and the worker protocol (`tests/unit/workers.test.ts`).
 5. Dispose the worker on tool unmount.
 
-Reference implementations: image export (`lib/image/`, `lib/workers/image.worker.ts`) and the password cracker (`lib/password/`, `lib/workers/password.worker.ts`).
+Reference implementations: image export (`lib/image/`, `lib/image/image.worker.ts`) and the password cracker (`lib/password/`, `lib/password/password.worker.ts`).
 
 ## Browser support
 

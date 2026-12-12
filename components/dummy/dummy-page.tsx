@@ -20,23 +20,18 @@ import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import {
+    DUMMY_MAX_IN_MEMORY_BYTES,
+    DUMMY_MAX_STREAM_BYTES,
+    dummyFilename,
+    dummySizeAllowed,
+    dummySizeBytes,
+    type DummyUnit,
+} from "@/lib/dummy";
 
-type Unit = 'KB' | 'MB' | 'GB';
-
-const UNIT_MULTIPLIERS: Record<Unit, number> = {
-    KB: 1024,
-    MB: 1024 * 1024,
-    GB: 1024 * 1024 * 1024,
-};
+type Unit = DummyUnit;
 
 const CHUNK_SIZE = 8 * 1024 * 1024; // 8 MB per write/yield
-
-// Holding the whole file in memory as a single Blob risks crashing the tab
-// above this size. Browsers with the File System Access API stream straight
-// to disk instead and aren't bound by this limit (bounded by MAX_STREAM_BYTES
-// instead, mainly to stop an accidental extra zero from filling the disk).
-const MAX_IN_MEMORY_BYTES = 500 * 1024 * 1024; // 500 MB
-const MAX_STREAM_BYTES = 10 * 1024 * 1024 * 1024; // 10 GB
 
 interface SaveFilePickerOptions {
     suggestedName: string;
@@ -92,11 +87,10 @@ export function DummyFilePage() {
         setStreamingSupported(canStreamToDisk());
     }, []);
 
-    const parsedSize = Math.max(0, Math.floor(Number(sizeInput) || 0));
-    const byteSize = parsedSize * UNIT_MULTIPLIERS[unit];
-    const overStreamLimit = streamingSupported && byteSize > MAX_STREAM_BYTES;
-    const overMemoryLimit = !streamingSupported && byteSize > MAX_IN_MEMORY_BYTES;
-    const isValidSize = parsedSize > 0 && !overStreamLimit && !overMemoryLimit;
+    const byteSize = dummySizeBytes(sizeInput, unit);
+    const overStreamLimit = streamingSupported && byteSize > DUMMY_MAX_STREAM_BYTES;
+    const overMemoryLimit = !streamingSupported && byteSize > DUMMY_MAX_IN_MEMORY_BYTES;
+    const isValidSize = dummySizeAllowed(byteSize, streamingSupported);
 
     const handleSizeBlur = () => {
         if (!sizeInput.trim() || Number.isNaN(Number(sizeInput)) || Number(sizeInput) <= 0) {
@@ -172,9 +166,7 @@ export function DummyFilePage() {
         setIsGenerating(true);
         cancelRef.current = false;
 
-        const safeName = fileName.trim() || 'test-file';
-        const safeExt = extension.trim().replace(/^\.+/, '') || 'bin';
-        const filename = `${safeName}.${safeExt}`;
+        const filename = dummyFilename(fileName, extension);
 
         try {
             if (streamingSupported) {
@@ -275,8 +267,8 @@ export function DummyFilePage() {
                                     <AlertTriangle className="size-4" />
                                     <AlertDescription>
                                         {overMemoryLimit
-                                            ? `Your browser can't stream files to disk, so sizes above ${formatBytes(MAX_IN_MEMORY_BYTES)} risk crashing the tab. Use Chrome or Edge for larger files, or pick a smaller size.`
-                                            : `${formatBytes(MAX_STREAM_BYTES)} is the largest file this tool will generate in one go. Pick a smaller size.`}
+                                            ? `Your browser can't stream files to disk, so sizes above ${formatBytes(DUMMY_MAX_IN_MEMORY_BYTES)} risk crashing the tab. Use Chrome or Edge for larger files, or pick a smaller size.`
+                                            : `${formatBytes(DUMMY_MAX_STREAM_BYTES)} is the largest file this tool will generate in one go. Pick a smaller size.`}
                                     </AlertDescription>
                                 </Alert>
                             )}
@@ -354,12 +346,12 @@ export function DummyFilePage() {
                             {streamingSupported ? (
                                 <p>
                                     Your browser supports streaming files directly to disk, so generation
-                                    isn&apos;t limited by available memory (up to {formatBytes(MAX_STREAM_BYTES)} per file).
+                                    isn&apos;t limited by available memory (up to {formatBytes(DUMMY_MAX_STREAM_BYTES)} per file).
                                 </p>
                             ) : (
                                 <p className="italic">
                                     Your browser builds the file in memory before download, so sizes are capped
-                                    at {formatBytes(MAX_IN_MEMORY_BYTES)} to avoid crashing the tab. Chrome or
+                                    at {formatBytes(DUMMY_MAX_IN_MEMORY_BYTES)} to avoid crashing the tab. Chrome or
                                     Edge can stream larger files directly to disk instead.
                                 </p>
                             )}

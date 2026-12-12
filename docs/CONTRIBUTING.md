@@ -79,11 +79,11 @@ Keep one issue per PR. PRs are **squash-merged**, so the PR title becomes the co
 
 These come from how the site is built and what users rely on. Pull requests that break them are sent back.
 
-1. **Client-side only.** User input and files never leave the browser. Don't add a backend for processing. The only server code is the stateless MCP endpoint in `workers/`.
+1. **Client-side only.** User input and files never leave the browser. Don't add a backend for processing. The only server code is the stateless MCP endpoint in `lib/mcp/http.ts`.
 2. **One top-level route per tool.** Every tool has its own URL (`/api-client`, `/json-formatter`). Don't nest tools under a parent route, and don't add a `/tools/[slug]` catch-all. If a URL ever moves, add a 301 in **both** `vercel.json` (`redirects`) and `public/_redirects`.
 3. **Pure logic in `lib/`, with tests.** Parsing, converting and computing go in a DOM-free module under `lib/`, unit-tested in `tests/unit/`. Components only render and wire up events.
 4. **Load heavy things on demand.** Large libraries (Monaco, Mermaid, Pyodide, sql.js, mp4-muxer) are loaded with dynamic `import()` when a tool needs them, never in a shared bundle or layout. `tests/check-bundle.mjs` enforces this after a production build.
-5. **Workers for CPU-heavy work.** Image pixels and password cracking use `lib/workers` (typed run/progress/cancel/error, transferable buffers, main-thread fallback). See [Workers](./WORKERS.md). Do not put File/Canvas/MediaRecorder work in a worker unless the API exists there.
+5. **Workers for CPU-heavy work.** Image pixels and password cracking use `lib/tool-worker.ts` (typed run/progress/cancel/error, transferable buffers, main-thread fallback). See [Workers](./WORKERS.md). Do not put File/Canvas/MediaRecorder work in a worker unless the API exists there.
 6. **Rust/WASM only with evidence.** Follow [WASM](./WASM.md). Keep browser APIs in TypeScript. Lazy-load `getWasmModule()` from the tools that need it.
 7. **SVG only for icons and artwork.** Don't add PNG or ICO icons.
 8. **No AI attribution** in code, comments, docs, commit messages or PR descriptions.

@@ -1,4 +1,29 @@
-import { Format } from "@/types";
+export type Format =
+    | "html"
+    | "json"
+    | "yaml"
+    | "react"
+    | "markdown"
+    | "xml"
+    | "android-xml"
+    | "svg"
+    | "csv"
+    | "typescript"
+    | "javascript"
+    | "css"
+    | "sql"
+    | "python"
+    | "golang"
+    | "rust"
+    | "cpp"
+    | "java";
+
+export interface ContainerProps {
+    initialContent: string;
+    initialFormat: Format;
+    /** When false, only the source editor is shown (used by `/editor`). */
+    showPreview?: boolean;
+}
 
 export const PREVIEWABLE_FORMATS: Format[] = ['html', 'json', 'yaml', 'react', 'markdown', 'xml', 'svg', 'csv', 'android-xml'];
 

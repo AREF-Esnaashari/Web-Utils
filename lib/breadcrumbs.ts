@@ -1,4 +1,5 @@
 import { TOOLS } from "@/lib/constants/tools";
+import { localeFromPathname, pathForLocale, stripLocalePrefix } from "@/lib/locale-url";
 
 export interface BreadcrumbSegment {
     label: string;
@@ -34,26 +35,30 @@ function titleCaseSegment(segment: string): string {
 // one of its sub-options, a known
 // informational page, or a best-effort label derived from the URL itself.
 export function getBreadcrumbs(pathname: string): BreadcrumbSegment[] {
-    if (pathname === "/") return [];
+    const locale = localeFromPathname(pathname) ?? "en";
+    const canonical = stripLocalePrefix(pathname);
+    const withLocale = (href: string) => pathForLocale(locale, href);
 
-    const tool = TOOLS.find((t) => t.href === pathname);
-    if (tool) return [{ label: tool.name, href: tool.href }];
+    if (canonical === "/") return [];
+
+    const tool = TOOLS.find((t) => t.href === canonical);
+    if (tool) return [{ label: tool.name, href: withLocale(tool.href) }];
 
     for (const t of TOOLS) {
-        const sub = t.subOptions?.find((s) => s.href === pathname);
+        const sub = t.subOptions?.find((s) => s.href === canonical);
         if (sub) {
             return [
-                { label: t.name, href: t.href },
-                { label: titleCaseSegment(sub.name), href: sub.href },
+                { label: t.name, href: withLocale(t.href) },
+                { label: titleCaseSegment(sub.name), href: withLocale(sub.href) },
             ];
         }
     }
 
-    if (STATIC_PAGE_LABELS[pathname]) {
-        return [{ label: STATIC_PAGE_LABELS[pathname], href: pathname }];
+    if (STATIC_PAGE_LABELS[canonical]) {
+        return [{ label: STATIC_PAGE_LABELS[canonical], href: withLocale(canonical) }];
     }
 
-    const segments = pathname.split("/").filter(Boolean);
+    const segments = canonical.split("/").filter(Boolean);
     if (segments.length === 0) return [];
-    return [{ label: titleCaseSegment(segments[segments.length - 1]), href: pathname }];
+    return [{ label: titleCaseSegment(segments[segments.length - 1]), href: withLocale(canonical) }];
 }

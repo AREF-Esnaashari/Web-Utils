@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 export const metadata: Metadata = {
   title: "Mock Data Generator",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
     description: "Generate realistic mock data, JSON payloads, and dummy information.",
     url: "https://webutils.site/dummy",
   },
-  alternates: { canonical: "/dummy" }
+  alternates: metadataAlternates("/dummy")
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) { 

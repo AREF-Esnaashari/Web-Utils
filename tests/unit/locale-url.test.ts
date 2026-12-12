@@ -1,0 +1,54 @@
+import { describe, expect, it } from "vitest";
+import { LOCALES } from "@/lib/i18n";
+import {
+    INDEXABLE_PATHS,
+    RANKING_LOCALES,
+    hreflangCode,
+    languageAlternates,
+    localeFromPathname,
+    localeStaticParams,
+    metadataAlternates,
+    pathForLocale,
+    pathFromSlug,
+    stripLocalePrefix,
+} from "@/lib/locale-url";
+
+describe("locale URLs", () => {
+    it("keeps English unprefixed and prefixes every other locale", () => {
+        expect(pathForLocale("en", "/json-formatter")).toBe("/json-formatter");
+        expect(pathForLocale("es", "/json-formatter")).toBe("/es/json-formatter");
+        expect(pathForLocale("ta", "/")).toBe("/ta");
+        expect(pathForLocale("en", "/")).toBe("/");
+    });
+
+    it("reads locale from the path and never treats English as a prefix", () => {
+        expect(localeFromPathname("/es/editor")).toBe("es");
+        expect(localeFromPathname("/en/editor")).toBe(null);
+        expect(localeFromPathname("/json-formatter")).toBe(null);
+        expect(stripLocalePrefix("/hi/password")).toBe("/password");
+        expect(stripLocalePrefix("/ar")).toBe("/");
+    });
+
+    it("builds a complete hreflang map with x-default on English", () => {
+        const languages = languageAlternates("/json-formatter");
+        expect(languages["x-default"]).toBe("/json-formatter");
+        expect(languages.en).toBe("/json-formatter");
+        expect(languages.es).toBe("/es/json-formatter");
+        expect(languages["zh-Hans"]).toBe("/zh/json-formatter");
+        expect(hreflangCode("zh")).toBe("zh-Hans");
+        expect(Object.keys(languages)).toHaveLength(LOCALES.length + 1);
+        expect(metadataAlternates("/es/json-formatter").canonical).toBe("/json-formatter");
+    });
+
+    it("emits static params for every ranking locale and localized path", () => {
+        const params = localeStaticParams();
+        expect(RANKING_LOCALES).not.toContain("en");
+        expect(params.some((item) => item.locale === "en")).toBe(false);
+        expect(params).toContainEqual({ locale: "es", slug: [] });
+        expect(params).toContainEqual({ locale: "ta", slug: ["json-formatter"] });
+        expect(params).toContainEqual({ locale: "hi", slug: ["settings"] });
+        expect(pathFromSlug(undefined)).toBe("/");
+        expect(pathFromSlug(["docs"])).toBe("/docs");
+        expect(INDEXABLE_PATHS).toContain("/");
+    });
+});

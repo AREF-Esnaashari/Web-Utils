@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { HASH_ALGORITHMS } from "@/lib/password/crack";
 import { disposePasswordWorker, runPasswordCrack } from "@/lib/password/process";
 import { OperationStatus } from "@/components/shared/operation-status";
-import { WorkerCancelledError } from "@/lib/workers";
+import { WorkerCancelledError } from "@/lib/tool-worker";
 
 interface CrackerTabProps {
   dbContent: string | null;

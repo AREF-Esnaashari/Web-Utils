@@ -1,7 +1,7 @@
 // Cloudflare Worker for webutils.site. It serves the static export (out/)
 // through the ASSETS binding, and answers the MCP endpoint at /mcp.
-// Configured in wrangler.jsonc. Only /mcp runs this code first; every other
-// path is served straight from the assets.
+// Configured in wrangler.jsonc (`main`: lib/mcp/http.ts). Only /mcp runs this
+// code first; every other path is served straight from the assets.
 import { SERVER_INFO, SUPPORTED_PROTOCOL_VERSIONS, handleMcpMessage } from "@/lib/mcp/server";
 
 interface Env {

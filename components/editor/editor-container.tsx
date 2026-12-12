@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useMemo } from 'react';
+import React, { useState, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { MonacoEditor as Editor, type OnMount } from '@/components/shared/lazy-monaco';
 import { useTheme } from 'next-themes';
@@ -14,18 +14,12 @@ import {
     Settings,
     Type as TypeIcon,
     Code2,
-    PanelLeftClose,
-    PanelLeftOpen,
     Maximize2,
     ChevronDown,
-    Layout as LayoutIcon,
     AlignLeft,
     Download
 } from "lucide-react";
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import { TableViewer } from '@/components/view/table-viewer';
-import { ContainerProps, Format } from '@/types';
+import { ContainerProps, Format } from '@/lib/formats';
 import yaml from 'js-yaml';
 import {
     DropdownMenu,
@@ -38,14 +32,7 @@ import { useEditor } from '@/lib/hooks/use-editor';
 import { useLocalStorage } from '@/lib/hooks/use-local-storage';
 import { ALL_FORMATS, getLanguage } from '@/lib/formats';
 import { Separator } from '@/components/ui/separator';
-import {
-    ResizableHandle,
-    ResizablePanel,
-    ResizablePanelGroup,
-} from "@/components/ui/resizable";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { HTMLViewer } from '@/components/view/html-viewer';
-import { CodeViewer } from '@/components/view/code-viewer';
+import { copyAsCode } from '@/lib/copy-as-code';
 import { toast } from "sonner";
 
 export function EditorContainer({ initialContent, initialFormat }: ContainerProps) {
@@ -68,7 +55,6 @@ export function EditorContainer({ initialContent, initialFormat }: ContainerProp
     };
 
     const [cursorPos, setCursorPos] = useState({ line: 1, col: 1 });
-    const [showPreview, setShowPreview] = useState(true);
     const [isFullscreen, setIsFullscreen] = useState(false);
     const editorRef = useRef<any>(null); // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -91,7 +77,7 @@ export function EditorContainer({ initialContent, initialFormat }: ContainerProp
     };
 
     const handleCopy = () => {
-        navigator.clipboard.writeText(content);
+        navigator.clipboard.writeText(copyAsCode(content, format));
     };
 
     const handleFormatChange = (newFormat: Format) => {
@@ -127,48 +113,6 @@ export function EditorContainer({ initialContent, initialFormat }: ContainerProp
         setContent(csvHeader);
         setFormat("csv");
         setFileName("table.csv");
-    };
-
-    const tableRows = useMemo<Record<string, string>[] | null>(() => {
-        if (format === 'csv' || format === 'json' || format === 'yaml') {
-            try {
-                if (format === 'csv') {
-                    const lines = content.trim().split('\n');
-                    if (lines.length < 2) return null;
-                    const headers = lines[0].split(',');
-                    return lines.slice(1).map(line => {
-                        const values = line.split(',');
-                        return headers.reduce((obj, header, i) => {
-                            obj[header.trim()] = values[i]?.trim();
-                            return obj;
-                        }, {} as Record<string, string>);
-                    });
-                }
-                if (format === 'json') {
-                    const data = JSON.parse(content);
-                    if (Array.isArray(data) && data.length > 0) {
-                        return data as Record<string, string>[];
-                    }
-                }
-            } catch {
-                return null;
-            }
-        }
-        return null;
-    }, [content, format]);
-
-    const handleTableDataChange = (newData: Record<string, string>[]) => {
-        if (format === 'csv') {
-            if (newData.length === 0) return;
-            const headers = Object.keys(newData[0]);
-            const csv = [
-                headers.join(','),
-                ...newData.map(row => headers.map(h => row[h]).join(','))
-            ].join('\n');
-            setContent(csv);
-        } else if (format === 'json') {
-            setContent(JSON.stringify(newData, null, prefTabSize));
-        }
     };
 
     const monacoWordWrap = (prefWordWrap === 'on' || prefWordWrap === 'off') ? prefWordWrap : 'off';
@@ -212,14 +156,6 @@ export function EditorContainer({ initialContent, initialFormat }: ContainerProp
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        className="size-8 rounded-md text-muted-foreground"
-                        onClick={() => setShowPreview(!showPreview)}
-                    >
-                        {showPreview ? <PanelLeftClose className="size-4" /> : <PanelLeftOpen className="size-4" />}
-                    </Button>
                     <Button variant="ghost" size="icon" className="size-8 rounded-md text-muted-foreground" onClick={() => setIsFullscreen(!isFullscreen)}>
                         <Maximize2 className="size-4" />
                     </Button>
@@ -300,11 +236,8 @@ export function EditorContainer({ initialContent, initialFormat }: ContainerProp
                 </div>
             </div>
 
-            {/* Main Split Canvas */}
             <div className="flex-1 flex overflow-hidden">
-                <ResizablePanelGroup direction="horizontal">
-                    <ResizablePanel defaultSize={showPreview ? 40 : 100} minSize={20}>
-                        <div className="flex flex-col h-full border-r bg-muted/5">
+                        <div className="flex flex-col h-full w-full bg-muted/5">
                             <div className="flex items-center justify-between px-4 h-11 border-b bg-muted/10">
                                 <div className="flex items-center gap-2">
                                     <Code2 className="size-4 text-primary" />
@@ -359,59 +292,6 @@ export function EditorContainer({ initialContent, initialFormat }: ContainerProp
                                 </div>
                             </div>
                         </div>
-                    </ResizablePanel>
-
-                    {showPreview && (
-                        <>
-                            <ResizableHandle withHandle className="bg-border/50" />
-                            <ResizablePanel defaultSize={60} minSize={20}>
-                                <div className="h-full bg-background flex flex-col">
-                                    <div className="flex items-center justify-between px-4 h-11 border-b bg-muted/5">
-                                        <div className="flex items-center gap-2">
-                                            <LayoutIcon className="size-4 text-primary" />
-                                            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Preview</span>
-                                        </div>
-                                    </div>
-                                    <div className="flex-1 overflow-auto custom-scrollbar p-0">
-                                        <Tabs defaultValue="preview" className="h-full flex flex-col">
-                                            <div className="px-4 border-b bg-muted/5">
-                                                <TabsList className="h-9 bg-transparent p-0 gap-4">
-                                                    <TabsTrigger value="preview" className="h-9 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent text-[10px] font-bold uppercase tracking-widest">Live View</TabsTrigger>
-                                                    {tableRows && <TabsTrigger value="table" className="h-9 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent text-[10px] font-bold uppercase tracking-widest">Table View</TabsTrigger>}
-                                                    <TabsTrigger value="raw" className="h-9 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent text-[10px] font-bold uppercase tracking-widest">Raw Output</TabsTrigger>
-                                                </TabsList>
-                                            </div>
-
-                                            <div className="flex-1 overflow-hidden">
-                                                <TabsContent value="preview" className="h-full m-0 p-0 border-none outline-none overflow-auto">
-                                                    {format === 'html' ? (
-                                                        <HTMLViewer content={content} />
-                                                    ) : format === 'markdown' ? (
-                                                        <div className="p-8 max-w-4xl mx-auto prose dark:prose-invert">
-                                                            <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
-                                                        </div>
-                                                    ) : (
-                                                        <CodeViewer content={content} language={getLanguage(format)} />
-                                                    )}
-                                                </TabsContent>
-                                                {tableRows && (
-                                                    <TabsContent value="table" className="h-full m-0 p-0 border-none outline-none overflow-auto p-6">
-                                                        <TableViewer data={tableRows} onDataChange={handleTableDataChange} />
-                                                    </TabsContent>
-                                                )}
-                                                <TabsContent value="raw" className="h-full m-0 p-0 border-none outline-none">
-                                                    <pre className="p-4 text-xs font-mono whitespace-pre-wrap break-all h-full overflow-auto bg-muted/5">
-                                                        {content}
-                                                    </pre>
-                                                </TabsContent>
-                                            </div>
-                                        </Tabs>
-                                    </div>
-                                </div>
-                            </ResizablePanel>
-                        </>
-                    )}
-                </ResizablePanelGroup>
             </div>
 
             {/* Footer / Status Bar */}

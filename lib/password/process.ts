@@ -1,9 +1,9 @@
-import { ToolWorker, type RunOptions } from "@/lib/workers";
+import { ToolWorker, type RunOptions } from "@/lib/tool-worker";
 import { runCrackJob, type CrackJob, type CrackResult } from "./crack";
 import { getWasmModule } from "@/lib/wasm-loader";
 
 function createPasswordWorker(): Worker {
-    return new Worker(new URL("../workers/password.worker.ts", import.meta.url), { type: "module" });
+    return new Worker(new URL("./password.worker.ts", import.meta.url), { type: "module" });
 }
 
 async function crackOnMain(job: CrackJob, ctx: Parameters<typeof runCrackJob>[1]): Promise<CrackResult> {

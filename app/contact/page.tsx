@@ -1,5 +1,6 @@
 import React from 'react';
 import Footer from "@/components/common/Footer";
+import { metadataAlternates } from "@/lib/locale-url";
 
 export const metadata = {
   title: "Contact Us",
@@ -10,7 +11,7 @@ export const metadata = {
     description: "Get in touch with the Web Utils team.",
     url: "https://webutils.site/contact",
   },
-  alternates: { canonical: "/contact" }
+  alternates: metadataAlternates("/contact")
 };
 
 export default function ContactPage() {

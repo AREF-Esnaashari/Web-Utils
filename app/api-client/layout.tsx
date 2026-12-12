@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 const DESCRIPTION = "Send GET, POST, PUT, PATCH and DELETE requests from your browser, set query params, headers and a JSON or form body, inspect the status, timing, headers and response, and copy the request as cURL.";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "https://webutils.site/api-client",
   },
-  alternates: { canonical: "/api-client" }
+  alternates: metadataAlternates("/api-client")
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

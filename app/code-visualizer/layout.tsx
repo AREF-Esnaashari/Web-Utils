@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 const DESCRIPTION = "Step through JavaScript or Python line by line and watch variables, the call stack, and heap objects update live — a Python-Tutor-style execution visualizer that runs entirely in your browser.";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "https://webutils.site/code-visualizer",
   },
-  alternates: { canonical: "/code-visualizer" }
+  alternates: metadataAlternates("/code-visualizer")
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

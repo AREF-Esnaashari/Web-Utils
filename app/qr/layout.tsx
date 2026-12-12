@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 export const metadata: Metadata = {
     title: "QR Code Generator",
     description: "Create customizable QR codes for URLs, text, email, phone numbers and Wi-Fi. Generate and download PNG or SVG QR codes privately in your browser.",
     keywords: ["qr code generator", "free qr generator", "wifi qr code", "url qr code", "qr code png", "qr code svg"],
-    alternates: { canonical: "/qr" },
+    alternates: metadataAlternates("/qr"),
     openGraph: {
         title: "QR Code Generator | Web Utils",
         description: "Create and download customizable QR codes privately in your browser.",

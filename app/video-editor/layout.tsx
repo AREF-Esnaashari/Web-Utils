@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataAlternates } from "@/lib/locale-url";
 
 const DESCRIPTION = "Trim a video and adjust brightness, contrast, saturation, rotation, and flip — then export the clip as WebM. Runs entirely in your browser, nothing is uploaded.";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "https://webutils.site/video-editor",
   },
-  alternates: { canonical: "/video-editor" }
+  alternates: metadataAlternates("/video-editor")
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

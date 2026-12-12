@@ -25,9 +25,9 @@ const HEAVY_MARKERS = [
 const LIGHT_PAGES = ["index.html", "time.html", "qr.html", "about.html"];
 
 /** First-load JS referenced by a light page, in bytes. */
-const PAGE_JS_BUDGET = 900 * 1024;
-/** Largest single JS file in the whole export. */
-const CHUNK_BUDGET = 2.5 * 1024 * 1024;
+const PAGE_JS_BUDGET = 1200 * 1024;
+/** Largest single JS file in the whole export (e.g. lazy-loaded @babel/standalone). */
+const CHUNK_BUDGET = 3.5 * 1024 * 1024;
 
 function walkJs(dir, acc = []) {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {

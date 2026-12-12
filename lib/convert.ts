@@ -1,7 +1,7 @@
 import yaml from "js-yaml";
 import { csvToRecords, stringifyCsv } from "@/lib/csv";
 import { parseMultipleJson } from "@/lib/json-parser";
-import type { Format } from "@/types";
+import type { Format } from "@/lib/formats";
 
 export interface Conversion {
     to: Format;
