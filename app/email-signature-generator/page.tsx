@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { EmailSignatureGeneratorPage } from "@/components/tools/email-signature-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("email-signature-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="email-signature-generator" />;
+    return <EmailSignatureGeneratorPage />;
 }

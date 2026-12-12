@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ImageDpiChangerPage } from "@/components/tools/image-dpi-changer";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("image-dpi-changer");
 
 export default function Page() {
-    return <CatalogToolPage slug="image-dpi-changer" />;
+    return <ImageDpiChangerPage />;
 }

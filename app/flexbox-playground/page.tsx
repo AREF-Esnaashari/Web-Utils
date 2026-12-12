@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { FlexboxPlaygroundPage } from "@/components/tools/flexbox-playground";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("flexbox-playground");
 
 export default function Page() {
-    return <CatalogToolPage slug="flexbox-playground" />;
+    return <FlexboxPlaygroundPage />;
 }

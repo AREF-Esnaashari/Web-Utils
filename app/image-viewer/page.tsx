@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ImageViewerPage } from "@/components/tools/image-viewer";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("image-viewer");
 
 export default function Page() {
-    return <CatalogToolPage slug="image-viewer" />;
+    return <ImageViewerPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { HashtagFormatterPage } from "@/components/tools/hashtag-formatter";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("hashtag-formatter");
 
 export default function Page() {
-    return <CatalogToolPage slug="hashtag-formatter" />;
+    return <HashtagFormatterPage />;
 }

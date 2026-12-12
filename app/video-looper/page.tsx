@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { VideoLooperPage } from "@/components/tools/video-looper";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("video-looper");
 
 export default function Page() {
-    return <CatalogToolPage slug="video-looper" />;
+    return <VideoLooperPage />;
 }

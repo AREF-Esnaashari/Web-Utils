@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CssGradientGeneratorPage } from "@/components/tools/css-gradient-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("css-gradient-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="css-gradient-generator" />;
+    return <CssGradientGeneratorPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { SaasMetricsCalculatorPage } from "@/components/tools/saas-metrics-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("saas-metrics-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="saas-metrics-calculator" />;
+    return <SaasMetricsCalculatorPage />;
 }

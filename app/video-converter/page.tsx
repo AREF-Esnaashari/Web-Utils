@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { VideoConverterPage } from "@/components/tools/video-converter";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("video-converter");
 
 export default function Page() {
-    return <CatalogToolPage slug="video-converter" />;
+    return <VideoConverterPage />;
 }

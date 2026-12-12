@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { RotateFlipVideoPage } from "@/components/tools/rotate-flip-video";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("rotate-flip-video");
 
 export default function Page() {
-    return <CatalogToolPage slug="rotate-flip-video" />;
+    return <RotateFlipVideoPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { DepreciationCalculatorPage } from "@/components/tools/depreciation-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("depreciation-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="depreciation-calculator" />;
+    return <DepreciationCalculatorPage />;
 }

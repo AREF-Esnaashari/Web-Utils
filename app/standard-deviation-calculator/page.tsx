@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { StandardDeviationCalculatorPage } from "@/components/tools/standard-deviation-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("standard-deviation-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="standard-deviation-calculator" />;
+    return <StandardDeviationCalculatorPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { OpenGraphPreviewPage } from "@/components/tools/open-graph-preview";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("open-graph-preview");
 
 export default function Page() {
-    return <CatalogToolPage slug="open-graph-preview" />;
+    return <OpenGraphPreviewPage />;
 }

@@ -141,10 +141,16 @@ for (const entry of entries) {
     const dir = join(root, "app", slug);
     if (!existsSync(dir)) mkdirSync(dir);
     const page = join(dir, "page.tsx");
+    const toolName = slug
+        .split(/[^a-z0-9]+/)
+        .filter(Boolean)
+        .map((part) => part[0].toUpperCase() + part.slice(1))
+        .join("");
+    const exportName = (/^[0-9]/.test(toolName) ? `Tool${toolName}` : toolName) + "Page";
     if (!existsSync(page)) {
         writeFileSync(
             page,
-            `import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";\nimport { catalogMetadata } from "@/lib/catalog";\n\nexport const metadata = catalogMetadata(${JSON.stringify(slug)});\n\nexport default function Page() {\n    return <CatalogToolPage slug=${JSON.stringify(slug)} />;\n}\n`,
+            `import { ${exportName} } from "@/components/tools/${slug}";\nimport { catalogMetadata } from "@/lib/catalog";\n\nexport const metadata = catalogMetadata(${JSON.stringify(slug)});\n\nexport default function Page() {\n    return <${exportName} />;\n}\n`,
         );
         pages += 1;
     }

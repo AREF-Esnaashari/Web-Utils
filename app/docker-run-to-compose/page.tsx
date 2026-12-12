@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { DockerRunToComposePage } from "@/components/tools/docker-run-to-compose";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("docker-run-to-compose");
 
 export default function Page() {
-    return <CatalogToolPage slug="docker-run-to-compose" />;
+    return <DockerRunToComposePage />;
 }

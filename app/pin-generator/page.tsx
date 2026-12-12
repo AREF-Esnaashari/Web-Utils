@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PinGeneratorPage } from "@/components/tools/pin-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("pin-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="pin-generator" />;
+    return <PinGeneratorPage />;
 }

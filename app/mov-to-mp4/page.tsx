@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { MovToMp4Page } from "@/components/tools/mov-to-mp4";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("mov-to-mp4");
 
 export default function Page() {
-    return <CatalogToolPage slug="mov-to-mp4" />;
+    return <MovToMp4Page />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { SchemaMarkupGeneratorPage } from "@/components/tools/schema-markup-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("schema-markup-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="schema-markup-generator" />;
+    return <SchemaMarkupGeneratorPage />;
 }

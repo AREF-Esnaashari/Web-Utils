@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { XpathTesterPage } from "@/components/tools/xpath-tester";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("xpath-tester");
 
 export default function Page() {
-    return <CatalogToolPage slug="xpath-tester" />;
+    return <XpathTesterPage />;
 }

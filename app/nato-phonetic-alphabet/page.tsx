@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { NatoPhoneticAlphabetPage } from "@/components/tools/nato-phonetic-alphabet";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("nato-phonetic-alphabet");
 
 export default function Page() {
-    return <CatalogToolPage slug="nato-phonetic-alphabet" />;
+    return <NatoPhoneticAlphabetPage />;
 }

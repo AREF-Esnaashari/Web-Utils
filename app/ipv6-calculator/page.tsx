@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { Ipv6CalculatorPage } from "@/components/tools/ipv6-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("ipv6-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="ipv6-calculator" />;
+    return <Ipv6CalculatorPage />;
 }

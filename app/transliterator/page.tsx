@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { TransliteratorPage } from "@/components/tools/transliterator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("transliterator");
 
 export default function Page() {
-    return <CatalogToolPage slug="transliterator" />;
+    return <TransliteratorPage />;
 }

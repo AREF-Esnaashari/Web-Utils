@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { GzipToolPage } from "@/components/tools/gzip-tool";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("gzip-tool");
 
 export default function Page() {
-    return <CatalogToolPage slug="gzip-tool" />;
+    return <GzipToolPage />;
 }

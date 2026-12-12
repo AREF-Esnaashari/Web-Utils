@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { DiceRollerPage } from "@/components/tools/dice-roller";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("dice-roller");
 
 export default function Page() {
-    return <CatalogToolPage slug="dice-roller" />;
+    return <DiceRollerPage />;
 }

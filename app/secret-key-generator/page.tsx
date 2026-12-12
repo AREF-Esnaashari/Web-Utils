@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { SecretKeyGeneratorPage } from "@/components/tools/secret-key-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("secret-key-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="secret-key-generator" />;
+    return <SecretKeyGeneratorPage />;
 }

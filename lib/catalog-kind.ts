@@ -21,13 +21,23 @@ export interface CatalogSpec {
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
 
+export function mergedCatalogFields(spec: CatalogSpec, fields: Record<string, string>): Record<string, string> {
+    const merged: Record<string, string> = {};
+    for (const field of spec.fields ?? []) {
+        if (field.placeholder) merged[field.id] = field.placeholder;
+        else if (field.type === "select" && field.options?.[0]) merged[field.id] = field.options[0];
+    }
+    for (const [id, value] of Object.entries(fields)) {
+        if (value !== "") merged[id] = value;
+    }
+    return merged;
+}
+
 export function catalogSpec(slug: string): CatalogSpec {
     const entry = catalogEntry(slug);
     const category: CatalogCategoryId = entry?.category ?? "text";
     if (category === "pdf") return pdfSpec(slug);
-    if (category === "images" || category === "social" && has(slug, "image", "cover", "thumbnail", "banner", "pin", "story", "post-image", "favicon", "mockup")) {
-        return imageSpec(slug);
-    }
+    if (category === "images") return imageSpec(slug);
     if (category === "audio") return audioSpec(slug);
     if (category === "files") return filesSpec(slug);
     if (category === "data") return dataSpec(slug);
@@ -100,6 +110,16 @@ function filesSpec(slug: string): CatalogSpec {
 }
 
 function dataSpec(slug: string): CatalogSpec {
+    if (has(slug, "mock-csv", "mock-json")) {
+        return {
+            ui: "form",
+            op: "data",
+            fields: [
+                { id: "a", label: "Rows", type: "number", placeholder: "5" },
+                { id: "b", label: "Columns", type: "number", placeholder: "3" },
+            ],
+        };
+    }
     const fileLike = has(slug, "csv", "xlsx", "json", "xml", "yaml", "parquet", "geojson", "gpx", "html-table", "ndjson", "toml");
     return fileLike
         ? { ui: "files", op: "data", accept: ".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json", multiple: has(slug, "join", "merge", "diff") }
@@ -148,18 +168,81 @@ function designSpec(slug: string): CatalogSpec {
 
 function developerSpec(slug: string): CatalogSpec {
     if (has(slug, "image", "screenshot")) return { ui: "files", op: "image", accept: "image/*" };
-    return { ui: "text", op: "developer" };
+    const fields: CatalogField[] = [];
+    if (has(slug, "regex") && !has(slug, "escape")) {
+        fields.push({ id: "a", label: "Pattern", type: "text", placeholder: "\\w+" });
+    }
+    if (has(slug, "chmod")) {
+        fields.push({ id: "a", label: "Mode", type: "text", placeholder: "755" });
+    }
+    return { ui: "text", op: "developer", fields: fields.length ? fields : undefined };
+}
+
+function isSocialImage(slug: string): boolean {
+    if (has(slug, "size-guide", "open-graph-preview")) return false;
+    return has(
+        slug,
+        "cover-image",
+        "banner-image",
+        "thumbnail-image",
+        "pin-image",
+        "story-image",
+        "carousel",
+        "profile-picture",
+        "og-image",
+        "open-graph-image",
+        "post-image",
+        "header-image",
+        "social-image-maker",
+        "social-image-resizer",
+        "quote-card",
+    );
 }
 
 function socialSpec(slug: string): CatalogSpec {
-    if (has(slug, "image", "cover", "banner", "thumbnail", "pin", "story", "carousel", "profile", "og")) {
+    if (isSocialImage(slug)) {
         return { ui: "files", op: "image", accept: "image/*" };
     }
-    return { ui: "text", op: "text" };
+    return { ui: "text", op: "text", fields: extraTextFields(slug) };
 }
 
 function textSpec(slug: string): CatalogSpec {
-    return { ui: "text", op: has(slug, "cipher", "hash") ? "security" : "text" };
+    const hashed = has(slug, "hash") && !has(slug, "hashtag");
+    return { ui: "text", op: has(slug, "cipher") || hashed ? "security" : "text", fields: extraTextFields(slug) };
+}
+
+function extraTextFields(slug: string): CatalogField[] | undefined {
+    if (has(slug, "find-and-replace")) {
+        return [
+            { id: "a", label: "Find", type: "text", placeholder: "old" },
+            { id: "b", label: "Replace with", type: "text", placeholder: "new" },
+        ];
+    }
+    if (has(slug, "add-prefix-suffix")) {
+        return [
+            { id: "a", label: "Prefix", type: "text", placeholder: "> " },
+            { id: "b", label: "Suffix", type: "text" },
+        ];
+    }
+    if (has(slug, "text-repeater")) {
+        return [{ id: "a", label: "Times", type: "number", placeholder: "3" }];
+    }
+    if (has(slug, "word-wrap")) {
+        return [{ id: "a", label: "Width", type: "number", placeholder: "80" }];
+    }
+    if (has(slug, "join-split-lines")) {
+        return [{ id: "a", label: "Separator", type: "text", placeholder: ", " }];
+    }
+    if (has(slug, "mail-merge")) {
+        return [{ id: "a", label: "Name", type: "text", placeholder: "friend" }];
+    }
+    if (has(slug, "meta-tag", "schema-markup", "serp-snippet", "open-graph-preview")) {
+        return [
+            { id: "a", label: "Title", type: "text", placeholder: "Web Utils" },
+            { id: "b", label: "Description", type: "text", placeholder: "Client-side tools" },
+        ];
+    }
+    return undefined;
 }
 
 function numberFields(slug: string): CatalogField[] {
@@ -173,6 +256,60 @@ function numberFields(slug: string): CatalogField[] {
         return [
             { id: "a", label: "Start date", type: "text", placeholder: "2000-01-01" },
             { id: "b", label: "End date or days", type: "text", placeholder: "2026-12-12" },
+        ];
+    }
+    if (has(slug, "day-of-week")) {
+        return [{ id: "a", label: "Date", type: "text", placeholder: "2000-01-01" }];
+    }
+    if (
+        has(
+            slug,
+            "todays-date",
+            "unix-timestamp",
+            "week-number",
+            "weeks-in-a-year",
+            "world-clock",
+            "stopwatch",
+            "pomodoro",
+            "cst-time",
+            "est-time",
+            "pst-time",
+            "dice",
+        )
+    ) {
+        return [];
+    }
+    if (has(slug, "random-number", "random-picker", "random-team", "random-name")) {
+        return [
+            { id: "a", label: "Minimum", type: "number", placeholder: "1" },
+            { id: "b", label: "Maximum", type: "number", placeholder: "100" },
+        ];
+    }
+    if (has(slug, "split-bill", "unit-price")) {
+        return [
+            { id: "a", label: "Total", type: "number", placeholder: "100" },
+            { id: "b", label: "People / count", type: "number", placeholder: "4" },
+        ];
+    }
+    if (
+        has(
+            slug,
+            "temperature",
+            "factorial",
+            "prime",
+            "roman",
+            "number-to-words",
+            "amount-in-words",
+            "rule-of-72",
+            "rounding",
+        )
+    ) {
+        return [{ id: "a", label: "Value", type: "number", placeholder: "10" }];
+    }
+    if (has(slug, "percentage") && !has(slug, "percentage-change")) {
+        return [
+            { id: "a", label: "Value", type: "number", placeholder: "100" },
+            { id: "b", label: "Percent", type: "number", placeholder: "10" },
         ];
     }
     return [

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PdfToWebpPage } from "@/components/tools/pdf-to-webp";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("pdf-to-webp");
 
 export default function Page() {
-    return <CatalogToolPage slug="pdf-to-webp" />;
+    return <PdfToWebpPage />;
 }

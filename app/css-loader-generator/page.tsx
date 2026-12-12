@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CssLoaderGeneratorPage } from "@/components/tools/css-loader-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("css-loader-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="css-loader-generator" />;
+    return <CssLoaderGeneratorPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { TimestampConverterPage } from "@/components/tools/timestamp-converter";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("timestamp-converter");
 
 export default function Page() {
-    return <CatalogToolPage slug="timestamp-converter" />;
+    return <TimestampConverterPage />;
 }

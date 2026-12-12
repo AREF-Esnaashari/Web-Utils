@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { DeletePdfPagesPage } from "@/components/tools/delete-pdf-pages";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("delete-pdf-pages");
 
 export default function Page() {
-    return <CatalogToolPage slug="delete-pdf-pages" />;
+    return <DeletePdfPagesPage />;
 }

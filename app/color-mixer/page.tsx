@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ColorMixerPage } from "@/components/tools/color-mixer";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("color-mixer");
 
 export default function Page() {
-    return <CatalogToolPage slug="color-mixer" />;
+    return <ColorMixerPage />;
 }

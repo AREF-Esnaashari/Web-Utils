@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { UpcABarcodePage } from "@/components/tools/upc-a-barcode";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("upc-a-barcode");
 
 export default function Page() {
-    return <CatalogToolPage slug="upc-a-barcode" />;
+    return <UpcABarcodePage />;
 }

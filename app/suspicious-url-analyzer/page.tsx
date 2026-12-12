@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { SuspiciousUrlAnalyzerPage } from "@/components/tools/suspicious-url-analyzer";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("suspicious-url-analyzer");
 
 export default function Page() {
-    return <CatalogToolPage slug="suspicious-url-analyzer" />;
+    return <SuspiciousUrlAnalyzerPage />;
 }

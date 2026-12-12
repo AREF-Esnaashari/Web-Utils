@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { NdaGeneratorPage } from "@/components/tools/nda-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("nda-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="nda-generator" />;
+    return <NdaGeneratorPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PdfLetterheadOverlayPage } from "@/components/tools/pdf-letterhead-overlay";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("pdf-letterhead-overlay");
 
 export default function Page() {
-    return <CatalogToolPage slug="pdf-letterhead-overlay" />;
+    return <PdfLetterheadOverlayPage />;
 }

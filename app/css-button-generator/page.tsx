@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CssButtonGeneratorPage } from "@/components/tools/css-button-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("css-button-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="css-button-generator" />;
+    return <CssButtonGeneratorPage />;
 }

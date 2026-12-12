@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { SpriteSheetGeneratorPage } from "@/components/tools/sprite-sheet-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("sprite-sheet-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="sprite-sheet-generator" />;
+    return <SpriteSheetGeneratorPage />;
 }

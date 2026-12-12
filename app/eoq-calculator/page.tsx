@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { EoqCalculatorPage } from "@/components/tools/eoq-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("eoq-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="eoq-calculator" />;
+    return <EoqCalculatorPage />;
 }

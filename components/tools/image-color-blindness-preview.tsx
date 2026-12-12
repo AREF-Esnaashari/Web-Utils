@@ -1,0 +1,16 @@
+"use client";
+
+import { FileTool } from "@/components/tools/_file-tool";
+import { imageColorBlindnessPreview } from "@/lib/tools/image";
+
+export function ImageColorBlindnessPreviewPage() {
+    return (
+        <FileTool
+            name="Image Color Blindness Preview"
+            description="Image Color Blindness Preview edits images in this tab. Nothing is uploaded."
+            accept="image/*"
+            multiple={false}
+            runTool={(files, fields, text) => imageColorBlindnessPreview(files, fields, text)}
+        />
+    );
+}

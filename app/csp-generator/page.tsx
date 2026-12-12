@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CspGeneratorPage } from "@/components/tools/csp-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("csp-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="csp-generator" />;
+    return <CspGeneratorPage />;
 }

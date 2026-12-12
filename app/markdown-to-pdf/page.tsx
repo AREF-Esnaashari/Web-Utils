@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { MarkdownToPdfPage } from "@/components/tools/markdown-to-pdf";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("markdown-to-pdf");
 
 export default function Page() {
-    return <CatalogToolPage slug="markdown-to-pdf" />;
+    return <MarkdownToPdfPage />;
 }

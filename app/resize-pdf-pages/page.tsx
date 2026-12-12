@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ResizePdfPagesPage } from "@/components/tools/resize-pdf-pages";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("resize-pdf-pages");
 
 export default function Page() {
-    return <CatalogToolPage slug="resize-pdf-pages" />;
+    return <ResizePdfPagesPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PermutationCombinationPage } from "@/components/tools/permutation-combination";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("permutation-combination");
 
 export default function Page() {
-    return <CatalogToolPage slug="permutation-combination" />;
+    return <PermutationCombinationPage />;
 }

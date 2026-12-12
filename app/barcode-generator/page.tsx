@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { BarcodeGeneratorPage } from "@/components/tools/barcode-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("barcode-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="barcode-generator" />;
+    return <BarcodeGeneratorPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CstTimeNowPage } from "@/components/tools/cst-time-now";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("cst-time-now");
 
 export default function Page() {
-    return <CatalogToolPage slug="cst-time-now" />;
+    return <CstTimeNowPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CircleCropPage } from "@/components/tools/circle-crop";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("circle-crop");
 
 export default function Page() {
-    return <CatalogToolPage slug="circle-crop" />;
+    return <CircleCropPage />;
 }

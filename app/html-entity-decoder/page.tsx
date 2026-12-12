@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { HtmlEntityDecoderPage } from "@/components/tools/html-entity-decoder";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("html-entity-decoder");
 
 export default function Page() {
-    return <CatalogToolPage slug="html-entity-decoder" />;
+    return <HtmlEntityDecoderPage />;
 }

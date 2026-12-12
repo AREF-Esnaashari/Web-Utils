@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CsvSplitColumnPage } from "@/components/tools/csv-split-column";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("csv-split-column");
 
 export default function Page() {
-    return <CatalogToolPage slug="csv-split-column" />;
+    return <CsvSplitColumnPage />;
 }

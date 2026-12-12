@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { EmbossEffectPage } from "@/components/tools/emboss-effect";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("emboss-effect");
 
 export default function Page() {
-    return <CatalogToolPage slug="emboss-effect" />;
+    return <EmbossEffectPage />;
 }

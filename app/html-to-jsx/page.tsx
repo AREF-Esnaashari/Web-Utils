@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { HtmlToJsxPage } from "@/components/tools/html-to-jsx";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("html-to-jsx");
 
 export default function Page() {
-    return <CatalogToolPage slug="html-to-jsx" />;
+    return <HtmlToJsxPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { SvgToPngPage } from "@/components/tools/svg-to-png";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("svg-to-png");
 
 export default function Page() {
-    return <CatalogToolPage slug="svg-to-png" />;
+    return <SvgToPngPage />;
 }

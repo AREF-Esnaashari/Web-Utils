@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { AudioTrimmerPage } from "@/components/tools/audio-trimmer";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("audio-trimmer");
 
 export default function Page() {
-    return <CatalogToolPage slug="audio-trimmer" />;
+    return <AudioTrimmerPage />;
 }

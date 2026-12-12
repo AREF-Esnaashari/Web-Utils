@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ThresholdImagePage } from "@/components/tools/threshold-image";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("threshold-image");
 
 export default function Page() {
-    return <CatalogToolPage slug="threshold-image" />;
+    return <ThresholdImagePage />;
 }

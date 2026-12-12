@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ToneGeneratorPage } from "@/components/tools/tone-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("tone-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="tone-generator" />;
+    return <ToneGeneratorPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { FileComparePage } from "@/components/tools/file-compare";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("file-compare");
 
 export default function Page() {
-    return <CatalogToolPage slug="file-compare" />;
+    return <FileComparePage />;
 }

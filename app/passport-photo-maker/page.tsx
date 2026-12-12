@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PassportPhotoMakerPage } from "@/components/tools/passport-photo-maker";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("passport-photo-maker");
 
 export default function Page() {
-    return <CatalogToolPage slug="passport-photo-maker" />;
+    return <PassportPhotoMakerPage />;
 }

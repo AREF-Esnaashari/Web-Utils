@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { EmojiPickerPage } from "@/components/tools/emoji-picker";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("emoji-picker");
 
 export default function Page() {
-    return <CatalogToolPage slug="emoji-picker" />;
+    return <EmojiPickerPage />;
 }

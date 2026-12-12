@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { RemoveExtraSpacesPage } from "@/components/tools/remove-extra-spaces";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("remove-extra-spaces");
 
 export default function Page() {
-    return <CatalogToolPage slug="remove-extra-spaces" />;
+    return <RemoveExtraSpacesPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { FaviconGeneratorPage } from "@/components/tools/favicon-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("favicon-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="favicon-generator" />;
+    return <FaviconGeneratorPage />;
 }

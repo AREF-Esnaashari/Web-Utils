@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ViewportUnitCalculatorPage } from "@/components/tools/viewport-unit-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("viewport-unit-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="viewport-unit-calculator" />;
+    return <ViewportUnitCalculatorPage />;
 }

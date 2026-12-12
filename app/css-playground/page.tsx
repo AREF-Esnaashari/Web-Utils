@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CssPlaygroundPage } from "@/components/tools/css-playground";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("css-playground");
 
 export default function Page() {
-    return <CatalogToolPage slug="css-playground" />;
+    return <CssPlaygroundPage />;
 }

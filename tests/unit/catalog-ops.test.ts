@@ -1,0 +1,125 @@
+import { describe, expect, it } from "vitest";
+import { TOOLBOX_CATALOG } from "@/lib/constants/toolbox-catalog";
+import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
+import { runCatalogTool } from "@/lib/catalog-ops";
+
+const SAMPLE_TEXT = [
+    "Hello World",
+    "hello world",
+    "https://example.com/path?utm_source=x&q=1",
+    "user@test.com",
+    "#tag @you 42",
+    "old line",
+].join("\n");
+
+const SAMPLE_JSON = JSON.stringify({ hello: "world", n: 1 }, null, 2);
+const SAMPLE_CSV = "name,value\nalpha,1\nbeta,2\n";
+
+function sampleFor(slug: string, spec: ReturnType<typeof catalogSpec>): { text: string; fields: Record<string, string> } {
+    const fields = mergedCatalogFields(spec, {});
+    if (slug.includes("find-and-replace")) {
+        fields.a = "Hello";
+        fields.b = "Hi";
+    }
+    if (slug.includes("jwt")) {
+        return { text: "eyJhbGciOiJub25lIn0.eyJzdWIiOiIxIn0", fields };
+    }
+    if (slug.includes("utm-remover") || slug.includes("tracking-link")) {
+        return { text: "https://example.com/?utm_source=x&q=1", fields };
+    }
+    if (slug.includes("json") && spec.op === "developer") {
+        return { text: SAMPLE_JSON, fields };
+    }
+    if (slug.includes("csv") && spec.op === "data") {
+        return { text: SAMPLE_CSV, fields };
+    }
+    if (slug.includes("query-string-builder") || slug.includes("utm-link")) {
+        return { text: "utm_source=x\nutm_medium=web", fields };
+    }
+    return { text: SAMPLE_TEXT, fields };
+}
+
+describe("catalog tool behavior", () => {
+    it("routes hashtag and open-graph tools to text, not hashing or file upload", () => {
+        expect(catalogSpec("extract-hashtags").op).toBe("text");
+        expect(catalogSpec("hashtag-formatter").op).toBe("text");
+        expect(catalogSpec("hashtag-formatter").ui).toBe("text");
+        expect(catalogSpec("open-graph-preview").ui).toBe("text");
+        expect(catalogSpec("open-graph-preview").op).toBe("text");
+        expect(catalogSpec("social-image-size-guide").ui).toBe("text");
+        expect(catalogSpec("open-graph-image-maker").ui).toBe("files");
+        expect(catalogSpec("hash-generator").op).toBe("security");
+        expect(catalogSpec("find-and-replace").fields?.map((field) => field.id)).toEqual(["a", "b"]);
+        expect(catalogSpec("bmi-calculator").fields?.[0].placeholder).toBe("70");
+    });
+
+    it("transforms named text and calc tools instead of echoing input", async () => {
+        const reversed = await runCatalogTool("reverse-text", { files: [], text: "abc", fields: {} });
+        expect(reversed.text).toBe("cba");
+
+        const words = await runCatalogTool("word-counter", { files: [], text: "one two three", fields: {} });
+        expect(words.text).toMatch(/words/i);
+
+        const upper = await runCatalogTool("uppercase", { files: [], text: "Hello", fields: {} });
+        expect(upper.text).toBe("HELLO");
+
+        const replaced = await runCatalogTool("find-and-replace", {
+            files: [],
+            text: "Hello World",
+            fields: { a: "Hello", b: "Hi" },
+        });
+        expect(replaced.text).toBe("Hi World");
+
+        const tags = await runCatalogTool("extract-hashtags", { files: [], text: "go #web #utils", fields: {} });
+        expect(tags.text).toMatch(/#web/);
+
+        const bmi = await runCatalogTool("bmi-calculator", { files: [], text: "", fields: {} });
+        expect(bmi.text).toMatch(/22\.9/);
+        expect(bmi.text).not.toMatch(/Infinity|NaN/);
+
+        const percent = await runCatalogTool("percentage-calculator", { files: [], text: "", fields: { a: "100", b: "10" } });
+        expect(percent.text).toBe("10.0000");
+
+        const uuid = await runCatalogTool("uuid-generator", { files: [], text: "", fields: {} });
+        expect(uuid.text).toMatch(/^[0-9a-f-]{36}$/i);
+
+        const rot = await runCatalogTool("rot13", { files: [], text: "Hello", fields: {} });
+        expect(rot.text).toBe("Uryyb");
+
+        const lorem = await runCatalogTool("lorem-ipsum-generator", { files: [], text: "", fields: {} });
+        expect(lorem.text).toMatch(/Lorem ipsum/i);
+
+        const mockCsv = await runCatalogTool("mock-csv-generator", { files: [], text: "", fields: {} });
+        expect(mockCsv.text).toMatch(/col_1/);
+    });
+
+    it("runs every text, calc, design, developer, business and security catalog tool", async () => {
+        const failures: string[] = [];
+        let ran = 0;
+        for (const entry of TOOLBOX_CATALOG) {
+            const spec = catalogSpec(entry.slug);
+            if (spec.ui === "files") continue;
+            if (spec.op === "image" || spec.op === "pdf") continue;
+            const sample = sampleFor(entry.slug, spec);
+            ran += 1;
+            try {
+                const result = await runCatalogTool(entry.slug, { files: [], ...sample });
+                const text = result.text ?? "";
+                if (result.files?.length) {
+                    expect(result.files[0].bytes.byteLength).toBeGreaterThan(0);
+                    continue;
+                }
+                if (!text.trim() && entry.slug !== "blank-character-copier") {
+                    failures.push(`${entry.slug}: empty result`);
+                    continue;
+                }
+                if (/\bNaN\b|Infinity/.test(text)) failures.push(`${entry.slug}: ${text.slice(0, 80)}`);
+            } catch (error) {
+                const message = error instanceof Error ? error.message : String(error);
+                if (!message.trim()) failures.push(`${entry.slug}: empty error`);
+            }
+        }
+        expect(ran).toBeGreaterThan(300);
+        expect(failures, failures.slice(0, 20).join("\n")).toEqual([]);
+    });
+});

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { FinalGradeCalculatorPage } from "@/components/tools/final-grade-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("final-grade-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="final-grade-calculator" />;
+    return <FinalGradeCalculatorPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PeElfInspectorPage } from "@/components/tools/pe-elf-inspector";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("pe-elf-inspector");
 
 export default function Page() {
-    return <CatalogToolPage slug="pe-elf-inspector" />;
+    return <PeElfInspectorPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ImageRotatorPage } from "@/components/tools/image-rotator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("image-rotator");
 
 export default function Page() {
-    return <CatalogToolPage slug="image-rotator" />;
+    return <ImageRotatorPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { DrumMachinePage } from "@/components/tools/drum-machine";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("drum-machine");
 
 export default function Page() {
-    return <CatalogToolPage slug="drum-machine" />;
+    return <DrumMachinePage />;
 }

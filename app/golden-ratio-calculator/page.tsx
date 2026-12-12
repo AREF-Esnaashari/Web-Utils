@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { GoldenRatioCalculatorPage } from "@/components/tools/golden-ratio-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("golden-ratio-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="golden-ratio-calculator" />;
+    return <GoldenRatioCalculatorPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PixelArtEffectPage } from "@/components/tools/pixel-art-effect";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("pixel-art-effect");
 
 export default function Page() {
-    return <CatalogToolPage slug="pixel-art-effect" />;
+    return <PixelArtEffectPage />;
 }

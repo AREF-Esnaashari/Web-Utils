@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { RatioCalculatorPage } from "@/components/tools/ratio-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("ratio-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="ratio-calculator" />;
+    return <RatioCalculatorPage />;
 }

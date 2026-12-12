@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { NumberToWordsPage } from "@/components/tools/number-to-words";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("number-to-words");
 
 export default function Page() {
-    return <CatalogToolPage slug="number-to-words" />;
+    return <NumberToWordsPage />;
 }

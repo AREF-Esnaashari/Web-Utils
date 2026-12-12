@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { M4aToMp3Page } from "@/components/tools/m4a-to-mp3";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("m4a-to-mp3");
 
 export default function Page() {
-    return <CatalogToolPage slug="m4a-to-mp3" />;
+    return <M4aToMp3Page />;
 }

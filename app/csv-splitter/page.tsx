@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CsvSplitterPage } from "@/components/tools/csv-splitter";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("csv-splitter");
 
 export default function Page() {
-    return <CatalogToolPage slug="csv-splitter" />;
+    return <CsvSplitterPage />;
 }

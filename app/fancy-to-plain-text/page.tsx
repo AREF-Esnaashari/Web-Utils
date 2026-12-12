@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { FancyToPlainTextPage } from "@/components/tools/fancy-to-plain-text";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("fancy-to-plain-text");
 
 export default function Page() {
-    return <CatalogToolPage slug="fancy-to-plain-text" />;
+    return <FancyToPlainTextPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { EdgeDetectionPage } from "@/components/tools/edge-detection";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("edge-detection");
 
 export default function Page() {
-    return <CatalogToolPage slug="edge-detection" />;
+    return <EdgeDetectionPage />;
 }

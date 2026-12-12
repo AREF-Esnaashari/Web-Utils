@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { EventCountdownPage } from "@/components/tools/event-countdown";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("event-countdown");
 
 export default function Page() {
-    return <CatalogToolPage slug="event-countdown" />;
+    return <EventCountdownPage />;
 }

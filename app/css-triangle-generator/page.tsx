@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CssTriangleGeneratorPage } from "@/components/tools/css-triangle-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("css-triangle-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="css-triangle-generator" />;
+    return <CssTriangleGeneratorPage />;
 }

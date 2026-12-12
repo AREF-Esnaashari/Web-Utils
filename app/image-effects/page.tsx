@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ImageEffectsPage } from "@/components/tools/image-effects";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("image-effects");
 
 export default function Page() {
-    return <CatalogToolPage slug="image-effects" />;
+    return <ImageEffectsPage />;
 }

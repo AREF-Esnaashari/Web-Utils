@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { RemovePdfPageRangesPage } from "@/components/tools/remove-pdf-page-ranges";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("remove-pdf-page-ranges");
 
 export default function Page() {
-    return <CatalogToolPage slug="remove-pdf-page-ranges" />;
+    return <RemovePdfPageRangesPage />;
 }

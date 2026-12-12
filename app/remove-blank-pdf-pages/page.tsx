@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { RemoveBlankPdfPagesPage } from "@/components/tools/remove-blank-pdf-pages";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("remove-blank-pdf-pages");
 
 export default function Page() {
-    return <CatalogToolPage slug="remove-blank-pdf-pages" />;
+    return <RemoveBlankPdfPagesPage />;
 }

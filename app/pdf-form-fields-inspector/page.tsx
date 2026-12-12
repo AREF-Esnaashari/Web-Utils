@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PdfFormFieldsInspectorPage } from "@/components/tools/pdf-form-fields-inspector";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("pdf-form-fields-inspector");
 
 export default function Page() {
-    return <CatalogToolPage slug="pdf-form-fields-inspector" />;
+    return <PdfFormFieldsInspectorPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PosterizeImagePage } from "@/components/tools/posterize-image";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("posterize-image");
 
 export default function Page() {
-    return <CatalogToolPage slug="posterize-image" />;
+    return <PosterizeImagePage />;
 }

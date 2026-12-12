@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { IpAddressConverterPage } from "@/components/tools/ip-address-converter";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("ip-address-converter");
 
 export default function Page() {
-    return <CatalogToolPage slug="ip-address-converter" />;
+    return <IpAddressConverterPage />;
 }

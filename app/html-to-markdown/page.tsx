@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { HtmlToMarkdownPage } from "@/components/tools/html-to-markdown";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("html-to-markdown");
 
 export default function Page() {
-    return <CatalogToolPage slug="html-to-markdown" />;
+    return <HtmlToMarkdownPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CaptionFormatterPage } from "@/components/tools/caption-formatter";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("caption-formatter");
 
 export default function Page() {
-    return <CatalogToolPage slug="caption-formatter" />;
+    return <CaptionFormatterPage />;
 }

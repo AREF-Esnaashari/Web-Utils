@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { DocxViewerPage } from "@/components/tools/docx-viewer";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("docx-viewer");
 
 export default function Page() {
-    return <CatalogToolPage slug="docx-viewer" />;
+    return <DocxViewerPage />;
 }

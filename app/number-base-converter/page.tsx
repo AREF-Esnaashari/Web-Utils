@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { NumberBaseConverterPage } from "@/components/tools/number-base-converter";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("number-base-converter");
 
 export default function Page() {
-    return <CatalogToolPage slug="number-base-converter" />;
+    return <NumberBaseConverterPage />;
 }

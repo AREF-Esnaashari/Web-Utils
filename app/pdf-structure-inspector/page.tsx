@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PdfStructureInspectorPage } from "@/components/tools/pdf-structure-inspector";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("pdf-structure-inspector");
 
 export default function Page() {
-    return <CatalogToolPage slug="pdf-structure-inspector" />;
+    return <PdfStructureInspectorPage />;
 }

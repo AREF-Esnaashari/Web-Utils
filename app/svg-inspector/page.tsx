@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { SvgInspectorPage } from "@/components/tools/svg-inspector";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("svg-inspector");
 
 export default function Page() {
-    return <CatalogToolPage slug="svg-inspector" />;
+    return <SvgInspectorPage />;
 }

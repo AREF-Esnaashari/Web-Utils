@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PasswordGeneratorPage } from "@/components/tools/password-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("password-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="password-generator" />;
+    return <PasswordGeneratorPage />;
 }

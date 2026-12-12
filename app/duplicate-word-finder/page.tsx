@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { DuplicateWordFinderPage } from "@/components/tools/duplicate-word-finder";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("duplicate-word-finder");
 
 export default function Page() {
-    return <CatalogToolPage slug="duplicate-word-finder" />;
+    return <DuplicateWordFinderPage />;
 }

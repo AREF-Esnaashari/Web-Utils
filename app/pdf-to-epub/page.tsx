@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PdfToEpubPage } from "@/components/tools/pdf-to-epub";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("pdf-to-epub");
 
 export default function Page() {
-    return <CatalogToolPage slug="pdf-to-epub" />;
+    return <PdfToEpubPage />;
 }

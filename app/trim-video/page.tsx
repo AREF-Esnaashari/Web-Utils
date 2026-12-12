@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { TrimVideoPage } from "@/components/tools/trim-video";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("trim-video");
 
 export default function Page() {
-    return <CatalogToolPage slug="trim-video" />;
+    return <TrimVideoPage />;
 }

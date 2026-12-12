@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PaletteGeneratorPage } from "@/components/tools/palette-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("palette-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="palette-generator" />;
+    return <PaletteGeneratorPage />;
 }

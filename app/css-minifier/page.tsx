@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CssMinifierPage } from "@/components/tools/css-minifier";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("css-minifier");
 
 export default function Page() {
-    return <CatalogToolPage slug="css-minifier" />;
+    return <CssMinifierPage />;
 }

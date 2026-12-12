@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { SentenceCasePage } from "@/components/tools/sentence-case";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("sentence-case");
 
 export default function Page() {
-    return <CatalogToolPage slug="sentence-case" />;
+    return <SentenceCasePage />;
 }

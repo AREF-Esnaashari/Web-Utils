@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PomodoroTimerPage } from "@/components/tools/pomodoro-timer";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("pomodoro-timer");
 
 export default function Page() {
-    return <CatalogToolPage slug="pomodoro-timer" />;
+    return <PomodoroTimerPage />;
 }

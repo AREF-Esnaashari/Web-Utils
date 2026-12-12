@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { WebmToMp4Page } from "@/components/tools/webm-to-mp4";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("webm-to-mp4");
 
 export default function Page() {
-    return <CatalogToolPage slug="webm-to-mp4" />;
+    return <WebmToMp4Page />;
 }

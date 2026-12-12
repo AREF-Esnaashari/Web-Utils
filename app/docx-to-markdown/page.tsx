@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { DocxToMarkdownPage } from "@/components/tools/docx-to-markdown";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("docx-to-markdown");
 
 export default function Page() {
-    return <CatalogToolPage slug="docx-to-markdown" />;
+    return <DocxToMarkdownPage />;
 }

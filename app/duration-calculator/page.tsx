@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { DurationCalculatorPage } from "@/components/tools/duration-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("duration-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="duration-calculator" />;
+    return <DurationCalculatorPage />;
 }

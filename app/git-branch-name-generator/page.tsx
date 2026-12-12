@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { GitBranchNameGeneratorPage } from "@/components/tools/git-branch-name-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("git-branch-name-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="git-branch-name-generator" />;
+    return <GitBranchNameGeneratorPage />;
 }

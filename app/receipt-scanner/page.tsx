@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ReceiptScannerPage } from "@/components/tools/receipt-scanner";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("receipt-scanner");
 
 export default function Page() {
-    return <CatalogToolPage slug="receipt-scanner" />;
+    return <ReceiptScannerPage />;
 }

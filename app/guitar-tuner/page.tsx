@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { GuitarTunerPage } from "@/components/tools/guitar-tuner";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("guitar-tuner");
 
 export default function Page() {
-    return <CatalogToolPage slug="guitar-tuner" />;
+    return <GuitarTunerPage />;
 }

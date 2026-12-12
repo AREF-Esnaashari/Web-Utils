@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { TextShadowGeneratorPage } from "@/components/tools/text-shadow-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("text-shadow-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="text-shadow-generator" />;
+    return <TextShadowGeneratorPage />;
 }

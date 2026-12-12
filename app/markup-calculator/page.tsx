@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { MarkupCalculatorPage } from "@/components/tools/markup-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("markup-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="markup-calculator" />;
+    return <MarkupCalculatorPage />;
 }

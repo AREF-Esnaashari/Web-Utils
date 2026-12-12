@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { SignatureExtractorPage } from "@/components/tools/signature-extractor";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("signature-extractor");
 
 export default function Page() {
-    return <CatalogToolPage slug="signature-extractor" />;
+    return <SignatureExtractorPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { EstToUtcPage } from "@/components/tools/est-to-utc";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("est-to-utc");
 
 export default function Page() {
-    return <CatalogToolPage slug="est-to-utc" />;
+    return <EstToUtcPage />;
 }

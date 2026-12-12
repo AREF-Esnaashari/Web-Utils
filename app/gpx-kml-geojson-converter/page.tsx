@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { GpxKmlGeojsonConverterPage } from "@/components/tools/gpx-kml-geojson-converter";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("gpx-kml-geojson-converter");
 
 export default function Page() {
-    return <CatalogToolPage slug="gpx-kml-geojson-converter" />;
+    return <GpxKmlGeojsonConverterPage />;
 }

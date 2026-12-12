@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { downloadBytes } from "@/components/offline/download";
 import { catalogEntry } from "@/lib/catalog";
-import { catalogSpec } from "@/lib/catalog-kind";
+import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
 import { runCatalogTool } from "@/lib/catalog-ops";
 import { localizedToolName } from "@/lib/i18n";
 import { useI18n } from "@/components/layout/locale-provider";
@@ -49,7 +49,7 @@ function CatalogToolBody({ slug }: { slug: string }) {
     const spec = catalogSpec(slug);
     const [files, setFiles] = useState<File[]>([]);
     const [text, setText] = useState("");
-    const [fields, setFields] = useState<Record<string, string>>({});
+    const [fields, setFields] = useState<Record<string, string>>(() => mergedCatalogFields(spec, {}));
     const [resultText, setResultText] = useState("");
     const [error, setError] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
@@ -62,7 +62,11 @@ function CatalogToolBody({ slug }: { slug: string }) {
         setError(null);
         setBusy(true);
         try {
-            const result = await runCatalogTool(slug, { files, text, fields });
+            const result = await runCatalogTool(slug, {
+                files,
+                text,
+                fields: mergedCatalogFields(spec, fields),
+            });
             if (result.text) setResultText(result.text);
             if (result.files) {
                 for (const file of result.files) {
@@ -77,8 +81,7 @@ function CatalogToolBody({ slug }: { slug: string }) {
         }
     };
 
-    const canRun =
-        spec.ui === "files" ? files.length > 0 || spec.op === "calc" : true;
+    const canRun = spec.ui !== "files" || files.length > 0;
 
     return (
         <div className="space-y-4">
@@ -91,7 +94,7 @@ function CatalogToolBody({ slug }: { slug: string }) {
                         label={t("catalog.dropFiles")}
                         description={t("catalog.dropHint")}
                         chooseLabel={t("catalog.chooseFile")}
-                        onFile={() => undefined}
+                        onFile={(file) => setFiles([file])}
                         onFiles={setFiles}
                     />
                     {files.length > 1 ? (

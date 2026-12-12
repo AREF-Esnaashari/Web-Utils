@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CssKeyframesGeneratorPage } from "@/components/tools/css-keyframes-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("css-keyframes-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="css-keyframes-generator" />;
+    return <CssKeyframesGeneratorPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PdfToCsvPage } from "@/components/tools/pdf-to-csv";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("pdf-to-csv");
 
 export default function Page() {
-    return <CatalogToolPage slug="pdf-to-csv" />;
+    return <PdfToCsvPage />;
 }

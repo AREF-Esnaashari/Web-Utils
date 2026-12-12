@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { JsonMinifierPage } from "@/components/tools/json-minifier";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("json-minifier");
 
 export default function Page() {
-    return <CatalogToolPage slug="json-minifier" />;
+    return <JsonMinifierPage />;
 }

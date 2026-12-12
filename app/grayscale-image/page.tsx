@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { GrayscaleImagePage } from "@/components/tools/grayscale-image";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("grayscale-image");
 
 export default function Page() {
-    return <CatalogToolPage slug="grayscale-image" />;
+    return <GrayscaleImagePage />;
 }

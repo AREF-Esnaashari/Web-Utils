@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { AudioPitchShifterPage } from "@/components/tools/audio-pitch-shifter";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("audio-pitch-shifter");
 
 export default function Page() {
-    return <CatalogToolPage slug="audio-pitch-shifter" />;
+    return <AudioPitchShifterPage />;
 }

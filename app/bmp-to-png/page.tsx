@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { BmpToPngPage } from "@/components/tools/bmp-to-png";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("bmp-to-png");
 
 export default function Page() {
-    return <CatalogToolPage slug="bmp-to-png" />;
+    return <BmpToPngPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { HtmlFormatterPage } from "@/components/tools/html-formatter";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("html-formatter");
 
 export default function Page() {
-    return <CatalogToolPage slug="html-formatter" />;
+    return <HtmlFormatterPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { RandomColorGeneratorPage } from "@/components/tools/random-color-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("random-color-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="random-color-generator" />;
+    return <RandomColorGeneratorPage />;
 }

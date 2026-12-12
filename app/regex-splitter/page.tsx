@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { RegexSplitterPage } from "@/components/tools/regex-splitter";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("regex-splitter");
 
 export default function Page() {
-    return <CatalogToolPage slug="regex-splitter" />;
+    return <RegexSplitterPage />;
 }

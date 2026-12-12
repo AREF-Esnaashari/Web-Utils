@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { SearchMultiplePdfsPage } from "@/components/tools/search-multiple-pdfs";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("search-multiple-pdfs");
 
 export default function Page() {
-    return <CatalogToolPage slug="search-multiple-pdfs" />;
+    return <SearchMultiplePdfsPage />;
 }

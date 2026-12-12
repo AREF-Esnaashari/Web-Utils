@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { MetronomePage } from "@/components/tools/metronome";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("metronome");
 
 export default function Page() {
-    return <CatalogToolPage slug="metronome" />;
+    return <MetronomePage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ImageCompressorPage } from "@/components/tools/image-compressor";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("image-compressor");
 
 export default function Page() {
-    return <CatalogToolPage slug="image-compressor" />;
+    return <ImageCompressorPage />;
 }

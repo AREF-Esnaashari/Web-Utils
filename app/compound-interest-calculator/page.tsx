@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CompoundInterestCalculatorPage } from "@/components/tools/compound-interest-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("compound-interest-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="compound-interest-calculator" />;
+    return <CompoundInterestCalculatorPage />;
 }

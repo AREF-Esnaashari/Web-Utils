@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { BatchImageTransformPage } from "@/components/tools/batch-image-transform";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("batch-image-transform");
 
 export default function Page() {
-    return <CatalogToolPage slug="batch-image-transform" />;
+    return <BatchImageTransformPage />;
 }

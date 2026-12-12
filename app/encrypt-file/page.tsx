@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { EncryptFilePage } from "@/components/tools/encrypt-file";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("encrypt-file");
 
 export default function Page() {
-    return <CatalogToolPage slug="encrypt-file" />;
+    return <EncryptFilePage />;
 }

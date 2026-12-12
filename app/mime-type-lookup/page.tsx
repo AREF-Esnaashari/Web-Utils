@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { MimeTypeLookupPage } from "@/components/tools/mime-type-lookup";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("mime-type-lookup");
 
 export default function Page() {
-    return <CatalogToolPage slug="mime-type-lookup" />;
+    return <MimeTypeLookupPage />;
 }

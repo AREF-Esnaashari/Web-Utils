@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { HeicToPdfPage } from "@/components/tools/heic-to-pdf";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("heic-to-pdf");
 
 export default function Page() {
-    return <CatalogToolPage slug="heic-to-pdf" />;
+    return <HeicToPdfPage />;
 }

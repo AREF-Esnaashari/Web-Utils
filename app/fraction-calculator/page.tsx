@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { FractionCalculatorPage } from "@/components/tools/fraction-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("fraction-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="fraction-calculator" />;
+    return <FractionCalculatorPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { BreakEvenCalculatorPage } from "@/components/tools/break-even-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("break-even-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="break-even-calculator" />;
+    return <BreakEvenCalculatorPage />;
 }

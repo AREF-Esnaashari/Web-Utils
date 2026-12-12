@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PstToCstPage } from "@/components/tools/pst-to-cst";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("pst-to-cst");
 
 export default function Page() {
-    return <CatalogToolPage slug="pst-to-cst" />;
+    return <PstToCstPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { InvertPdfColorsPage } from "@/components/tools/invert-pdf-colors";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("invert-pdf-colors");
 
 export default function Page() {
-    return <CatalogToolPage slug="invert-pdf-colors" />;
+    return <InvertPdfColorsPage />;
 }

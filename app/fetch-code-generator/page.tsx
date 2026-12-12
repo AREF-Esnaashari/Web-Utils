@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { FetchCodeGeneratorPage } from "@/components/tools/fetch-code-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("fetch-code-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="fetch-code-generator" />;
+    return <FetchCodeGeneratorPage />;
 }

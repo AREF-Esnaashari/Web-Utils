@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { LengthConverterPage } from "@/components/tools/length-converter";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("length-converter");
 
 export default function Page() {
-    return <CatalogToolPage slug="length-converter" />;
+    return <LengthConverterPage />;
 }

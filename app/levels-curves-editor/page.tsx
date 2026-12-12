@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { LevelsCurvesEditorPage } from "@/components/tools/levels-curves-editor";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("levels-curves-editor");
 
 export default function Page() {
-    return <CatalogToolPage slug="levels-curves-editor" />;
+    return <LevelsCurvesEditorPage />;
 }

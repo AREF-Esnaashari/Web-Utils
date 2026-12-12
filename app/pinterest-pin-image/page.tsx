@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PinterestPinImagePage } from "@/components/tools/pinterest-pin-image";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("pinterest-pin-image");
 
 export default function Page() {
-    return <CatalogToolPage slug="pinterest-pin-image" />;
+    return <PinterestPinImagePage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { JwtGeneratorPage } from "@/components/tools/jwt-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("jwt-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="jwt-generator" />;
+    return <JwtGeneratorPage />;
 }

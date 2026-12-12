@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { DashedBorderGeneratorPage } from "@/components/tools/dashed-border-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("dashed-border-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="dashed-border-generator" />;
+    return <DashedBorderGeneratorPage />;
 }

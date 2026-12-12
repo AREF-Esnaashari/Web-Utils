@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CssNoiseGeneratorPage } from "@/components/tools/css-noise-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("css-noise-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="css-noise-generator" />;
+    return <CssNoiseGeneratorPage />;
 }

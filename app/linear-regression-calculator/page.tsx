@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { LinearRegressionCalculatorPage } from "@/components/tools/linear-regression-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("linear-regression-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="linear-regression-calculator" />;
+    return <LinearRegressionCalculatorPage />;
 }

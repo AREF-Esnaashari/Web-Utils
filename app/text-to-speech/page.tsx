@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { TextToSpeechPage } from "@/components/tools/text-to-speech";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("text-to-speech");
 
 export default function Page() {
-    return <CatalogToolPage slug="text-to-speech" />;
+    return <TextToSpeechPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { HttpieCommandGeneratorPage } from "@/components/tools/httpie-command-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("httpie-command-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="httpie-command-generator" />;
+    return <HttpieCommandGeneratorPage />;
 }

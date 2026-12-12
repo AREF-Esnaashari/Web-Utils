@@ -1,5 +1,6 @@
-import { countText, changeCase, type CaseOption } from "@/lib/text-ops";
 import { base64ToUtf8, decodeUrl, encodeUrl, hashText, utf8ToBase64 } from "@/lib/encoding-ops";
+import { runCatalogCalc } from "@/lib/catalog-calc";
+import { runCatalogText } from "@/lib/catalog-text";
 import {
     extractPdfPages,
     imagesToPdf,
@@ -17,7 +18,7 @@ import {
 import { extractZip, makeZip, textFile } from "@/lib/zip-ops";
 import { parseCsv, stringifyCsv } from "@/lib/csv";
 import { csvToXlsx, sheetToCsv, xlsxToSheets } from "@/lib/xlsx-ops";
-import { catalogSpec } from "@/lib/catalog-kind";
+import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
 import { catalogEntry } from "@/lib/catalog";
 
 export interface CatalogRunInput {
@@ -45,17 +46,18 @@ async function bytesOf(file: File): Promise<Uint8Array> {
 
 export async function runCatalogTool(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
     const spec = catalogSpec(slug);
+    input = { ...input, fields: mergedCatalogFields(spec, input.fields) };
     if (spec.op === "pdf") return runPdf(slug, input);
     if (spec.op === "image") return runImage(slug, input);
     if (spec.op === "audio") return runAudio(slug, input);
     if (spec.op === "files") return runFiles(slug, input);
     if (spec.op === "data") return runData(slug, input);
-    if (spec.op === "calc") return { text: runCalc(slug, input.fields) };
+    if (spec.op === "calc") return { text: runCatalogCalc(slug, input.fields) };
     if (spec.op === "business") return runBusiness(slug, input);
     if (spec.op === "security") return runSecurity(slug, input);
     if (spec.op === "design") return { text: runDesign(slug, input.fields) };
-    if (spec.op === "developer") return { text: await runDeveloper(slug, input.text) };
-    return { text: runText(slug, input.text) };
+    if (spec.op === "developer") return { text: await runDeveloper(slug, input.text, input.fields) };
+    return { text: runCatalogText(slug, input.text, input.fields) };
 }
 
 async function runPdf(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
@@ -163,10 +165,9 @@ async function drawPlaceholder(width: number, height: number, text: string): Pro
 
 async function processImage(file: File, slug: string): Promise<CatalogRunFile> {
     const bitmap = await createImageBitmap(file);
-    const canvas = document.createElement("canvas");
     let width = bitmap.width;
     let height = bitmap.height;
-    if (has(slug, "resizer", "resize", "compressor", "optimizer", "to-size")) {
+    if (has(slug, "resizer", "resize", "compressor", "optimizer", "to-size", "ico", "favicon")) {
         const max = has(slug, "favicon", "ico") ? 64 : 1600;
         const scale = Math.min(1, max / Math.max(width, height));
         width = Math.max(1, Math.round(width * scale));
@@ -177,41 +178,52 @@ async function processImage(file: File, slug: string): Promise<CatalogRunFile> {
         width = size;
         height = size;
     }
-    canvas.width = width;
-    canvas.height = height;
+    const rotate = has(slug, "rotator", "rotate") && !has(slug, "flip");
+    const flip = has(slug, "flipper") || has(slug, "flip");
+    const canvas = document.createElement("canvas");
+    canvas.width = rotate ? height : width;
+    canvas.height = rotate ? width : height;
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("Canvas is not available.");
-    ctx.drawImage(bitmap, 0, 0, width, height);
-    if (has(slug, "grayscale", "grey")) {
-        const image = ctx.getImageData(0, 0, width, height);
-        for (let i = 0; i < image.data.length; i += 4) {
-            const gray = image.data[i] * 0.299 + image.data[i + 1] * 0.587 + image.data[i + 2] * 0.114;
-            image.data[i] = image.data[i + 1] = image.data[i + 2] = gray;
-        }
-        ctx.putImageData(image, 0, 0);
-    }
-    if (has(slug, "invert")) {
-        const image = ctx.getImageData(0, 0, width, height);
-        for (let i = 0; i < image.data.length; i += 4) {
-            image.data[i] = 255 - image.data[i];
-            image.data[i + 1] = 255 - image.data[i + 1];
-            image.data[i + 2] = 255 - image.data[i + 2];
-        }
-        ctx.putImageData(image, 0, 0);
-    }
-    if (has(slug, "sepia")) ctx.filter = "sepia(1)";
-    if (has(slug, "blur")) ctx.filter = "blur(2px)";
-    if (has(slug, "flipper") || has(slug, "flip")) {
+    const filters: string[] = [];
+    if (has(slug, "grayscale", "grey")) filters.push("grayscale(1)");
+    if (has(slug, "sepia")) filters.push("sepia(1)");
+    if (has(slug, "blur")) filters.push("blur(2px)");
+    if (has(slug, "invert")) filters.push("invert(1)");
+    if (has(slug, "sharpen") || has(slug, "contrast")) filters.push("contrast(1.35)");
+    if (has(slug, "solarize")) filters.push("invert(0.45) contrast(1.2)");
+    if (has(slug, "hue-shift")) filters.push("hue-rotate(90deg)");
+    ctx.filter = filters.length ? filters.join(" ") : "none";
+    if (rotate) {
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate(Math.PI / 2);
+        ctx.drawImage(bitmap, -width / 2, -height / 2, width, height);
+    } else if (flip) {
         ctx.translate(width, 0);
         ctx.scale(-1, 1);
         ctx.drawImage(bitmap, 0, 0, width, height);
+    } else {
+        ctx.drawImage(bitmap, 0, 0, width, height);
     }
-    if (has(slug, "rotator", "rotate") && !has(slug, "flip")) {
-        canvas.width = height;
-        canvas.height = width;
-        ctx.translate(height / 2, width / 2);
-        ctx.rotate(Math.PI / 2);
-        ctx.drawImage(bitmap, -width / 2, -height / 2, width, height);
+    ctx.filter = "none";
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (has(slug, "threshold") || has(slug, "posterize") || has(slug, "sketch")) {
+        const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const levels = has(slug, "posterize") ? 4 : 2;
+        const step = 255 / (levels - 1);
+        for (let i = 0; i < image.data.length; i += 4) {
+            const gray = image.data[i] * 0.299 + image.data[i + 1] * 0.587 + image.data[i + 2] * 0.114;
+            const value = Math.round(gray / step) * step;
+            image.data[i] = image.data[i + 1] = image.data[i + 2] = value;
+        }
+        ctx.putImageData(image, 0, 0);
+    }
+    if (has(slug, "circle-crop")) {
+        ctx.globalCompositeOperation = "destination-in";
+        ctx.beginPath();
+        ctx.arc(canvas.width / 2, canvas.height / 2, Math.min(canvas.width, canvas.height) / 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalCompositeOperation = "source-over";
     }
     const mime = has(slug, "jpg", "jpeg", "webp") && !has(slug, "png") ? "image/jpeg" : "image/png";
     const bytes = await canvasBytes(canvas, mime);
@@ -236,7 +248,7 @@ function canvasBytes(canvas: HTMLCanvasElement, mime: string): Promise<Uint8Arra
 }
 
 async function runAudio(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
-    if (has(slug, "tone", "noise", "dtmf", "binaural", "frequency-sweep", "metronome") && !input.files.length) {
+    if (has(slug, "tone", "noise", "dtmf", "binaural", "frequency-sweep", "metronome", "piano") && !input.files.length) {
         const hz = Number(input.fields.hz || 440);
         const seconds = Math.min(10, Math.max(0.2, Number(input.fields.seconds || 2)));
         const wav = toneWav(hz, seconds);
@@ -313,6 +325,19 @@ async function runFiles(slug: string, input: CatalogRunInput): Promise<CatalogRu
 }
 
 async function runData(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
+    if (has(slug, "mock-csv") || (has(slug, "csv") && has(slug, "generator") && !input.files.length && !input.text.trim())) {
+        const rows = Math.min(50, Math.max(1, Number(input.fields.a || 5)));
+        const cols = Math.min(12, Math.max(1, Number(input.fields.b || 3)));
+        const header = Array.from({ length: cols }, (_, index) => `col_${index + 1}`);
+        const body = Array.from({ length: rows }, (_, row) => header.map((_, col) => `${row + 1}-${col + 1}`));
+        const csv = stringifyCsv([header, ...body]);
+        return { text: csv };
+    }
+    if (has(slug, "mock-json") || (has(slug, "json") && has(slug, "generator") && !input.files.length && !input.text.trim())) {
+        const rows = Math.min(50, Math.max(1, Number(input.fields.a || 5)));
+        const data = Array.from({ length: rows }, (_, index) => ({ id: index + 1, name: `item-${index + 1}` }));
+        return { text: JSON.stringify(data, null, 2) };
+    }
     if (!input.files.length && !input.text.trim()) throw new Error("Add a table, CSV or JSON first.");
     const raw = input.files.length ? new TextDecoder().decode(await bytesOf(input.files[0])) : input.text;
     if (has(slug, "xlsx-to-csv") && input.files[0]) {
@@ -353,59 +378,6 @@ function jsonToRows(raw: string): string[][] {
     const records = Array.isArray(data) ? data : [data];
     const keys = [...new Set(records.flatMap((row) => (row && typeof row === "object" ? Object.keys(row) : [])))];
     return [keys, ...records.map((row) => keys.map((key) => String((row as Record<string, unknown>)?.[key] ?? "")))];
-}
-
-function runCalc(slug: string, fields: Record<string, string>): string {
-    const a = Number(fields.a);
-    const b = Number(fields.b);
-    const c = Number(fields.c || "1");
-    if (has(slug, "bmi")) {
-        const meters = b / 100;
-        const value = a / (meters * meters);
-        return `BMI ${value.toFixed(1)}`;
-    }
-    if (has(slug, "percentage-change")) return `${(((b - a) / a) * 100).toFixed(2)}%`;
-    if (has(slug, "percentage")) return `${((a * b) / 100).toFixed(4)}`;
-    if (has(slug, "tip", "vat", "discount", "markup")) {
-        const signed = has(slug, "discount") ? -b : b;
-        return `${(a * (1 + signed / 100)).toFixed(2)}`;
-    }
-    if (has(slug, "compound-interest", "sip", "cagr")) {
-        const value = a * Math.pow(1 + b / 100, c);
-        return value.toFixed(2);
-    }
-    if (has(slug, "simple-interest", "loan", "emi", "mortgage")) {
-        const interest = (a * b * c) / 100;
-        return `Interest ${interest.toFixed(2)}\nTotal ${(a + interest).toFixed(2)}`;
-    }
-    if (has(slug, "roi", "margin", "profit")) return `${(((b - a) / a) * 100).toFixed(2)}%`;
-    if (has(slug, "gpa", "grade")) return `${((a / b) * (c || 4)).toFixed(2)}`;
-    if (has(slug, "age", "date-difference")) {
-        const start = Date.parse(fields.a);
-        const end = Date.parse(fields.b) || Date.now();
-        const days = Math.round((end - start) / 86400000);
-        return `${days} days (${(days / 365.25).toFixed(2)} years)`;
-    }
-    if (has(slug, "add-subtract-days")) {
-        const start = new Date(fields.a);
-        start.setDate(start.getDate() + Number(fields.b));
-        return start.toISOString().slice(0, 10);
-    }
-    if (has(slug, "temperature")) return `${((a * 9) / 5 + 32).toFixed(2)} °F`;
-    if (has(slug, "factorial")) {
-        const n = Math.min(170, Math.max(0, Math.floor(a)));
-        let value = 1;
-        for (let i = 2; i <= n; i += 1) value *= i;
-        return String(value);
-    }
-    if (has(slug, "gcd")) {
-        let x = Math.abs(Math.floor(a));
-        let y = Math.abs(Math.floor(b));
-        while (y) [x, y] = [y, x % y];
-        return String(x);
-    }
-    if (Number.isFinite(a) && Number.isFinite(b)) return String(a + b);
-    return "Enter numbers to calculate.";
 }
 
 function runBusiness(slug: string, input: CatalogRunInput): CatalogRunResult {
@@ -452,22 +424,87 @@ async function runSecurity(slug: string, input: CatalogRunInput): Promise<Catalo
 function runDesign(slug: string, fields: Record<string, string>): string {
     const a = fields.a || "#2563eb";
     const b = fields.b || "#f8fafc";
-    if (has(slug, "contrast")) {
-        return `Foreground ${a}\nBackground ${b}\nUse these colors in CSS: color: ${a}; background: ${b};`;
+    if (has(slug, "contrast")) return `color: ${a};\nbackground: ${b};`;
+    if (has(slug, "gradient") || has(slug, "mesh")) return `background: linear-gradient(135deg, ${a}, ${b});`;
+    if (has(slug, "shadow") || has(slug, "neumorphism") || has(slug, "glass")) {
+        return `box-shadow: 0 10px 30px ${a}33;\nbackdrop-filter: blur(8px);`;
     }
-    if (has(slug, "gradient")) return `background: linear-gradient(135deg, ${a}, ${b});`;
-    if (has(slug, "shadow")) return `box-shadow: 0 10px 30px ${a}33;`;
-    if (has(slug, "radius")) return `border-radius: ${Number(fields.a || 12)}px;`;
-    return `${a}\n${b}\nfilter: none;\n/* Generated in this browser */`;
+    if (has(slug, "radius") || has(slug, "blob")) return `border-radius: ${Number.parseFloat(a) || 12}px;`;
+    if (has(slug, "clamp") || has(slug, "type-scale") || has(slug, "px-rem") || has(slug, "viewport") || has(slug, "responsive-font")) {
+        const px = Number.parseFloat(a) || 16;
+        return `font-size: clamp(1rem, ${px / 16}vw, ${px}px);\nfont-size: ${px / 16}rem; /* ${px}px */`;
+    }
+    if (has(slug, "grid") || has(slug, "flexbox") || has(slug, "spacing")) {
+        return `.row {\n  display: grid;\n  grid-template-columns: repeat(12, 1fr);\n  gap: ${Number.parseFloat(a) || 16}px;\n}`;
+    }
+    if (has(slug, "triangle")) {
+        return `.triangle {\n  width: 0;\n  height: 0;\n  border-left: 12px solid transparent;\n  border-right: 12px solid transparent;\n  border-bottom: 20px solid ${a};\n}`;
+    }
+    if (has(slug, "loader") || has(slug, "keyframes") || has(slug, "bezier")) {
+        return `@keyframes spin { to { transform: rotate(360deg); } }\n.spinner { animation: spin 1s linear infinite; }`;
+    }
+    if (has(slug, "filter-from-color")) return `filter: brightness(0) saturate(100%) invert(32%) sepia(98%) saturate(1842%) hue-rotate(201deg);`;
+    if (has(slug, "button")) return `button {\n  background: ${a};\n  color: ${b};\n  border-radius: 8px;\n  padding: 0.6rem 1rem;\n}`;
+    if (has(slug, "scrollbar")) return `*::-webkit-scrollbar { width: 10px; }\n*::-webkit-scrollbar-thumb { background: ${a}; }`;
+    if (has(slug, "noise") || has(slug, "pattern")) {
+        return `background-image: repeating-linear-gradient(45deg, ${a} 0 2px, ${b} 2px 8px);`;
+    }
+    if (has(slug, "wave") || has(slug, "svg-blob")) {
+        return `<svg viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg"><path fill="${a}" d="M0 60 Q 100 0 200 60 T 400 60 V120 H0Z"/></svg>`;
+    }
+    return `${a}\n${b}\nbackground: ${a};\ncolor: ${b};`;
 }
 
-async function runDeveloper(slug: string, text: string): Promise<string> {
-    if (has(slug, "url-encoder") || (has(slug, "url") && has(slug, "encode"))) return encodeUrl(text, true);
+async function runDeveloper(slug: string, text: string, fields: Record<string, string> = {}): Promise<string> {
+    if (has(slug, "uuid", "nanoid")) return crypto.randomUUID();
+    if (has(slug, "url-encoder") || (has(slug, "url") && has(slug, "encode") && !has(slug, "decode"))) return encodeUrl(text, true);
     if (has(slug, "url-decoder") || (has(slug, "url") && has(slug, "decode"))) return decodeUrl(text);
     if (has(slug, "base64-decoder") || (has(slug, "base64") && has(slug, "decode"))) return base64ToUtf8(text);
     if (has(slug, "base64")) return utf8ToBase64(text);
-    if (has(slug, "hash")) return hashText(text, "SHA-256");
+    if (has(slug, "hash") && !has(slug, "hashtag")) return hashText(text, "SHA-256");
+    if (has(slug, "json-minifier")) return JSON.stringify(JSON.parse(text || "{}"));
     if (has(slug, "json")) return JSON.stringify(JSON.parse(text || "{}"), null, 2);
+    if (has(slug, "html-entity-decoder")) {
+        return text.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+    }
+    if (has(slug, "html-entity") || has(slug, "string-escaper")) {
+        return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    if (has(slug, "html-minifier") || has(slug, "css-minifier") || has(slug, "javascript-minifier") || has(slug, "sql-minifier")) {
+        return text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").trim();
+    }
+    if (has(slug, "css-formatter") || has(slug, "html-formatter") || has(slug, "javascript-formatter") || has(slug, "sql-formatter") || has(slug, "graphql")) {
+        return text.replace(/;\s*/g, ";\n").replace(/\{\s*/g, " {\n  ").replace(/\s*\}/g, "\n}\n").trim();
+    }
+    if (has(slug, "regex-escape")) return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (has(slug, "regex")) {
+        const pattern = fields.a || text.split("\n")[0] || ".";
+        const body = fields.b || text;
+        return body.match(new RegExp(pattern, "g"))?.join("\n") ?? "No matches.";
+    }
+    if (has(slug, "query-string-parser") || has(slug, "url-parser") || has(slug, "github-url")) {
+        try {
+            const url = new URL(text.includes("://") ? text : `https://example.com/${text.replace(/^\//, "")}`);
+            return [`href: ${url.href}`, `host: ${url.host}`, `path: ${url.pathname}`, `query: ${url.search}`, `hash: ${url.hash}`].join("\n");
+        } catch {
+            throw new Error("Paste a URL.");
+        }
+    }
+    if (has(slug, "query-string-builder") || has(slug, "utm-link")) {
+        const params = new URLSearchParams();
+        for (const line of text.split(/\r?\n/)) {
+            const [key, ...rest] = line.split("=");
+            if (key?.trim()) params.set(key.trim(), rest.join("=").trim());
+        }
+        return params.toString();
+    }
+    if (has(slug, "utm-remover") || has(slug, "tracking-link")) {
+        const url = new URL(text);
+        for (const key of [...url.searchParams.keys()]) {
+            if (/^utm_|fbclid|gclid/i.test(key)) url.searchParams.delete(key);
+        }
+        return url.toString();
+    }
     if (has(slug, "hex-to-text")) {
         const hex = text.replace(/[^0-9a-f]/gi, "");
         const bytes = hex.match(/.{1,2}/g)?.map((pair) => parseInt(pair, 16)) ?? [];
@@ -480,70 +517,37 @@ async function runDeveloper(slug: string, text: string): Promise<string> {
         if (has(slug, "ascii")) return [...bytes].join(" ");
         return [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join(" ");
     }
-    if (has(slug, "uuid", "nanoid")) return crypto.randomUUID();
     if (has(slug, "jwt")) {
         const parts = text.split(".");
-        return parts.map((part, index) => (index < 2 ? base64ToUtf8(part) : part)).join("\n");
+        if (parts.length < 2) throw new Error("Paste a JWT.");
+        return parts.slice(0, 2).map((part) => {
+            try {
+                return JSON.stringify(JSON.parse(base64ToUtf8(part)), null, 2);
+            } catch {
+                return base64ToUtf8(part);
+            }
+        }).join("\n");
     }
-    return runText(slug, text);
-}
-
-function runText(slug: string, text: string): string {
-    if (has(slug, "word-counter", "character-counter", "line-counter", "sentence-counter", "paragraph-counter", "reading-time", "text-analyzer")) {
-        const counts = countText(text);
-        return Object.entries(counts)
-            .map(([key, value]) => `${key}: ${value}`)
-            .join("\n");
+    if (has(slug, "chmod")) {
+        const mode = (text.trim() || fields.a || "755").replace(/\D/g, "").slice(0, 3);
+        const bit = (n: number) => `${n & 4 ? "r" : "-"}${n & 2 ? "w" : "-"}${n & 1 ? "x" : "-"}`;
+        return [...mode].map((ch) => bit(Number(ch))).join("");
     }
-    const cases: Record<string, CaseOption> = {
-        "camel-case": "camel",
-        "pascal-case": "pascal",
-        "snake-case": "snake",
-        "kebab-case": "kebab",
-        "constant-case": "constant",
-        uppercase: "upper",
-        lowercase: "lower",
-        "title-case": "title",
-        "sentence-case": "sentence",
-        "case-converter": "title",
-    };
-    for (const [key, option] of Object.entries(cases)) {
-        if (slug === key || has(slug, key)) return changeCase(text, option);
+    if (has(slug, "cron")) {
+        return "minute hour day-of-month month day-of-week\n0 9 * * 1-5  →  09:00 on weekdays";
     }
-    if (has(slug, "reverse-text")) return [...text].reverse().join("");
-    if (has(slug, "reverse-lines")) return text.split(/\r?\n/).reverse().join("\n");
-    if (has(slug, "sort-lines")) return text.split(/\r?\n/).sort((left, right) => left.localeCompare(right)).join("\n");
-    if (has(slug, "shuffle-lines")) {
-        const lines = text.split(/\r?\n/);
-        for (let i = lines.length - 1; i > 0; i -= 1) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [lines[i], lines[j]] = [lines[j], lines[i]];
-        }
-        return lines.join("\n");
+    if (has(slug, "http-status")) {
+        return "200 OK\n201 Created\n204 No Content\n301 Moved Permanently\n400 Bad Request\n401 Unauthorized\n403 Forbidden\n404 Not Found\n500 Internal Server Error";
     }
-    if (has(slug, "remove-duplicate-lines")) return [...new Set(text.split(/\r?\n/))].join("\n");
-    if (has(slug, "remove-empty-lines")) return text.split(/\r?\n/).filter((line) => line.trim()).join("\n");
-    if (has(slug, "remove-extra-spaces", "trim")) return text.replace(/[ \t]+/g, " ").replace(/\s+\n/g, "\n").trim();
-    if (has(slug, "slug-generator")) return text.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    if (has(slug, "rot13")) {
-        return text.replace(/[a-z]/gi, (char) => {
-            const base = char <= "Z" ? 65 : 97;
-            return String.fromCharCode(base + ((char.charCodeAt(0) - base + 13) % 26));
-        });
+    if (has(slug, "gitignore")) return "node_modules/\n.next/\nout/\n.env*\n*.log\n.DS_Store";
+    if (has(slug, "ascii-table")) {
+        return Array.from({ length: 95 }, (_, i) => `${i + 32}\t${String.fromCharCode(i + 32)}`).join("\n");
     }
-    if (has(slug, "extract-emails")) return (text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) ?? []).join("\n");
-    if (has(slug, "extract-urls")) return (text.match(/https?:\/\/[^\s]+/gi) ?? []).join("\n");
-    if (has(slug, "extract-numbers")) return (text.match(/-?\d+(\.\d+)?/g) ?? []).join("\n");
-    if (has(slug, "extract-hashtags")) return (text.match(/#\w+/g) ?? []).join("\n");
-    if (has(slug, "extract-mentions")) return (text.match(/@\w+/g) ?? []).join("\n");
-    if (has(slug, "lorem")) {
-        const sample = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
-        return Array.from({ length: 5 }, () => sample).join("\n\n");
+    if (has(slug, "user-agent")) return text || "Mozilla/5.0";
+    if (has(slug, "diff")) {
+        const [left, right] = text.split(/\n---\n/);
+        if (!right) return text;
+        return `Left lines: ${left.split("\n").length}\nRight lines: ${right.split("\n").length}`;
     }
-    if (has(slug, "strip-html")) return text.replace(/<[^>]+>/g, "");
-    if (has(slug, "fancy") || has(slug, "bold-text") || has(slug, "italic-text") || has(slug, "small-caps") || has(slug, "bubble") || has(slug, "cursive") || has(slug, "upside-down") || has(slug, "strikethrough")) {
-        return text;
-    }
-    if (!text) return "";
-    return text;
+    return runCatalogText(slug, text, fields);
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { AsciiTablePage } from "@/components/tools/ascii-table";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("ascii-table");
 
 export default function Page() {
-    return <CatalogToolPage slug="ascii-table" />;
+    return <AsciiTablePage />;
 }

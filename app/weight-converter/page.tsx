@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { WeightConverterPage } from "@/components/tools/weight-converter";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("weight-converter");
 
 export default function Page() {
-    return <CatalogToolPage slug="weight-converter" />;
+    return <WeightConverterPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { UuidGeneratorPage } from "@/components/tools/uuid-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("uuid-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="uuid-generator" />;
+    return <UuidGeneratorPage />;
 }

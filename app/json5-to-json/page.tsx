@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { Json5ToJsonPage } from "@/components/tools/json5-to-json";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("json5-to-json");
 
 export default function Page() {
-    return <CatalogToolPage slug="json5-to-json" />;
+    return <Json5ToJsonPage />;
 }

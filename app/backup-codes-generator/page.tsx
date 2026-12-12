@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { BackupCodesGeneratorPage } from "@/components/tools/backup-codes-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("backup-codes-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="backup-codes-generator" />;
+    return <BackupCodesGeneratorPage />;
 }

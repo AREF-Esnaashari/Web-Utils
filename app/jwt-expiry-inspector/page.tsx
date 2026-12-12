@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { JwtExpiryInspectorPage } from "@/components/tools/jwt-expiry-inspector";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("jwt-expiry-inspector");
 
 export default function Page() {
-    return <CatalogToolPage slug="jwt-expiry-inspector" />;
+    return <JwtExpiryInspectorPage />;
 }

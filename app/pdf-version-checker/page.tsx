@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PdfVersionCheckerPage } from "@/components/tools/pdf-version-checker";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("pdf-version-checker");
 
 export default function Page() {
-    return <CatalogToolPage slug="pdf-version-checker" />;
+    return <PdfVersionCheckerPage />;
 }

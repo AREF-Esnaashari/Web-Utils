@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { YamlJsonConverterPage } from "@/components/tools/yaml-json-converter";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("yaml-json-converter");
 
 export default function Page() {
-    return <CatalogToolPage slug="yaml-json-converter" />;
+    return <YamlJsonConverterPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { GrayscalePdfPage } from "@/components/tools/grayscale-pdf";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("grayscale-pdf");
 
 export default function Page() {
-    return <CatalogToolPage slug="grayscale-pdf" />;
+    return <GrayscalePdfPage />;
 }

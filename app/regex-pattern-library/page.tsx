@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { RegexPatternLibraryPage } from "@/components/tools/regex-pattern-library";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("regex-pattern-library");
 
 export default function Page() {
-    return <CatalogToolPage slug="regex-pattern-library" />;
+    return <RegexPatternLibraryPage />;
 }

@@ -1,0 +1,17 @@
+"use client";
+
+import { TextTool } from "@/components/tools/_text-tool";
+import { encryptedShareLink } from "@/lib/tools/security";
+
+export function EncryptedShareLinkPage() {
+    return (
+        <TextTool
+            name="Encrypted Share Link"
+            description="Encrypted Share Link hashes, encodes or inspects data on this device."
+            transform={async (text, fields) => {
+                const result = await encryptedShareLink(text, fields);
+                return typeof result === "string" ? result : result.text ?? "";
+            }}
+        />
+    );
+}

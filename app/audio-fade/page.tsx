@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { AudioFadePage } from "@/components/tools/audio-fade";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("audio-fade");
 
 export default function Page() {
-    return <CatalogToolPage slug="audio-fade" />;
+    return <AudioFadePage />;
 }

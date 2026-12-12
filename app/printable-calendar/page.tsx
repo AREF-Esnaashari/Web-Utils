@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PrintableCalendarPage } from "@/components/tools/printable-calendar";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("printable-calendar");
 
 export default function Page() {
-    return <CatalogToolPage slug="printable-calendar" />;
+    return <PrintableCalendarPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { BpmDetectorPage } from "@/components/tools/bpm-detector";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("bpm-detector");
 
 export default function Page() {
-    return <CatalogToolPage slug="bpm-detector" />;
+    return <BpmDetectorPage />;
 }

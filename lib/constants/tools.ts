@@ -184,8 +184,8 @@ const CATALOG_ICONS: Record<CatalogCategoryId, LucideIcon> = {
     files: Archive,
 };
 
-/** Dedicated pages that keep a “New” badge. Every catalog slug is Available. */
-const FEATURED_CATALOG_SLUGS = new Set<string>([
+/** Dedicated OfflineToolPage slugs that actually run. The rest of the catalog is Coming Soon. */
+export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "merge-pdf",
     "split-pdf",
     "rotate-pdf",
@@ -203,7 +203,7 @@ const FEATURED_CATALOG_SLUGS = new Set<string>([
     "excel-to-pdf",
 ]);
 
-export const IMPLEMENTED_CATALOG_SLUGS = new Set(TOOLBOX_CATALOG.map((entry) => entry.slug));
+const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;
 
 const CORE_TOOLS: Tool[] = [
     {
@@ -413,7 +413,7 @@ const CATALOG_TOOLS: Tool[] = TOOLBOX_CATALOG.filter((entry) => !existingHrefs.h
         description: entry.description,
         href: `/${entry.slug}`,
         category: entry.category,
-        status: "Available",
+        status: IMPLEMENTED_CATALOG_SLUGS.has(entry.slug) ? "Available" : "Coming Soon",
         icon: CATALOG_ICONS[entry.category],
         isNew: FEATURED_CATALOG_SLUGS.has(entry.slug),
     }),

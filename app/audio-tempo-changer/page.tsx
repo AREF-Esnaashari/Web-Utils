@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { AudioTempoChangerPage } from "@/components/tools/audio-tempo-changer";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("audio-tempo-changer");
 
 export default function Page() {
-    return <CatalogToolPage slug="audio-tempo-changer" />;
+    return <AudioTempoChangerPage />;
 }

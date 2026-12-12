@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { IcsCalendarToolPage } from "@/components/tools/ics-calendar-tool";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("ics-calendar-tool");
 
 export default function Page() {
-    return <CatalogToolPage slug="ics-calendar-tool" />;
+    return <IcsCalendarToolPage />;
 }

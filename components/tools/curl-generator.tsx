@@ -1,0 +1,15 @@
+"use client";
+
+import { TextTool } from "@/components/tools/_text-tool";
+import { curlGenerator } from "@/lib/tools/developer";
+
+export function CurlGeneratorPage() {
+    return (
+        <TextTool
+            name="Curl Generator"
+            description="Curl Generator runs on code and developer data in this tab."
+            fields={[]}
+            transform={(text, fields) => curlGenerator(text, fields)}
+        />
+    );
+}

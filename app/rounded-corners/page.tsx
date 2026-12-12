@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { RoundedCornersPage } from "@/components/tools/rounded-corners";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("rounded-corners");
 
 export default function Page() {
-    return <CatalogToolPage slug="rounded-corners" />;
+    return <RoundedCornersPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ReorderPdfPagesPage } from "@/components/tools/reorder-pdf-pages";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("reorder-pdf-pages");
 
 export default function Page() {
-    return <CatalogToolPage slug="reorder-pdf-pages" />;
+    return <ReorderPdfPagesPage />;
 }

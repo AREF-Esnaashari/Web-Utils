@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { RemoveWhiteBackgroundPage } from "@/components/tools/remove-white-background";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("remove-white-background");
 
 export default function Page() {
-    return <CatalogToolPage slug="remove-white-background" />;
+    return <RemoveWhiteBackgroundPage />;
 }

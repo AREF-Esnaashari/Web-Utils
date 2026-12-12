@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ClassicalCiphersPage } from "@/components/tools/classical-ciphers";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("classical-ciphers");
 
 export default function Page() {
-    return <CatalogToolPage slug="classical-ciphers" />;
+    return <ClassicalCiphersPage />;
 }

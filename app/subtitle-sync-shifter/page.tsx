@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { SubtitleSyncShifterPage } from "@/components/tools/subtitle-sync-shifter";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("subtitle-sync-shifter");
 
 export default function Page() {
-    return <CatalogToolPage slug="subtitle-sync-shifter" />;
+    return <SubtitleSyncShifterPage />;
 }

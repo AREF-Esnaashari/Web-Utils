@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ExifRemoverPage } from "@/components/tools/exif-remover";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("exif-remover");
 
 export default function Page() {
-    return <CatalogToolPage slug="exif-remover" />;
+    return <ExifRemoverPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CommissionCalculatorPage } from "@/components/tools/commission-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("commission-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="commission-calculator" />;
+    return <CommissionCalculatorPage />;
 }

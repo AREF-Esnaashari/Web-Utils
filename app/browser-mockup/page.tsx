@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { BrowserMockupPage } from "@/components/tools/browser-mockup";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("browser-mockup");
 
 export default function Page() {
-    return <CatalogToolPage slug="browser-mockup" />;
+    return <BrowserMockupPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ReplaceColorPage } from "@/components/tools/replace-color";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("replace-color");
 
 export default function Page() {
-    return <CatalogToolPage slug="replace-color" />;
+    return <ReplaceColorPage />;
 }

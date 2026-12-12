@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ModuloCalculatorPage } from "@/components/tools/modulo-calculator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("modulo-calculator");
 
 export default function Page() {
-    return <CatalogToolPage slug="modulo-calculator" />;
+    return <ModuloCalculatorPage />;
 }

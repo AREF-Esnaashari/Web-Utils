@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { TodaysDatePage } from "@/components/tools/todays-date";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("todays-date");
 
 export default function Page() {
-    return <CatalogToolPage slug="todays-date" />;
+    return <TodaysDatePage />;
 }

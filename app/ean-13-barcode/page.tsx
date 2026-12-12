@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { Ean13BarcodePage } from "@/components/tools/ean-13-barcode";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("ean-13-barcode");
 
 export default function Page() {
-    return <CatalogToolPage slug="ean-13-barcode" />;
+    return <Ean13BarcodePage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ImageToBase64Page } from "@/components/tools/image-to-base64";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("image-to-base64");
 
 export default function Page() {
-    return <CatalogToolPage slug="image-to-base64" />;
+    return <ImageToBase64Page />;
 }

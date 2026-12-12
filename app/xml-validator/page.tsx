@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { XmlValidatorPage } from "@/components/tools/xml-validator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("xml-validator");
 
 export default function Page() {
-    return <CatalogToolPage slug="xml-validator" />;
+    return <XmlValidatorPage />;
 }

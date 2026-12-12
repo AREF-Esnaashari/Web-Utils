@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { UnicodeCodePointsPage } from "@/components/tools/unicode-code-points";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("unicode-code-points");
 
 export default function Page() {
-    return <CatalogToolPage slug="unicode-code-points" />;
+    return <UnicodeCodePointsPage />;
 }

@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { UnicodeEscapeConverterPage } from "@/components/tools/unicode-escape-converter";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("unicode-escape-converter");
 
 export default function Page() {
-    return <CatalogToolPage slug="unicode-escape-converter" />;
+    return <UnicodeEscapeConverterPage />;
 }

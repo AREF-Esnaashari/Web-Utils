@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { AddImageToPdfPage } from "@/components/tools/add-image-to-pdf";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("add-image-to-pdf");
 
 export default function Page() {
-    return <CatalogToolPage slug="add-image-to-pdf" />;
+    return <AddImageToPdfPage />;
 }

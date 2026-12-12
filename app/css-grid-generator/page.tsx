@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CssGridGeneratorPage } from "@/components/tools/css-grid-generator";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("css-grid-generator");
 
 export default function Page() {
-    return <CatalogToolPage slug="css-grid-generator" />;
+    return <CssGridGeneratorPage />;
 }

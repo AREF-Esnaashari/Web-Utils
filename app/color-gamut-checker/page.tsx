@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { ColorGamutCheckerPage } from "@/components/tools/color-gamut-checker";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("color-gamut-checker");
 
 export default function Page() {
-    return <CatalogToolPage slug="color-gamut-checker" />;
+    return <ColorGamutCheckerPage />;
 }

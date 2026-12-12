@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { JsonFlattenPage } from "@/components/tools/json-flatten";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("json-flatten");
 
 export default function Page() {
-    return <CatalogToolPage slug="json-flatten" />;
+    return <JsonFlattenPage />;
 }

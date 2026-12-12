@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CompressPdfPage } from "@/components/tools/compress-pdf";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("compress-pdf");
 
 export default function Page() {
-    return <CatalogToolPage slug="compress-pdf" />;
+    return <CompressPdfPage />;
 }

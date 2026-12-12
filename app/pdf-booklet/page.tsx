@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { PdfBookletPage } from "@/components/tools/pdf-booklet";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("pdf-booklet");
 
 export default function Page() {
-    return <CatalogToolPage slug="pdf-booklet" />;
+    return <PdfBookletPage />;
 }

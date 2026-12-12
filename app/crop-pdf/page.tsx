@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { CropPdfPage } from "@/components/tools/crop-pdf";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("crop-pdf");
 
 export default function Page() {
-    return <CatalogToolPage slug="crop-pdf" />;
+    return <CropPdfPage />;
 }

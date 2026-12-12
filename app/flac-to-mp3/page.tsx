@@ -1,8 +1,8 @@
-import { CatalogToolPage } from "@/components/catalog/catalog-tool-page";
+import { FlacToMp3Page } from "@/components/tools/flac-to-mp3";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("flac-to-mp3");
 
 export default function Page() {
-    return <CatalogToolPage slug="flac-to-mp3" />;
+    return <FlacToMp3Page />;
 }
