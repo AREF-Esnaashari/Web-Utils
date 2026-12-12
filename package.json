@@ -9,7 +9,7 @@
     "lint": "eslint",
     "og": "node scripts/generate-og.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "node scripts/run-vitest.mjs run",
     "test:e2e": "playwright test"
   },
   "dependencies": {
