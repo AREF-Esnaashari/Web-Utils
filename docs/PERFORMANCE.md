@@ -42,7 +42,7 @@ Main-thread blocking is avoided by: workers for image pixels and password hashin
 `tests/check-bundle.mjs` (CI, after `next build`) asserts:
 
 1. First-load JS for `/`, `/time`, `/qr`, `/about` does not contain Monaco, Pyodide, mermaid, sql.js, mp4-muxer, password WASM, or js-interpreter.
-2. That first-load JS stays under **1450 KB** (includes the 42-locale UI dictionary).
+2. That first-load JS stays under **1600 KB** (includes the 42-locale UI dictionary; `/time` also loads GSAP and dnd-kit).
 3. No single exported JS chunk exceeds **3.5 MB** (the lazy-loaded `@babel/standalone` chunk is ~2.9 MB).
 
 `tests/e2e/lazy-loading.spec.ts` visits `/` and `/time` and fails if the page requests those heavy URLs.
