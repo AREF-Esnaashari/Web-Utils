@@ -136,7 +136,8 @@ export default function RootLayout({
                             "/video-editor",
                             "/image-editor",
                             "/api-client",
-                            "/signature"
+                            "/signature",
+                            "/ai-image-checker"
                           ]
                         }
                       }

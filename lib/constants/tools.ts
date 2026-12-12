@@ -16,7 +16,8 @@ import {
     CircuitBoard,
     QrCode,
     Waypoints,
-    FileSignature
+    FileSignature,
+    FileSearch
 } from 'lucide-react';
 import { PREVIEWABLE_FORMATS } from '@/lib/formats';
 
@@ -254,6 +255,16 @@ export const TOOLS: Tool[] = [
         category: "crypto",
         status: "Available",
         icon: FileSignature,
+        isNew: true
+    },
+    {
+        id: "ai-image-checker",
+        name: "AI Image Checker",
+        description: "See whether an image carries AI-generation metadata: C2PA Content Credentials, IPTC digital source type and generator parameters",
+        href: "/ai-image-checker",
+        category: "media",
+        status: "Available",
+        icon: FileSearch,
         isNew: true
     }
 ];

@@ -67,6 +67,14 @@ Client-side video trimmer and filter processor.
 - **Visual Filters**: Brightness, contrast, saturation, rotation, and flip transforms.
 - **WebM Export**: Direct browser-based clip encoding via `MediaRecorder` without uploading large files.
 
+### 🔍 AI Image Checker (`/ai-image-checker`)
+Shows whether an image carries AI-generation or provenance metadata.
+
+- **C2PA**: Detects Content Credentials manifests in JPEG (APP11), PNG (`caBX`) and WebP (`C2PA`) and reads their AI labels and generator names. It does not validate the signature.
+- **XMP**: Reads the IPTC `DigitalSourceType` (`trainedAlgorithmicMedia`, `compositeWithTrainedAlgorithmicMedia`, …) and `CreatorTool`.
+- **Generator parameters**: Stable Diffusion `parameters`, ComfyUI `prompt`/`workflow`, InvokeAI and NovelAI PNG text chunks.
+- **Limits**: Metadata only. Invisible pixel watermarks can't be read, and stripped metadata proves nothing either way.
+
 ### ✏️ Quick Draw (`/draw`)
 A lightweight, high-performance canvas sketching tool.
 
