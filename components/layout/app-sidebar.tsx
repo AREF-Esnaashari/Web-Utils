@@ -9,8 +9,8 @@ import {
     ChevronRight,
     Search,
     X,
-    Command,
 } from "lucide-react";
+import { Logo } from "@/components/common/logo";
 
 import {
     Sidebar,
@@ -116,9 +116,7 @@ export function AppSidebar() {
                                 onClick={closeSidebar}
                                 className="flex min-w-0 items-center gap-2.5 rounded-md outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring"
                             >
-                                <div className="flex size-8 shrink-0 items-center justify-center rounded-md border bg-background text-foreground shadow-xs">
-                                    <Command className="size-4" />
-                                </div>
+                                <Logo />
                                 <span className="truncate text-[15px] font-semibold tracking-tight text-foreground">
                                     Web Utils
                                 </span>

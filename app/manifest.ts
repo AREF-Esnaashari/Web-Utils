@@ -12,12 +12,11 @@ export default function manifest(): MetadataRoute.Manifest {
         display: 'standalone',
         background_color: '#ffffff',
         theme_color: '#ffffff',
+        // SVG only: the rounded tile for normal use, and a full-bleed version
+        // whose mark sits inside the safe zone for launchers that crop icons.
         icons: [
-            {
-                src: '/favicon.ico',
-                sizes: '256x256',
-                type: 'image/x-icon',
-            },
+            { src: '/logo.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+            { src: '/icons/maskable.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'maskable' },
         ],
     };
 }

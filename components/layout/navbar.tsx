@@ -3,7 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronRight, Moon, Sun, Command } from "lucide-react";
+import { ChevronRight, Moon, Sun } from "lucide-react";
+import { Logo } from "@/components/common/logo";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { SidebarTrigger } from "@/components/ui/sidebar";
@@ -26,9 +27,7 @@ export function Navbar() {
                         href="/"
                         className="flex shrink-0 min-w-0 items-center gap-2.5 rounded-md outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                        <div className="flex size-8 shrink-0 items-center justify-center rounded-md border bg-background text-foreground">
-                            <Command className="size-4" />
-                        </div>
+                        <Logo />
                         <span className="truncate text-[15px] font-semibold tracking-tight">
                             Web Utils
                         </span>

@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import {Command} from 'lucide-react';
+import { Logo } from '@/components/common/logo';
 import gsap from 'gsap';
 import {useGSAP} from '@gsap/react';
 
@@ -69,9 +69,9 @@ export function SplashScreen({ onCompleteAction }: { onCompleteAction: () => voi
             <div className="relative flex flex-col items-center gap-8" style={{ perspective: "1000px" }}>
                 <div 
                     ref={logoRef}
-                    className="size-20 rounded-2xl bg-secondary flex items-center justify-center shadow-xl border border-border"
+                    className="size-20 rounded-2xl shadow-xl"
                 >
-                    <Command className="size-10 text-foreground" />
+                    <Logo className="size-20" />
                 </div>
                 
                 <div ref={textRef} className="text-center flex flex-col items-center">
