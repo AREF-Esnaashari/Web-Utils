@@ -18,6 +18,8 @@ const eslintConfig = defineConfig([
     ".agents/**",
     ".claude/**",
     "data/skills/**",
+    // Bundled extension output.
+    "extension/*/dist/**",
     // Plain CommonJS Node build script (no "type": "module" in package.json),
     // so require() here is intentional rather than a lint violation.
     "scripts/submit-indexnow.js",

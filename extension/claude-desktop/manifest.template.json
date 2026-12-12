@@ -1,0 +1,26 @@
+{
+  "manifest_version": "0.3",
+  "name": "web-utils",
+  "display_name": "Web Utils",
+  "version": "1.0.0",
+  "description": "Developer utilities for Claude: base64, hashes, UUIDs, JSON and XML formatting, JSON/YAML/CSV conversion, URL encoding, timestamps, text case and JWT decoding. Runs locally and offline.",
+  "long_description": "Web Utils brings the everyday text and data tools from webutils.site into Claude Desktop. Every tool runs on your computer: nothing is sent to a server and nothing is stored.",
+  "author": { "name": "Web Utils", "url": "https://webutils.site" },
+  "homepage": "https://webutils.site",
+  "documentation": "https://webutils.site/docs",
+  "license": "MIT",
+  "keywords": ["developer tools", "json", "base64", "uuid", "hash", "yaml", "jwt"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"]
+    }
+  },
+  "tools": "__TOOLS__",
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=18.0.0" }
+  }
+}

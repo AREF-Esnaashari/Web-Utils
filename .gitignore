@@ -63,3 +63,7 @@ Cargo.lock
 /.claude/skills/
 /data/skills/
 /skills-lock.json
+
+# extension build output
+/extension/*/dist/
+/extension/.tools.tmp.mjs

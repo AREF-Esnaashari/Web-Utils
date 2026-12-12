@@ -1,0 +1,23 @@
+:root { color-scheme: light dark; --bg: #ffffff; --fg: #171717; --muted: #737373; --border: #e5e5e5; --field: #fafafa; --accent: #171717; --accent-fg: #fafafa; --error: #b91c1c; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0a0a0a; --fg: #fafafa; --muted: #a3a3a3; --border: #262626; --field: #171717; --accent: #fafafa; --accent-fg: #171717; --error: #f87171; } }
+* { box-sizing: border-box; }
+body { margin: 0; width: 380px; font: 13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--fg); }
+header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+header h1 { font-size: 14px; margin: 0; flex: 1; }
+header a { color: var(--muted); font-size: 12px; text-decoration: none; }
+.logo { width: 24px; height: 24px; }
+main { padding: 12px; display: grid; gap: 8px; }
+label { font-weight: 600; font-size: 12px; }
+select, textarea, input { width: 100%; font: inherit; color: inherit; background: var(--field); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+textarea { min-height: 84px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+input[type="checkbox"] { width: auto; }
+.check { display: flex; align-items: center; gap: 6px; font-weight: 400; }
+.muted { color: var(--muted); margin: 0; font-size: 12px; }
+form { display: grid; gap: 8px; }
+.row { display: flex; gap: 8px; }
+button { font: inherit; font-weight: 600; border-radius: 6px; padding: 6px 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg); cursor: pointer; }
+button.secondary { background: transparent; color: var(--fg); border-color: var(--border); }
+button:disabled { opacity: .5; cursor: default; }
+kbd { font: 10px ui-monospace, monospace; opacity: .7; }
+pre { margin: 0; min-height: 40px; max-height: 220px; overflow: auto; white-space: pre-wrap; word-break: break-all; background: var(--field); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre.error { color: var(--error); }

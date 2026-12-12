@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Web Utils",
+  "version": "1.0.0",
+  "description": "Base64, hashes, UUIDs, JSON/XML formatting, JSON/YAML/CSV conversion, URL encoding, timestamps, text case and JWT decoding, offline in your browser.",
+  "homepage_url": "https://webutils.site",
+  "action": {
+    "default_title": "Web Utils",
+    "default_popup": "popup.html"
+  },
+  "minimum_chrome_version": "116"
+}
