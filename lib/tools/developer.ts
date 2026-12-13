@@ -102,7 +102,120 @@ const VOID_ELEMENTS = new Set([
     "param", "source", "track", "wbr"
 ]);
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
+const INLINE_ELEMENTS = new Set([
+    "a", "abbr", "b", "bdi", "bdo", "br", "cite", "code", "data", "dfn", "em",
+    "i", "img", "kbd", "mark", "q", "ruby", "s", "samp", "small", "span",
+    "strong", "sub", "sup", "time", "u", "var", "wbr",
+]);
+
+const RAW_TEXT_ELEMENTS = new Set(["pre", "script", "style", "textarea"]);
+
+type HtmlToken =
+    | { kind: "open"; raw: string; tagName: string; selfClosing: boolean }
+    | { kind: "close"; raw: string; tagName: string }
+    | { kind: "leaf"; raw: string }
+    | { kind: "text"; raw: string; preserve?: boolean };
+
+interface HtmlElementNode {
+    type: "element";
+    tagName: string;
+    open: string;
+    close: string | null;
+    selfClosing: boolean;
+    children: HtmlNode[];
+}
+
+type HtmlNode =
+    | { type: "text"; raw: string; preserve?: boolean }
+    | { type: "leaf"; raw: string }
+    | HtmlElementNode;
+
+function htmlTagName(raw: string, closing: boolean): string {
+    const match = raw.match(closing ? /^<\/\s*([A-Za-z][^\s/>]*)/ : /^<\s*([A-Za-z][^\s/>]*)/);
+    return match?.[1]?.toLowerCase() ?? "";
+}
+
+/** Index of the `>` ending the tag at `start`, ignoring `>` inside quoted attributes. */
+function findTagEnd(html: string, start: number): number {
+    let quote: string | null = null;
+    for (let i = start; i < html.length; i += 1) {
+        const ch = html.charAt(i);
+        if (quote) {
+            if (ch === quote) quote = null;
+        } else if (ch === '"' || ch === "'") {
+            quote = ch;
+        } else if (ch === ">") {
+            return i;
+        }
+    }
+    return -1;
+}
+
+function tokenizeHtml(html: string): HtmlToken[] {
+    const tokens: HtmlToken[] = [];
+    let i = 0;
+    while (i < html.length) {
+        if (html.charAt(i) !== "<") {
+            const lt = html.indexOf("<", i);
+            const txt = lt !== -1 ? html.slice(i, lt) : html.slice(i);
+            if (txt.trim()) tokens.push({ kind: "text", raw: txt });
+            i = lt !== -1 ? lt : html.length;
+            continue;
+        }
+        if (html.startsWith("<!--", i)) {
+            const end = html.indexOf("-->", i + 4);
+            const stop = end === -1 ? html.length : end + 3;
+            tokens.push({ kind: "leaf", raw: html.slice(i, stop) });
+            i = stop;
+            continue;
+        }
+        const gt = findTagEnd(html, i);
+        if (gt === -1) {
+            tokens.push({ kind: "leaf", raw: html.slice(i) });
+            break;
+        }
+        const raw = html.slice(i, gt + 1);
+        if (raw.startsWith("</")) {
+            tokens.push({ kind: "close", raw, tagName: htmlTagName(raw, true) });
+            i = gt + 1;
+            continue;
+        }
+        if (raw.startsWith("<!") || raw.startsWith("<?")) {
+            tokens.push({ kind: "leaf", raw });
+            i = gt + 1;
+            continue;
+        }
+        const tagName = htmlTagName(raw, false);
+        const selfClosing = raw.endsWith("/>") || VOID_ELEMENTS.has(tagName);
+        tokens.push({ kind: "open", raw, tagName, selfClosing });
+        i = gt + 1;
+        if (!selfClosing && RAW_TEXT_ELEMENTS.has(tagName)) {
+            const closeIndex = html.slice(i).search(new RegExp(`</${tagName}\\s*>`, "i"));
+            if (closeIndex !== -1) {
+                const content = html.slice(i, i + closeIndex);
+                if (content) tokens.push({ kind: "text", raw: content, preserve: true });
+                const closeEnd = findTagEnd(html, i + closeIndex);
+                const stop = closeEnd === -1 ? html.length : closeEnd + 1;
+                tokens.push({ kind: "close", raw: html.slice(i + closeIndex, stop), tagName });
+                i = stop;
+            } else if (i < html.length) {
+                tokens.push({ kind: "text", raw: html.slice(i), preserve: true });
+                i = html.length;
+            }
+        }
+    }
+    return tokens;
+}
+
+function indentUnitFromFields(fields: Record<string, string>): string {
+    const raw = fields.indentSize ?? fields.indent ?? fields.tabSize;
+    if (raw == null || raw === "") return "  ";
+    if (raw === "tab" || raw === "\t") return "\t";
+    const size = Number.parseInt(raw, 10);
+    if (Number.isFinite(size)) return " ".repeat(Math.min(8, Math.max(0, size)));
+    return "  ";
+}
+
 export function htmlFormatter(
     text: string | null | undefined,
     fields: Record<string, string> = {}
@@ -110,55 +223,89 @@ export function htmlFormatter(
     if (text == null || text === "") return "";
 
     const html = String(text).replace(/\r\n|\r/g, "\n");
-
     if (!html.trim()) return "";
 
-    // Tokenize: split into angle-bracket tags and text content
-    const parts: string[] = [];
-    let i = 0;
-    while (i < html.length) {
-        if (html.charAt(i) === "<") {
-            const gt = html.indexOf(">", i);
-            if (gt === -1) {
-                parts.push(html.slice(i));
-                break;
+    const indentUnit = indentUnitFromFields(fields);
+
+    // Build a tolerant tree: unclosed elements keep whatever children they have.
+    const root: HtmlNode[] = [];
+    const stack: HtmlElementNode[] = [];
+    const append = (node: HtmlNode) => {
+        (stack[stack.length - 1]?.children ?? root).push(node);
+    };
+
+    for (const token of tokenizeHtml(html)) {
+        if (token.kind === "text") {
+            append({ type: "text", raw: token.raw, preserve: token.preserve });
+        } else if (token.kind === "leaf") {
+            append({ type: "leaf", raw: token.raw });
+        } else if (token.kind === "close") {
+            let matched = false;
+            for (let s = stack.length - 1; s >= 0; s -= 1) {
+                if (stack[s].tagName === token.tagName) {
+                    stack[s].close = token.raw;
+                    stack.length = s;
+                    matched = true;
+                    break;
+                }
             }
-            parts.push(html.slice(i, gt + 1));
-            i = gt + 1;
+            if (!matched) append({ type: "leaf", raw: token.raw });
         } else {
-            const lt = html.indexOf("<", i);
-            const txt = lt !== -1 ? html.slice(i, lt) : html.slice(i);
-            if (txt.trim()) parts.push(txt);
-            i = lt !== -1 ? lt : html.length;
+            const node: HtmlElementNode = {
+                type: "element",
+                tagName: token.tagName,
+                open: token.raw,
+                close: null,
+                selfClosing: token.selfClosing,
+                children: [],
+            };
+            append(node);
+            if (!token.selfClosing) stack.push(node);
         }
     }
 
-    // Format with indentation
-    let result = "";
-    let indent = 0;
-    const indentSize = 2;
+    // Single-line text keeps its spacing (` Hello `); multiline text is
+    // collapsed so pretty-printed input does not leak stray indentation.
+    const inlineText = (node: Extract<HtmlNode, { type: "text" }>): string => {
+        if (node.preserve) return node.raw;
+        return node.raw.includes("\n") ? node.raw.trim().replace(/\s+/g, " ") : node.raw;
+    };
 
-    for (const part of parts) {
-        if (part.startsWith("</")) {
-            indent = Math.max(0, indent - 1);
-            result += "\n" + " ".repeat(indent * indentSize) + part;
-        } else if (part.startsWith("<") && !part.startsWith("</")) {
-            const tagName = part
-                .slice(1)
-                .split(/\s+/)[0]
-                .toLowerCase();
-            if (VOID_ELEMENTS.has(tagName) || part.endsWith("/>")) {
-                result += "\n" + " ".repeat(indent * indentSize) + part;
-            } else {
-                result += "\n" + " ".repeat(indent * indentSize) + part;
-                indent += 1;
-            }
-        } else {
-            result += part;
+    const isInline = (node: HtmlNode): boolean => {
+        if (node.type === "text") return true;
+        if (node.type === "element") return INLINE_ELEMENTS.has(node.tagName);
+        return false;
+    };
+
+    const renderInline = (node: HtmlNode): string => {
+        if (node.type === "text") return inlineText(node);
+        if (node.type === "leaf") return node.raw.trim();
+        if (node.selfClosing) return node.open.trim();
+        return node.open + node.children.map(renderInline).join("") + (node.close ?? "");
+    };
+
+    const render = (node: HtmlNode, depth: number): string => {
+        const pad = indentUnit.repeat(depth);
+        if (node.type === "text") {
+            return pad + (node.preserve ? node.raw : inlineText(node).trim());
         }
-    }
+        if (node.type === "leaf") return pad + node.raw.trim();
+        if (node.selfClosing) return pad + node.open.trim();
+        if (node.children.length === 0) {
+            return pad + node.open + (node.close ?? "");
+        }
+        // Text-only and inline-content elements stay on one line, e.g.
+        // `<p>Hello</p>`, `<span>inner</span>` or `<p>Hello <b>world</b></p>`.
+        if (node.children.every(isInline)) {
+            return pad + renderInline(node);
+        }
+        const lines = [pad + node.open];
+        for (const child of node.children) lines.push(render(child, depth + 1));
+        if (node.close) lines.push(pad + node.close);
+        return lines.join("\n");
+    };
 
-    return result.trim();
+    return root.map((node) => render(node, 0)).join("\n").trim();
 }
 
 export function htmlValidator(text: string, fields: Record<string, string> = {}): string | Promise<string> {

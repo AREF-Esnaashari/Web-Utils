@@ -82,6 +82,19 @@ describe("html-formatter", () => {
         expect(result).toContain("</div>");
     });
 
+    it("keeps inline text spacing on one line", () => {
+        expect(htmlFormatter("<p> Hello </p>")).toBe("<p> Hello </p>");
+        expect(htmlFormatter("<div><span> Test </span></div>")).toContain("<span> Test </span>");
+    });
+
+    it("keeps mixed inline content on one line", () => {
+        expect(htmlFormatter("<p>Hello <b>world</b>!</p>")).toBe("<p>Hello <b>world</b>!</p>");
+    });
+
+    it("collapses multiline text-only content onto one line", () => {
+        expect(htmlFormatter("<div>\n  <p>\n    Hello\n  </p>\n</div>")).toBe("<div>\n  <p>Hello</p>\n</div>");
+    });
+
     it("handles closing tag indentation", () => {
         const result = htmlFormatter("<div><p>Hello</p></div>");
         const lines = result.split("\n");
