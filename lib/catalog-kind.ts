@@ -72,8 +72,9 @@ function pdfSpec(slug: string): CatalogSpec {
 }
 
 function imageSpec(slug: string): CatalogSpec {
+    const isColorBlindPreview = slug === "image-color-blindness-preview";
     return {
-        ui: has(slug, "placeholder", "text-favicon", "signature-generator") ? "form" : "files",
+        ui: has(slug, "placeholder", "text-favicon", "signature-generator") || isColorBlindPreview ? "form" : "files",
         op: "image",
         accept: "image/*",
         multiple: has(slug, "batch", "collage", "stitch", "combine", "contact-sheet", "sprite", "gif-maker"),
@@ -82,6 +83,10 @@ function imageSpec(slug: string): CatalogSpec {
                   { id: "width", label: "Width", type: "number", placeholder: "1200" },
                   { id: "height", label: "Height", type: "number", placeholder: "630" },
                   { id: "text", label: "Text", type: "text", placeholder: "Preview" },
+              ]
+            : isColorBlindPreview
+            ? [
+                  { id: "mode", label: "Color Blindness Mode", type: "select", options: ["deuteranopia", "protanopia", "tritanopia"], placeholder: "deuteranopia" },
               ]
             : undefined,
     };

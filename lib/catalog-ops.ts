@@ -143,7 +143,7 @@ async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRu
         });
         return { text: `data:${file.type || "image/png"};base64,${btoa(binary)}` };
     }
-    const processed = await processImage(file, slug);
+    const processed = await processImage(file, slug, input.fields);
     return { files: [processed] };
 }
 
@@ -163,7 +163,7 @@ async function drawPlaceholder(width: number, height: number, text: string): Pro
     return canvasPng(canvas);
 }
 
-async function processImage(file: File, slug: string): Promise<CatalogRunFile> {
+async function processImage(file: File, slug: string, fields?: Record<string, string>): Promise<CatalogRunFile> {
     const bitmap = await createImageBitmap(file);
     let width = bitmap.width;
     let height = bitmap.height;
@@ -193,6 +193,10 @@ async function processImage(file: File, slug: string): Promise<CatalogRunFile> {
     if (has(slug, "sharpen") || has(slug, "contrast")) filters.push("contrast(1.35)");
     if (has(slug, "solarize")) filters.push("invert(0.45) contrast(1.2)");
     if (has(slug, "hue-shift")) filters.push("hue-rotate(90deg)");
+    const mode = fields?.mode;
+    if (mode === "protanopia") filters.push("matrix(0.5671, 0.4329, 0, 0, 0, 0.5582, 0.4418, 0, 0, 0, 0.2416, 0.7594, 0, 0, 0, 0, 0, 0, 1, 0)");
+    if (mode === "deuteranopia") filters.push("matrix(0.625, 0.375, 0, 0, 0.7, 0.3, 0, 0, 0.3, 0.6, 0, 0, 0, 0, 1, 0)");
+    if (mode === "tritanopia") filters.push("matrix(0.95, 0, 0.05, 0, 0, 0.933, 0.067, 0, -0.028, 0.183, 0.906, 0, 0, 0, 1, 0)");
     ctx.filter = filters.length ? filters.join(" ") : "none";
     if (rotate) {
         ctx.translate(canvas.width / 2, canvas.height / 2);
