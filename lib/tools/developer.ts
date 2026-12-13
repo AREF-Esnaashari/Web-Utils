@@ -125,8 +125,88 @@ export function ipAddressConverter(text: string, fields: Record<string, string> 
     return runCatalogTextDev("ip-address-converter", text, fields);
 }
 
+function ipToInt(ip: string): number {
+    const parts = ip.split(".").map(Number);
+    if (parts.length !== 4 || parts.some((p) => isNaN(p) || p < 0 || p > 255)) {
+        throw new Error("Invalid IP address format. Use xxx.xxx.xxx.xxx");
+    }
+    return (parts[0] << 24) | (parts[1] << 16) | (parts[2] << 8) | parts[3];
+}
+
+function intToIp(n: number): string {
+    return [(n >>> 24) & 0xff, (n >>> 16) & 0xff, (n >>> 8) & 0xff, n & 0xff].join(".");
+}
+
+function parseIpRange(text: string): [number, number] {
+    const trimmed = text.trim();
+    let startStr: string;
+    let endStr: string;
+
+    if (trimmed.includes("-")) {
+        const parts = trimmed.split("-");
+        startStr = parts[0].trim();
+        endStr = parts[1].trim();
+    } else if (trimmed.includes(" ")) {
+        const parts = trimmed.split(" ");
+        startStr = parts[0].trim();
+        endStr = parts[1].trim();
+    } else {
+        throw new Error("Invalid range format. Use start-ip-end-ip or start-ip end-ip");
+    }
+
+    const start = ipToInt(startStr);
+    const end = ipToInt(endStr);
+
+    if (start < 0 || start > 0xffffffff || end < 0 || end > 0xffffffff) {
+        throw new Error("IP address out of range (0.0.0.0-255.255.255.255)");
+    }
+
+    if (start > end) {
+        throw new Error("Start IP must be less than or equal to end IP");
+    }
+
+    return [start, end];
+}
+
 export function ipRangeToCidr(text: string, fields: Record<string, string> = {}): string | Promise<string> {
-    return runCatalogTextDev("ip-range-to-cidr", text, fields);
+    try {
+        const [start, end] = parseIpRange(text);
+        const cidrs: string[] = [];
+
+        let current = start;
+        while (current <= end) {
+            // Count trailing zeros in current (from LSB)
+            let tz = 0;
+            let mask = 1;
+            for (let i = 0; i < 32; i++) {
+                if ((current & mask) === 0) {
+                    tz++;
+                    mask <<= 1;
+                } else {
+                    break;
+                }
+            }
+
+            // Maximum block size based on alignment: 2^tz
+            // Maximum block size based on range: end - current + 1
+            const maxBlockSize = Math.min(1 << tz, end - current + 1);
+
+            // Find the largest power of 2 <= maxBlockSize
+            let blockSize = 1;
+            let prefix = 32;
+            while (blockSize * 2 <= maxBlockSize) {
+                blockSize *= 2;
+                prefix--;
+            }
+
+            cidrs.push(`${intToIp(current)}/${prefix}`);
+            current += blockSize;
+        }
+
+        return cidrs.join("\n");
+    } catch (error) {
+        return `Error: ${error instanceof Error ? error.message : error}`;
+    }
 }
 
 export function ipv6Calculator(text: string, fields: Record<string, string> = {}): string | Promise<string> {
