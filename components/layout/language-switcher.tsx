@@ -12,8 +12,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { filterLocales } from "@/lib/i18n";
 import { useI18n } from "@/components/layout/locale-provider";
+import { cn } from "@/lib/utils";
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ className }: { className?: string }) {
     const { locale, setLocale, t } = useI18n();
     const [query, setQuery] = useState("");
     const options = useMemo(() => filterLocales(query), [query]);
@@ -28,15 +29,15 @@ export function LanguageSwitcher() {
                 <Button
                     type="button"
                     variant="ghost"
-                    size="icon"
-                    className="size-8 text-muted-foreground hover:text-foreground"
+                    size="icon-sm"
+                    className={cn("shrink-0 text-muted-foreground hover:text-foreground", className)}
                     title={t("nav.language")}
                     aria-label={t("nav.language")}
                 >
                     <Globe className="size-[18px]" />
                 </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="min-w-56 overflow-hidden p-0">
+            <DropdownMenuContent align="end" className="z-[80] min-w-56 overflow-hidden p-0">
                 <div
                     className="sticky top-0 z-10 border-b bg-popover p-2"
                     onPointerDown={(event) => event.preventDefault()}

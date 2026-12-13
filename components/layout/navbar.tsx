@@ -96,15 +96,17 @@ export function Navbar() {
                 </div>
 
                 <div className="flex shrink-0 items-center gap-1.5">
-                    {currentTool ? (
-                        <FavoriteToggle
-                            isFavorite={isFavorite(currentTool.id)}
-                            onToggle={() => setFavorite(currentTool.id, !isFavorite(currentTool.id))}
-                        />
-                    ) : null}
-                    <GithubLinks />
+                    <div className="flex shrink-0 items-center gap-1">
+                        {currentTool ? (
+                            <FavoriteToggle
+                                isFavorite={isFavorite(currentTool.id)}
+                                onToggle={() => setFavorite(currentTool.id, !isFavorite(currentTool.id))}
+                            />
+                        ) : null}
+                        <GithubLinks />
+                        <LanguageSwitcher />
+                    </div>
                     <CommandMenu />
-                    <LanguageSwitcher />
                     <Button
                         type="button"
                         variant="ghost"

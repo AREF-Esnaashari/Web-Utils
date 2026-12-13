@@ -47,15 +47,15 @@ export function GithubLinks({
 
     const wrapClass =
         variant === "immersive"
-            ? "flex items-center gap-0.5 rounded-xl border bg-background/80 p-0.5 shadow-md backdrop-blur"
-            : "flex items-center gap-0.5";
+            ? "flex items-center gap-1 rounded-xl border bg-background/80 p-0.5 shadow-md backdrop-blur"
+            : "flex items-center gap-1";
 
     return (
         <div className={cn(wrapClass, className)}>
             {ITEMS.map((item) => (
                 <Tooltip key={item.key}>
                     <TooltipTrigger asChild>
-                        <Button variant="ghost" size="icon" className="size-8" asChild>
+                        <Button variant="ghost" size="icon-sm" asChild>
                             <a
                                 href={item.href}
                                 target="_blank"

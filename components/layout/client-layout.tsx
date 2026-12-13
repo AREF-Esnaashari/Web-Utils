@@ -7,6 +7,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { FavoriteToggle } from "@/components/layout/favorite-toggle";
 import { GithubLinks } from "@/components/layout/github-links";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { LocaleProvider, useI18n } from "@/components/layout/locale-provider";
 import { CookieConsent } from "@/components/common/CookieConsent";
 import { toolByPath, useFavorites } from "@/lib/hooks/use-favorites";
@@ -38,16 +39,17 @@ function ImmersiveMenu() {
                     />
                 </div>
             )}
-            <div className="fixed top-4 right-4 z-40 flex items-center gap-1">
-                {currentTool ? (
-                    <div className="rounded-xl border bg-background/80 p-0.5 shadow-md backdrop-blur">
+            <div className="fixed top-4 right-28 z-40">
+                <div className="flex items-center gap-1 rounded-xl border bg-background/80 p-0.5 shadow-md backdrop-blur">
+                    {currentTool ? (
                         <FavoriteToggle
                             isFavorite={isFavorite(currentTool.id)}
                             onToggle={() => setFavorite(currentTool.id, !isFavorite(currentTool.id))}
                         />
-                    </div>
-                ) : null}
-                <GithubLinks variant="immersive" />
+                    ) : null}
+                    <GithubLinks />
+                    <LanguageSwitcher />
+                </div>
             </div>
         </>
     );

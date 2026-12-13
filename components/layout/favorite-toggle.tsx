@@ -42,7 +42,7 @@ export function FavoriteToggle({
         );
     }
 
-    const buttonSize = size === "card" ? "size-7" : "size-8";
+    const buttonSize = size === "card" ? "size-7" : undefined;
     const iconSize = size === "card" ? "size-3.5" : "size-[18px]";
 
     return (
@@ -51,7 +51,7 @@ export function FavoriteToggle({
                 <Button
                     type="button"
                     variant="ghost"
-                    size="icon"
+                    size={size === "card" ? "icon" : "icon-sm"}
                     className={cn(buttonSize, className)}
                     aria-label={label}
                     aria-pressed={isFavorite}
