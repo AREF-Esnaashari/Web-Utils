@@ -22,6 +22,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "xlsx-to-csv",
     "excel-viewer",
     "excel-to-pdf",
+    "video-to-gif",
 ]);
 
 const TAKEN_SLUGS = new Set([
