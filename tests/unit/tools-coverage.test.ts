@@ -40,6 +40,7 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-xlsx-to-csv": "tests/unit/xlsx-ops.test.ts",
     "catalog-excel-viewer": "tests/unit/xlsx-ops.test.ts",
     "catalog-excel-to-pdf": "tests/unit/pdf-ops.test.ts",
+    "signature-generator": "tests/unit/signature-ops.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

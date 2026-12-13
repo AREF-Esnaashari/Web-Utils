@@ -143,6 +143,35 @@ async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRu
         });
         return { text: `data:${file.type || "image/png"};base64,${btoa(binary)}` };
     }
+    if (has(slug, "signature-generator")) {
+        const width = Math.max(16, Number(input.fields.width || input.fields.a || 1200));
+        const height = Math.max(16, Number(input.fields.height || input.fields.b || 630));
+        const text = input.fields.text || input.text || catalogEntry(slug)?.name || "Web Utils";
+        const bitmap = await createImageBitmap(file);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.min(width, 4096);
+        canvas.height = Math.min(height, 4096);
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Canvas is not available.");
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const scale = Math.min(width / bitmap.width, height / bitmap.height);
+        ctx.drawImage(
+            bitmap,
+            0,
+            0,
+            bitmap.width * scale,
+            bitmap.height * scale,
+        );
+        if (text.trim()) {
+            ctx.fillStyle = "#38bdf8";
+            ctx.font = `${Math.max(18, Math.floor(canvas.width / 18))}px sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(text.slice(0, 48), canvas.width / 2, canvas.height / 2);
+        }
+        return { files: [{ name: "signature.png", bytes: await canvasBytes(canvas, "image/png"), mime: "image/png" }] };
+    }
     const processed = await processImage(file, slug);
     return { files: [processed] };
 }
