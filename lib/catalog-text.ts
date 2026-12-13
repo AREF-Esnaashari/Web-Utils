@@ -156,7 +156,26 @@ function htmlToMarkdown(text: string): string {
 }
 
 function docxToMarkdown(text: string): string {
-    return htmlToMarkdown(text);
+    const markdown = text
+        .replace(/<br\s*\/?>/gi, "\n")
+        .replace(/<hr\s*\/?>/gi, "\n---\n")
+        .replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, (_match, level: string, content: string) => `\n${"#".repeat(Number(level))} ${content.trim()}\n`)
+        .replace(/<ul[^>]*>([\s\S]*?)<\/ul>/gi, (_match, inner: string) =>
+            `\n${inner.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_item, item: string) => `- ${item.trim()}\n`)}`,
+        )
+        .replace(/<ol[^>]*>([\s\S]*?)<\/ol>/gi, (_match, inner: string) => {
+            let index = 0;
+            return `\n${inner.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_item, item: string) => `${(index += 1)}. ${item.trim()}\n`)}`;
+        })
+        .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_match, item: string) => `- ${item.trim()}\n`)
+        .replace(/<p[^>]*>([\s\S]*?)<\/p>/gi, (_match, content: string) => `\n${content}\n`)
+        .replace(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/gi, (_match, content: string) => `\n> ${content.trim()}\n`)
+        .replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, "`$1`");
+    return htmlToMarkdown(markdown)
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .join("\n");
 }
 
 function epubToText(text: string): string {
