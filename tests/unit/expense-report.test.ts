@@ -27,8 +27,9 @@ describe("expense report calculation", () => {
 
     it("calculates interest for large values", () => {
         const result = calculateExpenseReport({ a: "10000", b: "7.5", c: "10" });
-        expect(result.interest).toBe("750.00");
-        expect(result.total).toBe("10750.00");
+        // Simple interest: 10000 * 7.5 * 10 / 100 = 7500
+        expect(result.interest).toBe("7500.00");
+        expect(result.total).toBe("17500.00");
     });
 
     it("handles invalid inputs gracefully", () => {
