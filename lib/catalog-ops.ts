@@ -2,17 +2,18 @@ import { base64ToUtf8, decodeUrl, encodeUrl, hashText, utf8ToBase64 } from "@/li
 import { runCatalogCalc } from "@/lib/catalog-calc";
 import { runCatalogText } from "@/lib/catalog-text";
 import {
+    countPdfPages,
     extractPdfPages,
     imagesToPdf,
     inspectPdf,
     mergePdfs,
     numberPdfPages,
-    pdfPageCounter,
     resavePdf,
     reversePdf,
     rotatePdf,
     splitPdf,
     stripPdfMetadata,
+    summarizePdfPageCounts,
     textToPdf,
     watermarkPdf,
 } from "@/lib/pdf-ops";
@@ -126,9 +127,19 @@ async function runPdf(slug: string, input: CatalogRunInput): Promise<CatalogRunR
         return { files: [{ name: "table.pdf", bytes, mime: "application/pdf" }] };
     }
     if (has(slug, "pdf-page-counter")) {
-        const bytes = await bytesOf(input.files[0]);
-        const fileSize = input.files[0].size;
-        return { text: await pdfPageCounter(bytes, fileSize) };
+        const lines: string[] = [];
+        const counts = [];
+        for (const file of input.files) {
+            const count = await countPdfPages(await bytesOf(file), file.size);
+            counts.push(count);
+            const line = `Pages: ${count.pageCount}, Size: ${count.fileSize} bytes`;
+            lines.push(input.files.length > 1 ? `${file.name}: ${line}` : line);
+        }
+        if (counts.length > 1) {
+            const { totalPages, totalSize } = summarizePdfPageCounts(counts);
+            lines.push(`Total: Pages: ${totalPages}, Size: ${totalSize} bytes`);
+        }
+        return { text: lines.join("\n") };
     }
     return { text: await inspectPdf(first) };
 }

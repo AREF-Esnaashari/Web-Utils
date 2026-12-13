@@ -242,7 +242,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "pdf-page-counter",
         name: "PDF Page Counter",
-        description: "PDF Page Counter runs in your browser. Files stay on this device.",
+        description: "Drop a PDF to see its page count and file size instantly. Runs in your browser — nothing is uploaded.",
         category: "pdf"
     },
     {

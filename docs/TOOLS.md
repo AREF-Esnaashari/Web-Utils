@@ -102,6 +102,7 @@ These tools run in the tab. Files are not uploaded.
 - **Split PDF** (`/split-pdf`): One PDF per page, downloaded as a zip.
 - **Rotate PDF** (`/rotate-pdf`): Rotate every page 90, 180 or 270 degrees.
 - **Images to PDF** (`/images-to-pdf`): JPG and PNG images, one page each.
+- **PDF Page Counter** (`/pdf-page-counter`): Drop one or more PDFs to see each file's page count and size, with combined totals for several files and a copyable result. Files stay in the tab.
 - **Word Counter** (`/word-counter`): Words, characters, lines, sentences, paragraphs and reading time.
 - **Case Converter** (`/case-converter`): Upper, lower, title, sentence, camel, pascal, snake, kebab and constant case.
 - **Base64** (`/base64`): Encode and decode UTF-8 text.
