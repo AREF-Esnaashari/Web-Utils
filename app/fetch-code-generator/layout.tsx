@@ -4,12 +4,13 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/fetch-code-generator",
     title: "Fetch Code Generator",
-    description: "Fetch Code Generator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Generate JavaScript fetch() code for any URL with a method, headers and body. Copy or download the snippet. Free, private, runs in your browser.",
     keywords: [
         "fetch code generator",
-        "fetch",
-        "code",
-        "generator",
+        "javascript fetch generator",
+        "fetch api snippet",
+        "generate fetch request",
+        "http request code",
         "developer tool",
         "online dev utility",
         "browser code tool",
@@ -21,10 +22,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Run Fetch Code Generator on code and developer data",
+        "Generate fetch() code from a URL, method, headers and body",
+        "Supports GET, POST, PUT, PATCH and DELETE",
+        "Copy the snippet or download it as a .js file",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
         "Free, no signup",
     ],
 };

@@ -1868,7 +1868,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "fetch-code-generator",
         name: "Fetch Code Generator",
-        description: "Fetch Code Generator runs in your browser. Files stay on this device.",
+        description: "Generate fetch() code for a URL, method, headers and body. Runs in your browser.",
         category: "developer"
     },
     {

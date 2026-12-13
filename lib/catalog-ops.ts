@@ -480,7 +480,7 @@ function runDesign(slug: string, fields: Record<string, string>): string {
 
 async function runDeveloper(slug: string, text: string, fields: Record<string, string> = {}): Promise<string> {
     if (has(slug, "fetch-code-generator")) {
-        const url = fields.url || text || "";
+        const url = (text || fields.url || "").trim();
         if (!url) throw new Error("Enter a URL.");
         const method = (fields.method || "GET").toUpperCase();
         const headersText = fields.headers || "";

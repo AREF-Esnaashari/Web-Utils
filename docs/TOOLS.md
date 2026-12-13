@@ -45,6 +45,13 @@ Turn code snippets into animated typing recordings.
 - **Customization**: Select programming languages, syntax highlighting themes, typing speed, and background styles.
 - **Export Options**: Export as high-resolution MP4 video (up to 4K / 120 FPS) or take high-DPI PNG snapshots.
 
+### 🧾 Fetch Code Generator (`/fetch-code-generator`)
+Turn an HTTP request into a ready-to-paste JavaScript `fetch()` call.
+
+- **Request**: URL plus GET, POST, PUT, PATCH or DELETE.
+- **Headers & body**: One `Name: value` header per line, and a free-form body sent as-is.
+- **Output**: Copy the snippet or download it as `fetch-code.js`; invalid input shows a clear error instead of broken code.
+
 ### 🔀 API Client (`/api-client`)
 Send HTTP requests straight from the browser and inspect the response.
 

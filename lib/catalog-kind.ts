@@ -173,10 +173,9 @@ function developerSpec(slug: string): CatalogSpec {
             ui: "form",
             op: "developer",
             fields: [
-                { id: "url", label: "URL", type: "text", placeholder: "https://example.com/api" },
-                { id: "method", label: "Method", type: "select", options: ["GET", "POST", "PUT", "DELETE", "PUT"], placeholder: "GET" },
-                { id: "headers", label: "Headers", type: "text", placeholder: "Content-Type: application/json" },
-                { id: "body", label: "Body", type: "text", placeholder: "{}" },
+                { id: "method", label: "Method", type: "select", options: ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+                { id: "headers", label: "Headers", type: "text" },
+                { id: "body", label: "Body", type: "text" },
             ],
         };
     }
