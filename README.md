@@ -55,7 +55,7 @@
 | :--- | :--- | :--- |
 | **Image Editor** | [`/image-editor`](https://webutils.site/image-editor) | In-browser image editing with freeform crop, aspect-ratio lock, resize, 90° rotation, flip, color adjustments (brightness, contrast, saturation, blur), and PNG/JPEG export. |
 | **Video Editor** | [`/video-editor`](https://webutils.site/video-editor) | Browser-based video trimmer with interactive playhead scrubbing, visual filters, rotations, flips, and client-side WebM export. |
-| **Screen Recorder** | [`/screen-recorder`](https://webutils.site/screen-recorder) | Capture screen and audio in the browser; export as WebM. Files stay on this device. |
+| **Screen Recorder** | [`/screen-recorder`](https://webutils.site/screen-recorder) | Record your screen in the browser (up to 60 seconds), preview the clip, and download it as WebM. Recordings stay on this device. |
 | **Quick Draw** | [`/draw`](https://webutils.site/draw) | Smooth freehand sketching canvas for rapid architectural diagrams, wireframes, and quick ideas. |
 
 ### 📄 Document Formats & Previewers

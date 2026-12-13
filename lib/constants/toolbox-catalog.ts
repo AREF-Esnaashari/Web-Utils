@@ -1526,7 +1526,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "screen-recorder",
         name: "Screen Recorder",
-        description: "Screen Recorder runs in your browser. Files stay on this device.",
+        description: "Record your screen in the browser and download the clip as WebM. Runs in your browser — nothing is uploaded.",
         category: "audio"
     },
     {
