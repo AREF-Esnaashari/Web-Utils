@@ -77,6 +77,15 @@ Client-side video trimmer and filter processor.
 - **Visual Filters**: Brightness, contrast, saturation, rotation, and flip transforms.
 - **WebM Export**: Direct browser-based clip encoding via `MediaRecorder` without uploading large files. Progress, elapsed time and a remaining-time estimate (once the rate is stable) sit in the shared operation status control; cancel stops the recorder. Export stays on the window thread because it needs `HTMLVideoElement` and `captureStream`.
 
+### 📹 Screen Recorder (`/screen-recorder`)
+Screen Recorder captures your screen and audio directly in the browser. Files stay on this device.
+
+- **Input**: System audio from screen capture, optional microphone input
+- **Output**: WebM video file downloadable to local device
+- **Features**: Start/stop recording, configurable recording duration (up to 60s), microphone input toggle, real-time preview
+- **Export**: Download recorded clip as WebM file
+- **Privacy**: 100% client-side; no files uploaded, no server interaction
+
 ### 🔍 AI Image Checker (`/ai-image-checker`)
 Shows whether an image carries AI-generation or provenance metadata.
 
