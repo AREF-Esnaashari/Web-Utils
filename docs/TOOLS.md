@@ -110,6 +110,14 @@ These tools run in the tab. Files are not uploaded.
 - **Zip Maker** (`/zip-maker`) / **Zip Extractor** (`/zip-extractor`): Pack and unpack archives with fflate.
 - **CSV to Excel** (`/csv-to-xlsx`), **Excel to CSV** (`/xlsx-to-csv`), **Excel Viewer** (`/excel-viewer`), **Excel to PDF** (`/excel-to-pdf`): Spreadsheet files stay in the tab. Drawing stays on `/draw`.
 
+### 📝 PDF to Text (`/pdf-to-text`)
+Extract the embedded text from a PDF in this tab, then copy it or download it as a `.txt` file.
+
+- **Extract**: Choose one PDF; the text of every page is extracted in reading order and shown in a preview.
+- **Copy / download**: Copy the extracted text to the clipboard or save it as a `.txt` file named after the PDF.
+- **Scanned PDFs**: Image-only or scanned PDFs have no embedded text, so the tool says so instead of returning empty output.
+- **Privacy**: The file is processed locally in the browser and is never uploaded.
+
 The homepage lists 800+ tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 
 ---

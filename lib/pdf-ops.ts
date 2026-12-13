@@ -1,4 +1,4 @@
-import { PDFDocument, StandardFonts, degrees } from "pdf-lib";
+import { PDFDocument, StandardFonts, decodePDFRawStream, degrees, PDFName } from "pdf-lib";
 
 type PdfBytes = ArrayBuffer | Uint8Array;
 
@@ -212,85 +212,363 @@ export async function stripPdfMetadata(file: PdfBytes): Promise<Uint8Array> {
     return doc.save();
 }
 
-const textOperators = new Set([
-    "BT", "ET", "Tj", "TJ", "'", '"', "Td", "TD", "Tf", "Tl", "Ts", "Tr", "Tz", "Tc",
-]);
+type ContentToken =
+    | { kind: "string"; value: string }
+    | { kind: "array"; parts: Array<{ text: string } | { adjust: number }> }
+    | { kind: "other"; value: string }
+    | { kind: "operator"; value: string };
 
-function extractTextFromContentStream(content: string): string {
-    const lines = content.split(/\s+/);
-    let text = "";
+const CONTENT_DELIMITERS = new Set(["(", ")", "<", ">", "[", "]", "{", "}", "/", "%"]);
+
+function decodePdfBytes(bytes: Uint8Array): string {
+    let out = "";
+    for (const byte of bytes) out += String.fromCharCode(byte);
+    return out;
+}
+
+function decodeHexString(hex: string): string {
+    const clean = hex.replace(/\s+/g, "");
+    const padded = clean.length % 2 ? `${clean}0` : clean;
+    const bytes = new Uint8Array(padded.length / 2);
+    for (let i = 0; i < bytes.length; i += 1) {
+        bytes[i] = Number.parseInt(padded.slice(i * 2, i * 2 + 2), 16) || 0;
+    }
+    if (bytes[0] === 0xfe && bytes[1] === 0xff) {
+        let out = "";
+        for (let i = 2; i + 1 < bytes.length; i += 2) {
+            out += String.fromCharCode((bytes[i] << 8) | bytes[i + 1]);
+        }
+        return out;
+    }
+    return decodePdfBytes(bytes);
+}
+
+function tokenizeContentStream(content: string): ContentToken[] {
+    const tokens: ContentToken[] = [];
     let i = 0;
+    const isSpace = (ch: string) => ch === " " || ch === "\t" || ch === "\n" || ch === "\r" || ch === "\f" || ch === "\0";
 
-    while (i < lines.length) {
-        const op = lines[i];
+    const skipComment = () => {
+        while (i < content.length && content[i] !== "\n" && content[i] !== "\r") i += 1;
+    };
 
-        if (op === "BT") {
-            let btText = "";
-            i++;
-            while (i < lines.length && textOperators.has(lines[i])) {
-                const op = lines[i];
-                if (op === "ET") {
-                    break;
-                }
-                if (op === "Tj") {
-                    i++;
-                    if (i < lines.length && lines[i].startsWith("(")) {
-                        const str = lines[i].slice(1, -1).replace(/\\n/g, "\n").replace(/\\\(/g, "(").replace(/\\\)/g, ")");
-                        btText += str;
+    const parseLiteralString = (): string => {
+        i += 1;
+        let depth = 1;
+        let value = "";
+        while (i < content.length && depth > 0) {
+            const ch = content[i];
+            i += 1;
+            if (ch === "\\") {
+                if (i >= content.length) break;
+                const esc = content[i];
+                i += 1;
+                if (esc === "n") value += "\n";
+                else if (esc === "r") value += "\r";
+                else if (esc === "t") value += "\t";
+                else if (esc === "b") value += "\b";
+                else if (esc === "f") value += "\f";
+                else if (esc === "(" || esc === ")" || esc === "\\") value += esc;
+                else if (esc === "\r") {
+                    if (content[i] === "\n") i += 1;
+                } else if (esc === "\n") {
+                    // Line continuation: contributes nothing.
+                } else if (esc >= "0" && esc <= "7") {
+                    let octal = esc;
+                    while (octal.length < 3 && i < content.length && content[i] >= "0" && content[i] <= "7") {
+                        octal += content[i];
+                        i += 1;
                     }
-                    i++;
-                } else if (op === "TJ") {
-                    i++;
-                    if (i < lines.length && lines[i].startsWith("[")) {
-                        const arrStr = lines[i];
-                        const items = arrStr
-                            .replace(/[\[\]]/g, "")
-                            .split(/\s+/)
-                            .filter((s) => s);
-                        for (const item of items) {
-                            if (item.startsWith("(") && item.endsWith(")")) {
-                                const str = item.slice(1, -1).replace(/\\n/g, "\n");
-                                btText += str + " ";
-                            }
-                        }
-                    }
-                    i++;
-                } else if (op === "'" || op === '"') {
-                    i++;
-                } else if (op === "Td" || op === "TD") {
-                    i += 3;
+                    value += String.fromCharCode(Number.parseInt(octal, 8) & 0xff);
                 } else {
-                    i++;
+                    value += esc;
+                }
+            } else if (ch === "(") {
+                depth += 1;
+                value += ch;
+            } else if (ch === ")") {
+                depth -= 1;
+                if (depth > 0) value += ch;
+            } else {
+                value += ch;
+            }
+        }
+        return value;
+    };
+
+    const parseHexString = (): string => {
+        i += 1;
+        const start = i;
+        while (i < content.length && content[i] !== ">") i += 1;
+        const hex = content.slice(start, i);
+        if (i < content.length) i += 1;
+        return decodeHexString(hex);
+    };
+
+    const readBareWord = (): string => {
+        const start = i;
+        while (i < content.length && !isSpace(content[i]) && !CONTENT_DELIMITERS.has(content[i])) i += 1;
+        return content.slice(start, i);
+    };
+
+    while (i < content.length) {
+        const ch = content[i];
+        if (isSpace(ch)) {
+            i += 1;
+            continue;
+        }
+        if (ch === "%") {
+            skipComment();
+            continue;
+        }
+        if (ch === "(") {
+            tokens.push({ kind: "string", value: parseLiteralString() });
+            continue;
+        }
+        if (ch === "<") {
+            if (content[i + 1] === "<") {
+                tokens.push({ kind: "other", value: "<<" });
+                i += 2;
+            } else {
+                tokens.push({ kind: "string", value: parseHexString() });
+            }
+            continue;
+        }
+        if (ch === ">") {
+            if (content[i + 1] === ">") {
+                tokens.push({ kind: "other", value: ">>" });
+                i += 2;
+            } else {
+                i += 1;
+            }
+            continue;
+        }
+        if (ch === "[") {
+            i += 1;
+            const parts: Array<{ text: string } | { adjust: number }> = [];
+            while (i < content.length && content[i] !== "]") {
+                const inner = content[i];
+                if (isSpace(inner)) {
+                    i += 1;
+                    continue;
+                }
+                if (inner === "%") {
+                    skipComment();
+                    continue;
+                }
+                if (inner === "(") {
+                    parts.push({ text: parseLiteralString() });
+                    continue;
+                }
+                if (inner === "<" && content[i + 1] !== "<") {
+                    parts.push({ text: parseHexString() });
+                    continue;
+                }
+                const word = readBareWord();
+                if (!word) {
+                    i += 1;
+                    continue;
+                }
+                const adjust = Number(word);
+                if (Number.isFinite(adjust) && /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(word)) {
+                    parts.push({ adjust });
                 }
             }
-            text += btText + "\n";
+            if (i < content.length) i += 1;
+            tokens.push({ kind: "array", parts });
+            continue;
+        }
+        if (ch === "]") {
+            i += 1;
+            continue;
+        }
+        if (ch === "/") {
+            i += 1;
+            tokens.push({ kind: "other", value: `/${readBareWord()}` });
+            continue;
+        }
+        const word = readBareWord();
+        if (!word) {
+            i += 1;
+            continue;
+        }
+        if (/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(word) || word === "true" || word === "false" || word === "null") {
+            tokens.push({ kind: "other", value: word });
         } else {
-            i++;
+            tokens.push({ kind: "operator", value: word });
         }
     }
+    return tokens;
+}
 
-    return text.trim();
+function lastStringOperand(operands: ContentToken[]): string {
+    for (let index = operands.length - 1; index >= 0; index -= 1) {
+        const operand = operands[index];
+        if (operand.kind === "string") return operand.value;
+    }
+    return "";
+}
+
+function lastArrayOperand(operands: ContentToken[]): Extract<ContentToken, { kind: "array" }> | undefined {
+    for (let index = operands.length - 1; index >= 0; index -= 1) {
+        const operand = operands[index];
+        if (operand.kind === "array") return operand;
+    }
+    return undefined;
+}
+
+function numericOperands(operands: ContentToken[]): number[] {
+    const numbers: number[] = [];
+    for (const operand of operands) {
+        if (operand.kind === "other") {
+            const value = Number(operand.value);
+            if (Number.isFinite(value)) numbers.push(value);
+        }
+    }
+    return numbers;
+}
+
+function extractTextFromContentStream(content: string): string {
+    const tokens = tokenizeContentStream(content);
+    let text = "";
+    let operands: ContentToken[] = [];
+    const endLine = () => {
+        if (text && !text.endsWith("\n")) text += "\n";
+    };
+
+    for (const token of tokens) {
+        if (token.kind !== "operator") {
+            operands.push(token);
+            continue;
+        }
+        switch (token.value) {
+            case "Tj":
+                text += lastStringOperand(operands);
+                break;
+            case "TJ": {
+                const array = lastArrayOperand(operands);
+                if (array) {
+                    for (const part of array.parts) {
+                        if ("text" in part) {
+                            text += part.text;
+                        } else if (part.adjust <= -200 && text && !/[\s\n]$/.test(text)) {
+                            text += " ";
+                        }
+                    }
+                }
+                break;
+            }
+            case "'":
+            case '"':
+                endLine();
+                text += lastStringOperand(operands);
+                break;
+            case "Td":
+            case "TD": {
+                const numbers = numericOperands(operands);
+                if ((numbers[numbers.length - 1] ?? 0) !== 0) endLine();
+                break;
+            }
+            case "Tm":
+            case "T*":
+            case "ET":
+                endLine();
+                break;
+            default:
+                break;
+        }
+        operands = [];
+    }
+
+    return text
+        .split("\n")
+        .map((line) => line.trimEnd())
+        .join("\n")
+        .trim();
+}
+
+interface PdfStreamLike {
+    decodeText?: () => string;
+    decode?: () => Uint8Array;
+    getContents?: () => Uint8Array;
+}
+
+interface PdfPageNodeLike {
+    Contents?: () => unknown;
+    lookup?: (name: ReturnType<typeof PDFName.of>) => unknown;
+    get?: (name: ReturnType<typeof PDFName.of>) => unknown;
+}
+
+function decodeStreamText(stream: unknown): string {
+    if (!stream || typeof stream !== "object") return "";
+    const like = stream as PdfStreamLike;
+    try {
+        const decoded = decodePDFRawStream(stream as Parameters<typeof decodePDFRawStream>[0]) as unknown as PdfStreamLike;
+        if (typeof decoded.decode === "function") return decodePdfBytes(decoded.decode());
+        if (typeof decoded.decodeText === "function") return decoded.decodeText();
+        if (typeof decoded.getContents === "function") return decodePdfBytes(decoded.getContents());
+    } catch {
+        // Fall through to the raw stream accessors below.
+    }
+    try {
+        if (typeof like.decodeText === "function") return like.decodeText();
+        if (typeof like.getContents === "function") return decodePdfBytes(like.getContents());
+        if (typeof like.decode === "function") return decodePdfBytes(like.decode());
+    } catch {
+        return "";
+    }
+    return "";
+}
+
+function collectContentStreams(doc: PDFDocument, contents: unknown): unknown[] {
+    const streams: unknown[] = [];
+    const context = doc.context as unknown as { lookup: (value: unknown) => unknown };
+    const resolve = (value: unknown): unknown => {
+        if (!value || typeof value !== "object") return value;
+        try {
+            return context.lookup(value);
+        } catch {
+            return value;
+        }
+    };
+    const visit = (value: unknown): void => {
+        const resolved = resolve(value);
+        if (!resolved || typeof resolved !== "object") return;
+        const asArray = (resolved as { asArray?: unknown }).asArray;
+        if (typeof asArray === "function") {
+            for (const item of (asArray as () => unknown[])()) visit(item);
+            return;
+        }
+        if (Array.isArray(resolved)) {
+            for (const item of resolved) visit(item);
+            return;
+        }
+        streams.push(resolved);
+    };
+    visit(contents);
+    return streams;
 }
 
 export async function extractPdfText(file: PdfBytes): Promise<string> {
     const doc = await PDFDocument.load(file);
-    const pages = doc.getPages();
     const textParts: string[] = [];
 
-    for (const page of pages) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const contentStream: any = (page as any).contentStream || (page as any)._contentStream;
-        if (!contentStream) {
-            textParts.push("");
-            continue;
+    for (const page of doc.getPages()) {
+        const node = page.node as unknown as PdfPageNodeLike;
+        let contents: unknown;
+        try {
+            if (typeof node.Contents === "function") contents = node.Contents();
+            else if (typeof node.lookup === "function") contents = node.lookup(PDFName.of("Contents"));
+            else if (typeof node.get === "function") contents = node.get(PDFName.of("Contents"));
+        } catch {
+            contents = undefined;
         }
-        const contentStr = contentStream.getContentsString?.() ?? "";
-        const pageText = extractTextFromContentStream(contentStr);
-        if (pageText) {
-            textParts.push(pageText);
-        } else {
-            textParts.push("");
-        }
+        if (!contents) continue;
+        const pageText = collectContentStreams(doc, contents)
+            .map((stream) => extractTextFromContentStream(decodeStreamText(stream)))
+            .filter(Boolean)
+            .join("\n");
+        if (pageText) textParts.push(pageText);
     }
 
     return textParts.join("\n").trim();
