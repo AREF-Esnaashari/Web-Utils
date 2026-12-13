@@ -128,6 +128,41 @@ function wrap(text: string, width: number): string {
         .join("\n");
 }
 
+function stripHtmlTags(text: string): string {
+    return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function htmlToMarkdown(text: string): string {
+    return text
+        .replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, "# $1")
+        .replace(/<h2[^>]*>([\s\S]*?)<\/h2>/gi, "## $1")
+        .replace(/<h3[^>]*>([\s\S]*?)<\/h3>/gi, "### $1")
+        .replace(/<h4[^>]*>([\s\S]*?)<\/h4>/gi, "#### $1")
+        .replace(/<h5[^>]*>([\s\S]*?)<\/h5>/gi, "##### $1")
+        .replace(/<h6[^>]*>([\s\S]*?)<\/h6>/gi, "###### $1")
+        .replace(/<b[^>]*>([\s\S]*?)<\/b>/gi, "**$1**")
+        .replace(/<\/b>/gi, "**")
+        .replace(/<strong[^>]*>([\s\S]*?)<\/strong>/gi, "**$1**")
+        .replace(/<\/strong>/gi, "**")
+        .replace(/<i[^>]*>([\s\S]*?)<\/i>/gi, "*$1*")
+        .replace(/<\/i>/gi, "*")
+        .replace(/<em[^>]*>([\s\S]*?)<\/em>/gi, "*$1*")
+        .replace(/<\/em>/gi, "*")
+        .replace(/<a[^>]*href=\"([^\"]*)\"[^>]*>([\s\S]*?)<\/a>/gi, "[$2]($1)")
+        .replace(/<br[\/]?>/gi, "\n")
+        .replace(/<[^>]+>/g, "")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+}
+
+function docxToMarkdown(text: string): string {
+    return htmlToMarkdown(text);
+}
+
+function epubToText(text: string): string {
+    return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+
 /** Transform pasted text for a catalog text/social tool. Never silently returns the input for a named transform. */
 export function runCatalogText(slug: string, text: string, fields: Record<string, string> = {}): string {
     if (has(slug, "lorem")) {
@@ -220,9 +255,11 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "extract-mentions")) {
         return (text.match(/@\w+/g) ?? []).join("\n") || "No mentions found.";
     }
-    if (has(slug, "strip-html") || has(slug, "html-to-markdown") || has(slug, "rich-text") || has(slug, "docx-to-markdown") || has(slug, "epub-to-text")) {
-        return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-    }
+    if (has(slug, "strip-html")) return stripHtmlTags(text);
+    if (has(slug, "html-to-markdown")) return htmlToMarkdown(text);
+    if (has(slug, "rich-text")) return stripHtmlTags(text);
+    if (has(slug, "docx-to-markdown")) return docxToMarkdown(text);
+    if (has(slug, "epub-to-text")) return epubToText(text);
     if (has(slug, "markdown-to-html")) {
         return text
             .split(/\r?\n/)
