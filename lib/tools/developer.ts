@@ -109,21 +109,189 @@ export function htmlTableGenerator(text: string, fields: Record<string, string> 
     return runCatalogTextDev("html-table-generator", text, fields);
 }
 
-function htmlAttributeToJsx(attr: string): string {
-    const trimmed = attr.trim();
-    if (!trimmed) return "";
-    const eqIdx = trimmed.indexOf("=");
-    if (eqIdx === -1) return trimmed;
-    const name = trimmed.slice(0, eqIdx).trim();
-    const value = trimmed.slice(eqIdx + 1).trim();
-    if (name === "class") return `className=${value}`;
-    return `${name}="${value}"`;
+interface HtmlAttribute {
+    name: string;
+    value: string | null;
 }
 
-function htmlTagToJsx(tagName: string, attributes: string[], children: string): string {
+interface HtmlElement {
+    kind: "element";
+    tag: string;
+    attributes: HtmlAttribute[];
+    children: HtmlNode[];
+    selfClosing: boolean;
+}
+
+type HtmlNode = HtmlElement | { kind: "text"; value: string };
+
+const VOID_HTML_TAGS = new Set([
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "keygen", "link", "meta", "param", "source", "track", "wbr",
+]);
+
+function parseHtmlAttributes(raw: string): HtmlAttribute[] {
+    const attributes: HtmlAttribute[] = [];
+    let index = 0;
+
+    while (index < raw.length) {
+        while (index < raw.length && /\s/.test(raw[index])) index += 1;
+        if (index >= raw.length) break;
+        if (raw[index] === "/") {
+            index += 1;
+            continue;
+        }
+
+        const nameStart = index;
+        while (index < raw.length && !/[\s=]/.test(raw[index])) index += 1;
+        const name = raw.slice(nameStart, index);
+
+        while (index < raw.length && /\s/.test(raw[index])) index += 1;
+
+        let value: string | null = null;
+        if (raw[index] === "=") {
+            index += 1;
+            while (index < raw.length && /\s/.test(raw[index])) index += 1;
+            const quote = raw[index];
+            if (quote === '"' || quote === "'") {
+                const end = raw.indexOf(quote, index + 1);
+                const stop = end === -1 ? raw.length : end + 1;
+                value = raw.slice(index, stop);
+                index = stop;
+            } else {
+                const valueStart = index;
+                while (index < raw.length && !/\s/.test(raw[index])) index += 1;
+                value = raw.slice(valueStart, index);
+            }
+        }
+
+        if (name) attributes.push({ name, value });
+    }
+
+    return attributes;
+}
+
+function findHtmlTagEnd(input: string, from: number): number {
+    let quote: string | null = null;
+
+    for (let index = from; index < input.length; index += 1) {
+        const char = input[index];
+        if (quote) {
+            if (char === quote) quote = null;
+        } else if (char === '"' || char === "'") {
+            quote = char;
+        } else if (char === ">") {
+            return index;
+        }
+    }
+
+    return -1;
+}
+
+function parseHtml(input: string): HtmlNode[] {
+    const root: { tag: string; children: HtmlNode[] } = { tag: "", children: [] };
+    const stack: { tag: string; children: HtmlNode[] }[] = [root];
+    let index = 0;
+
+    const pushText = (value: string) => {
+        if (value) stack[stack.length - 1].children.push({ kind: "text", value });
+    };
+
+    while (index < input.length) {
+        const tagStart = input.indexOf("<", index);
+        if (tagStart === -1) {
+            pushText(input.slice(index));
+            break;
+        }
+
+        pushText(input.slice(index, tagStart));
+
+        if (input.startsWith("<!--", tagStart)) {
+            const commentEnd = input.indexOf("-->", tagStart + 4);
+            const stop = commentEnd === -1 ? input.length : commentEnd + 3;
+            pushText(input.slice(tagStart, stop));
+            index = stop;
+            continue;
+        }
+
+        const tagEnd = findHtmlTagEnd(input, tagStart + 1);
+        if (tagEnd === -1) {
+            pushText(input.slice(tagStart));
+            break;
+        }
+
+        const raw = input.slice(tagStart + 1, tagEnd).trim();
+        index = tagEnd + 1;
+
+        if (!raw || raw.startsWith("!") || raw.startsWith("?")) continue;
+
+        if (raw.startsWith("/")) {
+            const tag = raw.slice(1).trim().toLowerCase();
+            for (let depth = stack.length - 1; depth > 0; depth -= 1) {
+                if (stack[depth].tag.toLowerCase() === tag) {
+                    stack.length = depth;
+                    break;
+                }
+            }
+            continue;
+        }
+
+        const selfClosing = raw.endsWith("/");
+        const content = selfClosing ? raw.slice(0, -1) : raw;
+        const match = content.match(/^([a-zA-Z][a-zA-Z0-9:-]*)([\s\S]*)$/);
+        if (!match) {
+            pushText("<");
+            index = tagStart + 1;
+            continue;
+        }
+
+        const element: HtmlElement = {
+            kind: "element",
+            tag: match[1],
+            attributes: parseHtmlAttributes(match[2]),
+            children: [],
+            selfClosing,
+        };
+        stack[stack.length - 1].children.push(element);
+
+        if (!selfClosing && !VOID_HTML_TAGS.has(element.tag.toLowerCase())) {
+            stack.push({ tag: element.tag, children: element.children });
+        }
+    }
+
+    return root.children;
+}
+
+function htmlAttributeToJsx(attribute: HtmlAttribute): string {
+    const name = attribute.name === "class"
+        ? "className"
+        : attribute.name === "for"
+            ? "htmlFor"
+            : attribute.name;
+
+    if (attribute.value === null) return name;
+
+    const value = attribute.value.startsWith('"') || attribute.value.startsWith("'")
+        ? attribute.value
+        : `"${attribute.value}"`;
+
+    return `${name}=${value}`;
+}
+
+function htmlNodeToJsx(node: HtmlNode): string {
+    if (node.kind === "text") return node.value;
+
+    const attributes = node.attributes.map(htmlAttributeToJsx).filter((attribute) => attribute.trim());
     const attrStr = attributes.length > 0 ? " " + attributes.join(" ") : "";
-    if (children.trim()) return `<${tagName}${attrStr}>${children}</${tagName}>`;
-    return `<${tagName}${attrStr} />`;
+    const open = `<${node.tag}${attrStr}`;
+
+    if (node.selfClosing || VOID_HTML_TAGS.has(node.tag.toLowerCase())) {
+        return `${open} />`;
+    }
+
+    const children = node.children.map(htmlNodeToJsx).join("");
+    if (!children.trim()) return `${open} />`;
+
+    return `${open}>${children}</${node.tag}>`;
 }
 
 export function htmlToJsx(text: string): string | Promise<string> {
@@ -144,59 +312,7 @@ export function htmlToJsx(text: string): string | Promise<string> {
         html = html.replace(/<body[^>]*>/, "").replace(/<\/body>/i, "");
     }
 
-    const tagsToSelfClose: Record<string, boolean> = {
-        area: true, base: true, br: true, col: true, embed: true, hr: true, img: true,
-        input: true, keygen: true, link: true, meta: true, param: true, source: true, track: true, wbr: true,
-    };
-
-    const lines = html.split(/\r?\n/);
-    const jsxLines: string[] = [];
-
-    for (const line of lines) {
-        let processed = line;
-
-        while (processed.length > 0) {
-            const openMatch = processed.match(/<([a-zA-Z][a-zA-Z0-9-]*)([^>]*)>/);
-            if (!openMatch) {
-                jsxLines.push(processed);
-                processed = "";
-                break;
-            }
-
-            const tagName = openMatch[1];
-            const attrsRaw = openMatch[2].slice(0, -1);
-            const isKnownSelfClose = tagsToSelfClose[tagName.toLowerCase()];
-
-            let attributes: string[] = [];
-            if (attrsRaw && !isKnownSelfClose) {
-                attributes = attrsRaw.split(/\s+/).filter((a) => a.trim());
-            }
-
-            const jsxAttrs = attributes.map(htmlAttributeToJsx).filter((a) => a.trim());
-
-            let children = "";
-            const closeIdx = processed.indexOf("</" + tagName + ">");
-            if (closeIdx !== -1) {
-                children = processed.slice(openMatch[0].length, closeIdx);
-                processed = processed.slice(closeIdx + `</${tagName}>`.length);
-            } else if (isKnownSelfClose) {
-                processed = processed.slice(openMatch[0].length);
-            } else {
-                const restIndex = openMatch[0].indexOf(">") + 1;
-                if (restIndex > 0 && restIndex < processed.length) {
-                    children = processed.slice(restIndex);
-                    processed = "";
-                } else {
-                    processed = "";
-                }
-            }
-
-            const jsxTag = htmlTagToJsx(tagName, jsxAttrs, children.trim());
-            jsxLines.push(jsxTag);
-        }
-    }
-
-    return jsxLines.join("\n").trim();
+    return parseHtml(html).map(htmlNodeToJsx).join("").trim();
 }
 
 export function httpHeadersReference(text: string, fields: Record<string, string> = {}): string | Promise<string> {
