@@ -1,4 +1,5 @@
 import { runCatalogText } from "@/lib/catalog-text";
+import { htmlToMarkdown as convertHtmlToMarkdown } from "@/lib/html-to-markdown";
 
 
 export function lineNumbers(text: string, fields: Record<string, string> = {}): string {
@@ -46,7 +47,7 @@ export function findAndReplace(text: string, fields: Record<string, string> = {}
 }
 
 export function htmlToMarkdown(text: string, fields: Record<string, string> = {}): string {
-    return runCatalogText("html-to-markdown", text, fields);
+    return convertHtmlToMarkdown(text);
 }
 
 export function joinSplitLines(text: string, fields: Record<string, string> = {}): string {

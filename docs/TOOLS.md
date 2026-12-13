@@ -104,6 +104,7 @@ These tools run in the tab. Files are not uploaded.
 - **Images to PDF** (`/images-to-pdf`): JPG and PNG images, one page each.
 - **Word Counter** (`/word-counter`): Words, characters, lines, sentences, paragraphs and reading time.
 - **Case Converter** (`/case-converter`): Upper, lower, title, sentence, camel, pascal, snake, kebab and constant case.
+- **HTML To Markdown** (`/html-to-markdown`): Transform HTML into Markdown, running entirely in the browser.
 - **Base64** (`/base64`): Encode and decode UTF-8 text.
 - **Hash Generator** (`/hash-generator`): SHA-1, SHA-256, SHA-384 and SHA-512.
 - **URL Encoder** (`/url-encoder`): Encode or decode URL components.

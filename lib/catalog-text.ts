@@ -1,3 +1,4 @@
+import { htmlToMarkdown } from "@/lib/html-to-markdown";
 import { changeCase, countText, type CaseOption } from "@/lib/text-ops";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
@@ -220,7 +221,11 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "extract-mentions")) {
         return (text.match(/@\w+/g) ?? []).join("\n") || "No mentions found.";
     }
-    if (has(slug, "strip-html") || has(slug, "html-to-markdown") || has(slug, "rich-text") || has(slug, "docx-to-markdown") || has(slug, "epub-to-text")) {
+    if (has(slug, "strip-html")) {
+        return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    }
+    if (has(slug, "html-to-markdown")) return htmlToMarkdown(text);
+    if (has(slug, "rich-text") || has(slug, "docx-to-markdown") || has(slug, "epub-to-text")) {
         return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     }
     if (has(slug, "markdown-to-html")) {
