@@ -511,10 +511,11 @@ function decodeStreamText(stream: unknown): string {
     if (!stream || typeof stream !== "object") return "";
     const like = stream as PdfStreamLike;
     let target: unknown = stream;
-    const asStream = like.asStream;
-    if (typeof asStream === "function") {
+    // Call pdf-lib methods on their object: an extracted method loses
+    // its `this` receiver and throws instead of decoding the stream.
+    if (typeof like.asStream === "function") {
         try {
-            const cast = asStream();
+            const cast = like.asStream();
             if (cast && typeof cast === "object") target = cast;
         } catch {
             // Not a stream object; keep the original value.
@@ -532,34 +533,38 @@ function decodeStreamText(stream: unknown): string {
     // Prefer accessors that apply the stream Filter (e.g. FlateDecode).
     // getContents() alone returns the still-compressed bytes for raw
     // streams, so it is kept as the last resort for decoded streams.
-    const decodeContents = targetLike.decodeContents;
-    if (typeof decodeContents === "function") {
-        const text = tryBytes(() => decodeContents());
+    if (typeof targetLike.decodeContents === "function") {
+        const text = tryBytes(() => targetLike.decodeContents!());
         if (text !== null) return text;
     }
     if (typeof decodePDFRawStream === "function") {
-        const text = tryBytes(
-            () => decodePDFRawStream(target as Parameters<typeof decodePDFRawStream>[0]),
-        );
-        if (text !== null) return text;
+        // decodePDFRawStream returns a decoded stream object, not bytes.
+        try {
+            const decodedStream = decodePDFRawStream(
+                target as Parameters<typeof decodePDFRawStream>[0],
+            ) as unknown as PdfStreamLike;
+            if (typeof decodedStream.getContents === "function") {
+                const text = tryBytes(() => decodedStream.getContents!());
+                if (text !== null) return text;
+            }
+        } catch {
+            // Fall through to the remaining accessors.
+        }
     }
     try {
-        const decodeText = targetLike.decodeText;
-        if (typeof decodeText === "function") {
-            const text = decodeText();
+        if (typeof targetLike.decodeText === "function") {
+            const text = targetLike.decodeText();
             if (text) return text;
         }
     } catch {
         // Fall through to the remaining accessors.
     }
-    const decode = targetLike.decode;
-    if (typeof decode === "function") {
-        const text = tryBytes(() => decode());
+    if (typeof targetLike.decode === "function") {
+        const text = tryBytes(() => targetLike.decode!());
         if (text !== null) return text;
     }
-    const getContents = targetLike.getContents;
-    if (typeof getContents === "function") {
-        const text = tryBytes(() => getContents());
+    if (typeof targetLike.getContents === "function") {
+        const text = tryBytes(() => targetLike.getContents!());
         if (text !== null) return text;
     }
     return "";
@@ -569,26 +574,24 @@ function tryAsArrayElements(value: unknown): unknown[] | null {
     if (!value || typeof value !== "object") return null;
     if (Array.isArray(value)) return value;
     const like = value as PdfArrayLike;
-    const asArray = like.asArray;
-    if (typeof asArray !== "function") return null;
+    if (typeof like.asArray !== "function") return null;
     let result: unknown;
     try {
         // pdf-lib cast helpers belong to the matching object type only:
         // calling asArray() on a stream/dict/ref throws, so guard it.
-        result = asArray();
+        result = like.asArray();
     } catch {
         return null;
     }
     if (Array.isArray(result)) return result;
     if (!result || typeof result !== "object") return null;
     const arrayLike = result as PdfArrayLike;
-    const { size: sizeFn, get: getFn } = arrayLike;
-    if (typeof sizeFn === "function" && typeof getFn === "function") {
+    if (typeof arrayLike.size === "function" && typeof arrayLike.get === "function") {
         try {
-            const size = sizeFn();
+            const size = arrayLike.size();
             if (Number.isFinite(size) && size >= 0) {
                 const items: unknown[] = [];
-                for (let index = 0; index < size; index += 1) items.push(getFn(index));
+                for (let index = 0; index < size; index += 1) items.push(arrayLike.get!(index));
                 return items;
             }
         } catch {
@@ -601,10 +604,10 @@ function tryAsArrayElements(value: unknown): unknown[] | null {
     const lengthValue = (result as { length?: unknown }).length;
     const count =
         typeof sizeValue === "number" ? sizeValue : typeof lengthValue === "number" ? lengthValue : null;
-    if (count !== null && Number.isFinite(count) && count >= 0 && typeof getFn === "function") {
+    if (count !== null && Number.isFinite(count) && count >= 0 && typeof arrayLike.get === "function") {
         try {
             const items: unknown[] = [];
-            for (let index = 0; index < count; index += 1) items.push(getFn(index));
+            for (let index = 0; index < count; index += 1) items.push(arrayLike.get!(index));
             return items;
         } catch {
             return null;
@@ -626,12 +629,11 @@ function collectContentStreams(doc: PDFDocument, contents: unknown): unknown[] {
     const context = doc.context as unknown as { lookup?: (value: unknown) => unknown };
     const resolve = (value: unknown): unknown => {
         if (!value || typeof value !== "object") return value;
-        const lookupFn = context.lookup;
-        if (typeof lookupFn !== "function") return value;
+        if (typeof context.lookup !== "function") return value;
         try {
             // lookup() expects a reference; for already-resolved objects
             // it may return undefined, so never lose the original value.
-            return lookupFn(value) ?? value;
+            return context.lookup(value) ?? value;
         } catch {
             return value;
         }
