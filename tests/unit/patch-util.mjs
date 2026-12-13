@@ -13,3 +13,5 @@ if (util && !util.styleText) {
 // Also patch the internal rolldown might use
 globalThis.TextEncoder = globalThis.TextEncoder || function TextEncoder() {};
 globalThis.TextDecoder = globalThis.TextDecoder || function TextDecoder() {};
+
+export default function patchNodeUtilPolyfill() {}
