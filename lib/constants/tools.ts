@@ -193,6 +193,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "word-counter",
     "case-converter",
     "base64",
+    "html-formatter",
     "hash-generator",
     "url-encoder",
     "zip-maker",

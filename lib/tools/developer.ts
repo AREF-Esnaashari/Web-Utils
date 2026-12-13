@@ -97,8 +97,68 @@ export function htmlEntityEncoder(text: string, fields: Record<string, string> =
     return runCatalogTextDev("html-entity-encoder", text, fields);
 }
 
-export function htmlFormatter(text: string, fields: Record<string, string> = {}): string | Promise<string> {
-    return runCatalogTextDev("html-formatter", text, fields);
+const VOID_ELEMENTS = new Set([
+    "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
+    "param", "source", "track", "wbr"
+]);
+
+/* eslint-disable @typescript-eslint/no-unused-vars */
+export function htmlFormatter(
+    text: string | null | undefined,
+    fields: Record<string, string> = {}
+): string {
+    if (text == null || text === "") return "";
+
+    const html = String(text).replace(/\r\n|\r/g, "\n");
+
+    if (!html.trim()) return "";
+
+    // Tokenize: split into angle-bracket tags and text content
+    const parts: string[] = [];
+    let i = 0;
+    while (i < html.length) {
+        if (html.charAt(i) === "<") {
+            const gt = html.indexOf(">", i);
+            if (gt === -1) {
+                parts.push(html.slice(i));
+                break;
+            }
+            parts.push(html.slice(i, gt + 1));
+            i = gt + 1;
+        } else {
+            const lt = html.indexOf("<", i);
+            const txt = lt !== -1 ? html.slice(i, lt) : html.slice(i);
+            if (txt.trim()) parts.push(txt);
+            i = lt !== -1 ? lt : html.length;
+        }
+    }
+
+    // Format with indentation
+    let result = "";
+    let indent = 0;
+    const indentSize = 2;
+
+    for (const part of parts) {
+        if (part.startsWith("</")) {
+            indent = Math.max(0, indent - 1);
+            result += "\n" + " ".repeat(indent * indentSize) + part;
+        } else if (part.startsWith("<") && !part.startsWith("</")) {
+            const tagName = part
+                .slice(1)
+                .split(/\s+/)[0]
+                .toLowerCase();
+            if (VOID_ELEMENTS.has(tagName) || part.endsWith("/>")) {
+                result += "\n" + " ".repeat(indent * indentSize) + part;
+            } else {
+                result += "\n" + " ".repeat(indent * indentSize) + part;
+                indent += 1;
+            }
+        } else {
+            result += part;
+        }
+    }
+
+    return result.trim();
 }
 
 export function htmlValidator(text: string, fields: Record<string, string> = {}): string | Promise<string> {
