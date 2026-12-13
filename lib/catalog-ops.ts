@@ -1,4 +1,5 @@
 import { base64ToUtf8, decodeUrl, encodeUrl, hashText, utf8ToBase64 } from "@/lib/encoding-ops";
+import { htmlToJsx } from "@/lib/tools/developer";
 import { runCatalogCalc } from "@/lib/catalog-calc";
 import { runCatalogText } from "@/lib/catalog-text";
 import {
@@ -548,6 +549,9 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
         const [left, right] = text.split(/\n---\n/);
         if (!right) return text;
         return `Left lines: ${left.split("\n").length}\nRight lines: ${right.split("\n").length}`;
+    }
+    if (has(slug, "html-to-jsx")) {
+        return htmlToJsx(text);
     }
     return runCatalogText(slug, text, fields);
 }

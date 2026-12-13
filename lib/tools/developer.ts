@@ -109,8 +109,94 @@ export function htmlTableGenerator(text: string, fields: Record<string, string> 
     return runCatalogTextDev("html-table-generator", text, fields);
 }
 
-export function htmlToJsx(text: string, fields: Record<string, string> = {}): string | Promise<string> {
-    return runCatalogTextDev("html-to-jsx", text, fields);
+function htmlAttributeToJsx(attr: string): string {
+    const trimmed = attr.trim();
+    if (!trimmed) return "";
+    const eqIdx = trimmed.indexOf("=");
+    if (eqIdx === -1) return trimmed;
+    const name = trimmed.slice(0, eqIdx).trim();
+    const value = trimmed.slice(eqIdx + 1).trim();
+    if (name === "class") return `className=${value}`;
+    return `${name}="${value}"`;
+}
+
+function htmlTagToJsx(tagName: string, attributes: string[], children: string): string {
+    const attrStr = attributes.length > 0 ? " " + attributes.join(" ") : "";
+    if (children.trim()) return `<${tagName}${attrStr}>${children}</${tagName}>`;
+    return `<${tagName}${attrStr} />`;
+}
+
+export function htmlToJsx(text: string): string | Promise<string> {
+    if (!text || !text.trim()) return "";
+
+    let html = text.trim();
+
+    if (html.startsWith("<!DOCTYPE")) {
+        html = html.replace(/<!DOCTYPE[^>]*>/i, "");
+    }
+    if (html.startsWith("<html")) {
+        html = html.replace(/<html[^>]*>/, "").replace(/<\/html>/i, "");
+    }
+    if (html.startsWith("<head")) {
+        html = html.replace(/<head[^>]*>/, "").replace(/<\/head>/i, "");
+    }
+    if (html.startsWith("<body")) {
+        html = html.replace(/<body[^>]*>/, "").replace(/<\/body>/i, "");
+    }
+
+    const tagsToSelfClose: Record<string, boolean> = {
+        area: true, base: true, br: true, col: true, embed: true, hr: true, img: true,
+        input: true, keygen: true, link: true, meta: true, param: true, source: true, track: true, wbr: true,
+    };
+
+    const lines = html.split(/\r?\n/);
+    const jsxLines: string[] = [];
+
+    for (const line of lines) {
+        let processed = line;
+
+        while (processed.length > 0) {
+            const openMatch = processed.match(/<([a-zA-Z][a-zA-Z0-9-]*)([^>]*)>/);
+            if (!openMatch) {
+                jsxLines.push(processed);
+                processed = "";
+                break;
+            }
+
+            const tagName = openMatch[1];
+            const attrsRaw = openMatch[2].slice(0, -1);
+            const isKnownSelfClose = tagsToSelfClose[tagName.toLowerCase()];
+
+            let attributes: string[] = [];
+            if (attrsRaw && !isKnownSelfClose) {
+                attributes = attrsRaw.split(/\s+/).filter((a) => a.trim());
+            }
+
+            const jsxAttrs = attributes.map(htmlAttributeToJsx).filter((a) => a.trim());
+
+            let children = "";
+            const closeIdx = processed.indexOf("</" + tagName + ">");
+            if (closeIdx !== -1) {
+                children = processed.slice(openMatch[0].length, closeIdx);
+                processed = processed.slice(closeIdx + `</${tagName}>`.length);
+            } else if (isKnownSelfClose) {
+                processed = processed.slice(openMatch[0].length);
+            } else {
+                const restIndex = openMatch[0].indexOf(">") + 1;
+                if (restIndex > 0 && restIndex < processed.length) {
+                    children = processed.slice(restIndex);
+                    processed = "";
+                } else {
+                    processed = "";
+                }
+            }
+
+            const jsxTag = htmlTagToJsx(tagName, jsxAttrs, children.trim());
+            jsxLines.push(jsxTag);
+        }
+    }
+
+    return jsxLines.join("\n").trim();
 }
 
 export function httpHeadersReference(text: string, fields: Record<string, string> = {}): string | Promise<string> {
