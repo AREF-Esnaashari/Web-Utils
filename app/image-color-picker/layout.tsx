@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/image-color-picker",
     title: "Image Color Picker",
-    description: "Image Color Picker runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Pick a hex colour from any image: preview the image, click a pixel, and copy its hex value. Free, private, runs 100% in your browser with no file uploads.",
     keywords: [
         "image color picker",
         "image",
@@ -22,10 +22,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "MultimediaApplication",
     featureList: [
-        "Edit or convert images with Image Color Picker",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Preview an image and click any pixel to pick its hex colour",
+        "Centre pixel, average colour and dominant colour fallbacks",
+        "Copy the hex value with one click",
+        "Runs entirely in your browser — images never leave your device",
         "Free, no signup",
     ],
 };
