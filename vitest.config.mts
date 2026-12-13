@@ -10,6 +10,5 @@ export default defineConfig({
     test: {
         include: ["tests/unit/**/*.test.ts"],
         setupFiles: ["tests/unit/setup.ts"],
-        globalSetup: ["./tests/unit/patch-util.mjs"],
     },
 });
