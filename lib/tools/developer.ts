@@ -126,11 +126,16 @@ export function ipAddressConverter(text: string, fields: Record<string, string> 
 }
 
 function ipToInt(ip: string): number {
-    const parts = ip.split(".").map(Number);
-    if (parts.length !== 4 || parts.some((p) => isNaN(p) || p < 0 || p > 255)) {
+    const parts = ip.split(".");
+    if (parts.length !== 4 || parts.some((part) => !/^\d+$/.test(part))) {
         throw new Error("Invalid IP address format. Use xxx.xxx.xxx.xxx");
     }
-    return (parts[0] << 24) | (parts[1] << 16) | (parts[2] << 8) | parts[3];
+    const octets = parts.map(Number);
+    if (octets.some((octet) => octet > 255)) {
+        throw new Error("Invalid IP address format: octet out of range (0-255). Use xxx.xxx.xxx.xxx");
+    }
+    // >>> 0 keeps addresses at or above 128.0.0.0 unsigned instead of wrapping negative.
+    return ((octets[0] << 24) | (octets[1] << 16) | (octets[2] << 8) | octets[3]) >>> 0;
 }
 
 function intToIp(n: number): string {
@@ -138,28 +143,13 @@ function intToIp(n: number): string {
 }
 
 function parseIpRange(text: string): [number, number] {
-    const trimmed = text.trim();
-    let startStr: string;
-    let endStr: string;
-
-    if (trimmed.includes("-")) {
-        const parts = trimmed.split("-");
-        startStr = parts[0].trim();
-        endStr = parts[1].trim();
-    } else if (trimmed.includes(" ")) {
-        const parts = trimmed.split(" ");
-        startStr = parts[0].trim();
-        endStr = parts[1].trim();
-    } else {
+    const parts = text.trim().split(/\s*-\s*|\s+/).filter(Boolean);
+    if (parts.length !== 2) {
         throw new Error("Invalid range format. Use start-ip-end-ip or start-ip end-ip");
     }
 
-    const start = ipToInt(startStr);
-    const end = ipToInt(endStr);
-
-    if (start < 0 || start > 0xffffffff || end < 0 || end > 0xffffffff) {
-        throw new Error("IP address out of range (0.0.0.0-255.255.255.255)");
-    }
+    const start = ipToInt(parts[0]);
+    const end = ipToInt(parts[1]);
 
     if (start > end) {
         throw new Error("Start IP must be less than or equal to end IP");
@@ -169,29 +159,19 @@ function parseIpRange(text: string): [number, number] {
 }
 
 export function ipRangeToCidr(text: string, fields: Record<string, string> = {}): string | Promise<string> {
+    void fields;
     try {
         const [start, end] = parseIpRange(text);
         const cidrs: string[] = [];
 
         let current = start;
         while (current <= end) {
-            // Count trailing zeros in current (from LSB)
-            let tz = 0;
-            let mask = 1;
-            for (let i = 0; i < 32; i++) {
-                if ((current & mask) === 0) {
-                    tz++;
-                    mask <<= 1;
-                } else {
-                    break;
-                }
-            }
+            // Largest block that stays aligned at `current` (its low set bit),
+            // capped by the addresses left in the range. 0.0.0.0 aligns to the whole space.
+            const alignment = current === 0 ? 2 ** 32 : (current & -current) >>> 0;
+            const maxBlockSize = Math.min(alignment, end - current + 1);
 
-            // Maximum block size based on alignment: 2^tz
-            // Maximum block size based on range: end - current + 1
-            const maxBlockSize = Math.min(1 << tz, end - current + 1);
-
-            // Find the largest power of 2 <= maxBlockSize
+            // Find the largest power of 2 <= maxBlockSize.
             let blockSize = 1;
             let prefix = 32;
             while (blockSize * 2 <= maxBlockSize) {

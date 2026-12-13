@@ -86,4 +86,24 @@ describe("ipRangeToCidr", () => {
         const result = ipRangeToCidr("172.16.0.0-172.31.255.255");
         expect(result).toBe("172.16.0.0/12");
     });
+
+    it("splits a non-aligned range into multiple blocks", () => {
+        const result = ipRangeToCidr("10.0.0.1-10.0.0.6");
+        expect(result).toBe("10.0.0.1/32\n10.0.0.2/31\n10.0.0.4/31\n10.0.0.6/32");
+    });
+
+    it("converts the whole IPv4 space to 0.0.0.0/0", () => {
+        const result = ipRangeToCidr("0.0.0.0-255.255.255.255");
+        expect(result).toBe("0.0.0.0/0");
+    });
+
+    it("accepts a space separated range", () => {
+        const result = ipRangeToCidr("192.168.1.0 192.168.1.255");
+        expect(result).toBe("192.168.1.0/24");
+    });
+
+    it("reports error for a malformed octet", () => {
+        const result = ipRangeToCidr("10.0.0.x-10.0.0.1");
+        expect(result).toContain("Invalid IP address format");
+    });
 });
