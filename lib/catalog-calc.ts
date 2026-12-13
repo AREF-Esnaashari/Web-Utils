@@ -207,7 +207,7 @@ export function runCatalogCalc(slug: string, fields: Record<string, string>): st
     if (has(slug, "unit-converter")) {
         const a = num(fields, "a");
         const b = num(fields, "b");
-        return `${a} → ${(a * b).toPrecision(6)}`;
+        return `${a} → ${Number((a * b).toPrecision(6))}`;
     }
     if (has(slug, "length-converter") || has(slug, "area-converter") || has(slug, "volume-converter") || has(slug, "weight-converter") || has(slug, "speed-converter")) {
         const a = num(fields, "a");
