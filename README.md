@@ -93,6 +93,7 @@
 | **Split PDF** | [`/split-pdf`](https://webutils.site/split-pdf) | Save every page as its own PDF, packed in a zip. |
 | **Rotate PDF** | [`/rotate-pdf`](https://webutils.site/rotate-pdf) | Rotate every page 90, 180 or 270 degrees. |
 | **Images to PDF** | [`/images-to-pdf`](https://webutils.site/images-to-pdf) | Put JPG or PNG images on their own pages in one PDF. |
+| **PDF Page Dimensions** | [`/pdf-page-dimensions`](https://webutils.site/pdf-page-dimensions) | Show each page's width and height in points and millimetres, with paper size names and a CSV export. |
 | **Word Counter** | [`/word-counter`](https://webutils.site/word-counter) | Count words, characters, lines and reading time. |
 | **Case Converter** | [`/case-converter`](https://webutils.site/case-converter) | Switch text between upper, lower, title, camel, snake and kebab case. |
 | **Base64** | [`/base64`](https://webutils.site/base64) | Encode and decode UTF-8 text as base64. |

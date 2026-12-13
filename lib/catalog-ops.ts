@@ -7,6 +7,7 @@ import {
     inspectPdf,
     mergePdfs,
     numberPdfPages,
+    pdfPageBoxes,
     resavePdf,
     reversePdf,
     rotatePdf,
@@ -15,6 +16,7 @@ import {
     textToPdf,
     watermarkPdf,
 } from "@/lib/pdf-ops";
+import { formatPageBoxes } from "@/lib/page-boxes";
 import { extractZip, makeZip, textFile } from "@/lib/zip-ops";
 import { parseCsv, stringifyCsv } from "@/lib/csv";
 import { csvToXlsx, sheetToCsv, xlsxToSheets } from "@/lib/xlsx-ops";
@@ -80,6 +82,9 @@ async function runPdf(slug: string, input: CatalogRunInput): Promise<CatalogRunR
     }
     if (!files.length) throw new Error("Add a file first.");
     const first = await bytesOf(files[0]);
+    if (slug === "pdf-page-dimensions") {
+        return { text: formatPageBoxes(await pdfPageBoxes(first), files[0].name) };
+    }
     if (has(slug, "merge", "combine")) {
         const bytes = await mergePdfs(await Promise.all(files.map(bytesOf)));
         return { files: [{ name: "merged.pdf", bytes, mime: "application/pdf" }] };
