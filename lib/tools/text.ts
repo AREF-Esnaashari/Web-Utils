@@ -1,4 +1,5 @@
 import { runCatalogText } from "@/lib/catalog-text";
+import { findAndReplace as localFindAndReplace } from "@/lib/find-and-replace";
 
 
 export function lineNumbers(text: string, fields: Record<string, string> = {}): string {
@@ -42,7 +43,12 @@ export function epubToText(text: string, fields: Record<string, string> = {}): s
 }
 
 export function findAndReplace(text: string, fields: Record<string, string> = {}): string {
-    return runCatalogText("find-and-replace", text, fields);
+    const find = fields.a ?? "";
+    const replace = fields.b ?? "";
+    if (!find) return text;
+    const result = localFindAndReplace(text, find, replace, { caseSensitive: true, replaceAll: true });
+    if (result.error) return text;
+    return result.text;
 }
 
 export function htmlToMarkdown(text: string, fields: Record<string, string> = {}): string {
