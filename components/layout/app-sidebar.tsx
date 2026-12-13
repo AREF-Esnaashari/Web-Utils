@@ -66,8 +66,11 @@ export function AppSidebar() {
     const setOpenRef = React.useRef(setOpen);
     const setOpenMobileRef = React.useRef(setOpenMobile);
     const previousPathname = React.useRef(pathname);
-    setOpenRef.current = setOpen;
-    setOpenMobileRef.current = setOpenMobile;
+
+    React.useEffect(() => {
+        setOpenRef.current = setOpen;
+        setOpenMobileRef.current = setOpenMobile;
+    });
 
     React.useEffect(() => {
         if (previousPathname.current === pathname) {
