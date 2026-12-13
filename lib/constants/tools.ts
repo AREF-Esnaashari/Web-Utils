@@ -202,6 +202,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "excel-viewer",
     "excel-to-pdf",
     "image-color-picker",
+    "expense-report",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;
