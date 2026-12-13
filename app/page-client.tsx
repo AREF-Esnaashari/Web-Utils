@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { FavoriteToggle } from "@/components/layout/favorite-toggle";
 import { useI18n } from "@/components/layout/locale-provider";
 import { useFavorites } from "@/lib/hooks/use-favorites";
-import { HOME_INITIAL_TOOLS, HOME_PAGE_TOOLS, sliceToolGroups } from "@/lib/visible-tools";
+import { HOME_DEFAULT_CATEGORY, HOME_INITIAL_TOOLS, HOME_PAGE_TOOLS, sliceToolGroups } from "@/lib/visible-tools";
 
 const Footer = dynamic(() => import("@/components/common/Footer"));
 
@@ -21,7 +21,7 @@ export default function ToolsListingPage() {
     const { hrefFor, t, toolName, toolDescription, categoryLabel, categoryDescription } = useI18n();
     const [searchQuery, setSearchQuery] = useState("");
     const deferredQuery = useDeferredValue(searchQuery);
-    const [activeCategory, setActiveCategory] = useState("all");
+    const [activeCategory, setActiveCategory] = useState(HOME_DEFAULT_CATEGORY);
     const [visibleCount, setVisibleCount] = useState(HOME_INITIAL_TOOLS);
     const searchInputRef = useRef<HTMLInputElement>(null);
     const { isFavorite, setFavorite, favoriteTools } = useFavorites();
@@ -80,7 +80,7 @@ export default function ToolsListingPage() {
 
     const clearFilters = () => {
         setSearchQuery("");
-        setActiveCategory("all");
+        setActiveCategory(HOME_DEFAULT_CATEGORY);
         resetWindow();
         searchInputRef.current?.focus();
     };

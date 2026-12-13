@@ -1,5 +1,7 @@
 /** First paint of homepage cards. ~12 rows at 3 columns. */
 export const HOME_INITIAL_TOOLS = 36;
+/** Default chip: working tools only, so the first screen is not Coming Soon cards. */
+export const HOME_DEFAULT_CATEGORY = "ready";
 /** Extra cards mounted each time the homepage sentinel enters view. */
 export const HOME_PAGE_TOOLS = 36;
 

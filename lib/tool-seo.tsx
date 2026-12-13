@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
+import { isThinCatalogPath, robotsForPath } from "@/lib/catalog";
 import { metadataAlternates } from "@/lib/locale-url";
 
 export type ToolSeoSpec = {
@@ -23,6 +24,7 @@ export function toolMetadata(spec: ToolSeoSpec): Metadata {
             url,
         },
         alternates: metadataAlternates(spec.path),
+        robots: robotsForPath(spec.path),
     };
 }
 
@@ -48,6 +50,9 @@ export function ToolSeoLayout({
     spec: ToolSeoSpec;
     children: ReactNode;
 }) {
+    if (isThinCatalogPath(spec.path)) {
+        return <>{children}</>;
+    }
     const jsonLd = softwareApplicationJsonLd(spec);
     return (
         <>

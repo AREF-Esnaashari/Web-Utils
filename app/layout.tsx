@@ -8,6 +8,7 @@ import { ClientLayout } from "@/components/layout/client-layout";
 import { Toaster } from "@/components/ui/sonner";
 import { DeferOnPrerender } from "@/components/common/DeferOnPrerender";
 import { ConsentGate } from "@/components/common/ConsentGate";
+import { AdsScript } from "@/components/ads/AdsScript";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -183,12 +184,8 @@ export default function RootLayout({
         <DeferOnPrerender>
           <ConsentGate>
             <GoogleTagManager gtmId="GTM-WN2W26ZP" />
-            <script
-              async
-              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2215957287486434"
-              crossOrigin="anonymous"
-            />
           </ConsentGate>
+          <AdsScript />
         </DeferOnPrerender>
         <script
           type="application/ld+json"

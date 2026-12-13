@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LOCALES } from "@/lib/i18n";
 import { TOOLBOX_CATALOG, type CatalogEntry } from "@/lib/constants/toolbox-catalog";
-import { metadataAlternates } from "@/lib/locale-url";
+import { metadataAlternates, stripLocalePrefix } from "@/lib/locale-url";
 
 const BY_SLUG = new Map(TOOLBOX_CATALOG.map((entry) => [entry.slug, entry]));
 
@@ -86,6 +86,57 @@ export function catalogStaticSlugs(): string[] {
     );
 }
 
+export function isShippedCatalogSlug(slug: string): boolean {
+    return DEDICATED_CATALOG_PAGES.has(slug);
+}
+
+/** Unimplemented catalog routes: thin Coming Soon pages, not ad inventory. */
+export function isThinCatalogPath(path: string): boolean {
+    if (!path.startsWith("/") || path === "/") return false;
+    const slug = path.slice(1);
+    if (!slug || slug.includes("/")) return false;
+    if (DEDICATED_CATALOG_PAGES.has(slug)) return false;
+    return isCatalogPath(path);
+}
+
+const NO_ADS_PATHS = new Set(["/settings", "/documentation", "/ide"]);
+
+export function isAdsInventoryPath(pathname: string): boolean {
+    const path = stripLocalePrefix(pathname);
+    if (NO_ADS_PATHS.has(path)) return false;
+    return !isThinCatalogPath(path);
+}
+
+const INDEXABLE_ROBOTS = {
+    index: true,
+    follow: true,
+    googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large" as const,
+        "max-snippet": -1,
+        "max-video-preview": -1,
+    },
+};
+
+const NOINDEX_ROBOTS = {
+    index: false,
+    follow: false,
+    googleBot: {
+        index: false,
+        follow: false,
+        noimageindex: true,
+    },
+};
+
+export function robotsForPath(path: string) {
+    return isThinCatalogPath(path) ? NOINDEX_ROBOTS : INDEXABLE_ROBOTS;
+}
+
+export function catalogRobots(slug: string) {
+    return robotsForPath(`/${slug}`);
+}
+
 /** First URL segment is a catalog slug with no extra path (`/bmi-calculator`). */
 export function isCatalogCatchAll(locale: string, slug?: string[]): boolean {
     return (!slug || slug.length === 0) && isCatalogPath(`/${locale}`);
@@ -155,16 +206,6 @@ export function catalogLayoutMetadata(slug: string): Metadata {
             title: `${title} | Web Utils`,
             description,
         },
-        robots: {
-            index: true,
-            follow: true,
-            googleBot: {
-                index: true,
-                follow: true,
-                "max-image-preview": "large",
-                "max-snippet": -1,
-                "max-video-preview": -1,
-            },
-        },
+        robots: catalogRobots(slug),
     };
 }
