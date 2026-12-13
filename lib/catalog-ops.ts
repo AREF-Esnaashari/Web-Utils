@@ -133,6 +133,33 @@ async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRu
         const bytes = await drawPlaceholder(width, height, input.fields.text || input.text || catalogEntry(slug)?.name || "Web Utils");
         return { files: [{ name: `${slug}.png`, bytes, mime: "image/png" }] };
     }
+    if (has(slug, "image-combiner")) {
+        if (input.files.length < 2) throw new Error("Add two images.");
+        const [left, right] = input.files;
+        const leftBitmap = await createImageBitmap(left);
+        const rightBitmap = await createImageBitmap(right);
+        const combinedWidth = leftBitmap.width + rightBitmap.width;
+        const combinedHeight = Math.max(leftBitmap.height, rightBitmap.height);
+        const canvas = document.createElement("canvas");
+        canvas.width = combinedWidth;
+        canvas.height = combinedHeight;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Canvas is not available.");
+        ctx.drawImage(leftBitmap, 0, 0);
+        ctx.drawImage(rightBitmap, leftBitmap.width, 0);
+        const mime = has(slug, "jpg", "jpeg", "webp") && !has(slug, "png") ? "image/jpeg" : "image/png";
+        const bytes = await canvasBytes(canvas, mime);
+        const ext = mime === "image/jpeg" ? "jpg" : "png";
+        return {
+            files: [
+                {
+                    name: `${left.name.replace(/\.[^.]+$/, "")}-${right.name.replace(/\.[^.]+$/, "")}-combined.${ext}`,
+                    bytes,
+                    mime,
+                },
+            ],
+        };
+    }
     if (!input.files.length) throw new Error("Add an image first.");
     const file = input.files[0];
     if (has(slug, "image-to-base64", "to-base64")) {
