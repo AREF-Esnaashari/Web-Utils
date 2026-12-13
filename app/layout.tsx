@@ -101,9 +101,17 @@ export default function RootLayout({
         {/* The critical rendering path only reaches these two third-party origins (GTM, AdSense) */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
-        {/* Same-origin navigations may be prerendered speculatively; the AdSense loader is
-            deferred via DeferOnPrerender so an impression isn't counted for a
-            page that was only hovered, never visited. */}
+        <meta name="google-adsense-account" content="ca-pub-2215957287486434" />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2215957287486434"
+          crossOrigin="anonymous"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "(adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;",
+          }}
+        />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased h-full overflow-hidden overscroll-none`}

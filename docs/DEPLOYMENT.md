@@ -47,8 +47,10 @@ Web Utils is pre-configured for zero-configuration deployment on **Vercel**:
 
 ### Ads and consent
 
-- AdSense and Google Tag Manager load only after a visitor accepts the cookie banner (`components/common/ConsentGate.tsx`). Visitors can change their choice from **Cookie settings** in the footer.
-- AdSense loads only on shipped pages (`components/ads/AdsScript.tsx`). Coming Soon catalog routes are `noindex`, listed in `robots.txt` as `Disallow`, and do not load the ads script.
+- `public/ads.txt` is `google.com, pub-2215957287486434, DIRECT, f08c47fec0942fa0`.
+- Root `<head>` includes `<meta name="google-adsense-account" content="ca-pub-2215957287486434">` and the official `adsbygoogle.js?client=ca-pub-2215957287486434` snippet. Ad requests stay paused until cookie consent on a shipped page (`components/ads/AdsScript.tsx`).
+- Google Tag Manager loads only after a visitor accepts the cookie banner (`components/common/ConsentGate.tsx`). Visitors can change their choice from **Cookie settings** in the footer.
+- Coming Soon catalog routes are `noindex`, listed in `robots.txt` as `Disallow`, and never unpause ad requests.
 - Explicit ad placements use `components/ads/AdSlot.tsx` (labelled, reserved height). It is currently placed below the tool list on the homepage, never next to tool controls. Pass a different `slot` to use a dedicated AdSense unit for a placement.
 - For visitors in the EEA, UK and Switzerland, Google requires a Google-certified consent management platform (CMP) for personalized ads. The simplest option is AdSense's own **Privacy & messaging → European regulations** message; if you enable it, review whether the custom banner should still show in those regions.
 
