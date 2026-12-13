@@ -110,6 +110,7 @@ These tools run in the tab. Files are not uploaded.
 - **Zip Maker** (`/zip-maker`) / **Zip Extractor** (`/zip-extractor`): Pack and unpack archives with fflate.
 - **CSV to Excel** (`/csv-to-xlsx`), **Excel to CSV** (`/xlsx-to-csv`), **Excel Viewer** (`/excel-viewer`), **Excel to PDF** (`/excel-to-pdf`): Spreadsheet files stay in the tab. Drawing stays on `/draw`.
 - **Image Color Picker** (`/image-color-picker`): Preview an image, click any pixel to read its hex colour and copy it; centre-pixel, average and dominant colours are one click away. Images stay in the tab.
+- **GIT Command Reference** (`/git-command-reference`): Paste a Git command to get its description, syntax and an example; search the reference or browse it by category (getting started, everyday work, branching & history, syncing, fixing mistakes) and copy entries. Input stays in the tab.
 
 The homepage lists 800+ tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 

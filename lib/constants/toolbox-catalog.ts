@@ -1880,7 +1880,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "git-command-reference",
         name: "GIT Command Reference",
-        description: "GIT Command Reference runs in your browser. Files stay on this device.",
+        description: "Paste a Git command to explain it, search or browse by category, and copy syntax and examples. Runs in your browser.",
         category: "developer"
     },
     {

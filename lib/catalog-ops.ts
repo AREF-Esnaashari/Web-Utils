@@ -21,6 +21,7 @@ import { csvToXlsx, sheetToCsv, xlsxToSheets } from "@/lib/xlsx-ops";
 import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
 import { catalogEntry } from "@/lib/catalog";
 import { pickHex, pickOptionsFromFields } from "@/lib/image-color-picker";
+import { runGitCommandReference } from "@/lib/git-command-reference";
 
 export interface CatalogRunInput {
     files: File[];
@@ -571,6 +572,9 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
         const [left, right] = text.split(/\n---\n/);
         if (!right) return text;
         return `Left lines: ${left.split("\n").length}\nRight lines: ${right.split("\n").length}`;
+    }
+    if (has(slug, "git-command-reference")) {
+        return runGitCommandReference(text);
     }
     return runCatalogText(slug, text, fields);
 }

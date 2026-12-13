@@ -105,6 +105,7 @@
 | **Excel Viewer** | [`/excel-viewer`](https://webutils.site/excel-viewer) | Open .xlsx sheets as tables locally. |
 | **Excel to PDF** | [`/excel-to-pdf`](https://webutils.site/excel-to-pdf) | Print a CSV or Excel sheet as a PDF table. |
 | **Image Color Picker** | [`/image-color-picker`](https://webutils.site/image-color-picker) | Preview an image, click any pixel to pick its hex colour (or use the centre, average or dominant colour), and copy the hex value. Runs in the browser. |
+| **GIT Command Reference** | [`/git-command-reference`](https://webutils.site/git-command-reference) | Look up a Git command by pasting it, search the reference, browse by category, and copy syntax and examples. Runs in the browser. |
 
 The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 
