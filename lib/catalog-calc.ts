@@ -204,7 +204,12 @@ export function runCatalogCalc(slug: string, fields: Record<string, string>): st
         const bytes = num(fields, "a");
         return `${(bytes / 1024).toFixed(2)} KiB\n${(bytes / 1048576).toFixed(2)} MiB`;
     }
-    if (has(slug, "length-converter") || has(slug, "area-converter") || has(slug, "volume-converter") || has(slug, "weight-converter") || has(slug, "speed-converter") || has(slug, "unit-converter")) {
+    if (has(slug, "unit-converter")) {
+        const a = num(fields, "a");
+        const b = num(fields, "b");
+        return `${a} → ${(a * b).toPrecision(6)}`;
+    }
+    if (has(slug, "length-converter") || has(slug, "area-converter") || has(slug, "volume-converter") || has(slug, "weight-converter") || has(slug, "speed-converter")) {
         const a = num(fields, "a");
         const factor = optionalNum(fields, "b", 0.001);
         return `${a} → ${(a * factor).toPrecision(6)}`;
