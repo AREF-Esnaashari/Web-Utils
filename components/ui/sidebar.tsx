@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
-import { PanelLeftIcon, Menu } from "lucide-react"
+import { PanelLeftIcon, PanelLeftClose, Menu } from "lucide-react"
 
 import { useIsMobile } from "@/lib/hooks/use-mobile"
 import { useHasMounted } from "@/lib/hooks/use-has-mounted"
@@ -188,6 +188,7 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
+          showCloseButton={false}
           className="bg-sidebar text-sidebar-foreground w-(--sidebar-width) p-0"
           style={
             {
@@ -258,14 +259,17 @@ function SidebarTrigger({
   onClick,
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const { toggleSidebar, isMobile } = useSidebar()
+  const { toggleSidebar, isMobile, open, openMobile } = useSidebar()
+  const isOpen = isMobile ? openMobile : open
 
   return (
     <Button
+      type="button"
       data-sidebar="trigger"
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon"
+      aria-expanded={isOpen}
       className={cn("size-8", className)}
       onClick={(event) => {
         onClick?.(event)
@@ -273,7 +277,13 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      {isMobile ? <Menu className="size-5" /> : <PanelLeftIcon />}
+      {isMobile ? (
+        <Menu className="size-5" />
+      ) : isOpen ? (
+        <PanelLeftClose />
+      ) : (
+        <PanelLeftIcon />
+      )}
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   )

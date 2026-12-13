@@ -12,8 +12,10 @@ import {
     Star,
     MessagesSquare,
     Heart,
+    PanelLeftClose,
 } from "lucide-react";
 import { Logo } from "@/components/common/logo";
+import { Button } from "@/components/ui/button";
 
 import {
     Sidebar,
@@ -37,7 +39,7 @@ import { Input } from "@/components/ui/input";
 import { TOOLS, TOOL_CATEGORIES, type Tool, type Category, sortToolsByAccess } from "@/lib/constants/tools";
 import { useI18n } from "@/components/layout/locale-provider";
 import { stripLocalePrefix } from "@/lib/locale-url";
-import { useFavorites } from "@/lib/hooks/use-favorites";
+import { toolByPath, useFavorites } from "@/lib/hooks/use-favorites";
 import {
     GITHUB_DISCUSSIONS_URL,
     GITHUB_REPO_URL,
@@ -46,7 +48,7 @@ import {
 
 export function AppSidebar() {
     const pathname = usePathname();
-    const { setOpenMobile } = useSidebar();
+    const { setOpen, setOpenMobile } = useSidebar();
     const { t, hrefFor, toolDescription, toolName } = useI18n();
     const currentPath = stripLocalePrefix(pathname);
     const [searchQuery, setSearchQuery] = React.useState("");
@@ -56,12 +58,28 @@ export function AppSidebar() {
         setOpenMobile(false);
     }, [setOpenMobile]);
 
-    const previousPathname = React.useRef(pathname);
-    React.useEffect(() => {
-        if (previousPathname.current === pathname) return;
-        previousPathname.current = pathname;
+    const closeSidebar = React.useCallback(() => {
         setOpenMobile(false);
-    }, [pathname, setOpenMobile]);
+        setOpen(false);
+    }, [setOpen, setOpenMobile]);
+
+    const setOpenRef = React.useRef(setOpen);
+    const setOpenMobileRef = React.useRef(setOpenMobile);
+    const previousPathname = React.useRef(pathname);
+    setOpenRef.current = setOpen;
+    setOpenMobileRef.current = setOpenMobile;
+
+    React.useEffect(() => {
+        if (previousPathname.current === pathname) {
+            setOpenMobileRef.current(false);
+            return;
+        }
+        previousPathname.current = pathname;
+        setOpenMobileRef.current(false);
+        if (toolByPath(pathname)) {
+            setOpenRef.current(false);
+        }
+    }, [pathname]);
 
     const query = searchQuery.trim().toLowerCase();
     const activeToolCategory = TOOLS.find((tool) => tool.href === currentPath)?.category;
@@ -96,13 +114,23 @@ export function AppSidebar() {
                     <Link
                         href={hrefFor("/")}
                         onClick={closeMobile}
-                        className="flex min-w-0 items-center gap-2.5 rounded-md outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring"
+                        className="flex min-w-0 flex-1 items-center gap-2.5 rounded-md outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring"
                     >
                         <Logo className="size-8" />
                         <span className="truncate text-[15px] font-semibold tracking-tight text-foreground">
                             Web Utils
                         </span>
                     </Link>
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="size-8 shrink-0 text-muted-foreground hover:text-foreground"
+                        onClick={closeSidebar}
+                        aria-label={t("sidebar.close")}
+                    >
+                        <PanelLeftClose className="size-4" />
+                    </Button>
                 </div>
                 <div className="space-y-2 px-3 py-3">
                     <p className="px-1 text-sm font-semibold tracking-tight">{t("sidebar.tools")}</p>
@@ -133,7 +161,7 @@ export function AppSidebar() {
                                         currentPath={currentPath}
                                         hrefFor={hrefFor}
                                         toolName={toolName}
-                                        closeMobile={closeMobile}
+                                        closeMobile={closeSidebar}
                                         favoriteLabel={t("nav.unfavorite")}
                                         soonLabel={t("status.comingSoon")}
                                         isFavorite
@@ -176,7 +204,7 @@ export function AppSidebar() {
                                             currentPath={currentPath}
                                             hrefFor={hrefFor}
                                             toolName={toolName}
-                                            closeMobile={closeMobile}
+                                            closeMobile={closeSidebar}
                                             favoriteLabel={isFavorite(tool.id) ? t("nav.unfavorite") : t("nav.favorite")}
                                             soonLabel={t("status.comingSoon")}
                                             isFavorite={isFavorite(tool.id)}

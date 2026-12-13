@@ -7,26 +7,35 @@ import { Navbar } from "@/components/layout/navbar";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { FavoriteToggle } from "@/components/layout/favorite-toggle";
 import { GithubLinks } from "@/components/layout/github-links";
-import { LocaleProvider } from "@/components/layout/locale-provider";
+import { LocaleProvider, useI18n } from "@/components/layout/locale-provider";
 import { CookieConsent } from "@/components/common/CookieConsent";
 import { toolByPath, useFavorites } from "@/lib/hooks/use-favorites";
 
 function ImmersiveMenu() {
     const pathname = usePathname();
-    const { isMobile, openMobile } = useSidebar();
+    const { isMobile, open, openMobile } = useSidebar();
+    const { t } = useI18n();
     const currentTool = toolByPath(pathname);
     const { isFavorite, setFavorite } = useFavorites();
+    const sidebarOpen = isMobile ? openMobile : open;
+    const triggerLabel = sidebarOpen ? t("sidebar.close") : t("sidebar.open");
     return (
         <>
             {isMobile ? (
                 !openMobile ? (
                     <div className="fixed top-4 left-4 z-40">
-                        <SidebarTrigger className="size-10 rounded-xl border bg-background/80 shadow-md backdrop-blur" />
+                        <SidebarTrigger
+                            className="size-10 rounded-xl border bg-background/80 shadow-md backdrop-blur"
+                            aria-label={triggerLabel}
+                        />
                     </div>
                 ) : null
             ) : (
                 <div className="fixed top-4 left-4 z-40">
-                    <SidebarTrigger className="size-10 rounded-xl border bg-background/80 shadow-md backdrop-blur" />
+                    <SidebarTrigger
+                        className="size-10 rounded-xl border bg-background/80 shadow-md backdrop-blur"
+                        aria-label={triggerLabel}
+                    />
                 </div>
             )}
             <div className="fixed top-4 right-4 z-40 flex items-center gap-1">
@@ -50,7 +59,10 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
 
     return (
         <LocaleProvider>
-            <SidebarProvider defaultOpen className="h-svh max-h-svh min-h-0 overflow-hidden">
+            <SidebarProvider
+                defaultOpen={!toolByPath(pathname)}
+                className="h-svh max-h-svh min-h-0 overflow-hidden"
+            >
                 <AppSidebar />
                 <SidebarInset className="min-h-0 min-w-0 overflow-hidden bg-background">
                     {isImmersivePage ? <ImmersiveMenu /> : <Navbar />}

@@ -23,7 +23,8 @@ export function Navbar() {
     const { resolvedTheme, setTheme } = useTheme();
     const { t, hrefFor, locale } = useI18n();
     const breadcrumbs = getBreadcrumbs(pathname, locale);
-    const { open } = useSidebar();
+    const { open, openMobile, isMobile } = useSidebar();
+    const sidebarOpen = isMobile ? openMobile : open;
     const currentTool = toolByPath(pathname);
     const { isFavorite, setFavorite } = useFavorites();
 
@@ -33,7 +34,7 @@ export function Navbar() {
                 <div className="flex min-w-0 shrink items-center gap-2.5">
                     <SidebarTrigger
                         className="size-8 shrink-0 text-muted-foreground hover:text-foreground"
-                        aria-label={t("nav.toggleSidebar")}
+                        aria-label={sidebarOpen ? t("sidebar.close") : t("sidebar.open")}
                     />
 
                     <Link

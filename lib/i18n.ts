@@ -125,6 +125,7 @@ const en = {
         docs: "Documentation",
         settings: "Settings",
         close: "Close sidebar",
+        open: "Open sidebar",
     },
     command: {
         title: "Search tools",
@@ -176,6 +177,7 @@ const es = {
         docs: "Documentación",
         settings: "Ajustes",
         close: "Cerrar el menú",
+        open: "Abrir el menú",
     },
     command: {
         title: "Buscar herramientas",
@@ -223,6 +225,7 @@ const hi = {
         docs: "दस्तावेज़",
         settings: "सेटिंग्स",
         close: "साइडबार बंद करें",
+        open: "साइडबार खोलें",
     },
     command: {
         title: "टूल्स खोजें",
@@ -270,6 +273,7 @@ const de = {
         docs: "Dokumentation",
         settings: "Einstellungen",
         close: "Seitenleiste schließen",
+        open: "Seitenleiste öffnen",
     },
     command: {
         title: "Tools suchen",
@@ -317,6 +321,7 @@ const fr = {
         docs: "Documentation",
         settings: "Paramètres",
         close: "Fermer le menu",
+        open: "Ouvrir le menu",
     },
     command: {
         title: "Rechercher des outils",
@@ -364,6 +369,7 @@ const ja = {
         docs: "ドキュメント",
         settings: "設定",
         close: "サイドバーを閉じる",
+        open: "サイドバーを開く",
     },
     command: {
         title: "ツールを検索",
@@ -411,6 +417,7 @@ const zh = {
         docs: "文档",
         settings: "设置",
         close: "关闭侧边栏",
+        open: "打开侧边栏",
     },
     command: {
         title: "搜索工具",
@@ -458,6 +465,7 @@ const ko = {
         docs: "문서",
         settings: "설정",
         close: "사이드바 닫기",
+        open: "사이드바 열기",
     },
     command: {
         title: "도구 검색",
@@ -505,6 +513,7 @@ const ar = {
         docs: "التوثيق",
         settings: "الإعدادات",
         close: "إغلاق الشريط الجانبي",
+        open: "فتح الشريط الجانبي",
     },
     command: {
         title: "ابحث عن الأدوات",
@@ -552,6 +561,7 @@ const pt = {
         docs: "Documentação",
         settings: "Definições",
         close: "Fechar barra lateral",
+        open: "Abrir barra lateral",
     },
     command: {
         title: "Pesquisar ferramentas",
@@ -599,6 +609,7 @@ const it = {
         docs: "Documentazione",
         settings: "Impostazioni",
         close: "Chiudi la barra laterale",
+        open: "Apri la barra laterale",
     },
     command: {
         title: "Cerca strumenti",
@@ -646,6 +657,7 @@ const nl = {
         docs: "Documentatie",
         settings: "Instellingen",
         close: "Zijbalk sluiten",
+        open: "Zijbalk openen",
     },
     command: {
         title: "Hulpmiddelen zoeken",
@@ -693,6 +705,7 @@ const pl = {
         docs: "Dokumentacja",
         settings: "Ustawienia",
         close: "Zamknij pasek boczny",
+        open: "Otwórz pasek boczny",
     },
     command: {
         title: "Szukaj narzędzi",
@@ -740,6 +753,7 @@ const cs = {
         docs: "Dokumentace",
         settings: "Nastavení",
         close: "Zavřít postranní panel",
+        open: "Otevřít postranní panel",
     },
     command: {
         title: "Hledat nástroje",
@@ -787,6 +801,7 @@ const sv = {
         docs: "Dokumentation",
         settings: "Inställningar",
         close: "Stäng sidofältet",
+        open: "Öppna sidofältet",
     },
     command: {
         title: "Sök verktyg",
@@ -834,6 +849,7 @@ const tr = {
         docs: "Belgeler",
         settings: "Ayarlar",
         close: "Kenar çubuğunu kapat",
+        open: "Kenar çubuğunu aç",
     },
     command: {
         title: "Araç ara",
@@ -881,6 +897,7 @@ const ru = {
         docs: "Документация",
         settings: "Настройки",
         close: "Закрыть боковую панель",
+        open: "Открыть боковую панель",
     },
     command: {
         title: "Поиск инструментов",
@@ -928,6 +945,7 @@ const uk = {
         docs: "Документація",
         settings: "Налаштування",
         close: "Закрити бічну панель",
+        open: "Відкрити бічну панель",
     },
     command: {
         title: "Пошук інструментів",
@@ -975,6 +993,7 @@ const bn = {
         docs: "ডকুমেন্টেশন",
         settings: "সেটিংস",
         close: "সাইডবার বন্ধ করুন",
+        open: "সাইডবার খুলুন",
     },
     command: {
         title: "টুল খুঁজুন",
@@ -1022,6 +1041,7 @@ const ur = {
         docs: "دستاویزات",
         settings: "ترتیبات",
         close: "سائیڈ بار بند کریں",
+        open: "سائیڈ بار کھولیں",
     },
     command: {
         title: "اوزار تلاش کریں",
@@ -1069,6 +1089,7 @@ const fa = {
         docs: "مستندات",
         settings: "تنظیمات",
         close: "بستن نوار کناری",
+        open: "باز کردن نوار کناری",
     },
     command: {
         title: "جستجوی ابزارها",
@@ -1116,6 +1137,7 @@ const he = {
         docs: "תיעוד",
         settings: "הגדרות",
         close: "סגירת סרגל הצד",
+        open: "פתיחת סרגל הצד",
     },
     command: {
         title: "חיפוש כלים",
@@ -1163,6 +1185,7 @@ const vi = {
         docs: "Tài liệu",
         settings: "Cài đặt",
         close: "Đóng thanh bên",
+        open: "Mở thanh bên",
     },
     command: {
         title: "Tìm công cụ",
@@ -1210,6 +1233,7 @@ const th = {
         docs: "เอกสาร",
         settings: "การตั้งค่า",
         close: "ปิดแถบด้านข้าง",
+        open: "เปิดแถบด้านข้าง",
     },
     command: {
         title: "ค้นหาเครื่องมือ",
@@ -1257,6 +1281,7 @@ const id = {
         docs: "Dokumentasi",
         settings: "Pengaturan",
         close: "Tutup bilah sisi",
+        open: "Buka bilah sisi",
     },
     command: {
         title: "Cari alat",
@@ -1290,7 +1315,7 @@ const id = {
 
 const ta = {
     nav: { search: "கருவிகளைத் தேடு...", toggleTheme: "தீம் மாற்று", toggleSidebar: "பக்கப்பட்டியைக் காட்டு அல்லது மறை", language: "மொழி", home: "முகப்பு", ...extraNav },
-    sidebar: { tools: "கருவிகள்", filter: "கருவிகளை வடிகட்டு...", noMatch: "“{query}” உடன் பொருந்தும் கருவி இல்லை.", docs: "ஆவணங்கள்", settings: "அமைப்புகள்", close: "பக்கப்பட்டியை மூடு" },
+    sidebar: { tools: "கருவிகள்", filter: "கருவிகளை வடிகட்டு...", noMatch: "“{query}” உடன் பொருந்தும் கருவி இல்லை.", docs: "ஆவணங்கள்", settings: "அமைப்புகள்", close: "பக்கப்பட்டியை மூடு", open: "பக்கப்பட்டியைத் திற" },
     command: { title: "கருவிகளைத் தேடு", description: "Web Utils கருவிக்குச் செல்", empty: "கருவிகள் இல்லை.", pages: "பக்கங்கள்" },
     category: { core: "பணிவெளி", formats: "ஆவண வடிவங்கள்", time: "தேதி மற்றும் நேரம்", crypto: "மறையீடு", media: "ஊடகம் மற்றும் கோப்புகள்", utilities: "பயன்பாடுகள்", ...extraCategory },
     footer: { docs: "ஆவணம்", faq: "கேள்விகள்", about: "பற்றி", contact: "தொடர்பு", privacy: "தனியுரிமை", terms: "விதிகள்", cookies: "குக்கீ அமைப்புகள்" },
@@ -1299,7 +1324,7 @@ const ta = {
 
 const te = {
     nav: { search: "టూల్స్ వెతకండి...", toggleTheme: "థీమ్ మార్చు", toggleSidebar: "సైడ్‌బార్ చూపు లేదా దాచు", language: "భాష", home: "హోమ్", ...extraNav },
-    sidebar: { tools: "టూల్స్", filter: "టూల్స్ ఫిల్టర్...", noMatch: "“{query}”కి సరిపోయే టూల్ లేదు.", docs: "డాక్యుమెంటేషన్", settings: "సెట్టింగ్‌లు", close: "సైడ్‌బార్ మూసివేయి" },
+    sidebar: { tools: "టూల్స్", filter: "టూల్స్ ఫిల్టర్...", noMatch: "“{query}”కి సరిపోయే టూల్ లేదు.", docs: "డాక్యుమెంటేషన్", settings: "సెట్టింగ్‌లు", close: "సైడ్‌బార్ మూసివేయి", open: "సైడ్‌బార్ తెరువు" },
     command: { title: "టూల్స్ వెతకండి", description: "Web Utils టూల్‌కు వెళ్లండి", empty: "టూల్స్ కనబడలేదు.", pages: "పేజీలు" },
     category: { core: "వర్క్‌స్పేస్", formats: "డాక్యుమెంట్ ఫార్మాట్లు", time: "తేదీ మరియు సమయం", crypto: "క్రిప్టోగ్రఫీ", media: "మీడియా మరియు ఫైళ్లు", utilities: "యుటిలిటీలు", ...extraCategory },
     footer: { docs: "డాక్స్", faq: "ప్రశ్నలు", about: "గురించి", contact: "సంప్రదించండి", privacy: "గోప్యత", terms: "నిబంధనలు", cookies: "కుకీ సెట్టింగ్‌లు" },
@@ -1308,7 +1333,7 @@ const te = {
 
 const mr = {
     nav: { search: "साधने शोधा...", toggleTheme: "थीम बदला", toggleSidebar: "साइडबार दाखवा किंवा लपवा", language: "भाषा", home: "मुख्यपृष्ठ", ...extraNav },
-    sidebar: { tools: "साधने", filter: "साधने फिल्टर...", noMatch: "“{query}” शी जुळणारे साधन नाही.", docs: "दस्तऐवज", settings: "सेटिंग्ज", close: "साइडबार बंद करा" },
+    sidebar: { tools: "साधने", filter: "साधने फिल्टर...", noMatch: "“{query}” शी जुळणारे साधन नाही.", docs: "दस्तऐवज", settings: "सेटिंग्ज", close: "साइडबार बंद करा", open: "साइडबार उघडा" },
     command: { title: "साधने शोधा", description: "Web Utils साधनावर जा", empty: "साधने सापडली नाहीत.", pages: "पृष्ठे" },
     category: { core: "कार्यक्षेत्र", formats: "दस्तऐवज स्वरूप", time: "दिनांक आणि वेळ", crypto: "क्रिप्टोग्राफी", media: "मीडिया आणि फाइल्स", utilities: "युटिलिटीज", ...extraCategory },
     footer: { docs: "डॉक्स", faq: "प्रश्न", about: "विषयी", contact: "संपर्क", privacy: "गोपनीयता", terms: "अटी", cookies: "कुकी सेटिंग्ज" },
@@ -1317,7 +1342,7 @@ const mr = {
 
 const gu = {
     nav: { search: "સાધનો શોધો...", toggleTheme: "થીમ બદલો", toggleSidebar: "સાઇડબાર બતાવો કે છુપાવો", language: "ભાષા", home: "હોમ", ...extraNav },
-    sidebar: { tools: "સાધનો", filter: "સાધનો ફિલ્ટર...", noMatch: "“{query}” સાથે મેળ ખાતું સાધન નથી.", docs: "દસ્તાવેજીકરણ", settings: "સેટિંગ્સ", close: "સાઇડબાર બંધ કરો" },
+    sidebar: { tools: "સાધનો", filter: "સાધનો ફિલ્ટર...", noMatch: "“{query}” સાથે મેળ ખાતું સાધન નથી.", docs: "દસ્તાવેજીકરણ", settings: "સેટિંગ્સ", close: "સાઇડબાર બંધ કરો", open: "સાઇડબાર ખોલો" },
     command: { title: "સાધનો શોધો", description: "Web Utils સાધન પર જાઓ", empty: "સાધનો મળ્યાં નહીં.", pages: "પૃષ્ઠો" },
     category: { core: "વર્કસ્પેસ", formats: "દસ્તાવેજ ફોર્મેટ", time: "તારીખ અને સમય", crypto: "ક્રિપ્ટોગ્રાફી", media: "મીડિયા અને ફાઇલો", utilities: "યુટિલિટીઝ", ...extraCategory },
     footer: { docs: "ડૉક્સ", faq: "પ્રશ્નો", about: "વિશે", contact: "સંપર્ક", privacy: "ગોપનીયતા", terms: "શરતો", cookies: "કુકી સેટિંગ્સ" },
@@ -1326,7 +1351,7 @@ const gu = {
 
 const kn = {
     nav: { search: "ಉಪಕರಣಗಳನ್ನು ಹುಡುಕಿ...", toggleTheme: "ಥೀಮ್ ಬದಲಿಸಿ", toggleSidebar: "ಸೈಡ್‌ಬಾರ್ ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ", language: "ಭಾಷೆ", home: "ಮುಖಪುಟ", ...extraNav },
-    sidebar: { tools: "ಉಪಕರಣಗಳು", filter: "ಉಪಕರಣಗಳನ್ನು ಫಿಲ್ಟರ್...", noMatch: "“{query}” ಗೆ ಹೊಂದುವ ಉಪಕರಣವಿಲ್ಲ.", docs: "ದಾಖಲೆ", settings: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು", close: "ಸೈಡ್‌ಬಾರ್ ಮುಚ್ಚಿ" },
+    sidebar: { tools: "ಉಪಕರಣಗಳು", filter: "ಉಪಕರಣಗಳನ್ನು ಫಿಲ್ಟರ್...", noMatch: "“{query}” ಗೆ ಹೊಂದುವ ಉಪಕರಣವಿಲ್ಲ.", docs: "ದಾಖಲೆ", settings: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು", close: "ಸೈಡ್‌ಬಾರ್ ಮುಚ್ಚಿ", open: "ಸೈಡ್‌ಬಾರ್ ತೆರೆಯಿರಿ" },
     command: { title: "ಉಪಕರಣಗಳನ್ನು ಹುಡುಕಿ", description: "Web Utils ಉಪಕರಣಕ್ಕೆ ಹೋಗಿ", empty: "ಉಪಕರಣಗಳು ಸಿಗಲಿಲ್ಲ.", pages: "ಪುಟಗಳು" },
     category: { core: "ಕಾರ್ಯಕ್ಷೇತ್ರ", formats: "ದಾಖಲೆ ಸ್ವರೂಪಗಳು", time: "ದಿನಾಂಕ ಮತ್ತು ಸಮಯ", crypto: "ಕ್ರಿಪ್ಟೋಗ್ರಫಿ", media: "ಮಾಧ್ಯಮ ಮತ್ತು ಫೈಲ್‌ಗಳು", utilities: "ಉಪಯುಕ್ತತೆಗಳು", ...extraCategory },
     footer: { docs: "ಡಾಕ್ಸ್", faq: "ಪ್ರಶ್ನೆಗಳು", about: "ಬಗ್ಗೆ", contact: "ಸಂಪರ್ಕ", privacy: "ಗೌಪ್ಯತೆ", terms: "ನಿಯಮಗಳು", cookies: "ಕುಕೀ ಸೆಟ್ಟಿಂಗ್‌ಗಳು" },
@@ -1335,7 +1360,7 @@ const kn = {
 
 const ml = {
     nav: { search: "ടൂളുകൾ തിരയുക...", toggleTheme: "തീം മാറ്റുക", toggleSidebar: "സൈഡ്‌ബാർ കാണിക്കുകയോ മറയ്ക്കുകയോ ചെയ്യുക", language: "ഭാഷ", home: "ഹോം", ...extraNav },
-    sidebar: { tools: "ടൂളുകൾ", filter: "ടൂളുകൾ ഫിൽട്ടർ...", noMatch: "“{query}” ആയി ചേരുന്ന ടൂൾ ഇല്ല.", docs: "ഡോക്യുമെന്റേഷൻ", settings: "ക്രമീകരണങ്ങൾ", close: "സൈഡ്‌ബാർ അടയ്ക്കുക" },
+    sidebar: { tools: "ടൂളുകൾ", filter: "ടൂളുകൾ ഫിൽട്ടർ...", noMatch: "“{query}” ആയി ചേരുന്ന ടൂൾ ഇല്ല.", docs: "ഡോക്യുമെന്റേഷൻ", settings: "ക്രമീകരണങ്ങൾ", close: "സൈഡ്‌ബാർ അടയ്ക്കുക", open: "സൈഡ്‌ബാർ തുറക്കുക" },
     command: { title: "ടൂളുകൾ തിരയുക", description: "Web Utils ടൂളിലേക്ക് പോകുക", empty: "ടൂളുകൾ കണ്ടെത്തിയില്ല.", pages: "പേജുകൾ" },
     category: { core: "വർക്ക്‌സ്പേസ്", formats: "ഡോക്യുമെന്റ് ഫോർമാറ്റുകൾ", time: "തീയതിയും സമയവും", crypto: "ക്രിപ്‌റ്റോഗ്രഫി", media: "മീഡിയയും ഫയലുകളും", utilities: "യൂട്ടിലിറ്റികൾ", ...extraCategory },
     footer: { docs: "ഡോക്‌സ്", faq: "ചോദ്യങ്ങൾ", about: "കുറിച്ച്", contact: "ബന്ധപ്പെടുക", privacy: "സ്വകാര്യത", terms: "നിബന്ധനകൾ", cookies: "കുക്കി ക്രമീകരണങ്ങൾ" },
@@ -1344,7 +1369,7 @@ const ml = {
 
 const pa = {
     nav: { search: "ਟੂਲ ਖੋਜੋ...", toggleTheme: "ਥੀਮ ਬਦਲੋ", toggleSidebar: "ਸਾਈਡਬਾਰ ਵਿਖਾਓ ਜਾਂ ਲੁਕਾਓ", language: "ਭਾਸ਼ਾ", home: "ਘਰ", ...extraNav },
-    sidebar: { tools: "ਟੂਲ", filter: "ਟੂਲ ਫਿਲਟਰ...", noMatch: "“{query}” ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਟੂਲ ਨਹੀਂ।", docs: "ਦਸਤਾਵੇਜ਼", settings: "ਸੈਟਿੰਗਾਂ", close: "ਸਾਈਡਬਾਰ ਬੰਦ ਕਰੋ" },
+    sidebar: { tools: "ਟੂਲ", filter: "ਟੂਲ ਫਿਲਟਰ...", noMatch: "“{query}” ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਟੂਲ ਨਹੀਂ।", docs: "ਦਸਤਾਵੇਜ਼", settings: "ਸੈਟਿੰਗਾਂ", close: "ਸਾਈਡਬਾਰ ਬੰਦ ਕਰੋ", open: "ਸਾਈਡਬਾਰ ਖੋਲ੍ਹੋ" },
     command: { title: "ਟੂਲ ਖੋਜੋ", description: "Web Utils ਟੂਲ ਤੇ ਜਾਓ", empty: "ਕੋਈ ਟੂਲ ਨਹੀਂ ਮਿਲਿਆ।", pages: "ਪੰਨੇ" },
     category: { core: "ਵਰਕਸਪੇਸ", formats: "ਦਸਤਾਵੇਜ਼ ਫਾਰਮੈਟ", time: "ਮਿਤੀ ਅਤੇ ਸਮਾਂ", crypto: "ਕ੍ਰਿਪਟੋਗ੍ਰਾਫੀ", media: "ਮੀਡੀਆ ਅਤੇ ਫਾਈਲਾਂ", utilities: "ਯੂਟਿਲਿਟੀਆਂ", ...extraCategory },
     footer: { docs: "ਡੌਕਸ", faq: "ਸਵਾਲ", about: "ਬਾਰੇ", contact: "ਸੰਪਰਕ", privacy: "ਪਰਦੇਦਾਰੀ", terms: "ਸ਼ਰਤਾਂ", cookies: "ਕੂਕੀ ਸੈਟਿੰਗਾਂ" },
@@ -1353,7 +1378,7 @@ const pa = {
 
 const da = {
     nav: { search: "Søg værktøjer...", toggleTheme: "Skift tema", toggleSidebar: "Vis eller skjul sidepanel", language: "Sprog", home: "Hjem", ...extraNav },
-    sidebar: { tools: "Værktøjer", filter: "Filtrer værktøjer...", noMatch: "Ingen værktøjer matcher “{query}”.", docs: "Dokumentation", settings: "Indstillinger", close: "Luk sidepanel" },
+    sidebar: { tools: "Værktøjer", filter: "Filtrer værktøjer...", noMatch: "Ingen værktøjer matcher “{query}”.", docs: "Dokumentation", settings: "Indstillinger", close: "Luk sidepanel", open: "Åbn sidepanel" },
     command: { title: "Søg værktøjer", description: "Gå til et Web Utils-værktøj", empty: "Ingen værktøjer fundet.", pages: "Sider" },
     category: { core: "Arbejdsområde", formats: "Dokumentformater", time: "Tid og dato", crypto: "Kryptografi", media: "Medier og filer", utilities: "Hjælpeværktøjer", ...extraCategory },
     footer: { docs: "Dokumenter", faq: "FAQ", about: "Om", contact: "Kontakt", privacy: "Privatliv", terms: "Vilkår", cookies: "Cookieindstillinger" },
@@ -1362,7 +1387,7 @@ const da = {
 
 const no = {
     nav: { search: "Søk verktøy...", toggleTheme: "Bytt tema", toggleSidebar: "Vis eller skjul sidepanel", language: "Språk", home: "Hjem", ...extraNav },
-    sidebar: { tools: "Verktøy", filter: "Filtrer verktøy...", noMatch: "Ingen verktøy passer til “{query}”.", docs: "Dokumentasjon", settings: "Innstillinger", close: "Lukk sidepanel" },
+    sidebar: { tools: "Verktøy", filter: "Filtrer verktøy...", noMatch: "Ingen verktøy passer til “{query}”.", docs: "Dokumentasjon", settings: "Innstillinger", close: "Lukk sidepanel", open: "Åpne sidepanel" },
     command: { title: "Søk verktøy", description: "Gå til et Web Utils-verktøy", empty: "Ingen verktøy funnet.", pages: "Sider" },
     category: { core: "Arbeidsområde", formats: "Dokumentformater", time: "Tid og dato", crypto: "Kryptografi", media: "Medier og filer", utilities: "Verktøy", ...extraCategory },
     footer: { docs: "Dokumenter", faq: "FAQ", about: "Om", contact: "Kontakt", privacy: "Personvern", terms: "Vilkår", cookies: "Cookie-innstillinger" },
@@ -1371,7 +1396,7 @@ const no = {
 
 const fi = {
     nav: { search: "Etsi työkaluja...", toggleTheme: "Vaihda teema", toggleSidebar: "Näytä tai piilota sivupalkki", language: "Kieli", home: "Etusivu", ...extraNav },
-    sidebar: { tools: "Työkalut", filter: "Suodata työkaluja...", noMatch: "Haulla “{query}” ei löytynyt työkaluja.", docs: "Dokumentaatio", settings: "Asetukset", close: "Sulje sivupalkki" },
+    sidebar: { tools: "Työkalut", filter: "Suodata työkaluja...", noMatch: "Haulla “{query}” ei löytynyt työkaluja.", docs: "Dokumentaatio", settings: "Asetukset", close: "Sulje sivupalkki", open: "Avaa sivupalkki" },
     command: { title: "Etsi työkaluja", description: "Siirry Web Utils -työkaluun", empty: "Työkaluja ei löytynyt.", pages: "Sivut" },
     category: { core: "Työtila", formats: "Asiakirjamuodot", time: "Aika ja päivämäärä", crypto: "Salaus", media: "Media ja tiedostot", utilities: "Apuvälineet", ...extraCategory },
     footer: { docs: "Ohjeet", faq: "UKK", about: "Tietoja", contact: "Yhteystiedot", privacy: "Tietosuoja", terms: "Käyttöehdot", cookies: "Evästeasetukset" },
@@ -1380,7 +1405,7 @@ const fi = {
 
 const ro = {
     nav: { search: "Caută instrumente...", toggleTheme: "Schimbă tema", toggleSidebar: "Afișează sau ascunde bara laterală", language: "Limbă", home: "Acasă", ...extraNav },
-    sidebar: { tools: "Instrumente", filter: "Filtrează instrumente...", noMatch: "Niciun instrument nu se potrivește cu “{query}”.", docs: "Documentație", settings: "Setări", close: "Închide bara laterală" },
+    sidebar: { tools: "Instrumente", filter: "Filtrează instrumente...", noMatch: "Niciun instrument nu se potrivește cu “{query}”.", docs: "Documentație", settings: "Setări", close: "Închide bara laterală", open: "Deschide bara laterală" },
     command: { title: "Caută instrumente", description: "Deschide un instrument Web Utils", empty: "Nu s-au găsit instrumente.", pages: "Pagini" },
     category: { core: "Spațiu de lucru", formats: "Formate documente", time: "Timp și dată", crypto: "Criptografie", media: "Media și fișiere", utilities: "Utilitare", ...extraCategory },
     footer: { docs: "Documente", faq: "Întrebări", about: "Despre", contact: "Contact", privacy: "Confidențialitate", terms: "Termeni", cookies: "Setări cookie" },
@@ -1389,7 +1414,7 @@ const ro = {
 
 const hu = {
     nav: { search: "Eszközök keresése...", toggleTheme: "Téma váltása", toggleSidebar: "Oldalsáv megjelenítése vagy elrejtése", language: "Nyelv", home: "Kezdőlap", ...extraNav },
-    sidebar: { tools: "Eszközök", filter: "Eszközök szűrése...", noMatch: "Nincs a(z) “{query}” keresésnek megfelelő eszköz.", docs: "Dokumentáció", settings: "Beállítások", close: "Oldalsáv bezárása" },
+    sidebar: { tools: "Eszközök", filter: "Eszközök szűrése...", noMatch: "Nincs a(z) “{query}” keresésnek megfelelő eszköz.", docs: "Dokumentáció", settings: "Beállítások", close: "Oldalsáv bezárása", open: "Oldalsáv megnyitása" },
     command: { title: "Eszközök keresése", description: "Ugrás egy Web Utils eszközhöz", empty: "Nem található eszköz.", pages: "Oldalak" },
     category: { core: "Munkaterület", formats: "Dokumentumformátumok", time: "Idő és dátum", crypto: "Kriptográfia", media: "Média és fájlok", utilities: "Segédprogramok", ...extraCategory },
     footer: { docs: "Dokumentumok", faq: "GYIK", about: "Névjegy", contact: "Kapcsolat", privacy: "Adatvédelem", terms: "Feltételek", cookies: "Sütibeállítások" },
@@ -1398,7 +1423,7 @@ const hu = {
 
 const el = {
     nav: { search: "Αναζήτηση εργαλείων...", toggleTheme: "Εναλλαγή θέματος", toggleSidebar: "Εμφάνιση ή απόκρυψη πλευρικής μπάρας", language: "Γλώσσα", home: "Αρχική", ...extraNav },
-    sidebar: { tools: "Εργαλεία", filter: "Φιλτράρισμα εργαλείων...", noMatch: "Κανένα εργαλείο δεν ταιριάζει με “{query}”.", docs: "Τεκμηρίωση", settings: "Ρυθμίσεις", close: "Κλείσιμο πλευρικής μπάρας" },
+    sidebar: { tools: "Εργαλεία", filter: "Φιλτράρισμα εργαλείων...", noMatch: "Κανένα εργαλείο δεν ταιριάζει με “{query}”.", docs: "Τεκμηρίωση", settings: "Ρυθμίσεις", close: "Κλείσιμο πλευρικής μπάρας", open: "Άνοιγμα πλευρικής μπάρας" },
     command: { title: "Αναζήτηση εργαλείων", description: "Μετάβαση σε εργαλείο Web Utils", empty: "Δεν βρέθηκαν εργαλεία.", pages: "Σελίδες" },
     category: { core: "Χώρος εργασίας", formats: "Μορφές εγγράφων", time: "Ώρα και ημερομηνία", crypto: "Κρυπτογραφία", media: "Πολυμέσα και αρχεία", utilities: "Βοηθήματα", ...extraCategory },
     footer: { docs: "Έγγραφα", faq: "Συχνές ερωτήσεις", about: "Σχετικά", contact: "Επικοινωνία", privacy: "Απόρρητο", terms: "Όροι", cookies: "Ρυθμίσεις cookie" },
@@ -1407,7 +1432,7 @@ const el = {
 
 const ms = {
     nav: { search: "Cari alat...", toggleTheme: "Tukar tema", toggleSidebar: "Tunjuk atau sembunyikan bar sisi", language: "Bahasa", home: "Utama", ...extraNav },
-    sidebar: { tools: "Alat", filter: "Tapis alat...", noMatch: "Tiada alat sepadan dengan “{query}”.", docs: "Dokumentasi", settings: "Tetapan", close: "Tutup bar sisi" },
+    sidebar: { tools: "Alat", filter: "Tapis alat...", noMatch: "Tiada alat sepadan dengan “{query}”.", docs: "Dokumentasi", settings: "Tetapan", close: "Tutup bar sisi", open: "Buka bar sisi" },
     command: { title: "Cari alat", description: "Pergi ke alat Web Utils", empty: "Tiada alat ditemui.", pages: "Halaman" },
     category: { core: "Ruang Kerja", formats: "Format Dokumen", time: "Masa & Tarikh", crypto: "Kriptografi", media: "Media & Fail", utilities: "Utiliti", ...extraCategory },
     footer: { docs: "Dokumen", faq: "Soalan Lazim", about: "Perihal", contact: "Hubungi", privacy: "Privasi", terms: "Terma", cookies: "Tetapan kuki" },
@@ -1416,7 +1441,7 @@ const ms = {
 
 const tl = {
     nav: { search: "Maghanap ng tool...", toggleTheme: "Palitan ang tema", toggleSidebar: "Ipakita o itago ang sidebar", language: "Wika", home: "Home", ...extraNav },
-    sidebar: { tools: "Mga Tool", filter: "Salain ang mga tool...", noMatch: "Walang tool na tumutugma sa “{query}”.", docs: "Dokumentasyon", settings: "Mga Setting", close: "Isara ang sidebar" },
+    sidebar: { tools: "Mga Tool", filter: "Salain ang mga tool...", noMatch: "Walang tool na tumutugma sa “{query}”.", docs: "Dokumentasyon", settings: "Mga Setting", close: "Isara ang sidebar", open: "Buksan ang sidebar" },
     command: { title: "Maghanap ng tool", description: "Pumunta sa isang tool ng Web Utils", empty: "Walang nakitang tool.", pages: "Mga Pahina" },
     category: { core: "Workspace", formats: "Mga Format ng Dokumento", time: "Oras at Petsa", crypto: "Kriptograpiya", media: "Media at File", utilities: "Mga Utility", ...extraCategory },
     footer: { docs: "Docs", faq: "FAQ", about: "Tungkol", contact: "Makipag-ugnayan", privacy: "Privacy", terms: "Mga Tuntunin", cookies: "Mga setting ng cookie" },
@@ -1425,7 +1450,7 @@ const tl = {
 
 const sw = {
     nav: { search: "Tafuta zana...", toggleTheme: "Badili mandhari", toggleSidebar: "Onyesha au ficha upau wa pembeni", language: "Lugha", home: "Mwanzo", ...extraNav },
-    sidebar: { tools: "Zana", filter: "Chuja zana...", noMatch: "Hakuna zana inayolingana na “{query}”.", docs: "Nyaraka", settings: "Mipangilio", close: "Funga upau wa pembeni" },
+    sidebar: { tools: "Zana", filter: "Chuja zana...", noMatch: "Hakuna zana inayolingana na “{query}”.", docs: "Nyaraka", settings: "Mipangilio", close: "Funga upau wa pembeni", open: "Fungua upau wa pembeni" },
     command: { title: "Tafuta zana", description: "Nenda kwenye zana ya Web Utils", empty: "Hakuna zana iliyopatikana.", pages: "Kurasa" },
     category: { core: "Eneo la Kazi", formats: "Miundo ya Nyaraka", time: "Muda na Tarehe", crypto: "Kriptografia", media: "Vyombo na Faili", utilities: "Zana Saidizi", ...extraCategory },
     footer: { docs: "Nyaraka", faq: "Maswali", about: "Kuhusu", contact: "Wasiliana", privacy: "Faragha", terms: "Masharti", cookies: "Mipangilio ya vidakuzi" },
@@ -1434,7 +1459,7 @@ const sw = {
 
 const ne = {
     nav: { search: "उपकरण खोज्नुहोस्...", toggleTheme: "थिम बदल्नुहोस्", toggleSidebar: "साइडबार देखाउनुहोस् वा लुकाउनुहोस्", language: "भाषा", home: "गृहपृष्ठ", ...extraNav },
-    sidebar: { tools: "उपकरणहरू", filter: "उपकरण फिल्टर...", noMatch: "“{query}” सँग मिल्ने उपकरण छैन।", docs: "दस्तावेज", settings: "सेटिङहरू", close: "साइडबार बन्द गर्नुहोस्" },
+    sidebar: { tools: "उपकरणहरू", filter: "उपकरण फिल्टर...", noMatch: "“{query}” सँग मिल्ने उपकरण छैन।", docs: "दस्तावेज", settings: "सेटिङहरू", close: "साइडबार बन्द गर्नुहोस्", open: "साइडबार खोल्नुहोस्" },
     command: { title: "उपकरण खोज्नुहोस्", description: "Web Utils उपकरणमा जानुहोस्", empty: "कुनै उपकरण भेटिएन।", pages: "पृष्ठहरू" },
     category: { core: "कार्यक्षेत्र", formats: "कागजात ढाँचा", time: "समय र मिति", crypto: "क्रिप्टोग्राफी", media: "मिडिया र फाइलहरू", utilities: "उपयोगिताहरू", ...extraCategory },
     footer: { docs: "दस्तावेज", faq: "प्रश्नोत्तर", about: "बारेमा", contact: "सम्पर्क", privacy: "गोपनीयता", terms: "सर्तहरू", cookies: "कुकी सेटिङहरू" },
