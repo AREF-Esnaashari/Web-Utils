@@ -142,7 +142,7 @@ export function ScreenRecorderPage() {
                             <rect x="3" y="14" width="7" height="7" />
                         </svg>
                     </div>
-                    <h3 className="text-xl font-medium">Recording…</h3>
+                    <h2 className="text-xl font-medium">Recording…</h2>
                     <p className="text-muted-foreground" aria-live="polite">
                         Recording your screen. It stops automatically after 60 seconds, or press Stop recording.
                     </p>
@@ -188,7 +188,7 @@ export function ScreenRecorderPage() {
 
     return (
         <div className="min-h-[400px] p-8">
-            <h2 className="text-2xl font-bold mb-6">Screen Recorder</h2>
+            <h1 className="text-2xl font-bold mb-6">Screen Recorder</h1>
             <p className="text-muted-foreground mb-8">
                 Capture your screen in the browser. Choose a screen, window or tab in the browser picker — any audio the
                 browser shares with the capture is included. The recording is previewed here and can be downloaded as a
