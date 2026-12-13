@@ -1,12 +1,20 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { PreviewPane } from '@/components/view/preview-pane';
 import { ContainerProps, Format } from '@/lib/formats';
 import yaml from 'js-yaml';
 import { formatSql, formatWithPrettier } from '@/lib/format-code';
-import { parseMultipleJson } from '@/lib/json-parser';
+import {
+    escapeJsonString,
+    formatJson,
+    minifyJson,
+    repairJson,
+    unescapeJsonString,
+    validateJson,
+    type JsonIndent,
+} from '@/lib/json-parser';
 import { formatXml, findXmlError } from '@/lib/xml';
 import { labelForFormat } from '@/lib/format-labels';
 import { copyAsCode } from '@/lib/copy-as-code';
@@ -29,7 +37,15 @@ import {
     Download,
     Trash2,
     Type,
-    ArrowLeftRight
+    ArrowLeftRight,
+    CheckCircle2,
+    AlertCircle,
+    Minimize2,
+    ArrowUpDown,
+    Wrench,
+    Braces,
+    Table2,
+    FileCode2
 } from "lucide-react";
 import {
     DropdownMenu,
@@ -75,6 +91,13 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
     const [useBootstrap, setUseBootstrap] = useState(true);
     const [useTailwind, setUseTailwind] = useState(true);
     const [showEditor, setShowEditor] = useState(true);
+    const [jsonIndent, setJsonIndent] = useState<JsonIndent>(2);
+    const [jsonViewMode, setJsonViewMode] = useState<'auto' | 'tree' | 'table'>('auto');
+
+    const jsonValidation = useMemo(
+        () => (format === 'json' ? validateJson(content) : null),
+        [content, format]
+    );
 
     // Editor Settings from LocalStorage
     const [prefFontSize, setPrefFontSize] = useLocalStorage('editorFontSize', 14);
@@ -110,7 +133,7 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
         if (!content.trim()) return;
         try {
             if (format === 'json') {
-                setContent(parseMultipleJson(content).map((doc) => JSON.stringify(doc, null, 2)).join('\n\n'));
+                setContent(formatJson(content, { indent: jsonIndent }));
             } else if (format === 'yaml') {
                 setContent(yaml.loadAll(content).map((doc) => yaml.dump(doc)).join('---\n'));
             } else if (format === 'xml' || format === 'svg' || format === 'android-xml') {
@@ -170,9 +193,67 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
         router.push(routeForFormat(conversion.to));
     };
 
+    const handleMinifyJson = () => {
+        if (!content.trim()) return;
+        try {
+            setContent(minifyJson(content));
+        } catch (error) {
+            toast.error("Couldn't minify JSON", {
+                description: error instanceof Error ? error.message : String(error),
+            });
+        }
+    };
+
+    const handleSortJsonKeys = () => {
+        if (!content.trim()) return;
+        try {
+            setContent(formatJson(content, { indent: jsonIndent, sortKeys: true }));
+            toast.success("Sorted JSON keys alphabetically");
+        } catch (error) {
+            toast.error("Couldn't sort JSON keys", {
+                description: error instanceof Error ? error.message : String(error),
+            });
+        }
+    };
+
+    const handleRepairJson = () => {
+        if (!content.trim()) return;
+        try {
+            setContent(repairJson(content, jsonIndent));
+            toast.success("Repaired JSON");
+        } catch (error) {
+            toast.error("Couldn't repair JSON", {
+                description: error instanceof Error ? error.message : String(error),
+            });
+        }
+    };
+
+    const handleEscapeJson = () => {
+        if (!content) return;
+        setContent(escapeJsonString(content));
+    };
+
+    const handleUnescapeJson = () => {
+        if (!content.trim()) return;
+        try {
+            setContent(unescapeJsonString(content));
+        } catch (error) {
+            toast.error("Couldn't unescape JSON string", {
+                description: error instanceof Error ? error.message : String(error),
+            });
+        }
+    };
+
     const handleCopy = () => {
+        navigator.clipboard.writeText(content).then(
+            () => toast.success('Copied code to clipboard'),
+            () => toast.error("Couldn't copy: the browser blocked clipboard access.")
+        );
+    };
+
+    const handleCopyAsCodeBlock = () => {
         navigator.clipboard.writeText(copyAsCode(content, format)).then(
-            () => toast.success('Copied to clipboard'),
+            () => toast.success('Copied as Markdown code block'),
             () => toast.error("Couldn't copy: the browser blocked clipboard access.")
         );
     };
@@ -300,6 +381,93 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                 </div>
             </div>
 
+            {/* JSON Formatter Toolbar & Live Validator */}
+            {format === 'json' && jsonValidation && (
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/10 px-6 py-2 text-xs">
+                    <div className="flex flex-wrap items-center gap-2">
+                        {jsonValidation.valid ? (
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-medium text-emerald-700 dark:text-emerald-300">
+                                <CheckCircle2 className="size-3.5" />
+                                Valid JSON
+                            </span>
+                        ) : (
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-destructive/10 px-2.5 py-0.5 font-medium text-destructive">
+                                <AlertCircle className="size-3.5" />
+                                {jsonValidation.line ? `Line ${jsonValidation.line}:${jsonValidation.column ?? 1} · ` : ''}
+                                {jsonValidation.error}
+                            </span>
+                        )}
+                        {jsonValidation.valid && (
+                            <span className="text-[11px] tabular-nums text-muted-foreground">
+                                {jsonValidation.stats.keys} keys · depth {jsonValidation.stats.maxDepth} · {jsonValidation.stats.lines} lines · {(jsonValidation.stats.bytes / 1024).toFixed(1)} KB
+                            </span>
+                        )}
+                        {!jsonValidation.valid && content.trim() && (
+                            <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                className="h-6 gap-1 px-2 text-[11px]"
+                                onClick={handleRepairJson}
+                            >
+                                <Wrench className="size-3" />
+                                Repair JSON
+                            </Button>
+                        )}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5">
+                        <div className="inline-flex items-center rounded-md border bg-background p-0.5">
+                            {([
+                                { value: 2 as const, label: '2sp' },
+                                { value: 4 as const, label: '4sp' },
+                                { value: '\t' as const, label: 'Tab' },
+                            ]).map((opt) => (
+                                <button
+                                    key={String(opt.value)}
+                                    type="button"
+                                    onClick={() => {
+                                        setJsonIndent(opt.value);
+                                        if (content.trim()) {
+                                            try {
+                                                setContent(formatJson(content, { indent: opt.value }));
+                                            } catch {
+                                                // Keep current text if invalid
+                                            }
+                                        }
+                                    }}
+                                    className={`rounded px-2 py-0.5 text-[11px] font-medium transition-colors ${
+                                        jsonIndent === opt.value
+                                            ? 'bg-primary text-primary-foreground'
+                                            : 'text-muted-foreground hover:text-foreground'
+                                    }`}
+                                >
+                                    {opt.label}
+                                </button>
+                            ))}
+                        </div>
+                        <Button type="button" variant="outline" size="sm" className="h-7 gap-1 px-2 text-xs" onClick={handleAutoFormat}>
+                            <AlignLeft className="size-3" />
+                            Format
+                        </Button>
+                        <Button type="button" variant="outline" size="sm" className="h-7 gap-1 px-2 text-xs" onClick={handleMinifyJson}>
+                            <Minimize2 className="size-3" />
+                            Minify
+                        </Button>
+                        <Button type="button" variant="outline" size="sm" className="h-7 gap-1 px-2 text-xs" onClick={handleSortJsonKeys}>
+                            <ArrowUpDown className="size-3" />
+                            Sort Keys
+                        </Button>
+                        <Button type="button" variant="outline" size="sm" className="h-7 px-2 text-xs" onClick={handleEscapeJson} title="Escape as JSON string">
+                            Escape
+                        </Button>
+                        <Button type="button" variant="outline" size="sm" className="h-7 px-2 text-xs" onClick={handleUnescapeJson} title="Unescape JSON string literal">
+                            Unescape
+                        </Button>
+                    </div>
+                </div>
+            )}
+
             {/* Split UI with Resizable Panels */}
             <div className="flex-1 flex min-w-0 min-h-0 overflow-hidden">
                 <ResizablePanelGroup direction={isMobile ? "vertical" : "horizontal"} className="min-w-0 min-h-0">
@@ -342,8 +510,11 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                                                 <Type className="size-3.5" />
                                             </Button>
                                             <Separator orientation="vertical" className="h-4 mx-1" />
-                                            <Button variant="ghost" size="icon" onClick={handleCopy} className="size-7" title="Copy" aria-label="Copy source">
+                                            <Button variant="ghost" size="icon" onClick={handleCopy} className="size-7" title="Copy code" aria-label="Copy source">
                                                 <Copy className="size-3.5" />
+                                            </Button>
+                                            <Button variant="ghost" size="icon" onClick={handleCopyAsCodeBlock} className="size-7" title="Copy as Markdown code block" aria-label="Copy as Markdown code block">
+                                                <FileCode2 className="size-3.5" />
                                             </Button>
                                             <Button variant="ghost" size="icon" onClick={handleDownload} className="size-7" title="Download" aria-label="Download file">
                                                 <Download className="size-3.5" />
@@ -389,6 +560,34 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                                     </div>
 
                                     <div className="flex items-center gap-2">
+                                        {format === 'json' && (
+                                            <div className="inline-flex items-center rounded-md border bg-background p-0.5">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setJsonViewMode('tree')}
+                                                    className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-bold uppercase ${
+                                                        jsonViewMode === 'tree'
+                                                            ? 'bg-primary text-primary-foreground'
+                                                            : 'text-muted-foreground hover:text-foreground'
+                                                    }`}
+                                                >
+                                                    <Braces className="size-3" />
+                                                    Tree
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setJsonViewMode('auto')}
+                                                    className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-bold uppercase ${
+                                                        jsonViewMode !== 'tree'
+                                                            ? 'bg-primary text-primary-foreground'
+                                                            : 'text-muted-foreground hover:text-foreground'
+                                                    }`}
+                                                >
+                                                    <Table2 className="size-3" />
+                                                    Auto
+                                                </button>
+                                            </div>
+                                        )}
                                         {format === 'html' && (
                                             <div className="flex items-center gap-1">
                                                 <Button
@@ -424,6 +623,7 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                                         setContent={setContent}
                                         useBootstrap={useBootstrap}
                                         useTailwind={useTailwind}
+                                        jsonViewMode={jsonViewMode}
                                     />
                                 </div>
                             </div>

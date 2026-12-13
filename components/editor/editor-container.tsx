@@ -17,7 +17,8 @@ import {
     Maximize2,
     ChevronDown,
     AlignLeft,
-    Download
+    Download,
+    FileCode2
 } from "lucide-react";
 import { ContainerProps, Format } from '@/lib/formats';
 import yaml from 'js-yaml';
@@ -77,7 +78,17 @@ export function EditorContainer({ initialContent, initialFormat }: ContainerProp
     };
 
     const handleCopy = () => {
-        navigator.clipboard.writeText(copyAsCode(content, format));
+        navigator.clipboard.writeText(content).then(
+            () => toast.success("Copied code to clipboard"),
+            () => toast.error("Couldn't copy: the browser blocked clipboard access.")
+        );
+    };
+
+    const handleCopyAsCodeBlock = () => {
+        navigator.clipboard.writeText(copyAsCode(content, format)).then(
+            () => toast.success("Copied as Markdown code block"),
+            () => toast.error("Couldn't copy: the browser blocked clipboard access.")
+        );
     };
 
     const handleFormatChange = (newFormat: Format) => {
@@ -251,8 +262,11 @@ export function EditorContainer({ initialContent, initialFormat }: ContainerProp
                                         <TypeIcon className="size-3.5" />
                                     </Button>
                                     <Separator orientation="vertical" className="h-4 mx-1" />
-                                    <Button variant="ghost" size="icon" onClick={handleCopy} className="size-7 text-muted-foreground hover:text-foreground" title="Copy">
+                                    <Button variant="ghost" size="icon" onClick={handleCopy} className="size-7 text-muted-foreground hover:text-foreground" title="Copy code" aria-label="Copy code">
                                         <CopyIcon className="size-3.5" />
+                                    </Button>
+                                    <Button variant="ghost" size="icon" onClick={handleCopyAsCodeBlock} className="size-7 text-muted-foreground hover:text-foreground" title="Copy as Markdown code block" aria-label="Copy as Markdown code block">
+                                        <FileCode2 className="size-3.5" />
                                     </Button>
                                     <Button variant="ghost" size="icon" onClick={handleSave} className="size-7 text-muted-foreground hover:text-primary" title="Save">
                                         <Download className="size-3.5" />

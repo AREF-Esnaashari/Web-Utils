@@ -716,7 +716,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "image-color-picker",
         name: "Image Color Picker",
-        description: "Image Color Picker runs in your browser. Files stay on this device.",
+        description: "Preview an image, click a pixel, and copy its hex colour. Runs in your browser — nothing is uploaded.",
         category: "images"
     },
     {
