@@ -41,6 +41,7 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-excel-viewer": "tests/unit/xlsx-ops.test.ts",
     "catalog-excel-to-pdf": "tests/unit/pdf-ops.test.ts",
     "catalog-image-color-picker": "tests/unit/image-color-picker.test.ts",
+    "catalog-tap-tempo": "tests/unit/tap-tempo.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

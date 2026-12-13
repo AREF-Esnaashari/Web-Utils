@@ -110,6 +110,7 @@ These tools run in the tab. Files are not uploaded.
 - **Zip Maker** (`/zip-maker`) / **Zip Extractor** (`/zip-extractor`): Pack and unpack archives with fflate.
 - **CSV to Excel** (`/csv-to-xlsx`), **Excel to CSV** (`/xlsx-to-csv`), **Excel Viewer** (`/excel-viewer`), **Excel to PDF** (`/excel-to-pdf`): Spreadsheet files stay in the tab. Drawing stays on `/draw`.
 - **Image Color Picker** (`/image-color-picker`): Preview an image, click any pixel to read its hex colour and copy it; centre-pixel, average and dominant colours are one click away. Images stay in the tab.
+- **Tap Tempo** (`/tap-tempo`): Tap a button, press Space, clap into the microphone, or tap along to a loaded audio/video file to measure BPM. A metronome can then click at the measured tempo, and the result can be copied or downloaded. Audio is analysed only in the browser.
 
 The homepage lists 800+ tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 

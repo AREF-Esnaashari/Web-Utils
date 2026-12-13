@@ -4,14 +4,14 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/tap-tempo",
     title: "Tap Tempo",
-    description: "Tap Tempo runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Tap in time with a beat to measure its tempo in BPM. Tap the button or Space key, clap into the microphone, or tap along to a file. Runs in your browser and uploads nothing.",
     keywords: [
         "tap tempo",
-        "tap",
-        "tempo",
-        "audio video tool",
-        "online media converter",
-        "browser media editor",
+        "bpm tapper",
+        "tap bpm counter",
+        "tempo detector",
+        "metronome",
+        "beats per minute",
         "free online tool",
         "client-side",
         "privacy first",
@@ -20,11 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "MultimediaApplication",
     featureList: [
-        "Process audio or video with Tap Tempo",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Measure BPM by tapping a button or pressing Space",
+        "Tap along to a loaded audio or video file, or clap into the microphone",
+        "Play a metronome click at the measured tempo",
+        "Copy or download the tempo result",
+        "Runs entirely in your browser; nothing is uploaded",
     ],
 };
 
