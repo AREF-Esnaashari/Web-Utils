@@ -43,7 +43,7 @@ export function FileTool({
     const { t } = useI18n();
     const [files, setFiles] = useState<File[]>([]);
     const [extra, setExtra] = useState<Record<string, string>>({});
-    const [text, setText] = useState("");
+    const text = "";
     const [result, setResult] = useState("");
     const [error, setError] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);

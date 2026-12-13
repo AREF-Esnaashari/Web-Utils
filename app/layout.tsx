@@ -103,11 +103,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
         <meta name="google-adsense-account" content="ca-pub-2215957287486434" />
         <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2215957287486434"
-          crossOrigin="anonymous"
-        />
-        <script
+          id="adsense-pause"
           dangerouslySetInnerHTML={{
             __html: "(adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;",
           }}
@@ -116,6 +112,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased h-full overflow-hidden overscroll-none`}
       >
+        <Script
+          id="google-adsense"
+          strategy="afterInteractive"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2215957287486434"
+          crossOrigin="anonymous"
+        />
         <Script
           id="speculation-rules"
           type="speculationrules"

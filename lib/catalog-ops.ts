@@ -20,6 +20,7 @@ import { parseCsv, stringifyCsv } from "@/lib/csv";
 import { csvToXlsx, sheetToCsv, xlsxToSheets } from "@/lib/xlsx-ops";
 import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
 import { catalogEntry } from "@/lib/catalog";
+import { pickHex, pickOptionsFromFields } from "@/lib/image-color-picker";
 
 export interface CatalogRunInput {
     files: File[];
@@ -142,6 +143,28 @@ async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRu
             binary += String.fromCharCode(byte);
         });
         return { text: `data:${file.type || "image/png"};base64,${btoa(binary)}` };
+    }
+    if (has(slug, "image-color-picker")) {
+        if (typeof createImageBitmap !== "function" || typeof document === "undefined") {
+            throw new Error("Could not read this image. Try a PNG, JPEG or WebP file.");
+        }
+        let bitmap: ImageBitmap | undefined;
+        try {
+            bitmap = await createImageBitmap(file);
+            const canvas = document.createElement("canvas");
+            canvas.width = bitmap.width;
+            canvas.height = bitmap.height;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) throw new Error("Could not read this image. Try a PNG, JPEG or WebP file.");
+            ctx.drawImage(bitmap, 0, 0, bitmap.width, bitmap.height);
+            const imageData = ctx.getImageData(0, 0, bitmap.width, bitmap.height);
+            const hex = pickHex(imageData.data, bitmap.width, bitmap.height, pickOptionsFromFields(input.fields));
+            return { text: hex };
+        } catch {
+            throw new Error("Could not read this image. Try a PNG, JPEG or WebP file.");
+        } finally {
+            bitmap?.close();
+        }
     }
     const processed = await processImage(file, slug);
     return { files: [processed] };
