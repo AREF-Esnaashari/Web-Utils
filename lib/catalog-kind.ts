@@ -168,6 +168,18 @@ function designSpec(slug: string): CatalogSpec {
 
 function developerSpec(slug: string): CatalogSpec {
     if (has(slug, "image", "screenshot")) return { ui: "files", op: "image", accept: "image/*" };
+    if (has(slug, "fetch-code-generator")) {
+        return {
+            ui: "form",
+            op: "developer",
+            fields: [
+                { id: "url", label: "URL", type: "text", placeholder: "https://example.com/api" },
+                { id: "method", label: "Method", type: "select", options: ["GET", "POST", "PUT", "DELETE", "PUT"], placeholder: "GET" },
+                { id: "headers", label: "Headers", type: "text", placeholder: "Content-Type: application/json" },
+                { id: "body", label: "Body", type: "text", placeholder: "{}" },
+            ],
+        };
+    }
     const fields: CatalogField[] = [];
     if (has(slug, "regex") && !has(slug, "escape")) {
         fields.push({ id: "a", label: "Pattern", type: "text", placeholder: "\\w+" });
