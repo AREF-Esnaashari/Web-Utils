@@ -11,7 +11,7 @@ describe("time calculator", () => {
     });
 
     it("calculates compound growth with decimal years", () => {
-        expect(timeCalculator({ a: "1000", b: "5", c: "0.5" })).toBe("1024.71");
+        expect(timeCalculator({ a: "1000", b: "5", c: "0.5" })).toBe("1024.70");
     });
 
     it("throws error when value is missing", () => {
