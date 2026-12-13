@@ -201,6 +201,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "xlsx-to-csv",
     "excel-viewer",
     "excel-to-pdf",
+    "github-url-parser",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

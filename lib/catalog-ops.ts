@@ -482,7 +482,89 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
         const body = fields.b || text;
         return body.match(new RegExp(pattern, "g"))?.join("\n") ?? "No matches.";
     }
-    if (has(slug, "query-string-parser") || has(slug, "url-parser") || has(slug, "github-url")) {
+    if (has(slug, "query-string-parser")) {
+        try {
+            const url = new URL(text.includes("://") ? text : `https://example.com/${text.replace(/^\//, "")}`);
+            return [`href: ${url.href}`, `host: ${url.host}`, `path: ${url.pathname}`, `query: ${url.search}`, `hash: ${url.hash}`].join("\n");
+        } catch {
+            throw new Error("Paste a URL.");
+        }
+    }
+    if (has(slug, "github-url-parser")) {
+        try {
+            let url: URL;
+            if (text.includes("://")) {
+                url = new URL(text);
+            } else {
+                url = new URL(`https://example.com/${text.replace(/^\//, "")}`);
+            }
+            const hostname = url.hostname.replace("www.", "");
+            const pathParts = url.pathname.split("/").filter((p) => p.length > 0);
+
+            let owner = "";
+            let repo = "";
+            let type: "repository" | "issue" | "pull-request" | "commit" | "release" | "tree" | "blob" = "repository";
+            let number: string | undefined;
+            let path: string = "";
+            let commitSha: string | undefined;
+            let tagName: string | undefined;
+
+            if (hostname !== "github.com") {
+                throw new Error("Paste a Github URL.");
+            }
+            if (pathParts.length >= 2) {
+                owner = pathParts[0];
+                repo = pathParts[1];
+
+                if (pathParts.length >= 3) {
+                    const segment = pathParts[2];
+                    if (segment === "issues" && pathParts.length >= 4 && !isNaN(Number(pathParts[3]))) {
+                        type = "issue";
+                        number = pathParts[3];
+                        path = pathParts.slice(4).join("/");
+                    } else if (segment === "pull" && pathParts.length >= 4 && !isNaN(Number(pathParts[3]))) {
+                        type = "pull-request";
+                        number = pathParts[3];
+                        path = pathParts.slice(4).join("/");
+                    } else if (segment === "commit" && pathParts.length >= 4) {
+                        type = "commit";
+                        commitSha = pathParts[3];
+                        path = pathParts.slice(4).join("/");
+                    } else if (segment === "releases" && pathParts.length >= 4) {
+                        if (pathParts[3] === "tag" && pathParts.length >= 5) {
+                            type = "release";
+                            tagName = pathParts[4];
+                        } else {
+                            type = "repository";
+                        }
+                    } else if (segment === "tree" || segment === "blob") {
+                        type = segment;
+                        if (pathParts.length >= 4) {
+                            path = pathParts.slice(4).join("/");
+                        }
+                        commitSha = pathParts[3];
+                    } else {
+                        type = "repository";
+                    }
+                }
+            }
+
+            const result: string[] = [];
+            result.push(`owner: ${owner}`);
+            result.push(`repo: ${repo}`);
+            result.push(`type: ${type}`);
+            if (number) result.push(`number: ${number}`);
+            if (commitSha) result.push(`commit: ${commitSha}`);
+            if (tagName) result.push(`tag: ${tagName}`);
+            if (path) result.push(`path: ${path}`);
+            result.push(`url: ${url.href}`);
+
+            return result.join("\n");
+        } catch {
+            throw new Error("Paste a Github URL.");
+        }
+    }
+    if (has(slug, "url-parser")) {
         try {
             const url = new URL(text.includes("://") ? text : `https://example.com/${text.replace(/^\//, "")}`);
             return [`href: ${url.href}`, `host: ${url.host}`, `path: ${url.pathname}`, `query: ${url.search}`, `hash: ${url.hash}`].join("\n");
