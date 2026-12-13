@@ -22,7 +22,10 @@ export function findAndReplace(
     const caseSensitive = options.caseSensitive ?? true;
     const replaceAll = options.replaceAll ?? true;
 
-    const escapedFind = find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    // Remove existing backslash escapes first (e.g. "a\+b" -> "a+b")
+    // so the general escape below doesn't double-escape the backslash
+    const unescapedFind = find.replace(/\\([.*+?^${}()|[\]])/g, "$1");
+    const escapedFind = unescapedFind.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const flags = caseSensitive ? "g" : "gi";
     const pattern = new RegExp(escapedFind, flags);
 
