@@ -503,10 +503,8 @@ function decodeStreamText(stream: unknown): string {
     if (!stream || typeof stream !== "object") return "";
     const like = stream as PdfStreamLike;
     try {
-        const decoded = decodePDFRawStream(stream as Parameters<typeof decodePDFRawStream>[0]) as unknown as PdfStreamLike;
-        if (typeof decoded.decode === "function") return decodePdfBytes(decoded.decode());
-        if (typeof decoded.decodeText === "function") return decoded.decodeText();
-        if (typeof decoded.getContents === "function") return decodePdfBytes(decoded.getContents());
+        const decoded = decodePDFRawStream(stream as Parameters<typeof decodePDFRawStream>[0]);
+        if (decoded) return decodePdfBytes(decoded);
     } catch {
         // Fall through to the raw stream accessors below.
     }
