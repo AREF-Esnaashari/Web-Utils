@@ -490,7 +490,15 @@ function extractTextFromContentStream(content: string): string {
 interface PdfStreamLike {
     decodeText?: () => string;
     decode?: () => Uint8Array;
+    decodeContents?: () => Uint8Array;
     getContents?: () => Uint8Array;
+    asStream?: () => unknown;
+}
+
+interface PdfArrayLike {
+    asArray?: () => unknown;
+    size?: () => number;
+    get?: (index: number) => unknown;
 }
 
 interface PdfPageNodeLike {
@@ -502,48 +510,145 @@ interface PdfPageNodeLike {
 function decodeStreamText(stream: unknown): string {
     if (!stream || typeof stream !== "object") return "";
     const like = stream as PdfStreamLike;
-    try {
-        const decoded = decodePDFRawStream(stream as Parameters<typeof decodePDFRawStream>[0]);
-        if (decoded) return decodePdfBytes(decoded);
-    } catch {
-        // Fall through to the raw stream accessors below.
+    let target: unknown = stream;
+    const asStream = like.asStream;
+    if (typeof asStream === "function") {
+        try {
+            const cast = asStream();
+            if (cast && typeof cast === "object") target = cast;
+        } catch {
+            // Not a stream object; keep the original value.
+        }
+    }
+    const targetLike = target as PdfStreamLike;
+    const tryBytes = (read: () => Uint8Array): string | null => {
+        try {
+            const decoded = read();
+            return decoded && decoded.length ? decodePdfBytes(decoded) : null;
+        } catch {
+            return null;
+        }
+    };
+    // Prefer accessors that apply the stream Filter (e.g. FlateDecode).
+    // getContents() alone returns the still-compressed bytes for raw
+    // streams, so it is kept as the last resort for decoded streams.
+    const decodeContents = targetLike.decodeContents;
+    if (typeof decodeContents === "function") {
+        const text = tryBytes(() => decodeContents());
+        if (text !== null) return text;
+    }
+    if (typeof decodePDFRawStream === "function") {
+        const text = tryBytes(
+            () => decodePDFRawStream(target as Parameters<typeof decodePDFRawStream>[0]),
+        );
+        if (text !== null) return text;
     }
     try {
-        if (typeof like.decodeText === "function") return like.decodeText();
-        if (typeof like.getContents === "function") return decodePdfBytes(like.getContents());
-        if (typeof like.decode === "function") return decodePdfBytes(like.decode());
+        const decodeText = targetLike.decodeText;
+        if (typeof decodeText === "function") {
+            const text = decodeText();
+            if (text) return text;
+        }
     } catch {
-        return "";
+        // Fall through to the remaining accessors.
+    }
+    const decode = targetLike.decode;
+    if (typeof decode === "function") {
+        const text = tryBytes(() => decode());
+        if (text !== null) return text;
+    }
+    const getContents = targetLike.getContents;
+    if (typeof getContents === "function") {
+        const text = tryBytes(() => getContents());
+        if (text !== null) return text;
     }
     return "";
 }
 
+function tryAsArrayElements(value: unknown): unknown[] | null {
+    if (!value || typeof value !== "object") return null;
+    if (Array.isArray(value)) return value;
+    const like = value as PdfArrayLike;
+    const asArray = like.asArray;
+    if (typeof asArray !== "function") return null;
+    let result: unknown;
+    try {
+        // pdf-lib cast helpers belong to the matching object type only:
+        // calling asArray() on a stream/dict/ref throws, so guard it.
+        result = asArray();
+    } catch {
+        return null;
+    }
+    if (Array.isArray(result)) return result;
+    if (!result || typeof result !== "object") return null;
+    const arrayLike = result as PdfArrayLike;
+    const { size: sizeFn, get: getFn } = arrayLike;
+    if (typeof sizeFn === "function" && typeof getFn === "function") {
+        try {
+            const size = sizeFn();
+            if (Number.isFinite(size) && size >= 0) {
+                const items: unknown[] = [];
+                for (let index = 0; index < size; index += 1) items.push(getFn(index));
+                return items;
+            }
+        } catch {
+            return null;
+        }
+    }
+    const inner = (result as { array?: unknown }).array;
+    if (Array.isArray(inner)) return inner;
+    const sizeValue = (result as { size?: unknown }).size;
+    const lengthValue = (result as { length?: unknown }).length;
+    const count =
+        typeof sizeValue === "number" ? sizeValue : typeof lengthValue === "number" ? lengthValue : null;
+    if (count !== null && Number.isFinite(count) && count >= 0 && typeof getFn === "function") {
+        try {
+            const items: unknown[] = [];
+            for (let index = 0; index < count; index += 1) items.push(getFn(index));
+            return items;
+        } catch {
+            return null;
+        }
+    }
+    const iterable = (result as unknown as Record<symbol, unknown>)[Symbol.iterator];
+    if (typeof iterable === "function") {
+        try {
+            return Array.from(result as unknown as Iterable<unknown>);
+        } catch {
+            return null;
+        }
+    }
+    return null;
+}
+
 function collectContentStreams(doc: PDFDocument, contents: unknown): unknown[] {
     const streams: unknown[] = [];
-    const context = doc.context as unknown as { lookup: (value: unknown) => unknown };
+    const context = doc.context as unknown as { lookup?: (value: unknown) => unknown };
     const resolve = (value: unknown): unknown => {
         if (!value || typeof value !== "object") return value;
+        const lookupFn = context.lookup;
+        if (typeof lookupFn !== "function") return value;
         try {
-            return context.lookup(value);
+            // lookup() expects a reference; for already-resolved objects
+            // it may return undefined, so never lose the original value.
+            return lookupFn(value) ?? value;
         } catch {
             return value;
         }
     };
-    const visit = (value: unknown): void => {
+    const visit = (value: unknown, seen: Set<object>): void => {
         const resolved = resolve(value);
         if (!resolved || typeof resolved !== "object") return;
-        const asArray = (resolved as { asArray?: unknown }).asArray;
-        if (typeof asArray === "function") {
-            for (const item of (asArray as () => unknown[])()) visit(item);
-            return;
-        }
-        if (Array.isArray(resolved)) {
-            for (const item of resolved) visit(item);
+        if (seen.has(resolved)) return;
+        seen.add(resolved);
+        const elements = tryAsArrayElements(resolved);
+        if (elements) {
+            for (const item of elements) visit(item, seen);
             return;
         }
         streams.push(resolved);
     };
-    visit(contents);
+    visit(contents, new Set<object>());
     return streams;
 }
 
@@ -554,12 +659,27 @@ export async function extractPdfText(file: PdfBytes): Promise<string> {
     for (const page of doc.getPages()) {
         const node = page.node as unknown as PdfPageNodeLike;
         let contents: unknown;
+        // lookup() returns the resolved stream/array; Contents() and
+        // get() return the raw entry. Try each in turn until one yields
+        // a value, instead of stopping at the first method present.
         try {
-            if (typeof node.Contents === "function") contents = node.Contents();
-            else if (typeof node.lookup === "function") contents = node.lookup(PDFName.of("Contents"));
-            else if (typeof node.get === "function") contents = node.get(PDFName.of("Contents"));
+            if (typeof node.lookup === "function") contents = node.lookup(PDFName.of("Contents"));
         } catch {
             contents = undefined;
+        }
+        if (!contents) {
+            try {
+                if (typeof node.Contents === "function") contents = node.Contents();
+            } catch {
+                contents = undefined;
+            }
+        }
+        if (!contents) {
+            try {
+                if (typeof node.get === "function") contents = node.get(PDFName.of("Contents"));
+            } catch {
+                contents = undefined;
+            }
         }
         if (!contents) continue;
         const pageText = collectContentStreams(doc, contents)
