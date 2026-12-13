@@ -212,4 +212,88 @@ export async function stripPdfMetadata(file: PdfBytes): Promise<Uint8Array> {
     return doc.save();
 }
 
+const textOperators = new Set([
+    "BT", "ET", "Tj", "TJ", "'", '"', "Td", "TD", "Tf", "Tl", "Ts", "Tr", "Tz", "Tc",
+]);
+
+function extractTextFromContentStream(content: string): string {
+    const lines = content.split(/\s+/);
+    let text = "";
+    let i = 0;
+
+    while (i < lines.length) {
+        const op = lines[i];
+
+        if (op === "BT") {
+            let btText = "";
+            i++;
+            while (i < lines.length && textOperators.has(lines[i])) {
+                const op = lines[i];
+                if (op === "ET") {
+                    break;
+                }
+                if (op === "Tj") {
+                    i++;
+                    if (i < lines.length && lines[i].startsWith("(")) {
+                        const str = lines[i].slice(1, -1).replace(/\\n/g, "\n").replace(/\\\(/g, "(").replace(/\\\)/g, ")");
+                        btText += str;
+                    }
+                    i++;
+                } else if (op === "TJ") {
+                    i++;
+                    if (i < lines.length && lines[i].startsWith("[")) {
+                        const arrStr = lines[i];
+                        const items = arrStr
+                            .replace(/[\[\]]/g, "")
+                            .split(/\s+/)
+                            .filter((s) => s);
+                        for (const item of items) {
+                            if (item.startsWith("(") && item.endsWith(")")) {
+                                const str = item.slice(1, -1).replace(/\\n/g, "\n");
+                                btText += str + " ";
+                            }
+                        }
+                    }
+                    i++;
+                } else if (op === "'" || op === '"') {
+                    i++;
+                } else if (op === "Td" || op === "TD") {
+                    i += 3;
+                } else {
+                    i++;
+                }
+            }
+            text += btText + "\n";
+        } else {
+            i++;
+        }
+    }
+
+    return text.trim();
+}
+
+export async function extractPdfText(file: PdfBytes): Promise<string> {
+    const doc = await PDFDocument.load(file);
+    const pages = doc.getPages();
+    const textParts: string[] = [];
+
+    for (const page of pages) {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const contentStream: any = (page as any).contentStream || (page as any)._contentStream;
+        if (!contentStream) {
+            textParts.push("");
+            continue;
+        }
+        const contentStr = contentStream.getContentsString?.() ?? "";
+        const pageText = extractTextFromContentStream(contentStr);
+        if (pageText) {
+            textParts.push(pageText);
+        } else {
+            textParts.push("");
+        }
+    }
+
+    return textParts.join("\n").trim();
+}
+
 

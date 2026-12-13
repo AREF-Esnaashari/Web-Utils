@@ -11,6 +11,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "split-pdf",
     "rotate-pdf",
     "images-to-pdf",
+    "pdf-to-text",
     "word-counter",
     "case-converter",
     "base64",

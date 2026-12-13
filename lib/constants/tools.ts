@@ -190,6 +190,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "split-pdf",
     "rotate-pdf",
     "images-to-pdf",
+    "pdf-to-text",
     "word-counter",
     "case-converter",
     "base64",
