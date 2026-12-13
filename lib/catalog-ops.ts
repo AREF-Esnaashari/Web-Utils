@@ -21,6 +21,7 @@ import { csvToXlsx, sheetToCsv, xlsxToSheets } from "@/lib/xlsx-ops";
 import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
 import { catalogEntry } from "@/lib/catalog";
 import { pickHex, pickOptionsFromFields } from "@/lib/image-color-picker";
+import { pngNameForTiff, tiffToPngBytes } from "@/lib/tiff-to-png";
 
 export interface CatalogRunInput {
     files: File[];
@@ -165,6 +166,13 @@ async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRu
         } finally {
             bitmap?.close();
         }
+    }
+    if (has(slug, "tiff-to-png")) {
+        const { png } = tiffToPngBytes(await bytesOf(file));
+        return {
+            text: "",
+            files: [{ name: pngNameForTiff(file.name), bytes: png, mime: "image/png" }],
+        };
     }
     const processed = await processImage(file, slug);
     return { files: [processed] };
