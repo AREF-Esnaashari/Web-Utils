@@ -1,154 +1,208 @@
-function blockQuote(text: string): string {
-    return text.split("\n").map((line) => `> ${line}`).join("\n");
-}
+// Convert HTML to Markdown without a DOM, so the same code runs in the
+// browser and in Node (unit tests, workers) where DOMParser is undefined.
+// A small forgiving parser builds a tree; malformed markup yields a
+// best-effort conversion instead of throwing.
 
-function unorderedList(lines: string[]): string {
-    return lines.map((line) => `- ${line}`).join("\n");
-}
+type TextNode = { type: "text"; text: string };
+type ElementNode = {
+    type: "element";
+    tag: string;
+    attrs: Record<string, string>;
+    children: HtmlNode[];
+};
+type HtmlNode = TextNode | ElementNode;
 
-function orderedList(lines: string[]): string {
-    return lines.map((line, i) => `${i + 1}. ${line}`).join("\n");
-}
+const VOID_TAGS = new Set([
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "param", "source", "track", "wbr",
+]);
 
-function codeBlock(text: string): string {
-    return `\n\`\`\`${text}\n\`\`\`\n`;
-}
+const SKIP_TAGS = new Set(["script", "style", "head", "title", "meta", "link", "noscript", "template"]);
 
-function inlineCode(text: string): string {
-    return `\`${text}\``;
-}
+const TOKEN_PATTERN =
+    /<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!(?:"[^"]*"|'[^']*'|[^'">])*>|<(?:"[^"]*"|'[^']*'|[^'">])*>|[^<]+|</g;
 
-function image(text: string): string {
-    return `![${text}]()`;
-}
+const NAMED_ENTITIES: Record<string, string> = {
+    amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ",
+    copy: "©", reg: "®", trade: "™", hellip: "…", mdash: "—", ndash: "–",
+    lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”",
+};
 
-function heading(text: string, level: number): string {
-    const chars = "#".repeat(Math.max(1, Math.min(6, level)));
-    return `${chars} ${text}`;
-}
-
-function processInline(node: ChildNode | null): string {
-    if (!node) return "";
-    if (node instanceof Text) {
-        return node.textContent ?? "";
-    }
-    const element = node as Element;
-    if (element.nodeName === "EM" || element.nodeName === "I") return element.textContent ?? "";
-    if (element.nodeName === "STRONG" || element.nodeName === "B") return element.textContent ?? "";
-    if (element.nodeName === "A") {
-        const href = element.getAttribute("href");
-        const text = processInline(element.firstChild);
-        return href ? `[${text}](${href})` : text;
-    }
-    if (element.nodeName === "CODE") return element.textContent ?? "";
-    return element.textContent ?? "";
-}
-
-function walk(node: ChildNode, depth: number = 0): string {
-    if (node.nodeType === Node.TEXT_NODE) {
-        return node.textContent ?? "";
-    }
-
-    if (node.nodeType === Node.ELEMENT_NODE) {
-        const element = node as Element;
-        const tag = element.nodeName.toLowerCase();
-
-        switch (tag) {
-            case "h1":
-                return heading(processInline(element), 1);
-            case "h2":
-                return heading(processInline(element), 2);
-            case "h3":
-                return heading(processInline(element), 3);
-            case "h4":
-                return heading(processInline(element), 4);
-            case "h5":
-                return heading(processInline(element), 5);
-            case "h6":
-                return heading(processInline(element), 6);
-            case "p":
-                return `\n${walk(element, depth + 1)}\n`;
-            case "br":
-                return "\n";
-            case "hr":
-                return "\n---\n";
-            case "blockquote":
-                return blockQuote(walk(element, depth + 1));
-            case "ul": {
-                const lines: string[] = [];
-                for (const child of element.childNodes) {
-                    if (child.nodeType === Node.ELEMENT_NODE && child.nodeName === "LI") {
-                        lines.push(walk(child, depth + 1));
-                    }
-                }
-                return unorderedList(lines);
-            }
-            case "ol": {
-                const lines: string[] = [];
-                for (const child of element.childNodes) {
-                    if (child.nodeType === Node.ELEMENT_NODE && child.nodeName === "LI") {
-                        lines.push(walk(child, depth + 1));
-                    }
-                }
-                return orderedList(lines);
-            }
-            case "li": {
-                const text = walk(element, depth + 1);
-                return `- ${text}`;
-            }
-            case "pre": {
-                const code: string[] = [];
-                for (const child of element.childNodes) {
-                    if (child.nodeType === Node.TEXT_NODE) {
-                        code.push(child.textContent ?? "");
-                    }
-                }
-                return codeBlock(code.join(""));
-            }
-            case "code": {
-                const text = element.textContent ?? "";
-                return inlineCode(text);
-            }
-            case "a": {
-                const href = element.getAttribute("href");
-                const text = walk(element, depth + 1);
-                return href ? `[${text}](${href})` : text;
-            }
-            case "img": {
-                const alt = element.getAttribute("alt") ?? "";
-                const src = element.getAttribute("src") ?? "";
-                return src ? `![${alt}](${src})` : image(alt);
-            }
-            case "strong":
-            case "b":
-                return `**${walk(element, depth + 1)}**`;
-            case "em":
-            case "i":
-                return `*${walk(element, depth + 1)}*`;
-            case "div":
-            case "span":
-                return walk(element, depth + 1);
-            default:
-                return walk(element, depth + 1);
+function decodeEntities(text: string): string {
+    return text.replace(/&(#x[0-9a-fA-F]+|#\d+|[a-zA-Z]+);/g, (match, entity: string) => {
+        if (entity.startsWith("#x") || entity.startsWith("#X")) {
+            const code = parseInt(entity.slice(2), 16);
+            return Number.isFinite(code) ? String.fromCodePoint(code) : match;
         }
-    }
+        if (entity.startsWith("#")) {
+            const code = parseInt(entity.slice(1), 10);
+            return Number.isFinite(code) ? String.fromCodePoint(code) : match;
+        }
+        return NAMED_ENTITIES[entity.toLowerCase()] ?? match;
+    });
+}
 
-    return "";
+function parseAttrs(source: string): Record<string, string> {
+    const attrs: Record<string, string> = {};
+    const attrPattern = /([a-zA-Z-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'`>]+)))?/g;
+    let match: RegExpExecArray | null;
+    while ((match = attrPattern.exec(source)) !== null) {
+        const name = match[1].toLowerCase();
+        if (!name || name === "/") continue;
+        attrs[name] = decodeEntities(match[2] ?? match[3] ?? match[4] ?? "");
+    }
+    return attrs;
+}
+
+function parseHtml(html: string): ElementNode {
+    const root: ElementNode = { type: "element", tag: "#root", attrs: {}, children: [] };
+    const stack: ElementNode[] = [root];
+    const top = () => stack[stack.length - 1];
+
+    for (const token of html.match(TOKEN_PATTERN) ?? []) {
+        if (token.startsWith("<![CDATA[")) {
+            top().children.push({ type: "text", text: token.slice(9, -3) });
+            continue;
+        }
+        if (token.startsWith("<!--") || token.startsWith("<!") || token.startsWith("<?")) continue;
+
+        if (token.startsWith("</")) {
+            const name = token.slice(2).match(/^\s*([a-zA-Z][\w-]*)/)?.[1]?.toLowerCase();
+            if (!name) continue;
+            // Pop up to and including the matching open tag, if present;
+            // stray closing tags are ignored.
+            for (let i = stack.length - 1; i > 0; i--) {
+                if (stack[i].tag === name) {
+                    stack.length = i;
+                    break;
+                }
+            }
+            continue;
+        }
+
+        if (token.startsWith("<") && token.length > 1) {
+            const tagMatch = token.match(/^<\s*([a-zA-Z][\w-]*)/);
+            if (!tagMatch) {
+                top().children.push({ type: "text", text: decodeEntities(token) });
+                continue;
+            }
+            const tag = tagMatch[1].toLowerCase();
+            // Implicitly close elements browsers close automatically.
+            if (top().tag === "p" && /^(p|div|ul|ol|blockquote|pre|h[1-6]|table|hr)$/.test(tag)) stack.pop();
+            if (top().tag === "li" && tag === "li") stack.pop();
+            if (/^h[1-6]$/.test(top().tag) && /^h[1-6]$/.test(tag)) stack.pop();
+
+            const element: ElementNode = {
+                type: "element",
+                tag,
+                attrs: parseAttrs(token.slice(tagMatch[0].length)),
+                children: [],
+            };
+            top().children.push(element);
+            const selfClosing = token.endsWith("/>") || VOID_TAGS.has(tag);
+            if (!selfClosing) stack.push(element);
+            continue;
+        }
+
+        top().children.push({ type: "text", text: decodeEntities(token) });
+    }
+    return root;
+}
+
+function textContent(node: HtmlNode): string {
+    if (node.type === "text") return node.text;
+    if (SKIP_TAGS.has(node.tag)) return "";
+    return node.children.map(textContent).join("");
+}
+
+function renderChildren(node: ElementNode): string {
+    return node.children.map(renderNode).join("");
+}
+
+function renderList(node: ElementNode, ordered: boolean): string {
+    const items = node.children.filter((child): child is ElementNode => child.type === "element" && child.tag === "li");
+    const lines = items.map((item, index) => {
+        const marker = ordered ? `${index + 1}. ` : "- ";
+        const content = renderChildren(item).trim();
+        const parts = content.split("\n");
+        return parts.map((line, i) => (i === 0 ? `${marker}${line}` : `  ${line}`)).join("\n");
+    });
+    return `\n\n${lines.join("\n")}\n\n`;
+}
+
+function renderNode(node: HtmlNode): string {
+    if (node.type === "text") return node.text;
+    if (SKIP_TAGS.has(node.tag)) return "";
+
+    switch (node.tag) {
+        case "br":
+            return "\n";
+        case "hr":
+            return "\n\n---\n\n";
+        case "h1":
+        case "h2":
+        case "h3":
+        case "h4":
+        case "h5":
+        case "h6": {
+            const level = Number(node.tag[1]);
+            return `\n\n${"#".repeat(level)} ${renderChildren(node).trim()}\n\n`;
+        }
+        case "p":
+            return `\n\n${renderChildren(node)}\n\n`;
+        case "pre": {
+            const code = textContent(node).replace(/^\n+|\n+$/g, "");
+            return `\n\n\`\`\`\n${code}\n\`\`\`\n\n`;
+        }
+        case "code":
+            return `\`${textContent(node)}\``;
+        case "blockquote": {
+            const inner = renderChildren(node).trim();
+            if (!inner) return "";
+            return `\n\n${inner.split("\n").map((line) => `> ${line}`).join("\n")}\n\n`;
+        }
+        case "ul":
+            return renderList(node, false);
+        case "ol":
+            return renderList(node, true);
+        case "li":
+            return `- ${renderChildren(node).trim()}`;
+        case "a": {
+            const text = renderChildren(node);
+            const href = node.attrs.href;
+            if (!href) return text;
+            return `[${text || href}](${href})`;
+        }
+        case "img": {
+            const alt = node.attrs.alt ?? "";
+            const src = node.attrs.src ?? "";
+            return src ? `![${alt}](${src})` : `![${alt}]()`;
+        }
+        case "strong":
+        case "b": {
+            const inner = renderChildren(node);
+            return inner ? `**${inner}**` : "";
+        }
+        case "em":
+        case "i": {
+            const inner = renderChildren(node);
+            return inner ? `*${inner}*` : "";
+        }
+        case "tr":
+            return `${node.children.filter((child): child is ElementNode => child.type === "element").map((cell) => renderChildren(cell).trim()).join(" | ")}\n`;
+        default:
+            // div, span, section, body, html and unknown tags are transparent.
+            return renderChildren(node);
+    }
 }
 
 export function htmlToMarkdown(html: string): string {
     if (!html || typeof html !== "string") return "";
 
-    const doc = new DOMParser().parseFromString(html, "text/html");
-    const body = doc.querySelector("body") || doc.documentElement;
-
-    if (body.querySelector("parsererror")) return "";
-
-    let result = walk(body as unknown as ChildNode);
-
-    result = result.replace(/^\n/, "").replace(/\n$/, "");
-
-    result = result.replace(/\n{3,}/g, "\n\n");
+    const result = renderNode(parseHtml(html))
+        .replace(/[ \t]+\n/g, "\n")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
 
     return result;
 }

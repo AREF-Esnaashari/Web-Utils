@@ -47,6 +47,7 @@ export function findAndReplace(text: string, fields: Record<string, string> = {}
 }
 
 export function htmlToMarkdown(text: string, fields: Record<string, string> = {}): string {
+    void fields;
     return convertHtmlToMarkdown(text);
 }
 

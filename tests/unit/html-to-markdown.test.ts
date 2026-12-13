@@ -44,7 +44,7 @@ describe("html-to-markdown", () => {
         it("converts code blocks", () => {
             const result = htmlToMarkdown("<pre><code>console.log('hello')</code></pre>");
             expect(result).toContain("console.log('hello')");
-            expect(result).toMatch(/\\\`\\\`\*/);
+            expect(result).toMatch(/```/);
         });
 
         it("converts inline code", () => {
@@ -60,7 +60,7 @@ describe("html-to-markdown", () => {
         });
 
         it("converts horizontal rule", () => {
-            expect(htmlToMarkdown("<hr>")).toBe("\n---\n");
+            expect(htmlToMarkdown("<hr>")).toBe("---");
         });
 
         it("handles nested elements", () => {
