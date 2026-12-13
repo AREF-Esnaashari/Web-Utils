@@ -18,9 +18,10 @@ interface PreviewPaneProps {
     setContent?: (content: string) => void;
     useBootstrap?: boolean;
     useTailwind?: boolean;
+    jsonViewMode?: 'auto' | 'tree' | 'table';
 }
 
-export function PreviewPane({ format, content, setContent, useBootstrap = false, useTailwind = false }: PreviewPaneProps) {
+export function PreviewPane({ format, content, setContent, useBootstrap = false, useTailwind = false, jsonViewMode = 'auto' }: PreviewPaneProps) {
     const { tableData, csvError } = useMemo(() => {
         try {
             if (format === 'json') {
@@ -49,11 +50,11 @@ export function PreviewPane({ format, content, setContent, useBootstrap = false,
     };
 
     const parsedJson = useMemo(() => {
-        if (format !== 'json') return null;
+        if (format !== 'json' || !content.trim()) return undefined;
         try {
             return JSON.parse(content);
         } catch {
-            return null;
+            return undefined;
         }
     }, [content, format]);
 
@@ -63,8 +64,8 @@ export function PreviewPane({ format, content, setContent, useBootstrap = false,
         <div className="absolute inset-0 bg-background overflow-hidden">
             {format === 'html' && <HTMLViewer content={content} useBootstrap={useBootstrap} useTailwind={useTailwind} enableJS={true} />}
             {format === 'json' && (
-                tableData 
-                ? <div className="p-8 bg-background min-h-full overflow-auto"><TableViewer data={tableData} onDataChange={handleTableDataChange} /></div> 
+                tableData && jsonViewMode !== 'tree'
+                ? <div className="p-8 bg-background min-h-full overflow-auto"><TableViewer data={tableData} onDataChange={handleTableDataChange} /></div>
                 : <div className="p-0 bg-background h-full overflow-auto"><JsonTreeViewer data={parsedJson} /></div>
             )}
             {format === 'markdown' && (

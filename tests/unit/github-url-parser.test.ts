@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { runCatalogTool } from "@/lib/catalog-ops";
 
-const SAMPLE_TEXT = [
-    "Hello World",
-    "hello world",
-].join("\n");
-
 const githubValidUrls = [
     {
         text: "https://github.com/owner/repo",

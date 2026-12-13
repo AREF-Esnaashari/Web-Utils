@@ -20,6 +20,7 @@ import { parseCsv, stringifyCsv } from "@/lib/csv";
 import { csvToXlsx, sheetToCsv, xlsxToSheets } from "@/lib/xlsx-ops";
 import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
 import { catalogEntry } from "@/lib/catalog";
+import { pickHex, pickOptionsFromFields } from "@/lib/image-color-picker";
 
 export interface CatalogRunInput {
     files: File[];
@@ -142,6 +143,28 @@ async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRu
             binary += String.fromCharCode(byte);
         });
         return { text: `data:${file.type || "image/png"};base64,${btoa(binary)}` };
+    }
+    if (has(slug, "image-color-picker")) {
+        if (typeof createImageBitmap !== "function" || typeof document === "undefined") {
+            throw new Error("Could not read this image. Try a PNG, JPEG or WebP file.");
+        }
+        let bitmap: ImageBitmap | undefined;
+        try {
+            bitmap = await createImageBitmap(file);
+            const canvas = document.createElement("canvas");
+            canvas.width = bitmap.width;
+            canvas.height = bitmap.height;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) throw new Error("Could not read this image. Try a PNG, JPEG or WebP file.");
+            ctx.drawImage(bitmap, 0, 0, bitmap.width, bitmap.height);
+            const imageData = ctx.getImageData(0, 0, bitmap.width, bitmap.height);
+            const hex = pickHex(imageData.data, bitmap.width, bitmap.height, pickOptionsFromFields(input.fields));
+            return { text: hex };
+        } catch {
+            throw new Error("Could not read this image. Try a PNG, JPEG or WebP file.");
+        } finally {
+            bitmap?.close();
+        }
     }
     const processed = await processImage(file, slug);
     return { files: [processed] };
@@ -491,78 +514,59 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
         }
     }
     if (has(slug, "github-url-parser")) {
+        const trimmed = text.trim();
+        const candidate = /^[a-z]+:\/\//i.test(trimmed)
+            ? trimmed
+            : `https://${trimmed.replace(/^\/+/, "")}`;
+        let url: URL;
         try {
-            let url: URL;
-            if (text.includes("://")) {
-                url = new URL(text);
-            } else {
-                url = new URL(`https://example.com/${text.replace(/^\//, "")}`);
-            }
-            const hostname = url.hostname.replace("www.", "");
-            const pathParts = url.pathname.split("/").filter((p) => p.length > 0);
-
-            let owner = "";
-            let repo = "";
-            let type: "repository" | "issue" | "pull-request" | "commit" | "release" | "tree" | "blob" = "repository";
-            let number: string | undefined;
-            let path: string = "";
-            let commitSha: string | undefined;
-            let tagName: string | undefined;
-
-            if (hostname !== "github.com") {
-                throw new Error("Paste a Github URL.");
-            }
-            if (pathParts.length >= 2) {
-                owner = pathParts[0];
-                repo = pathParts[1];
-
-                if (pathParts.length >= 3) {
-                    const segment = pathParts[2];
-                    if (segment === "issues" && pathParts.length >= 4 && !isNaN(Number(pathParts[3]))) {
-                        type = "issue";
-                        number = pathParts[3];
-                        path = pathParts.slice(4).join("/");
-                    } else if (segment === "pull" && pathParts.length >= 4 && !isNaN(Number(pathParts[3]))) {
-                        type = "pull-request";
-                        number = pathParts[3];
-                        path = pathParts.slice(4).join("/");
-                    } else if (segment === "commit" && pathParts.length >= 4) {
-                        type = "commit";
-                        commitSha = pathParts[3];
-                        path = pathParts.slice(4).join("/");
-                    } else if (segment === "releases" && pathParts.length >= 4) {
-                        if (pathParts[3] === "tag" && pathParts.length >= 5) {
-                            type = "release";
-                            tagName = pathParts[4];
-                        } else {
-                            type = "repository";
-                        }
-                    } else if (segment === "tree" || segment === "blob") {
-                        type = segment;
-                        if (pathParts.length >= 4) {
-                            path = pathParts.slice(4).join("/");
-                        }
-                        commitSha = pathParts[3];
-                    } else {
-                        type = "repository";
-                    }
-                }
-            }
-
-            const result: string[] = [];
-            result.push(`owner: ${owner}`);
-            result.push(`repo: ${repo}`);
-            result.push(`type: ${type}`);
-            if (number) result.push(`number: ${number}`);
-            if (commitSha) result.push(`commit: ${commitSha}`);
-            if (tagName) result.push(`tag: ${tagName}`);
-            if (path) result.push(`path: ${path}`);
-            result.push(`url: ${url.href}`);
-
-            return result.join("\n");
+            url = new URL(candidate);
         } catch {
             throw new Error("Paste a Github URL.");
         }
+        const hostname = url.hostname.replace(/^www\./, "");
+        const pathParts = url.pathname.split("/").filter((p) => p.length > 0);
+        if (hostname !== "github.com" || pathParts.length < 2) {
+            throw new Error("Paste a Github URL.");
+        }
+
+        const owner = pathParts[0];
+        const repo = pathParts[1];
+        let type: "repository" | "issue" | "pull-request" | "commit" | "release" | "tree" | "blob" = "repository";
+        let number: string | undefined;
+        let path = "";
+        let commitSha: string | undefined;
+        let tagName: string | undefined;
+
+        const segment = pathParts[2];
+        if (segment === "issues" && pathParts.length >= 4 && !isNaN(Number(pathParts[3]))) {
+            type = "issue";
+            number = pathParts[3];
+            path = pathParts.slice(4).join("/");
+        } else if (segment === "pull" && pathParts.length >= 4 && !isNaN(Number(pathParts[3]))) {
+            type = "pull-request";
+            number = pathParts[3];
+            path = pathParts.slice(4).join("/");
+        } else if (segment === "commit" && pathParts.length >= 4) {
+            type = "commit";
+            commitSha = pathParts[3];
+            path = pathParts.slice(4).join("/");
+        } else if (segment === "releases" && pathParts[3] === "tag" && pathParts.length >= 5) {
+            type = "release";
+            tagName = pathParts[4];
+        } else if (segment === "tree" || segment === "blob") {
+            type = segment;
+            commitSha = pathParts[3];
+            if (pathParts.length >= 5) path = pathParts.slice(4).join("/");
+        }
+
+        const result: string[] = [`owner: ${owner}`, `repo: ${repo}`, `type: ${type}`];
+        if (number) result.push(`number: ${number}`);
+        if (commitSha) result.push(`commit: ${commitSha}`);
+        if (tagName) result.push(`tag: ${tagName}`);
+        if (path) result.push(`path: ${path}`);
+        result.push(`url: ${url.href}`);
+        return result.join("\n");
     }
     if (has(slug, "url-parser")) {
         try {

@@ -107,8 +107,10 @@ These tools run in the tab. Files are not uploaded.
 - **Base64** (`/base64`): Encode and decode UTF-8 text.
 - **Hash Generator** (`/hash-generator`): SHA-1, SHA-256, SHA-384 and SHA-512.
 - **URL Encoder** (`/url-encoder`): Encode or decode URL components.
+- **Github URL Parser** (`/github-url-parser`): Split a GitHub URL into owner, repository and resource type — repository, issue, pull request, commit, release, tree or blob — with number, commit SHA, tag and path when present.
 - **Zip Maker** (`/zip-maker`) / **Zip Extractor** (`/zip-extractor`): Pack and unpack archives with fflate.
 - **CSV to Excel** (`/csv-to-xlsx`), **Excel to CSV** (`/xlsx-to-csv`), **Excel Viewer** (`/excel-viewer`), **Excel to PDF** (`/excel-to-pdf`): Spreadsheet files stay in the tab. Drawing stays on `/draw`.
+- **Image Color Picker** (`/image-color-picker`): Preview an image, click any pixel to read its hex colour and copy it; centre-pixel, average and dominant colours are one click away. Images stay in the tab.
 
 The homepage lists 800+ tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 
