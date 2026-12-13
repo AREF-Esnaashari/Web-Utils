@@ -212,4 +212,10 @@ export async function stripPdfMetadata(file: PdfBytes): Promise<Uint8Array> {
     return doc.save();
 }
 
+export async function pdfPageCounter(file: PdfBytes, fileSize: number): Promise<string> {
+    const doc = await PDFDocument.load(file);
+    const pageCount = doc.getPageCount();
+    return `Pages: ${pageCount}, Size: ${fileSize} bytes`;
+}
+
 

@@ -7,6 +7,7 @@ import {
     inspectPdf,
     mergePdfs,
     numberPdfPages,
+    pdfPageCounter,
     resavePdf,
     reversePdf,
     rotatePdf,
@@ -123,6 +124,11 @@ async function runPdf(slug: string, input: CatalogRunInput): Promise<CatalogRunR
         const text = new TextDecoder().decode(first);
         const bytes = await textToPdf(text, files[0].name);
         return { files: [{ name: "table.pdf", bytes, mime: "application/pdf" }] };
+    }
+    if (has(slug, "pdf-page-counter")) {
+        const bytes = await bytesOf(input.files[0]);
+        const fileSize = input.files[0].size;
+        return { text: await pdfPageCounter(bytes, fileSize) };
     }
     return { text: await inspectPdf(first) };
 }
