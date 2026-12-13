@@ -60,6 +60,12 @@ function toRoman(n: number): string {
 }
 
 export function runCatalogCalc(slug: string, fields: Record<string, string>): string {
+    if (has(slug, "time-calculator")) {
+        const value = num(fields, "a");
+        const rate = num(fields, "b");
+        const years = num(fields, "c");
+        return `${(value * Math.pow(1 + rate / 100, years)).toFixed(2)}`;
+    }
     if (has(slug, "todays-date", "cst-time-now", "est-time-now", "pst-time-now", "unix-timestamp", "week-number", "weeks-in-a-year", "world-clock", "stopwatch", "pomodoro")) {
         const now = new Date();
         const unix = Math.floor(now.getTime() / 1000);
