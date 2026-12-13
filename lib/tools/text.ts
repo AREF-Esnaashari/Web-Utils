@@ -1,3 +1,4 @@
+import { bubbleText } from "@/lib/bubble-text";
 import { runCatalogText } from "@/lib/catalog-text";
 
 
@@ -386,7 +387,7 @@ export function boldTextGenerator(text: string, fields: Record<string, string> =
 }
 
 export function bubbleTextGenerator(text: string, fields: Record<string, string> = {}): string {
-    return runCatalogText("bubble-text-generator", text, fields);
+    return bubbleText(text, { style: fields.style });
 }
 
 export function cursiveTextGenerator(text: string, fields: Record<string, string> = {}): string {

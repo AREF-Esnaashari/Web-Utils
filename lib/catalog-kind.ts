@@ -1,3 +1,4 @@
+import { BUBBLE_TEXT_STYLES } from "@/lib/bubble-text";
 import type { CatalogCategoryId } from "@/lib/constants/toolbox-catalog";
 import { catalogEntry } from "@/lib/catalog";
 
@@ -212,6 +213,9 @@ function textSpec(slug: string): CatalogSpec {
 }
 
 function extraTextFields(slug: string): CatalogField[] | undefined {
+    if (has(slug, "bubble-text")) {
+        return [{ id: "style", label: "Style", type: "select", options: [...BUBBLE_TEXT_STYLES] }];
+    }
     if (has(slug, "find-and-replace")) {
         return [
             { id: "a", label: "Find", type: "text", placeholder: "old" },
