@@ -1,6 +1,6 @@
 # Contributing to Web Utils 🤝
 
-Thank you for helping out. Web Utils welcomes bug reports, fixes, new tools, documentation and performance work. This guide covers everything you need, from your first question to a merged pull request.
+Thank you for helping out. Web Utils welcomes bug reports, fixes, new tools, documentation and performance work. This guide is the rule set for **every** issue, branch, commit and pull request.
 
 ---
 
@@ -53,54 +53,90 @@ On Windows, `npm test` goes through `tests/run-vitest.mjs`, which fixes a vitest
 
 ## 🌿 Issues, branches, commits and pull requests
 
-Every change starts from an issue, and everything is named after it with the **`WU-#<issue>`** prefix:
+These naming rules apply to every change.
 
 | What | Format | Example |
 | :--- | :--- | :--- |
-| Branch | `WU-#<issue>-<short-slug>` | `WU-#27-api-client` |
-| Commit subject | `WU-#<issue> <description>` | `WU-#27 Add API client tool` |
-| PR title | `WU-#<issue> <description>` | `WU-#29 Fix vitest crash on Windows drive paths` |
-| PR body | ends with `Closes #<issue>` | `Closes #27` |
+| Branch | `WU-<issue>-<short-slug>` | `WU-275-image-combiner` |
+| Commit subject | `WU-#<issue> <description>` | `WU-#275 Implement Image Combiner` |
+| PR title | `WU-#<issue> <description>` | `WU-#275 Implement Image Combiner` |
+| PR body | ends with `Closes #<issue>` | `Closes #275` |
 
-Write the description in the imperative ("Add…", "Fix…", "Remove…"). Branch from the latest `main`:
+- **Branch names must not contain `#`.** Use `WU-275-image-combiner`.
+- **Commits and PR titles keep the hash:** `WU-#275 Implement Image Combiner`.
+- Write the description in the imperative ("Add…", "Fix…", "Remove…").
+- One issue per PR. Do not batch unrelated tools.
+- Branch from the latest `main`. Rebase onto `upstream/main` before you open or update the PR.
+- PRs are **squash-merged**, so the PR title becomes the commit on `main`.
 
 ```bash
-git switch main && git pull upstream main
-git switch -c "WU-#123-short-slug"
+git switch main
+git fetch upstream
+git merge --ff-only upstream/main
+git switch -c WU-275-image-combiner
 ```
 
 **Pull requests:** pick the template that fits by adding `?template=…` to the compare URL:
 [`new_tool.md`](../.github/PULL_REQUEST_TEMPLATE/new_tool.md) · [`bug_fix.md`](../.github/PULL_REQUEST_TEMPLATE/bug_fix.md) · [`feature.md`](../.github/PULL_REQUEST_TEMPLATE/feature.md) · [`docs.md`](../.github/PULL_REQUEST_TEMPLATE/docs.md).
-Keep one issue per PR. PRs are **squash-merged**, so the PR title becomes the commit on `main`.
 
 ---
 
 ## 📐 Project rules
 
-These come from how the site is built and what users rely on. Pull requests that break them are sent back.
+These apply to every pull request. PRs that break them are sent back.
 
 1. **Client-side only.** User input and files never leave the browser. Don't add a backend for processing. The only server code is the stateless MCP endpoint in `lib/mcp/http.ts`.
-2. **One top-level route per tool.** Every tool has its own URL (`/api-client`, `/json-formatter`). Don't nest tools under a parent route, and don't add a `/tools/[slug]` catch-all. If a URL ever moves, add a 301 in **both** `vercel.json` (`redirects`) and `public/_redirects`.
-3. **Pure logic in `lib/`, with tests.** Parsing, converting and computing go in a DOM-free module under `lib/`, unit-tested in `tests/unit/`. Components only render and wire up events.
+2. **Keep the existing routes and file layout.** Follow [DESIGN.md](./DESIGN.md). Do not nest tools under a parent route, and do not add a `/tools/[slug]` catch-all. If a URL ever moves, add a 301 in **both** `vercel.json` (`redirects`) and `public/_redirects`.
+3. **Pure logic in `lib/`, with tests.** Parsing, converting and computing go in a DOM-free module under `lib/`, unit-tested in `tests/unit/`. Page components render and wire up events.
 4. **Load heavy things on demand.** Large libraries (Monaco, Mermaid, Pyodide, sql.js, mp4-muxer) are loaded with dynamic `import()` when a tool needs them, never in a shared bundle or layout. `tests/check-bundle.mjs` enforces this after a production build.
 5. **Workers for CPU-heavy work.** Image pixels and password cracking use `lib/tool-worker.ts` (typed run/progress/cancel/error, transferable buffers, main-thread fallback). See [Workers](./WORKERS.md). Do not put File/Canvas/MediaRecorder work in a worker unless the API exists there.
 6. **Rust/WASM only with evidence.** Follow [WASM](./WASM.md). Keep browser APIs in TypeScript. Lazy-load `getWasmModule()` from the tools that need it.
 7. **SVG only for icons and artwork.** Don't add PNG or ICO icons.
 8. **No AI attribution** in code, comments, docs, commit messages or PR descriptions.
+9. **Do not add unused production dependencies.** Do not put test/build tools (`vite`, `rolldown`, and similar) in `package.json` `dependencies`. Leave `vitest.config.mts` alone unless the change is the point of the PR.
 
-### Adding a new tool
+### Catalog tools (Coming Soon → Available)
 
-A tool is registered in seven places. The [`new_tool.md`](../.github/PULL_REQUEST_TEMPLATE/new_tool.md) PR template has the same list as a checklist.
+The toolbox already has a unique file per catalog slug. Implementing a catalog issue means finishing **that** tool, not adding a second copy.
 
-1. `app/<route>/layout.tsx`: `metadata` (title, description, keywords, `alternates.canonical`, Open Graph) and `SoftwareApplication` JSON-LD. Copy an existing tool such as `app/api-client/layout.tsx`.
-2. `app/<route>/page.tsx`: render your component inside `ToolPageShell`.
+Every catalog slug already has:
+
+- `app/<slug>/page.tsx`
+- `app/<slug>/layout.tsx` with a `ToolSeoSpec` and `ToolSeoLayout`
+- `components/tools/<slug>.tsx` (unique page component)
+- a named function in `lib/tools/<category>.ts`
+
+Do this:
+
+1. Read the issue. It names the route, the expected inputs/options/output, and the user flow.
+2. Put the real UI in `components/tools/<slug>.tsx`. Give the tool its own title, description, empty state, controls, preview, copy/download, and errors. Shared primitives (`_frame`, `_file-tool`, `_text-tool`) are allowed only when their contract fits. A generic drop-zone that does not implement the advertised operation is not enough.
+3. Put reusable logic in `lib/` (extend the named function in `lib/tools/<category>.ts`, or add a focused module such as `lib/page-boxes.ts`). Unit-test it in `tests/unit/` with valid fixtures and empty / corrupt / unsupported inputs.
+4. Update `app/<slug>/layout.tsx` SPEC copy (title, description, keywords, `featureList`) so it describes this tool.
+5. Add the slug to `IMPLEMENTED_CATALOG_SLUGS` in `lib/constants/tools.ts` **only after** the unique page runs and tests pass. That set is what flips the homepage/sidebar from Coming Soon to Available.
+6. Add a row to `README.md` and a section to `docs/TOOLS.md` when the tool becomes Available.
+7. Keep the existing English URL (`/<slug>`). Catalog tools stay unprefixed for every language.
+
+Do **not**:
+
+- Patch only `lib/catalog-ops.ts` / `lib/catalog-kind.ts` and leave `components/tools/<slug>.tsx` as a stub.
+- Reuse one shared catalog page for many slugs.
+- Add the catalog slug to `TOOL_ROUTES`, `INDEXABLE_PATHS`, or locale `generateStaticParams`.
+- Generate locale-prefixed HTML for catalog tools.
+- Mark the tool Available while it still shows Coming Soon or a no-op.
+
+### Brand-new indexable tools
+
+A **new** core/indexable route (the small set in `lib/locale-url.ts` `TOOL_ROUTES`, such as `/api-client`) is registered in these places. Catalog slugs already have routes; skip this list for them.
+
+1. `app/<route>/layout.tsx`: `ToolSeoSpec` (title, description, keywords, canonical, Open Graph) and `SoftwareApplication` JSON-LD via `ToolSeoLayout`. Copy an existing layout such as `app/uml/layout.tsx`.
+2. `app/<route>/page.tsx`: render the unique tool component.
 3. `lib/constants/tools.ts`: the entry that drives the sidebar, homepage, search and breadcrumbs.
-4. `app/sitemap.ts`: add the route to `TOOL_ROUTES`.
-5. `app/layout.tsx`: add the route to the speculation-rules exclusion list.
+4. `lib/locale-url.ts`: add the route to `TOOL_ROUTES` **only** if this page should be indexed and get locale-prefixed URLs.
+5. `app/layout.tsx`: add the route to the speculation-rules exclusion list when the page is heavy.
 6. `README.md`: a row in the tool table.
 7. `docs/TOOLS.md`: a section describing the tool.
 
-If the tool is useful to AI agents and is pure text-in, text-out, also add it to `TOOLS` in `lib/mcp/server.ts`. It then becomes available through the MCP endpoint and all three extensions automatically.
+If the tool is useful to AI agents and is pure text-in, text-out, also add it to `TOOLS` in `lib/mcp/server.ts`. Do not force file or media operations into the text-only MCP API.
 
 ### Code style
 
@@ -118,8 +154,11 @@ If the tool is useful to AI agents and is pure text-in, text-out, also add it to
 npm run lint
 npm run typecheck
 npm test
-npm run build && npm run test:e2e
+npm run build
+npm run test:e2e
 ```
+
+Run `npm run test:bundle` after `npx next build` when the PR adds a dependency or can change first-load JS.
 
 CI (`.github/workflows/ci.yml`) runs the same checks on every pull request. Add or update a unit test whenever you change something in `lib/`. A bug fix should come with a test that fails without the fix.
 

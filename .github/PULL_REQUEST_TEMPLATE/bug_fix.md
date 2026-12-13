@@ -1,4 +1,5 @@
 <!-- PR title: WU-#<issue> Fix <what was broken>   e.g. "WU-#29 Fix vitest crash on Windows drive paths" -->
+<!-- Branch: WU-<issue>-<short-slug> with no #   e.g. WU-29-vitest-windows -->
 
 ## Problem
 

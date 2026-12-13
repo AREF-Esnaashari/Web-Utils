@@ -1,4 +1,5 @@
 <!-- PR title: WU-#<issue> <description>   e.g. "WU-#94 Give each format its own top-level page" -->
+<!-- Branch: WU-<issue>-<short-slug> with no #   e.g. WU-94-format-pages -->
 
 ## Summary
 

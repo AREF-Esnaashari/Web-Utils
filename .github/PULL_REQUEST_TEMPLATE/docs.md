@@ -1,4 +1,5 @@
-<!-- PR title: WU-#<issue> <description>   e.g. "WU-#12 Document the Cloudflare deploy" -->
+<!-- PR title: WU-#<issue> <description>   e.g. "WU-#12 Document the production deploy" -->
+<!-- Branch: WU-<issue>-<short-slug> with no #   e.g. WU-12-deploy-docs -->
 
 ## Documentation change
 
