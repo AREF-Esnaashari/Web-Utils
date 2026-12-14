@@ -1,3 +1,4 @@
+import { cleanEmailList } from "@/lib/email-list-cleaner";
 import { changeCase, countText, type CaseOption } from "@/lib/text-ops";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
@@ -201,7 +202,15 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
             return String.fromCharCode(base + ((char.charCodeAt(0) - base + 13) % 26));
         });
     }
-    if (has(slug, "extract-emails") || has(slug, "email-list")) {
+    if (has(slug, "email-list-cleaner")) {
+        return cleanEmailList(text, {
+            lowercase: fields.lowercase !== "false",
+            removeDuplicates: fields.removeDuplicates !== "false",
+            removeRoleAddresses: fields.removeRoleAddresses === "true",
+            sort: fields.sort === "true",
+        }).emails.join("\n");
+    }
+    if (has(slug, "extract-emails")) {
         return [...new Set(text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) ?? [])].join("\n") || "No emails found.";
     }
     if (has(slug, "extract-urls") || has(slug, "markdown-link")) {
