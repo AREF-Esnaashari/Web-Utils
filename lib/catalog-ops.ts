@@ -21,6 +21,7 @@ import { csvToXlsx, sheetToCsv, xlsxToSheets } from "@/lib/xlsx-ops";
 import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
 import { catalogEntry } from "@/lib/catalog";
 import { pickHex, pickOptionsFromFields } from "@/lib/image-color-picker";
+import { formatIpv6Report } from "@/lib/ipv6";
 
 export interface CatalogRunInput {
     files: File[];
@@ -479,6 +480,7 @@ function runDesign(slug: string, fields: Record<string, string>): string {
 }
 
 async function runDeveloper(slug: string, text: string, fields: Record<string, string> = {}): Promise<string> {
+    if (has(slug, "ipv6")) return formatIpv6Report(text);
     if (has(slug, "uuid", "nanoid")) return crypto.randomUUID();
     if (has(slug, "url-encoder") || (has(slug, "url") && has(slug, "encode") && !has(slug, "decode"))) return encodeUrl(text, true);
     if (has(slug, "url-decoder") || (has(slug, "url") && has(slug, "decode"))) return decodeUrl(text);

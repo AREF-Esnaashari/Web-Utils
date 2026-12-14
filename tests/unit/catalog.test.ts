@@ -30,7 +30,7 @@ describe("catalog tools", () => {
     it("keeps dedicated catalog tools available and the rest coming soon", () => {
         const catalogTools = TOOLS.filter((tool) => tool.id.startsWith("catalog-"));
         expect(catalogTools.length).toBeGreaterThan(700);
-        expect(IMPLEMENTED_CATALOG_SLUGS.size).toBe(17);
+        expect(IMPLEMENTED_CATALOG_SLUGS.size).toBe(19);
         const ready = catalogTools.filter((tool) => tool.status === "Available");
         const soon = catalogTools.filter((tool) => tool.status === "Coming Soon");
         expect(ready.every((tool) => IMPLEMENTED_CATALOG_SLUGS.has(tool.href.slice(1)))).toBe(true);
@@ -77,6 +77,9 @@ describe("catalog tools", () => {
         expect(bmi.text).toMatch(/22\.9/);
         const reversed = await runCatalogTool("reverse-text", { files: [], text: "abc", fields: {} });
         expect(reversed.text).toBe("cba");
+        const ipv6 = await runCatalogTool("ipv6-calculator", { files: [], text: "2001:db8:abcd:1234::1/64", fields: {} });
+        expect(ipv6.text).toContain("Network: 2001:db8:abcd:1234::/64");
+        expect(ipv6.text).toContain("Total addresses: 18,446,744,073,709,551,616 (2^64)");
     });
 
     it("keeps Coming Soon catalog pages out of search and ads", () => {

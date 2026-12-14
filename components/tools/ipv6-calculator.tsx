@@ -7,7 +7,7 @@ export function Ipv6CalculatorPage() {
     return (
         <TextTool
             name="IPV6 Calculator"
-            description="IPV6 Calculator runs on code and developer data in this tab."
+            description="Enter an IPv6 address or subnet, like 2001:db8::1/64, to get the network, range, mask and address count."
             fields={[]}
             transform={(text, fields) => ipv6Calculator(text, fields)}
         />
