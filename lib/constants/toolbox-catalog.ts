@@ -1928,7 +1928,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "http-headers-reference",
         name: "HTTP Headers Reference",
-        description: "HTTP Headers Reference runs in your browser. Files stay on this device.",
+        description: "Browse HTTP headers and validate a pasted header block in your browser. Nothing is uploaded.",
         category: "developer"
     },
     {

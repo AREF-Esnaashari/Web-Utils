@@ -4,12 +4,14 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/http-headers-reference",
     title: "HTTP Headers Reference",
-    description: "HTTP Headers Reference runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Search common HTTP request and response headers, and paste a header block to validate, normalize and copy it. Free, private, runs 100% in your browser.",
     keywords: [
         "http headers reference",
-        "http",
-        "headers",
-        "reference",
+        "http headers",
+        "request headers",
+        "response headers",
+        "header parser",
+        "header validator",
         "developer tool",
         "online dev utility",
         "browser code tool",
@@ -21,11 +23,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Run HTTP Headers Reference on code and developer data",
+        "Search common request and response headers",
+        "Filter headers by direction",
+        "Validate and normalize a pasted header block",
+        "Copy or download the normalized headers",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
         "Nothing is uploaded",
-        "Free, no signup",
     ],
 };
 

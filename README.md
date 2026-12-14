@@ -80,6 +80,7 @@
 | **Epoch Converter** | [`/time`](https://webutils.site/time) | Convert between Unix timestamps and human-readable dates with timezone calculations and live time display. |
 | **QR Code Generator** | [`/qr`](https://webutils.site/qr) | Generate customizable QR codes for URLs, text, email, phone numbers, and Wi-Fi; export as PNG or SVG locally. |
 | **API Client** | [`/api-client`](https://webutils.site/api-client) | Send GET, POST, PUT, PATCH and DELETE requests from the browser, edit params, headers and body, inspect the response, and copy the request as cURL. |
+| **HTTP Headers Reference** | [`/http-headers-reference`](https://webutils.site/http-headers-reference) | Search common request and response headers, and paste a header block to validate, normalize and copy it. Runs in the browser. |
 | **Digital Signature** | [`/signature`](https://webutils.site/signature) | Generate ECDSA, Ed25519 or RSA-PSS key pairs, sign text or files, and verify signatures with the browser's Web Crypto API. Keys never leave your device. |
 | **AI Image Checker** | [`/ai-image-checker`](https://webutils.site/ai-image-checker) | See whether an image carries AI-generation metadata: C2PA Content Credentials, IPTC digital source type, and Stable Diffusion / ComfyUI parameters. Runs in the browser. |
 | **System Design** | [`/system-design`](https://webutils.site/system-design) | Drag-and-drop architecture diagrams with 22 system components, labelled sync/async connections, templates, and SVG/JSON export. |

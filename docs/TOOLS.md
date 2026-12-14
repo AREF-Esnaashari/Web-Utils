@@ -166,3 +166,14 @@ Generate mock files for upload limit testing and stress tests.
 
 - **Custom Sizes**: Generate files ranging from 1 KB up to multiple gigabytes directly in browser memory.
 - **Format Options**: Export as `.txt`, `.bin`, `.pdf`, `.jpg`, `.mp4`, or custom extensions.
+
+---
+
+## 6. Developer Utilities
+
+### 🧾 HTTP Headers Reference (`/http-headers-reference`)
+Searchable HTTP header reference with an inspector for pasted header blocks.
+
+- **Reference**: Filter common request and response headers by name, description or direction, with an explanation and example for each.
+- **Inspect**: Paste raw headers. Request/status lines and HTTP/2 pseudo-headers are ignored, duplicate headers keep their order, folded continuation lines are joined, and invalid lines are reported with line numbers.
+- **Output**: Copy or download the normalized `Name: value` block. Everything runs in the tab.

@@ -9,6 +9,7 @@ import { PREVIEWABLE_FORMATS } from "@/lib/formats";
 const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "draw-tool": "tests/e2e/smoke.spec.ts",
     editor: "tests/unit/copy-as-code.test.ts",
+    "catalog-http-headers-reference": "tests/unit/http-headers-reference.test.ts",
     "epoch-converter": "tests/unit/time-utils.test.ts",
     "password-tool": "tests/unit/password-crack.test.ts",
     "uuid-generator": "tests/unit/mcp-server.test.ts",
