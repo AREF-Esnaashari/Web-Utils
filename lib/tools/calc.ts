@@ -1,4 +1,5 @@
 import { runCatalogCalc } from "@/lib/catalog-calc";
+import { calculateTimeCardFromFields } from "@/lib/time-card-calculator";
 
 
 export function addSubtractDays(fields: Record<string, string>): string {
@@ -258,7 +259,7 @@ export function timeCalculator(fields: Record<string, string>): string {
 }
 
 export function timeCardCalculator(fields: Record<string, string>): string {
-    return runCatalogCalc("time-card-calculator", fields);
+    return calculateTimeCardFromFields(fields);
 }
 
 export function timeZoneConverter(fields: Record<string, string>): string {

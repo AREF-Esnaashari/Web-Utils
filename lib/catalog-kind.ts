@@ -246,6 +246,15 @@ function extraTextFields(slug: string): CatalogField[] | undefined {
 }
 
 function numberFields(slug: string): CatalogField[] {
+    if (slug === "time-card-calculator") {
+        return [
+            { id: "entries", label: "Shifts (one per line: date clock-in clock-out break minutes)", type: "text", placeholder: "2026-01-05 09:00 17:00 30" },
+            { id: "hourlyRate", label: "Hourly rate", type: "number", placeholder: "25" },
+            { id: "dailyOvertimeAfterHours", label: "Daily overtime after hours", type: "number", placeholder: "8" },
+            { id: "weeklyOvertimeAfterHours", label: "Weekly overtime after hours", type: "number", placeholder: "40" },
+            { id: "roundingMinutes", label: "Round each shift to nearest minutes", type: "number", placeholder: "0" },
+        ];
+    }
     if (has(slug, "bmi")) {
         return [
             { id: "a", label: "Weight (kg)", type: "number", placeholder: "70" },

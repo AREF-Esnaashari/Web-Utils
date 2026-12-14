@@ -21,7 +21,9 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Time Card Calculator",
+        "Total shifts with breaks into daily and weekly hours",
+        "Daily and weekly overtime at a set multiplier",
+        "Gross pay from an hourly rate",
         "Runs entirely in your browser",
         "Files and inputs never leave your device",
         "Nothing is uploaded",

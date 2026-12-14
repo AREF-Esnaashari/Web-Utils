@@ -110,6 +110,7 @@ These tools run in the tab. Files are not uploaded.
 - **Zip Maker** (`/zip-maker`) / **Zip Extractor** (`/zip-extractor`): Pack and unpack archives with fflate.
 - **CSV to Excel** (`/csv-to-xlsx`), **Excel to CSV** (`/xlsx-to-csv`), **Excel Viewer** (`/excel-viewer`), **Excel to PDF** (`/excel-to-pdf`): Spreadsheet files stay in the tab. Drawing stays on `/draw`.
 - **Image Color Picker** (`/image-color-picker`): Preview an image, click any pixel to read its hex colour and copy it; centre-pixel, average and dominant colours are one click away. Images stay in the tab.
+- **Time Card Calculator** (`/time-card-calculator`): One shift per line (date, clock-in, clock-out, optional unpaid break minutes). Totals net hours by day, splits daily overtime (default after 8h) and weekly overtime (default after 40 regular hours), rounds shifts if asked, and prices the card at an hourly rate with an overtime multiplier. Overnight shifts clock out after midnight. Entries stay in the tab.
 
 The homepage lists 800+ tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 

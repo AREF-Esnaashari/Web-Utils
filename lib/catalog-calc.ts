@@ -1,3 +1,5 @@
+import { calculateTimeCardFromFields } from "@/lib/time-card-calculator";
+
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
 
 function num(fields: Record<string, string>, id: string, fallback?: number): number {
@@ -60,6 +62,7 @@ function toRoman(n: number): string {
 }
 
 export function runCatalogCalc(slug: string, fields: Record<string, string>): string {
+    if (slug === "time-card-calculator") return calculateTimeCardFromFields(fields);
     if (has(slug, "todays-date", "cst-time-now", "est-time-now", "pst-time-now", "unix-timestamp", "week-number", "weeks-in-a-year", "world-clock", "stopwatch", "pomodoro")) {
         const now = new Date();
         const unix = Math.floor(now.getTime() / 1000);
