@@ -1,4 +1,5 @@
 import { base64ToUtf8, decodeUrl, encodeUrl, hashText, utf8ToBase64 } from "@/lib/encoding-ops";
+import { lookupStatusCode, validateStatusCode } from "@/lib/http-status-codes";
 import { runCatalogCalc } from "@/lib/catalog-calc";
 import { runCatalogText } from "@/lib/catalog-text";
 import {
@@ -560,7 +561,11 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
         return "minute hour day-of-month month day-of-week\n0 9 * * 1-5  →  09:00 on weekdays";
     }
     if (has(slug, "http-status")) {
-        return "200 OK\n201 Created\n204 No Content\n301 Moved Permanently\n400 Bad Request\n401 Unauthorized\n403 Forbidden\n404 Not Found\n500 Internal Server Error";
+        const code = text.trim();
+        if (!validateStatusCode(code)) return "Enter a valid HTTP status code (e.g., 200, 404).";
+        const result = lookupStatusCode(code);
+        if (!result) return `Unknown status code: ${code}.`;
+        return `${code} ${result.description} (${result.category})`;
     }
     if (has(slug, "gitignore")) return "node_modules/\n.next/\nout/\n.env*\n*.log\n.DS_Store";
     if (has(slug, "ascii-table")) {
