@@ -189,6 +189,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "merge-pdf",
     "split-pdf",
     "rotate-pdf",
+    "sprite-sheet-generator",
     "images-to-pdf",
     "word-counter",
     "case-converter",

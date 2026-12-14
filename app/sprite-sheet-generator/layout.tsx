@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/sprite-sheet-generator",
     title: "Sprite Sheet Generator",
-    description: "Sprite Sheet Generator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Combine multiple images into a single PNG sprite sheet in your browser: automatic or fixed grid columns, padding and margin controls, and a download. Files stay on this device.",
     keywords: [
         "sprite sheet generator",
         "sprite",
@@ -22,11 +22,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "MultimediaApplication",
     featureList: [
-        "Edit or convert images with Sprite Sheet Generator",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Combine multiple images into one PNG sprite sheet",
+        "Automatic square grid or a fixed column count",
+        "Padding per sprite and margin around the sheet",
+        "Preview every sprite and the final sheet before downloading",
+        "Runs entirely in your browser — images never leave your device",
+        "Free, no signup, nothing is uploaded",
     ],
 };
 
