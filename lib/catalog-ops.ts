@@ -21,6 +21,7 @@ import { csvToXlsx, sheetToCsv, xlsxToSheets } from "@/lib/xlsx-ops";
 import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
 import { catalogEntry } from "@/lib/catalog";
 import { pickHex, pickOptionsFromFields } from "@/lib/image-color-picker";
+import { halftonePixels } from "@/lib/image/ops";
 
 export interface CatalogRunInput {
     files: File[];
@@ -166,7 +167,7 @@ async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRu
             bitmap?.close();
         }
     }
-    const processed = await processImage(file, slug);
+    const processed = await processImage(file, slug, input.fields);
     return { files: [processed] };
 }
 
@@ -186,7 +187,7 @@ async function drawPlaceholder(width: number, height: number, text: string): Pro
     return canvasPng(canvas);
 }
 
-async function processImage(file: File, slug: string): Promise<CatalogRunFile> {
+async function processImage(file: File, slug: string, fields: Record<string, string> = {}): Promise<CatalogRunFile> {
     const bitmap = await createImageBitmap(file);
     let width = bitmap.width;
     let height = bitmap.height;
@@ -240,6 +241,16 @@ async function processImage(file: File, slug: string): Promise<CatalogRunFile> {
             image.data[i] = image.data[i + 1] = image.data[i + 2] = value;
         }
         ctx.putImageData(image, 0, 0);
+    }
+    if (has(slug, "halftone")) {
+        const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const sizeValue = Number(fields.size);
+        const angleValue = Number(fields.angle);
+        const size = Number.isFinite(sizeValue) && sizeValue > 0 ? sizeValue : 4;
+        const angle = fields.angle && Number.isFinite(angleValue) ? angleValue : 45;
+        const source = new Uint8ClampedArray(image.data);
+        const output = halftonePixels(canvas.width, canvas.height, source.buffer, size, angle);
+        ctx.putImageData(new ImageData(new Uint8ClampedArray(output), canvas.width, canvas.height), 0, 0);
     }
     if (has(slug, "circle-crop")) {
         ctx.globalCompositeOperation = "destination-in";

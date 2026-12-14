@@ -202,6 +202,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "xlsx-to-csv",
     "excel-viewer",
     "excel-to-pdf",
+    "halftone-effect",
     "image-color-picker",
     "time-card-calculator",
 ]);
