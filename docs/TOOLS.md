@@ -69,6 +69,13 @@ Comprehensive in-browser photo and image manipulator.
 - **Export**: Save edited images as PNG or JPEG with a quality compression slider. Large rasters (about 4 megapixels and up) run rotate, crop, resize and export in a Web Worker so the rest of the page stays responsive; smaller images stay on the canvas path that matches the live preview.
 - **Files**: Drag-and-drop shows name, type and size, and warns when a file is large enough to strain the tab.
 
+### 🧩 Image Combiner (`/image-combiner`)
+Stitch two images into a single side-by-side picture.
+
+- **Input**: Two images (PNG, JPEG, WebP, …), picked from disk or dragged onto the page.
+- **Output**: One PNG as wide as both images together and as tall as the taller one.
+- **Privacy**: Combined on a canvas in your browser; the files never leave your device.
+
 ### 🎥 Video Editor (`/video-editor`)
 Client-side video trimmer and filter processor.
 
