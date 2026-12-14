@@ -196,9 +196,10 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "whitespace-visualizer")) return text.replace(/ /g, "·").replace(/\t/g, "→\t").replace(/\n/g, "↵\n");
     if (has(slug, "slug-generator")) return text.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     if (has(slug, "rot13") || has(slug, "classical-ciphers")) {
+        const shift = Number(fields.a ?? "13");
         return text.replace(/[a-z]/gi, (char) => {
             const base = char <= "Z" ? 65 : 97;
-            return String.fromCharCode(base + ((char.charCodeAt(0) - base + 13) % 26));
+            return String.fromCharCode(base + ((char.charCodeAt(0) - base + shift) % 26));
         });
     }
     if (has(slug, "extract-emails") || has(slug, "email-list")) {

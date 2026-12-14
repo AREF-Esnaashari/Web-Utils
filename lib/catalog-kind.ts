@@ -321,6 +321,11 @@ function numberFields(slug: string): CatalogField[] {
             { id: "b", label: "Percent", type: "number", placeholder: "10" },
         ];
     }
+    if (has(slug, "classical-ciphers")) {
+        return [
+            { id: "a", label: "Shift", type: "number", placeholder: "13" },
+        ];
+    }
     return [
         { id: "a", label: "Value", type: "number", placeholder: "100" },
         { id: "b", label: "Second value / rate", type: "number", placeholder: "10" },
