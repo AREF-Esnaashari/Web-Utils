@@ -1,5 +1,6 @@
 import { runCatalogCalc } from "@/lib/catalog-calc";
 import { calculateTimeCardFromFields } from "@/lib/time-card-calculator";
+import { runStopwatchAction } from "@/lib/stopwatch";
 
 
 export function addSubtractDays(fields: Record<string, string>): string {
@@ -251,7 +252,7 @@ export function speedDistanceTime(fields: Record<string, string>): string {
 }
 
 export function stopwatch(fields: Record<string, string>): string {
-    return runCatalogCalc("stopwatch", fields);
+    return runStopwatchAction(fields);
 }
 
 export function timeCalculator(fields: Record<string, string>): string {

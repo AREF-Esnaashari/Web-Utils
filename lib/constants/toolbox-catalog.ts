@@ -3806,7 +3806,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "stopwatch",
         name: "Stopwatch",
-        description: "Stopwatch runs in your browser. Files stay on this device.",
+        description: "Start, stop, reset and record lap times with millisecond precision. Runs in your browser — nothing is uploaded.",
         category: "calc"
     },
     {
