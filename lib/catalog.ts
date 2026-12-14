@@ -13,6 +13,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "images-to-pdf",
     "word-counter",
     "case-converter",
+    "extract-emails",
     "base64",
     "hash-generator",
     "url-encoder",

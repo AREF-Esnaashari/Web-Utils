@@ -192,6 +192,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "images-to-pdf",
     "word-counter",
     "case-converter",
+    "extract-emails",
     "base64",
     "hash-generator",
     "url-encoder",

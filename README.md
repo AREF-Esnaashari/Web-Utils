@@ -95,6 +95,7 @@
 | **Images to PDF** | [`/images-to-pdf`](https://webutils.site/images-to-pdf) | Put JPG or PNG images on their own pages in one PDF. |
 | **Word Counter** | [`/word-counter`](https://webutils.site/word-counter) | Count words, characters, lines and reading time. |
 | **Case Converter** | [`/case-converter`](https://webutils.site/case-converter) | Switch text between upper, lower, title, camel, snake and kebab case. |
+| **Extract Emails** | [`/extract-emails`](https://webutils.site/extract-emails) | Pull email addresses out of text, remove duplicates, and copy or download the list. |
 | **Base64** | [`/base64`](https://webutils.site/base64) | Encode and decode UTF-8 text as base64. |
 | **Hash Generator** | [`/hash-generator`](https://webutils.site/hash-generator) | SHA-1, SHA-256, SHA-384 and SHA-512 hashes. |
 | **URL Encoder** | [`/url-encoder`](https://webutils.site/url-encoder) | Encode or decode URL components. |

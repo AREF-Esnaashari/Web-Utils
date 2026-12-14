@@ -1,4 +1,5 @@
 import { runCatalogText } from "@/lib/catalog-text";
+import { extractEmailsFromText, type ExtractEmailsSeparator, type ExtractEmailsSort } from "@/lib/extract-emails";
 
 
 export function lineNumbers(text: string, fields: Record<string, string> = {}): string {
@@ -30,7 +31,14 @@ export function duplicateWordFinder(text: string, fields: Record<string, string>
 }
 
 export function extractEmails(text: string, fields: Record<string, string> = {}): string {
-    return runCatalogText("extract-emails", text, fields);
+    const sort = fields.sort as ExtractEmailsSort | undefined;
+    const separator = fields.separator as ExtractEmailsSeparator | undefined;
+    return extractEmailsFromText(text, {
+        unique: fields.unique !== "false",
+        lowercase: fields.lowercase === "true",
+        sort: sort === "alphabetical" || sort === "domain" ? sort : "original",
+        separator: separator === "comma" || separator === "semicolon" || separator === "space" ? separator : "newline",
+    }).text;
 }
 
 export function emailListCleaner(text: string, fields: Record<string, string> = {}): string {

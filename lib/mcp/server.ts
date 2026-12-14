@@ -7,6 +7,7 @@
 // lib/mcp/http.ts wires it to HTTP.
 
 import { csvToJson, jsonToCsv, jsonToYaml, yamlToJson } from "@/lib/convert";
+import { extractEmailsFromText } from "@/lib/extract-emails";
 import { parseMultipleJson } from "@/lib/json-parser";
 import { findXmlError, formatXml } from "@/lib/xml";
 
@@ -260,6 +261,28 @@ export const TOOLS: ToolDef[] = [
         },
     },
     {
+        name: "extract_emails",
+        title: "Extract email addresses",
+        description: "Extract email addresses from text. Duplicates are removed case-insensitively by default; results can be lowercased and sorted.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                text: { type: "string" },
+                unique: { type: "boolean", default: true },
+                lowercase: { type: "boolean", default: false },
+                sort: { type: "string", enum: ["original", "alphabetical", "domain"], default: "original" },
+            },
+            required: ["text"],
+        },
+        run: (a) =>
+            extractEmailsFromText(str(a, "text"), {
+                unique: a.unique !== false,
+                lowercase: a.lowercase === true,
+                sort: oneOf(a, "sort", ["original", "alphabetical", "domain"] as const, "original"),
+                separator: "newline",
+            }).text,
+    },
+    {
         name: "decode_jwt",
         title: "Decode a JWT",
         description: "Decode a JSON Web Token's header and payload and report its expiry. Does NOT verify the signature.",
@@ -302,7 +325,7 @@ export type RpcResponse =
 const rpcError = (id: RpcRequest["id"], code: number, message: string): RpcResponse => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
 export const SERVER_INSTRUCTIONS =
-    "Web Utils developer utilities: base64, hashing, UUIDs, JSON/XML formatting, JSON/YAML/CSV conversion, URL encoding, Unix timestamps, text case and counts, and JWT decoding. Inputs are processed and discarded; nothing is stored.";
+    "Web Utils developer utilities: base64, hashing, UUIDs, JSON/XML formatting, JSON/YAML/CSV conversion, URL encoding, Unix timestamps, text case and counts, email extraction, and JWT decoding. Inputs are processed and discarded; nothing is stored.";
 
 /** Handles one JSON-RPC message. Returns null for notifications (no reply). */
 export async function handleMcpMessage(message: unknown): Promise<RpcResponse | null> {

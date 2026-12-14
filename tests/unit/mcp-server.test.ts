@@ -104,6 +104,13 @@ describe("tools", () => {
         expect(out).toMatchObject({ words: 4, sentences: 2, paragraphs: 2, lines: 3 });
     });
 
+    it("extracts email addresses", async () => {
+        const out = await tool("extract_emails", { text: "Mail a@b.com, A@B.com and c@d.org.", sort: "alphabetical" });
+        expect(out.text).toBe("a@b.com\nc@d.org");
+        expect((await tool("extract_emails", { text: "no addresses" })).text).toBe("");
+        expect((await tool("extract_emails", { text: "  " })).isError).toBe(true);
+    });
+
     it("decodes a JWT without claiming to verify it", async () => {
         const b64url = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
         const token = `${b64url({ alg: "HS256", typ: "JWT" })}.${b64url({ sub: "42", exp: 1 })}.sig`;
