@@ -48,10 +48,6 @@ export function subtitleConverter(files: File[], fields: Record<string, string>,
     return runCatalogTool("subtitle-converter", { files, fields, text });
 }
 
-export function subtitleSyncShifter(files: File[], fields: Record<string, string>, text: string) {
-    return runCatalogTool("subtitle-sync-shifter", { files, fields, text });
-}
-
 export function tapTempo(files: File[], fields: Record<string, string>, text: string) {
     return runCatalogTool("tap-tempo", { files, fields, text });
 }

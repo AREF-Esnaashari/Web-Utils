@@ -24,6 +24,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "excel-viewer",
     "excel-to-pdf",
     "time-card-calculator",
+    "subtitle-sync-shifter",
 ]);
 
 const TAKEN_SLUGS = new Set([
