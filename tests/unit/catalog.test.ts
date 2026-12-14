@@ -82,6 +82,7 @@ describe("catalog tools", () => {
     it("keeps Coming Soon catalog pages out of search and ads", () => {
         expect(isThinCatalogPath("/bmi-calculator")).toBe(true);
         expect(isThinCatalogPath("/word-counter")).toBe(false);
+        expect(isThinCatalogPath("/github-url-parser")).toBe(false);
         expect(isThinCatalogPath("/editor")).toBe(false);
         expect(isThinCatalogPath("/")).toBe(false);
         expect(catalogMetadata("bmi-calculator").robots).toMatchObject({ index: false, follow: false });
@@ -118,6 +119,7 @@ describe("catalog tools", () => {
         expect(disallowed).toContain("/bmi-calculator");
         expect(disallowed).toContain("/settings");
         expect(disallowed).not.toContain("/word-counter");
+        expect(disallowed).not.toContain("/github-url-parser");
         expect(disallowed).not.toContain("/editor");
     });
 
