@@ -77,6 +77,15 @@ Client-side video trimmer and filter processor.
 - **Visual Filters**: Brightness, contrast, saturation, rotation, and flip transforms.
 - **WebM Export**: Direct browser-based clip encoding via `MediaRecorder` without uploading large files. Progress, elapsed time and a remaining-time estimate (once the rate is stable) sit in the shared operation status control; cancel stops the recorder. Export stays on the window thread because it needs `HTMLVideoElement` and `captureStream`.
 
+### 🎞️ Video Converter (`/video-converter`)
+Re-encode a video in the browser or pull its audio track out as WAV.
+
+- **Inputs**: Any video or audio file the browser can decode (MP4, WebM, MOV, MP3, WAV and similar), up to 2 GB. Empty, unsupported and oversized files are rejected with a message that says what to do next.
+- **Video outputs**: WebM (VP9 or VP8 with Opus) and MP4 (H.264 with AAC) when this browser's `MediaRecorder` supports them. Formats the browser cannot record are hidden instead of failing silently.
+- **Options**: Resolution cap (original, 1080p, 720p, 480p), frame rate (30, 24, 15 fps), quality preset and a keep-audio switch. Every option changes the encoded output.
+- **WAV output**: Decodes the audio with Web Audio and writes 16-bit PCM at the source sample rate, for both video and audio inputs.
+- **Limits**: Video re-encoding records in real time through `canvas.captureStream()` and `MediaRecorder`, so a long clip takes about as long as it plays; keep the tab visible. Progress can be cancelled, and the result is previewed and downloaded as `name.<ext>` before starting over.
+
 ### 🔍 AI Image Checker (`/ai-image-checker`)
 Shows whether an image carries AI-generation or provenance metadata.
 
