@@ -104,6 +104,7 @@
 | **Excel to CSV** | [`/xlsx-to-csv`](https://webutils.site/xlsx-to-csv) | Export each workbook sheet as CSV. |
 | **Excel Viewer** | [`/excel-viewer`](https://webutils.site/excel-viewer) | Open .xlsx sheets as tables locally. |
 | **Excel to PDF** | [`/excel-to-pdf`](https://webutils.site/excel-to-pdf) | Print a CSV or Excel sheet as a PDF table. |
+| **Image Color Blindness Preview** | [`/image-color-blindness-preview`](https://webutils.site/image-color-blindness-preview) | Preview an image as it may appear with deuteranopia, protanopia or tritanopia. Runs in the browser. |
 
 The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 

@@ -85,6 +85,13 @@ Shows whether an image carries AI-generation or provenance metadata.
 - **Generator parameters**: Stable Diffusion `parameters`, ComfyUI `prompt`/`workflow`, InvokeAI and NovelAI PNG text chunks.
 - **Limits**: Metadata only. Invisible pixel watermarks can't be read, and stripped metadata proves nothing either way.
 
+### 👁️ Image Color Blindness Preview (`/image-color-blindness-preview`)
+Preview an image as it may appear with a colour-vision deficiency, without uploading it.
+
+- **Modes**: Deuteranopia (green-blind, the default), protanopia (red-blind) and tritanopia (blue-blind), selected with the Color Blindness Mode field.
+- **Processing**: Applies the matching colour matrix to the image on a canvas in this tab and downloads the result as a PNG.
+- **Privacy**: The image stays on this device; nothing is uploaded.
+
 ### ✏️ Quick Draw (`/draw`)
 A lightweight, high-performance canvas sketching tool.
 
