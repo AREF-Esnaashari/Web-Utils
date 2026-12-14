@@ -1910,7 +1910,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "html-validator",
         name: "HTML Validator",
-        description: "HTML Validator runs in your browser. Files stay on this device.",
+        description: "Check HTML for a missing DOCTYPE, missing html, head or body tags, mismatched and unclosed tags. Runs in your browser — nothing is uploaded.",
         category: "developer"
     },
     {
