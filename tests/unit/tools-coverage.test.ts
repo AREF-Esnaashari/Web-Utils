@@ -48,6 +48,7 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-totp-generator": "tests/unit/totp.test.ts",
     "catalog-screen-recorder": "tests/unit/screen-recorder.test.ts",
     "catalog-ip-range-to-cidr": "tests/unit/ip-range-to-cidr.test.ts",
+    "catalog-classical-ciphers": "tests/unit/classical-ciphers.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

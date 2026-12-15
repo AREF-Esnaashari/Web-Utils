@@ -147,6 +147,7 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 - **Scanned PDFs**: Image-only or scanned PDFs have no embedded text, so the tool says so instead of returning empty output.
 - **Privacy**: The file is processed locally in the browser and is never uploaded.
 - **IP Range To CIDR** (`/ip-range-to-cidr`): Enter an IPv4 start and end address to get the smallest set of CIDR blocks covering the range (for example `192.168.1.0`–`192.168.1.255` is `192.168.1.0/24`). Copy a block, copy all, or download them as text. Addresses stay in the tab.
+- **Classical Ciphers** (`/classical-ciphers`): Encrypt or decrypt text with a Caesar shift (ROT13 by default); case, punctuation and digits stay intact. Text stays in the tab.
 
 The homepage lists 800+ tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 

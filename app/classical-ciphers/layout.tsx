@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/classical-ciphers",
     title: "Classical Ciphers",
-    description: "Classical Ciphers runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Encrypt or decrypt text with classical ciphers such as Caesar and ROT13. Pick a shift, keep punctuation and case intact, and copy the result. Free, private, runs 100% in your browser.",
     keywords: [
         "classical ciphers",
         "classical",
@@ -20,10 +20,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Classical Ciphers",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Caesar shift and ROT13 encryption of pasted text",
+        "Choose any shift; values above 26 wrap around",
+        "Keeps case, punctuation, digits and spacing intact",
+        "Runs entirely in your browser — text never leaves your device",
         "Free, no signup",
     ],
 };

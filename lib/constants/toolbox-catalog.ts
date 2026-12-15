@@ -2672,7 +2672,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "classical-ciphers",
         name: "Classical Ciphers",
-        description: "Classical Ciphers runs in your browser. Files stay on this device.",
+        description: "Encrypt or decrypt text with a Caesar shift or ROT13. Runs in your browser — nothing is uploaded.",
         category: "text"
     },
     {
