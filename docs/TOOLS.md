@@ -96,6 +96,13 @@ Generate a sprite sheet from multiple images.
 - **Processing**: 100% client-side; no files uploaded or transmitted
 - **Export**: Download the generated sprite sheet as a PNG file
 
+### 🧩 Image Combiner (`/image-combiner`)
+Stitch two images into a single side-by-side picture.
+
+- **Input**: Two images (PNG, JPEG, WebP, …), picked from disk or dragged onto the page.
+- **Output**: One PNG as wide as both images together and as tall as the taller one.
+- **Privacy**: Combined on a canvas in your browser; the files never leave your device.
+
 ### 🎥 Video Editor (`/video-editor`)
 Client-side video trimmer and filter processor.
 

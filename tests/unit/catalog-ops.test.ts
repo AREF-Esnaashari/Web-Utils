@@ -4,6 +4,15 @@ import { TOOLBOX_CATALOG } from "@/lib/constants/toolbox-catalog";
 import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
 import { runCatalogTool } from "@/lib/catalog-ops";
 
+const SAMPLE_IMAGE_FILE = (name: string, mime: string, dataURL: string) => {
+    const blob = atob(dataURL.split(",")[1]);
+    const buffer = new Uint8Array(blob.length);
+    for (let i = 0; i < blob.length; i++) {
+        buffer[i] = blob.charCodeAt(i);
+    }
+    return new File([buffer], name, { type: mime });
+};
+
 const SAMPLE_TEXT = [
     "Hello World",
     "hello world",
@@ -156,5 +165,35 @@ describe("catalog tool behavior", () => {
         }
         expect(ran).toBeGreaterThan(300);
         expect(failures, failures.slice(0, 20).join("\n")).toEqual([]);
+    });
+
+    it("image-combiner combines two images side-by-side", async () => {
+        const left = SAMPLE_IMAGE_FILE("left.png", "image/png", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9AwADCoPWT/cG2wAAAABJRU5ErkJggg==");
+        const right = SAMPLE_IMAGE_FILE("right.png", "image/png", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9AwADCoPWT/cG2wAAAABJRU5ErkJggg==");
+        const result = await runCatalogTool("image-combiner", { files: [left, right], text: "", fields: {} });
+        expect(result.files).toBeDefined();
+        expect(result.files![0].bytes.byteLength).toBeGreaterThan(0);
+        expect(result.files![0].mime).toBe("image/png");
+    });
+
+    it("image-combiner requires two images", async () => {
+        const left = SAMPLE_IMAGE_FILE("left.png", "image/png", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9AwADCoPWT/cG2wAAAABJRU5ErkJggg==");
+        await expect(
+            runCatalogTool("image-combiner", { files: [left], text: "", fields: {} })
+        ).rejects.toThrow("Add two images.");
+
+        await expect(
+            runCatalogTool("image-combiner", { files: [], text: "", fields: {} })
+        ).rejects.toThrow("Add two images.");
+    });
+
+    it("image-combiner spec has multiple true and correct fields", () => {
+        const spec = catalogSpec("image-combiner");
+        expect(spec.multiple).toBe(true);
+        expect(spec.ui).toBe("files");
+        expect(spec.op).toBe("image");
+        expect(spec.accept).toBe("image/*");
+        expect(spec.fields).toBeDefined();
+        expect(spec.fields!.map((f) => f.id)).toContain("mode");
     });
 });

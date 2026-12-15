@@ -78,7 +78,7 @@ function imageSpec(slug: string): CatalogSpec {
         ui: has(slug, "placeholder", "text-favicon", "signature-generator") || isColorBlindPreview ? "form" : "files",
         op: "image",
         accept: slug === "tiff-to-png" ? "image/tiff,.tif,.tiff" : "image/*",
-        multiple: has(slug, "batch", "collage", "stitch", "combine", "contact-sheet", "sprite", "gif-maker"),
+        multiple: has(slug, "batch", "collage", "stitch", "combine", "contact-sheet", "sprite", "gif-maker") || slug === "image-combiner",
         fields: has(slug, "placeholder")
             ? [
                   { id: "width", label: "Width", type: "number", placeholder: "1200" },
@@ -88,6 +88,10 @@ function imageSpec(slug: string): CatalogSpec {
             : isColorBlindPreview
             ? [
                   { id: "mode", label: "Color Blindness Mode", type: "select", options: ["deuteranopia", "protanopia", "tritanopia"], placeholder: "deuteranopia" },
+              ]
+            : has(slug, "image-combiner")
+            ? [
+                  { id: "mode", label: "Mode", type: "select", options: ["side-by-side", "overlay"], placeholder: "side-by-side" },
               ]
             : undefined,
     };
