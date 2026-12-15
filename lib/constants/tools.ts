@@ -211,6 +211,8 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "excel-viewer",
     "excel-to-pdf",
     "halftone-effect",
+
+    "github-url-parser",
     "image-color-picker",
     "time-card-calculator",
     "cursive-text-generator",

@@ -713,7 +713,70 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
         const body = fields.b || text;
         return body.match(new RegExp(pattern, "g"))?.join("\n") ?? "No matches.";
     }
-    if (has(slug, "query-string-parser") || has(slug, "url-parser") || has(slug, "github-url")) {
+    if (has(slug, "query-string-parser")) {
+        try {
+            const url = new URL(text.includes("://") ? text : `https://example.com/${text.replace(/^\//, "")}`);
+            return [`href: ${url.href}`, `host: ${url.host}`, `path: ${url.pathname}`, `query: ${url.search}`, `hash: ${url.hash}`].join("\n");
+        } catch {
+            throw new Error("Paste a URL.");
+        }
+    }
+    if (has(slug, "github-url-parser")) {
+        const trimmed = text.trim();
+        const candidate = /^[a-z]+:\/\//i.test(trimmed)
+            ? trimmed
+            : `https://${trimmed.replace(/^\/+/, "")}`;
+        let url: URL;
+        try {
+            url = new URL(candidate);
+        } catch {
+            throw new Error("Paste a Github URL.");
+        }
+        const hostname = url.hostname.replace(/^www\./, "");
+        const pathParts = url.pathname.split("/").filter((p) => p.length > 0);
+        if (hostname !== "github.com" || pathParts.length < 2) {
+            throw new Error("Paste a Github URL.");
+        }
+
+        const owner = pathParts[0];
+        const repo = pathParts[1];
+        let type: "repository" | "issue" | "pull-request" | "commit" | "release" | "tree" | "blob" = "repository";
+        let number: string | undefined;
+        let path = "";
+        let commitSha: string | undefined;
+        let tagName: string | undefined;
+
+        const segment = pathParts[2];
+        if (segment === "issues" && pathParts.length >= 4 && !isNaN(Number(pathParts[3]))) {
+            type = "issue";
+            number = pathParts[3];
+            path = pathParts.slice(4).join("/");
+        } else if (segment === "pull" && pathParts.length >= 4 && !isNaN(Number(pathParts[3]))) {
+            type = "pull-request";
+            number = pathParts[3];
+            path = pathParts.slice(4).join("/");
+        } else if (segment === "commit" && pathParts.length >= 4) {
+            type = "commit";
+            commitSha = pathParts[3];
+            path = pathParts.slice(4).join("/");
+        } else if (segment === "releases" && pathParts[3] === "tag" && pathParts.length >= 5) {
+            type = "release";
+            tagName = pathParts[4];
+        } else if (segment === "tree" || segment === "blob") {
+            type = segment;
+            commitSha = pathParts[3];
+            if (pathParts.length >= 5) path = pathParts.slice(4).join("/");
+        }
+
+        const result: string[] = [`owner: ${owner}`, `repo: ${repo}`, `type: ${type}`];
+        if (number) result.push(`number: ${number}`);
+        if (commitSha) result.push(`commit: ${commitSha}`);
+        if (tagName) result.push(`tag: ${tagName}`);
+        if (path) result.push(`path: ${path}`);
+        result.push(`url: ${url.href}`);
+        return result.join("\n");
+    }
+    if (has(slug, "url-parser")) {
         try {
             const url = new URL(text.includes("://") ? text : `https://example.com/${text.replace(/^\//, "")}`);
             return [`href: ${url.href}`, `host: ${url.host}`, `path: ${url.pathname}`, `query: ${url.search}`, `hash: ${url.hash}`].join("\n");

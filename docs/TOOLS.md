@@ -172,6 +172,7 @@ These tools run in the tab. Files are not uploaded.
 - **Hash Generator** (`/hash-generator`): SHA-1, SHA-256, SHA-384 and SHA-512.
 - **HTML to JSX** (`/html-to-jsx`): Convert HTML markup to JSX, including `className` attributes and self-closing void elements.
 - **URL Encoder** (`/url-encoder`): Encode or decode URL components.
+- **Github URL Parser** (`/github-url-parser`): Split a GitHub URL into owner, repository and resource type — repository, issue, pull request, commit, release, tree or blob — with number, commit SHA, tag and path when present.
 - **Zip Maker** (`/zip-maker`) / **Zip Extractor** (`/zip-extractor`): Pack and unpack archives with fflate.
 - **CSV to Excel** (`/csv-to-xlsx`), **Excel to CSV** (`/xlsx-to-csv`), **Excel Viewer** (`/excel-viewer`), **Excel to PDF** (`/excel-to-pdf`): Spreadsheet files stay in the tab. Drawing stays on `/draw`.
 - **HTML Formatter** (`/html-formatter`): Paste markup and get it indented (2 spaces, 4 spaces or tabs); text-only and inline elements stay on one line, and the result can be copied or downloaded. Markup stays in the tab.

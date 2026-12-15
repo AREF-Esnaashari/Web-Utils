@@ -122,6 +122,8 @@
 | **Excel Viewer** | [`/excel-viewer`](https://webutils.site/excel-viewer) | Open .xlsx sheets as tables locally. |
 | **Excel to PDF** | [`/excel-to-pdf`](https://webutils.site/excel-to-pdf) | Print a CSV or Excel sheet as a PDF table. |
 | **HTML Formatter** | [`/html-formatter`](https://webutils.site/html-formatter) | Indent HTML markup so nested tags are readable, with inline text kept on one line. Runs in the browser. |
+
+| **Github URL Parser** | [`/github-url-parser`](https://webutils.site/github-url-parser) | Split a GitHub URL into owner, repository and resource type (issue, PR, commit, release, tree, blob). |
 | **Image Color Picker** | [`/image-color-picker`](https://webutils.site/image-color-picker) | Preview an image, click any pixel to pick its hex colour (or use the centre, average or dominant colour), and copy the hex value. Runs in the browser. |
 | **Time Card Calculator** | [`/time-card-calculator`](https://webutils.site/time-card-calculator) | Turn clock-in/clock-out shifts (with unpaid breaks) into daily and weekly hours, overtime, and gross pay at an hourly rate. Runs in the browser. |
 | **Cursive Text Generator** | [`/cursive-text-generator`](https://webutils.site/cursive-text-generator) | Convert plain text into Unicode cursive and calligraphic script styles (Script, Bold Script, Italic Serif, Gothic) for social bios and captions. Runs in the browser. |
