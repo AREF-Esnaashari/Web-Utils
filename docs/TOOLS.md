@@ -109,6 +109,14 @@ Re-encode a video in the browser or pull its audio track out as WAV.
 - **WAV output**: Decodes the audio with Web Audio and writes 16-bit PCM at the source sample rate, for both video and audio inputs.
 - **Limits**: Video re-encoding records in real time through `canvas.captureStream()` and `MediaRecorder`, so a long clip takes about as long as it plays; keep the tab visible. Progress can be cancelled, and the result is previewed and downloaded as `name.<ext>` before starting over.
 
+### 🎞️ Video To GIF (`/video-to-gif`)
+Turn a clip from a video into an animated GIF without leaving the tab.
+
+- **Input**: MP4, WebM, MOV or OGV video. The file is read locally and never uploaded.
+- **Range**: Start and end time in seconds, frame rate (1 to 30 fps), output width (16 to 960 px) and a loop toggle.
+- **Output**: A GIF89a preview with the frame count, palette size and file size, plus a download named after the source video.
+- **Limits**: Clips up to 60 seconds and 300 frames. Long or wide selections automatically reduce the output width to keep memory in check. GIF has a 256 colour palette per file, so gradients may show slight banding.
+
 ### 🔍 AI Image Checker (`/ai-image-checker`)
 Shows whether an image carries AI-generation or provenance metadata.
 

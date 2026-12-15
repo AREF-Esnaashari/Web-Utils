@@ -58,6 +58,8 @@
 | **Stereo Mono Converter** | [`/stereo-mono-converter`](https://webutils.site/stereo-mono-converter) | Mix stereo or multi-channel WAV audio down to mono in the browser. Keeps the sample rate and bit depth; the file never leaves your device. |
 | **Screen Recorder** | [`/screen-recorder`](https://webutils.site/screen-recorder) | Record your screen in the browser (up to 60 seconds), preview the clip, and download it as WebM. Recordings stay on this device. |
 | **Video Converter** | [`/video-converter`](https://webutils.site/video-converter) | Convert video to WebM or MP4, or extract the audio track as WAV, with resolution, frame rate and quality controls. |
+
+| **Video To GIF** | [`/video-to-gif`](https://webutils.site/video-to-gif) | Turn a clip from a video into an animated GIF with a frame rate, output width, loop option and downloadable result. Runs entirely in the browser. |
 | **Quick Draw** | [`/draw`](https://webutils.site/draw) | Smooth freehand sketching canvas for rapid architectural diagrams, wireframes, and quick ideas. |
 | **Subtitle Sync Shifter** | [`/subtitle-sync-shifter`](https://webutils.site/subtitle-sync-shifter) | Shift SRT, VTT, ASS or SSA subtitle timings by an offset, or align the first cue to a target time. Runs in the browser. |
 
