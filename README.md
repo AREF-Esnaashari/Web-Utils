@@ -103,6 +103,7 @@
 | **Extract Emails** | [`/extract-emails`](https://webutils.site/extract-emails) | Pull email addresses out of text, remove duplicates, and copy or download the list. |
 | **Base64** | [`/base64`](https://webutils.site/base64) | Encode and decode UTF-8 text as base64. |
 | **Hash Generator** | [`/hash-generator`](https://webutils.site/hash-generator) | SHA-1, SHA-256, SHA-384 and SHA-512 hashes. |
+| **HTML to JSX** | [`/html-to-jsx`](https://webutils.site/html-to-jsx) | Convert HTML markup to JSX with className attributes and self-closing void elements. |
 | **URL Encoder** | [`/url-encoder`](https://webutils.site/url-encoder) | Encode or decode URL components. |
 | **Zip Maker** | [`/zip-maker`](https://webutils.site/zip-maker) | Pack files into a zip archive on this device. |
 | **Zip Extractor** | [`/zip-extractor`](https://webutils.site/zip-extractor) | Unpack a zip and save each file locally. |
