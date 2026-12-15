@@ -1,5 +1,6 @@
 import { runCatalogText } from "@/lib/catalog-text";
 import { extractEmailsFromText, type ExtractEmailsSeparator, type ExtractEmailsSort } from "@/lib/extract-emails";
+import { cleanEmailList } from "@/lib/email-list-cleaner";
 
 import { findAndReplace as localFindAndReplace } from "@/lib/find-and-replace";
 
@@ -46,7 +47,12 @@ export function extractEmails(text: string, fields: Record<string, string> = {})
 }
 
 export function emailListCleaner(text: string, fields: Record<string, string> = {}): string {
-    return runCatalogText("email-list-cleaner", text, fields);
+    return cleanEmailList(text, {
+        lowercase: fields.lowercase !== "false",
+        removeDuplicates: fields.removeDuplicates !== "false",
+        removeRoleAddresses: fields.removeRoleAddresses === "true",
+        sort: fields.sort === "true",
+    }).emails.join("\n");
 }
 
 export function epubToText(text: string, fields: Record<string, string> = {}): string {

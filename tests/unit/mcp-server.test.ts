@@ -116,6 +116,20 @@ describe("tools", () => {
         expect((await tool("to_cursive", { text: "Hello 2026", style: "bold-script", digits: "bold", caseMode: "lower" })).text).toBe("𝓱𝓮𝓵𝓵𝓸 𝟮𝟬𝟮𝟲");
         expect((await tool("to_cursive", { text: "  " })).isError).toBe(true);
         expect((await tool("to_cursive", { text: "Hi", style: "unknown" })).isError).toBe(true);
+
+    it("cleans an email list", async () => {
+        const out = JSON.parse(
+            (await tool("clean_email_list", {
+                text: "Ada <Ada@Example.com>, ada@example.com; info@example.com bad@domain",
+                removeRoleAddresses: true,
+                sort: true,
+            })).text,
+        );
+        expect(out.emails).toEqual(["ada@example.com"]);
+        expect(out.invalid).toEqual(["bad@domain"]);
+        expect(out.duplicatesRemoved).toBe(1);
+        expect(out.roleRemoved).toBe(1);
+        expect((await tool("clean_email_list", { text: "a@example.com", sort: "yes" })).isError).toBe(true);
     });
 
     it("decodes a JWT without claiming to verify it", async () => {

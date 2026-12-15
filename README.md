@@ -112,6 +112,7 @@
 | **Images to PDF** | [`/images-to-pdf`](https://webutils.site/images-to-pdf) | Put JPG or PNG images on their own pages in one PDF. |
 | **PDF to Text** | [`/pdf-to-text`](https://webutils.site/pdf-to-text) | Extract embedded text from a PDF, then copy it or download a .txt file. Runs in the browser. |
 | **Word Counter** | [`/word-counter`](https://webutils.site/word-counter) | Count words, characters, lines and reading time. |
+| **Email List Cleaner** | [`/email-list-cleaner`](https://webutils.site/email-list-cleaner) | Extract and validate email addresses from pasted text, remove duplicates and invalid entries, drop role inboxes, sort and export the cleaned list. |
 | **Case Converter** | [`/case-converter`](https://webutils.site/case-converter) | Switch text between upper, lower, title, camel, snake and kebab case. |
 | **Extract Emails** | [`/extract-emails`](https://webutils.site/extract-emails) | Pull email addresses out of text, remove duplicates, and copy or download the list. |
 
@@ -161,7 +162,7 @@ The homepage lists 800+ tools across PDF, images, audio, developer, data, text, 
 
 ## 🤖 MCP Server for AI Agents
 
-Web Utils runs a stateless [Model Context Protocol](https://modelcontextprotocol.io) server at `https://webutils.site/mcp` (Streamable HTTP). AI agents can call the same utilities the site offers: base64, SHA hashes, UUIDs, JSON and XML formatting, JSON / YAML / CSV conversion, URL encoding, Unix timestamps, text case and counts, and JWT decoding. Inputs are processed and thrown away; nothing is stored.
+Web Utils runs a stateless [Model Context Protocol](https://modelcontextprotocol.io) server at `https://webutils.site/mcp` (Streamable HTTP). AI agents can call the same utilities the site offers: base64, SHA hashes, UUIDs, JSON and XML formatting, JSON / YAML / CSV conversion, URL encoding, Unix timestamps, text case and counts, email list cleaning, and JWT decoding. Inputs are processed and thrown away; nothing is stored.
 
 Add it to an MCP client as a remote server, for example:
 

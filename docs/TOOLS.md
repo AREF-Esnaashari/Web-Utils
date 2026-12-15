@@ -176,6 +176,7 @@ These tools run in the tab. Files are not uploaded.
 - **Rotate PDF** (`/rotate-pdf`): Rotate every page 90, 180 or 270 degrees.
 - **Images to PDF** (`/images-to-pdf`): JPG and PNG images, one page each.
 - **Word Counter** (`/word-counter`): Words, characters, lines, sentences, paragraphs and reading time.
+- **Email List Cleaner** (`/email-list-cleaner`): Extract and validate addresses from pasted text, remove duplicates and invalid entries, optionally drop role inboxes such as info@ or support@, lowercase, sort, then copy or download the cleaned list.
 - **Case Converter** (`/case-converter`): Upper, lower, title, sentence, camel, pascal, snake, kebab and constant case.
 - **Extract Emails** (`/extract-emails`): Pull email addresses out of pasted text, remove duplicates, lowercase or sort them, then copy or download the list.
 

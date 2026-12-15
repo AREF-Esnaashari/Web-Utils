@@ -1,4 +1,6 @@
 import { htmlToMarkdown } from "@/lib/html-to-markdown";
+
+import { cleanEmailList } from "@/lib/email-list-cleaner";
 import { changeCase, countText, type CaseOption } from "@/lib/text-ops";
 import { generateCursiveText, parseCursiveOptionsFromFields } from "@/lib/cursive-text";
 
@@ -258,7 +260,15 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
             return String.fromCharCode(base + ((char.charCodeAt(0) - base + shift) % 26));
         });
     }
-    if (has(slug, "extract-emails") || has(slug, "email-list")) {
+    if (has(slug, "email-list-cleaner")) {
+        return cleanEmailList(text, {
+            lowercase: fields.lowercase !== "false",
+            removeDuplicates: fields.removeDuplicates !== "false",
+            removeRoleAddresses: fields.removeRoleAddresses === "true",
+            sort: fields.sort === "true",
+        }).emails.join("\n");
+    }
+    if (has(slug, "extract-emails")) {
         return [...new Set(text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) ?? [])].join("\n") || "No emails found.";
     }
     if (has(slug, "extract-urls") || has(slug, "markdown-link")) {

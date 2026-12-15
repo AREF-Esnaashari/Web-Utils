@@ -250,6 +250,8 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "html-validator",
 
     "find-and-replace",
+
+    "email-list-cleaner",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;
