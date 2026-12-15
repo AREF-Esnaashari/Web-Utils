@@ -157,6 +157,7 @@
 | **IPV6 Calculator** | [`/ipv6-calculator`](https://webutils.site/ipv6-calculator) | Parse an IPv6 address or subnet and show the network, range, mask and address count. |
 
 | **Stopwatch** | [`/stopwatch`](https://webutils.site/stopwatch) | Start, stop, reset and record lap times with millisecond precision. Runs in the browser. |
+| **Unit Converter** | [`/unit-converter`](https://webutils.site/unit-converter) | Convert length, mass, temperature, volume, area, speed, time and data sizes, with every unit of the category listed at once. Runs in the browser. |
 
 | **HTML Validator** | [`/html-validator`](https://webutils.site/html-validator) | Paste HTML to check for a missing DOCTYPE, missing html/head/body tags, mismatched closing tags and unclosed tags, with line numbers. Runs in the browser. |
 

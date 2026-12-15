@@ -223,6 +223,7 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 - **IPV6 Calculator** (`/ipv6-calculator`): Enter an IPv6 address or subnet such as `2001:db8::1/64`. Shows the compressed and expanded address, network, first and last address, subnet mask, wildcard, host bits, total addresses and the address type. A missing prefix defaults to `/128`. Invalid addresses, out-of-range prefixes and IPv4 input are reported as errors. Everything runs in the tab.
 
 - **Stopwatch** (`/stopwatch`): Start, stop, reset and record lap times with millisecond precision, then copy the lap list. Timing stays in the tab.
+- **Unit Converter** (`/unit-converter`): Pick a category (length, mass, temperature, volume, area, speed, time or data size), a value and two units; the result updates as you type and a table shows the value in every unit of the category. Uses exact international factors (e.g. 1 mi = 1.609344 km, 1 lb = 0.45359237 kg, US gallon = 3.785411784 L); temperatures below absolute zero, negative amounts and non-numbers get a clear error.
 
 - **HTML Validator** (`/html-validator`): Paste HTML to check for a missing DOCTYPE, missing html/head/body tags, mismatched closing tags and unclosed tags, with line-and-column reports and copyable results. Markup stays in the tab.
 

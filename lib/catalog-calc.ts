@@ -1,5 +1,6 @@
 import { calculateTimeCardFromFields } from "@/lib/time-card-calculator";
 import { runStopwatchAction } from "@/lib/stopwatch";
+import { convertAll } from "@/lib/unit-convert";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
 
@@ -217,9 +218,7 @@ export function runCatalogCalc(slug: string, fields: Record<string, string>): st
         return `${(bytes / 1024).toFixed(2)} KiB\n${(bytes / 1048576).toFixed(2)} MiB`;
     }
     if (has(slug, "unit-converter")) {
-        const a = num(fields, "a");
-        const b = num(fields, "b");
-        return `${a} → ${Number((a * b).toPrecision(6))}`;
+        return convertAll(fields.value ?? fields.a ?? "", fields.category || "length", fields.from || "km", fields.to || "mi").text;
     }
     if (has(slug, "length-converter") || has(slug, "area-converter") || has(slug, "volume-converter") || has(slug, "weight-converter") || has(slug, "speed-converter")) {
         const a = num(fields, "a");
