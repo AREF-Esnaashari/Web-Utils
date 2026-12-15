@@ -91,7 +91,9 @@ function imageSpec(slug: string): CatalogSpec {
               ]
             : has(slug, "image-combiner")
             ? [
-                  { id: "mode", label: "Mode", type: "select", options: ["side-by-side", "overlay"], placeholder: "side-by-side" },
+                  { id: "mode", label: "Mode", type: "select", options: ["side-by-side", "stacked", "overlay"], placeholder: "side-by-side" },
+                  { id: "gap", label: "Gap (px)", type: "number", placeholder: "0" },
+                  { id: "opacity", label: "Overlay opacity (%)", type: "number", placeholder: "50" },
               ]
             : undefined,
     };

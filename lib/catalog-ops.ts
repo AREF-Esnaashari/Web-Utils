@@ -25,6 +25,7 @@ import {
     watermarkPdf,
 } from "@/lib/pdf-ops";
 import { formatPageBoxes } from "@/lib/page-boxes";
+import { combineOptionsFromFields, combinedFileName, planCombine } from "@/lib/image-combine";
 import { extractZip, makeZip, textFile } from "@/lib/zip-ops";
 import { parseCsv, stringifyCsv } from "@/lib/csv";
 import { csvToXlsx, sheetToCsv, xlsxToSheets } from "@/lib/xlsx-ops";
@@ -205,30 +206,34 @@ async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRu
     }
     if (has(slug, "image-combiner")) {
         if (input.files.length < 2) throw new Error("Add two images.");
-        const [left, right] = input.files;
-        const leftBitmap = await createImageBitmap(left);
-        const rightBitmap = await createImageBitmap(right);
-        const combinedWidth = leftBitmap.width + rightBitmap.width;
-        const combinedHeight = Math.max(leftBitmap.height, rightBitmap.height);
-        const canvas = document.createElement("canvas");
-        canvas.width = combinedWidth;
-        canvas.height = combinedHeight;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) throw new Error("Canvas is not available.");
-        ctx.drawImage(leftBitmap, 0, 0);
-        ctx.drawImage(rightBitmap, leftBitmap.width, 0);
-        const mime = has(slug, "jpg", "jpeg", "webp") && !has(slug, "png") ? "image/jpeg" : "image/png";
-        const bytes = await canvasBytes(canvas, mime);
-        const ext = mime === "image/jpeg" ? "jpg" : "png";
-        return {
-            files: [
-                {
-                    name: `${left.name.replace(/\.[^.]+$/, "")}-${right.name.replace(/\.[^.]+$/, "")}-combined.${ext}`,
-                    bytes,
-                    mime,
-                },
-            ],
-        };
+        if (input.files.length > 2) throw new Error("Image Combiner joins exactly two images. Remove the extra ones.");
+        const options = combineOptionsFromFields(input.fields);
+        const [first, second] = input.files;
+        const bitmaps: ImageBitmap[] = [];
+        try {
+            for (const file of [first, second]) {
+                try {
+                    bitmaps.push(await createImageBitmap(file));
+                } catch {
+                    throw new Error(`Could not read "${file.name}". Try a PNG, JPEG or WebP file.`);
+                }
+            }
+            const layout = planCombine(bitmaps[0], bitmaps[1], options);
+            const canvas = document.createElement("canvas");
+            canvas.width = layout.width;
+            canvas.height = layout.height;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) throw new Error("Canvas is not available in this browser.");
+            layout.placements.forEach((placement, index) => {
+                ctx.globalAlpha = placement.alpha;
+                ctx.drawImage(bitmaps[index], placement.x, placement.y, placement.width, placement.height);
+            });
+            ctx.globalAlpha = 1;
+            const bytes = await canvasBytes(canvas, "image/png");
+            return { files: [{ name: combinedFileName(first.name, second.name), bytes, mime: "image/png" }] };
+        } finally {
+            for (const bitmap of bitmaps) bitmap.close?.();
+        }
     }
     if (!input.files.length) throw new Error("Add an image first.");
     const file = input.files[0];

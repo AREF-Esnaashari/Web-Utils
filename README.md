@@ -54,7 +54,7 @@
 | Tool | Route | Description |
 | :--- | :--- | :--- |
 | **Image Editor** | [`/image-editor`](https://webutils.site/image-editor) | In-browser image editing with freeform crop, aspect-ratio lock, resize, 90° rotation, flip, color adjustments (brightness, contrast, saturation, blur), and PNG/JPEG export. |
-| **Image Combiner** | [`/image-combiner`](https://webutils.site/image-combiner) | Combine two images side-by-side into one PNG on a canvas in the browser. Nothing is uploaded. |
+| **Image Combiner** | [`/image-combiner`](https://webutils.site/image-combiner) | Join two images side by side, stacked, or as an overlay with adjustable opacity; preview, then download one PNG. Nothing is uploaded. |
 | **Video Editor** | [`/video-editor`](https://webutils.site/video-editor) | Browser-based video trimmer with interactive playhead scrubbing, visual filters, rotations, flips, and client-side WebM export. |
 | **Stereo Mono Converter** | [`/stereo-mono-converter`](https://webutils.site/stereo-mono-converter) | Mix stereo or multi-channel WAV audio down to mono in the browser. Keeps the sample rate and bit depth; the file never leaves your device. |
 | **Screen Recorder** | [`/screen-recorder`](https://webutils.site/screen-recorder) | Record your screen in the browser (up to 60 seconds), preview the clip, and download it as WebM. Recordings stay on this device. |

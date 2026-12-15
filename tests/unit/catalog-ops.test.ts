@@ -174,7 +174,7 @@ describe("catalog tool behavior", () => {
         const mockCanvas = {
             width: 0,
             height: 0,
-            getContext: () => ({ drawImage }),
+            getContext: () => ({ drawImage, globalAlpha: 1 }),
             toBlob: (cb: (blob: Blob | null) => void, mime?: string) => {
                 cb(new Blob([new Uint8Array([137, 80, 78, 71])], { type: mime || "image/png" }));
             },
@@ -189,9 +189,47 @@ describe("catalog tool behavior", () => {
             expect(result.files).toBeDefined();
             expect(result.files![0].bytes.byteLength).toBeGreaterThan(0);
             expect(result.files![0].mime).toBe("image/png");
+            expect(result.files![0].name).toBe("left-right-combined.png");
         } finally {
             vi.unstubAllGlobals();
         }
+    });
+
+    it("image-combiner stacks and overlays using the mode field", async () => {
+        const png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+        const files = [SAMPLE_IMAGE_FILE("a.png", "image/png", png), SAMPLE_IMAGE_FILE("b.png", "image/png", png)];
+        const close = vi.fn();
+        const alphas: number[] = [];
+        const ctx = { globalAlpha: 1, drawImage: vi.fn(() => alphas.push(ctx.globalAlpha)) };
+        const mockCanvas = {
+            width: 0,
+            height: 0,
+            getContext: () => ctx,
+            toBlob: (cb: (blob: Blob | null) => void) => cb(new Blob([new Uint8Array([1])], { type: "image/png" })),
+        };
+        vi.stubGlobal("createImageBitmap", vi.fn(async () => ({ width: 10, height: 20, close })));
+        vi.stubGlobal("document", { createElement: () => mockCanvas });
+        try {
+            await runCatalogTool("image-combiner", { files, text: "", fields: { mode: "stacked", gap: "4" } });
+            expect([mockCanvas.width, mockCanvas.height]).toEqual([10, 44]);
+            await runCatalogTool("image-combiner", { files, text: "", fields: { mode: "overlay", opacity: "40" } });
+            expect([mockCanvas.width, mockCanvas.height]).toEqual([10, 20]);
+            expect(alphas.slice(-2)).toEqual([1, 0.4]);
+            expect(close).toHaveBeenCalledTimes(4);
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
+
+    it("image-combiner rejects more than two images and bad options", async () => {
+        const png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+        const file = (name: string) => SAMPLE_IMAGE_FILE(name, "image/png", png);
+        await expect(
+            runCatalogTool("image-combiner", { files: [file("a.png"), file("b.png"), file("c.png")], text: "", fields: {} }),
+        ).rejects.toThrow("exactly two images");
+        await expect(
+            runCatalogTool("image-combiner", { files: [file("a.png"), file("b.png")], text: "", fields: { mode: "diagonal" } }),
+        ).rejects.toThrow("Mode must be");
     });
 
     it("image-combiner requires two images", async () => {

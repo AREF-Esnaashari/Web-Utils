@@ -97,10 +97,11 @@ Generate a sprite sheet from multiple images.
 - **Export**: Download the generated sprite sheet as a PNG file
 
 ### 🧩 Image Combiner (`/image-combiner`)
-Stitch two images into a single side-by-side picture.
+Join two images into one picture for before/after shots and diptychs.
 
-- **Input**: Two images (PNG, JPEG, WebP, …), picked from disk or dragged onto the page.
-- **Output**: One PNG as wide as both images together and as tall as the taller one.
+- **Input**: Exactly two images (PNG, JPEG, WebP, …), picked from disk or dragged onto the page. Use **Swap order** to change which comes first.
+- **Layouts**: **Side by side** (default), **Stacked** (top to bottom) with an optional gap of 0–1000 px, or **Overlay**, which centres the second image over the first at 0–100% opacity.
+- **Output**: A preview with the final size, then a transparent-background PNG named `<first>-<second>-combined.png`. Unreadable files, a third image, bad settings and canvases too large for the browser get a clear error.
 - **Privacy**: Combined on a canvas in your browser; the files never leave your device.
 
 ### 🎥 Video Editor (`/video-editor`)
