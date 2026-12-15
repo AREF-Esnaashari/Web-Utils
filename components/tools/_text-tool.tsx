@@ -12,8 +12,9 @@ import { ToolFrame } from "@/components/tools/_frame";
 export interface TextToolField {
     id: string;
     label: string;
-    type?: "text" | "number";
+    type?: "text" | "number" | "select";
     placeholder?: string;
+    options?: string[];
 }
 
 export function TextTool({
@@ -60,13 +61,28 @@ export function TextTool({
                 {fields?.map((field) => (
                     <div key={field.id} className="space-y-2">
                         <Label htmlFor={`tool-${field.id}`}>{field.label}</Label>
-                        <Input
-                            id={`tool-${field.id}`}
-                            type={field.type === "number" ? "number" : "text"}
-                            placeholder={field.placeholder}
-                            value={extra[field.id] ?? ""}
-                            onChange={(event) => setExtra((current) => ({ ...current, [field.id]: event.target.value }))}
-                        />
+                        {field.type === "select" && field.options?.length ? (
+                            <select
+                                id={`tool-${field.id}`}
+                                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
+                                value={extra[field.id] ?? field.options[0]}
+                                onChange={(event) => setExtra((current) => ({ ...current, [field.id]: event.target.value }))}
+                            >
+                                {field.options.map((option) => (
+                                    <option key={option} value={option}>
+                                        {option}
+                                    </option>
+                                ))}
+                            </select>
+                        ) : (
+                            <Input
+                                id={`tool-${field.id}`}
+                                type={field.type === "number" ? "number" : "text"}
+                                placeholder={field.placeholder}
+                                value={extra[field.id] ?? ""}
+                                onChange={(event) => setExtra((current) => ({ ...current, [field.id]: event.target.value }))}
+                            />
+                        )}
                     </div>
                 ))}
                 <Button type="button" disabled={busy} onClick={() => void run()}>

@@ -158,6 +158,8 @@
 
 | **Time Calculator** | [`/time-calculator`](https://webutils.site/time-calculator) | Grow a value by a percentage rate over a number of years. Runs in the browser. |
 
+| **Bubble Text Generator** | [`/bubble-text-generator`](https://webutils.site/bubble-text-generator) | Turn letters and digits into circled bubble characters with outline, filled and squared styles. Runs in the browser. |
+
 The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 
 ---

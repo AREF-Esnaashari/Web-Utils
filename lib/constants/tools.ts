@@ -254,6 +254,8 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "find-and-replace",
 
     "email-list-cleaner",
+
+    "bubble-text-generator",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

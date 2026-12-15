@@ -218,6 +218,8 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 
 - **Time Calculator** (`/time-calculator`): Grow a value by a percentage rate over a number of years. Inputs stay in the tab.
 
+- **Bubble Text Generator** (`/bubble-text-generator`): Turn letters and digits into circled bubble text. Pick outline (default), filled or squared; punctuation, spaces, newlines and emoji pass through, and nothing leaves the tab.
+
 The homepage lists 800+ tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 
 ---

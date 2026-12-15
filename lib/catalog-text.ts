@@ -1,6 +1,8 @@
 import { htmlToMarkdown } from "@/lib/html-to-markdown";
 
 import { cleanEmailList } from "@/lib/email-list-cleaner";
+
+import { bubbleText } from "@/lib/bubble-text";
 import { changeCase, countText, type CaseOption } from "@/lib/text-ops";
 import { generateCursiveText, parseCursiveOptionsFromFields } from "@/lib/cursive-text";
 
@@ -37,17 +39,6 @@ const ITALIC: Record<string, string> = Object.fromEntries(
         const lower = "𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻";
         const upper = "𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡";
         return [ch, i < 26 ? [...lower][i] : [...upper][i - 26]];
-    }),
-);
-
-const BUBBLE: Record<string, string> = Object.fromEntries(
-    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("").map((ch, i) => {
-        const letters = "ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ";
-        const upper = "ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ";
-        const digits = "⓪①②③④⑤⑥⑦⑧⑨";
-        if (i < 26) return [ch, [...letters][i]];
-        if (i < 52) return [ch, [...upper][i - 26]];
-        return [ch, [...digits][i - 52]];
     }),
 );
 
@@ -360,6 +351,9 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "bubble")) return mapChars(text, BUBBLE);
     if (has(slug, "cursive")) return generateCursiveText(text, parseCursiveOptionsFromFields(fields)).text;
     if (has(slug, "italic-text")) return mapChars(text, ITALIC);
+
+    if (has(slug, "bubble")) return bubbleText(text, { style: fields.style });
+    if (has(slug, "italic-text") || has(slug, "cursive")) return mapChars(text, ITALIC);
     if (has(slug, "bold-text") || has(slug, "fancy")) return mapChars(text, BOLD);
     if (has(slug, "fancy-to-plain")) return text.normalize("NFKD").replace(/[^\n\t\x20-\x7E]/g, "");
     if (has(slug, "caption-formatter") || has(slug, "thread-splitter") || has(slug, "youtube-chapters")) {
