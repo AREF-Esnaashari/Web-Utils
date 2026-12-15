@@ -343,6 +343,17 @@ const PAGE_SEO_CORE: Record<IndexablePath, Record<CoreLocale, PageSeo>> = {
         zh: { title: "关于", description: "了解 Web Utils 的使命、功能以及隐私优先的架构。" },
         ko: { title: "소개", description: "Web Utils의 미션, 기능, 프라이버시 우선 아키텍처를 알아보세요." },
     }),
+    "/contributors": all({
+        en: { title: "Contributors", description: "The people who build Web Utils: commits, merged pull requests, repository stats and weekly activity from GitHub." },
+        es: { title: "Colaboradores", description: "Las personas que crean Web Utils: commits, pull requests fusionados, estadísticas del repositorio y actividad semanal en GitHub." },
+        de: { title: "Mitwirkende", description: "Die Menschen hinter Web Utils: Commits, gemergte Pull Requests, Repository-Statistiken und wöchentliche Aktivität auf GitHub." },
+        fr: { title: "Contributeurs", description: "Les personnes qui créent Web Utils : commits, pull requests fusionnées, statistiques du dépôt et activité hebdomadaire sur GitHub." },
+        hi: { title: "योगदानकर्ता", description: "Web Utils बनाने वाले लोग: GitHub पर कमिट, मर्ज किए गए पुल रिक्वेस्ट, रिपॉज़िटरी आँकड़े और साप्ताहिक गतिविधि।" },
+        ar: { title: "المساهمون", description: "الأشخاص الذين يبنون Web Utils: الإيداعات وطلبات الدمج المدمجة وإحصاءات المستودع والنشاط الأسبوعي على GitHub." },
+        ja: { title: "コントリビューター", description: "Web Utils を作る人たち：GitHub のコミット、マージされたプルリクエスト、リポジトリの統計、週ごとの活動。" },
+        zh: { title: "贡献者", description: "构建 Web Utils 的人：GitHub 上的提交、已合并的拉取请求、仓库统计和每周活动。" },
+        ko: { title: "기여자", description: "Web Utils를 만드는 사람들: GitHub의 커밋, 병합된 풀 리퀘스트, 저장소 통계와 주간 활동." },
+    }),
     "/faq": all({
         en: { title: "Frequently Asked Questions", description: "Answers to common questions about using Web Utils tools, privacy, and data storage." },
         es: { title: "Preguntas frecuentes", description: "Respuestas sobre el uso de las herramientas, la privacidad y el almacenamiento de datos." },

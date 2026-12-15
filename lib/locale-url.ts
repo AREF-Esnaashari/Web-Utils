@@ -28,6 +28,7 @@ export const TOOL_ROUTES = [
 export const INFO_ROUTES = [
     "/docs",
     "/about",
+    "/contributors",
     "/faq",
     "/contact",
     "/privacy",

@@ -45,6 +45,7 @@ export function getBreadcrumbs(pathname: string, localeOverride?: Locale): Bread
 
     const staticKey: Record<string, string> = {
         "/about": "footer.about",
+        "/contributors": "nav.contributors",
         "/faq": "footer.faq",
         "/contact": "footer.contact",
         "/privacy": "footer.privacy",

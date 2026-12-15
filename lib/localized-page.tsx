@@ -24,6 +24,7 @@ import { SystemDesignPage } from "@/components/system-design/system-design-page"
 import { DocsPage } from "@/components/docs";
 import ToolsListingPageClient from "@/app/page-client";
 import AboutPage from "@/app/about/page";
+import { ContributorsPage } from "@/components/contributors/contributors-page";
 import FAQPage from "@/app/faq/page";
 import ContactPage from "@/app/contact/page";
 import PrivacyPolicyPage from "@/app/privacy/page";
@@ -125,6 +126,8 @@ export function renderLocalizedPage(path: string, locale: Locale): React.ReactNo
             return <DocsPage />;
         case "/about":
             return <AboutPage />;
+        case "/contributors":
+            return <ContributorsPage />;
         case "/faq":
             return <FAQPage />;
         case "/contact":

@@ -1,0 +1,147 @@
+{
+  "repo": "nishanth-kj/Web-Utils",
+  "generatedAt": "2026-12-15T18:51:04.115Z",
+  "stats": {
+    "stars": 1,
+    "forks": 3,
+    "watchers": 1,
+    "openIssues": 739,
+    "closedIssues": 102,
+    "mergedPrs": 113
+  },
+  "contributors": [
+    {
+      "login": "nishanth-kj",
+      "profileUrl": "https://github.com/nishanth-kj",
+      "commits": 216,
+      "mergedPrs": 70,
+      "firstMerged": "2026-04-30",
+      "lastMerged": "2026-12-15",
+      "avatar": "/contributors/nishanth-kj.png"
+    },
+    {
+      "login": "flaviomartil",
+      "profileUrl": "https://github.com/flaviomartil",
+      "commits": 73,
+      "mergedPrs": 40,
+      "firstMerged": "2026-12-13",
+      "lastMerged": "2026-12-15",
+      "avatar": "/contributors/flaviomartil.png"
+    },
+    {
+      "login": "nishanthkumarbs",
+      "profileUrl": "https://github.com/nishanthkumarbs",
+      "commits": 3,
+      "mergedPrs": 3,
+      "firstMerged": "2026-12-15",
+      "lastMerged": "2026-12-15",
+      "avatar": "/contributors/nishanthkumarbs.jpg"
+    }
+  ],
+  "weeklyCommits": [
+    {
+      "week": "2026-06-21",
+      "commits": 0
+    },
+    {
+      "week": "2026-06-28",
+      "commits": 0
+    },
+    {
+      "week": "2026-07-05",
+      "commits": 0
+    },
+    {
+      "week": "2026-07-12",
+      "commits": 0
+    },
+    {
+      "week": "2026-07-19",
+      "commits": 0
+    },
+    {
+      "week": "2026-07-26",
+      "commits": 3
+    },
+    {
+      "week": "2026-08-02",
+      "commits": 13
+    },
+    {
+      "week": "2026-08-09",
+      "commits": 1
+    },
+    {
+      "week": "2026-08-16",
+      "commits": 0
+    },
+    {
+      "week": "2026-08-23",
+      "commits": 8
+    },
+    {
+      "week": "2026-08-30",
+      "commits": 0
+    },
+    {
+      "week": "2026-09-06",
+      "commits": 5
+    },
+    {
+      "week": "2026-09-13",
+      "commits": 18
+    },
+    {
+      "week": "2026-09-20",
+      "commits": 0
+    },
+    {
+      "week": "2026-09-27",
+      "commits": 0
+    },
+    {
+      "week": "2026-10-04",
+      "commits": 0
+    },
+    {
+      "week": "2026-10-11",
+      "commits": 29
+    },
+    {
+      "week": "2026-10-18",
+      "commits": 0
+    },
+    {
+      "week": "2026-10-25",
+      "commits": 0
+    },
+    {
+      "week": "2026-11-01",
+      "commits": 0
+    },
+    {
+      "week": "2026-11-08",
+      "commits": 0
+    },
+    {
+      "week": "2026-11-15",
+      "commits": 2
+    },
+    {
+      "week": "2026-11-22",
+      "commits": 0
+    },
+    {
+      "week": "2026-11-29",
+      "commits": 0
+    },
+    {
+      "week": "2026-12-06",
+      "commits": 20
+    },
+    {
+      "week": "2026-12-13",
+      "commits": 101
+    }
+  ]
+}

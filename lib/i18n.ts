@@ -103,6 +103,7 @@ const extraNav = {
     github: "GitHub",
     star: "Star",
     discussions: "Discussions",
+    contributors: "Contributors",
     favorite: "Favorite",
     unfavorite: "Remove favorite",
     favorites: "Favorites",
