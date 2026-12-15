@@ -212,7 +212,7 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 - **Scanned PDFs**: Image-only or scanned PDFs have no embedded text, so the tool says so instead of returning empty output.
 - **Privacy**: The file is processed locally in the browser and is never uploaded.
 - **IP Range To CIDR** (`/ip-range-to-cidr`): Enter an IPv4 start and end address to get the smallest set of CIDR blocks covering the range (for example `192.168.1.0`–`192.168.1.255` is `192.168.1.0/24`). Copy a block, copy all, or download them as text. Addresses stay in the tab.
-- **Classical Ciphers** (`/classical-ciphers`): Encrypt or decrypt text with a Caesar shift (ROT13 by default); case, punctuation and digits stay intact. Text stays in the tab.
+- **Classical Ciphers** (`/classical-ciphers`): Choose Caesar (any whole shift, negative or above 26 wraps), ROT13, Atbash or Vigenère (keyword letters only), then encrypt or decrypt; the result updates as you type and can be copied. Only A–Z letters change; case, digits, spaces and punctuation stay. For Caesar text with an unknown shift, list all 25 decryptions. Invalid shifts and keywords without letters get a clear error. Text stays in the tab.
 
 - **TIFF to PNG** (`/tiff-to-png`): Decode a TIFF in the tab (uncompressed or PackBits; grayscale, RGB, palette; 1/8/16-bit), preview the PNG, and download it with alpha preserved.
 

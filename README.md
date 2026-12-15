@@ -140,7 +140,7 @@
 | **Facebook Cover Image** | [`/facebook-cover-image`](https://webutils.site/facebook-cover-image) | Create or resize Facebook profile, page, group and event cover images to exact dimensions with live mobile safe-zone guides. Runs in the browser. |
 | **TOTP Generator** | [`/totp-generator`](https://webutils.site/totp-generator) | Generate RFC 6238 2FA codes (SHA-1, SHA-256, SHA-512) and scannable `otpauth://` QR codes locally using Web Crypto. |
 | **IP Range To CIDR** | [`/ip-range-to-cidr`](https://webutils.site/ip-range-to-cidr) | Convert an IPv4 start–end range into the smallest set of CIDR blocks that covers it, then copy or download the blocks. Runs in the browser. |
-| **Classical Ciphers** | [`/classical-ciphers`](https://webutils.site/classical-ciphers) | Encrypt or decrypt text with a Caesar shift or ROT13; case, punctuation and digits stay intact. Runs in the browser. |
+| **Classical Ciphers** | [`/classical-ciphers`](https://webutils.site/classical-ciphers) | Encrypt or decrypt with Caesar (any shift), ROT13, Atbash or Vigenère, with a try-all-shifts view for unknown Caesar text. Runs in the browser. |
 
 | **Image Color Blindness Preview** | [`/image-color-blindness-preview`](https://webutils.site/image-color-blindness-preview) | Preview an image as it may appear with deuteranopia, protanopia or tritanopia. Runs in the browser. |
 
