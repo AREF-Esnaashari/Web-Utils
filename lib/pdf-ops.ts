@@ -1,4 +1,5 @@
-import { PDFDocument, StandardFonts, decodePDFRawStream, degrees, PDFName } from "pdf-lib";
+import { PDFDocument, StandardFonts, decodePDFRawStream, degrees, PDFName, type PDFPage } from "pdf-lib";
+import type { PdfPageBox } from "@/lib/page-boxes";
 
 type PdfBytes = ArrayBuffer | Uint8Array;
 
@@ -102,6 +103,36 @@ export async function inspectPdf(file: PdfBytes): Promise<string> {
     });
     if (pages.length > 20) lines.push(`…and ${pages.length - 20} more pages`);
     return lines.join("\n");
+}
+
+const PT_TO_MM = 25.4 / 72;
+
+function roundTo(value: number, digits = 2): number {
+    const factor = 10 ** digits;
+    return Math.round(value * factor) / factor;
+}
+
+export async function pdfPageBoxes(file: PdfBytes): Promise<PdfPageBox[]> {
+    let pages: PDFPage[];
+    try {
+        const doc = await PDFDocument.load(file);
+        pages = doc.getPages();
+    } catch {
+        throw new Error("Could not read this PDF. It may be corrupt, encrypted or not a PDF file.");
+    }
+    if (pages.length === 0) throw new Error("This PDF has no pages.");
+    return pages.map((page, index) => {
+        const { width, height } = page.getSize();
+        const rotation = ((page.getRotation().angle % 360) + 360) % 360;
+        return {
+            page: index + 1,
+            widthPt: roundTo(width),
+            heightPt: roundTo(height),
+            widthMm: roundTo(width * PT_TO_MM),
+            heightMm: roundTo(height * PT_TO_MM),
+            rotation,
+        };
+    });
 }
 
 export async function reversePdf(file: PdfBytes): Promise<Uint8Array> {

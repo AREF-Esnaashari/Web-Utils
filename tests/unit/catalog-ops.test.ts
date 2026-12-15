@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { PDFDocument } from "pdf-lib";
 import { TOOLBOX_CATALOG } from "@/lib/constants/toolbox-catalog";
 import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
 import { runCatalogTool } from "@/lib/catalog-ops";
@@ -104,6 +105,27 @@ describe("catalog tool behavior", () => {
 
         const result3 = await runCatalogTool("git-command-reference", { files: [], text: "", fields: {} });
         expect(result3.text).toContain("Enter a git command");
+    });
+
+    it("reads PDF page dimensions instead of echoing a generic inspector", async () => {
+        const doc = await PDFDocument.create();
+        doc.addPage([595.28, 841.89]);
+        doc.addPage([612, 792]);
+        const bytes = await doc.save();
+        const result = await runCatalogTool("pdf-page-dimensions", {
+            files: [new File([bytes as BlobPart], "mixed.pdf", { type: "application/pdf" })],
+            text: "",
+            fields: {},
+        });
+        expect(result.files).toBeUndefined();
+        expect(result.text).toContain("mixed.pdf - 2 pages");
+        expect(result.text).toContain("A4");
+        expect(result.text).toContain("Letter");
+        expect(result.text).toContain("210");
+        expect(result.text).toContain("297");
+        await expect(
+            runCatalogTool("pdf-page-dimensions", { files: [], text: "", fields: {} }),
+        ).rejects.toThrow(/file/i);
     });
 
     it("runs every text, calc, design, developer, business and security catalog tool", async () => {

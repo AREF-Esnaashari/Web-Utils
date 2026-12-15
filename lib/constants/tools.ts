@@ -256,6 +256,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "email-list-cleaner",
 
     "bubble-text-generator",
+    "pdf-page-dimensions",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;
