@@ -34,6 +34,7 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-base64": "tests/unit/encoding-ops.test.ts",
     "catalog-hash-generator": "tests/unit/encoding-ops.test.ts",
     "catalog-url-encoder": "tests/unit/encoding-ops.test.ts",
+    "catalog-html-formatter": "tests/unit/html-formatter.test.ts",
     "catalog-zip-maker": "tests/unit/zip-ops.test.ts",
     "catalog-zip-extractor": "tests/unit/zip-ops.test.ts",
     "catalog-csv-to-xlsx": "tests/unit/xlsx-ops.test.ts",

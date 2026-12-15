@@ -197,6 +197,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "case-converter",
     "extract-emails",
     "base64",
+    "html-formatter",
     "hash-generator",
     "url-encoder",
     "zip-maker",
