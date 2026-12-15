@@ -36,6 +36,8 @@ import { halftonePixels } from "@/lib/image/ops";
 
 import { runGitCommandReference } from "@/lib/git-command-reference";
 
+import { formatHeaderBlock } from "@/lib/http-headers";
+
 export interface CatalogRunInput {
     files: File[];
     text: string;
@@ -831,6 +833,9 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
     }
     if (has(slug, "cron")) {
         return "minute hour day-of-month month day-of-week\n0 9 * * 1-5  →  09:00 on weekdays";
+    }
+    if (has(slug, "http-headers-reference")) {
+        return formatHeaderBlock(text);
     }
     if (has(slug, "http-status")) {
         return "200 OK\n201 Created\n204 No Content\n301 Moved Permanently\n400 Bad Request\n401 Unauthorized\n403 Forbidden\n404 Not Found\n500 Internal Server Error";

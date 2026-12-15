@@ -1,4 +1,5 @@
 import { runCatalogTool } from "@/lib/catalog-ops";
+import { formatHeaderBlock } from "@/lib/http-headers";
 
 async function runCatalogTextDev(slug: string, text: string, fields: Record<string, string>): Promise<string> {
     const result = await runCatalogTool(slug, { files: [], fields, text });
@@ -522,8 +523,8 @@ export function htmlToJsx(text: string): string | Promise<string> {
     return parseHtml(html).map(htmlNodeToJsx).join("").trim();
 }
 
-export function httpHeadersReference(text: string, fields: Record<string, string> = {}): string | Promise<string> {
-    return runCatalogTextDev("http-headers-reference", text, fields);
+export function httpHeadersReference(text: string): string {
+    return formatHeaderBlock(text);
 }
 
 export function httpStatusCodes(text: string, fields: Record<string, string> = {}): string | Promise<string> {

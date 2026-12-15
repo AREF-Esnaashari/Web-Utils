@@ -189,6 +189,8 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "fetch-code-generator",
     "html-to-jsx",
     "braille-translator",
+
+    "http-headers-reference",
     "merge-pdf",
     "split-pdf",
     "rotate-pdf",
