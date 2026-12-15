@@ -7,6 +7,12 @@
 // lib/mcp/http.ts wires it to HTTP.
 
 import { csvToJson, jsonToCsv, jsonToYaml, yamlToJson } from "@/lib/convert";
+import {
+    CURSIVE_CASE_MODES,
+    CURSIVE_DIGIT_MODES,
+    CURSIVE_STYLE_IDS,
+    generateCursiveText,
+} from "@/lib/cursive-text";
 import { extractEmailsFromText } from "@/lib/extract-emails";
 import { parseMultipleJson } from "@/lib/json-parser";
 import { findXmlError, formatXml } from "@/lib/xml";
@@ -283,6 +289,27 @@ export const TOOLS: ToolDef[] = [
             }).text,
     },
     {
+        name: "to_cursive",
+        title: "Convert text to cursive",
+        description: "Convert plain text into Unicode cursive and calligraphic script characters (Script, Bold Script, Italic Serif, Bold Italic, Fraktur, Bold Fraktur).",
+        inputSchema: {
+            type: "object",
+            properties: {
+                text: { type: "string" },
+                style: { type: "string", enum: [...CURSIVE_STYLE_IDS], default: "script" },
+                digits: { type: "string", enum: [...CURSIVE_DIGIT_MODES], default: "keep" },
+                caseMode: { type: "string", enum: [...CURSIVE_CASE_MODES], default: "preserve" },
+            },
+            required: ["text"],
+        },
+        run: (a) =>
+            generateCursiveText(str(a, "text"), {
+                style: oneOf(a, "style", CURSIVE_STYLE_IDS, "script"),
+                digits: oneOf(a, "digits", CURSIVE_DIGIT_MODES, "keep"),
+                caseMode: oneOf(a, "caseMode", CURSIVE_CASE_MODES, "preserve"),
+            }).text,
+    },
+    {
         name: "decode_jwt",
         title: "Decode a JWT",
         description: "Decode a JSON Web Token's header and payload and report its expiry. Does NOT verify the signature.",
@@ -325,7 +352,7 @@ export type RpcResponse =
 const rpcError = (id: RpcRequest["id"], code: number, message: string): RpcResponse => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
 export const SERVER_INSTRUCTIONS =
-    "Web Utils developer utilities: base64, hashing, UUIDs, JSON/XML formatting, JSON/YAML/CSV conversion, URL encoding, Unix timestamps, text case and counts, email extraction, and JWT decoding. Inputs are processed and discarded; nothing is stored.";
+    "Web Utils developer utilities: base64, hashing, UUIDs, JSON/XML formatting, JSON/YAML/CSV conversion, URL encoding, Unix timestamps, text case and counts, cursive text conversion, email extraction, and JWT decoding. Inputs are processed and discarded; nothing is stored.";
 
 /** Handles one JSON-RPC message. Returns null for notifications (no reply). */
 export async function handleMcpMessage(message: unknown): Promise<RpcResponse | null> {

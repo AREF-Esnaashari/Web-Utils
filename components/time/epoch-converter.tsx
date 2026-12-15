@@ -230,6 +230,7 @@ export function EpochConverter() {
 
     const containerRef = React.useRef<HTMLDivElement>(null);
     const titleRef = React.useRef<HTMLDivElement>(null);
+    const inputRef = React.useRef<HTMLInputElement>(null);
     const isInputEmpty = !input.trim();
 
     useGSAP(() => {
@@ -254,7 +255,14 @@ export function EpochConverter() {
     // Fills in the real value right after mount, once, so the placeholder
     // shown during SSR doesn't linger for a full second before the first tick.
     useEffect(() => {
-        const seed = () => setLiveEpoch(Math.floor(Date.now() / 1000));
+        const seed = () => {
+            setLiveEpoch(Math.floor(Date.now() / 1000));
+            const preHydrationValue = inputRef.current?.value;
+            if (preHydrationValue) {
+                setIsPaused(true);
+                setInput(preHydrationValue);
+            }
+        };
         seed();
     }, []);
 
@@ -465,6 +473,7 @@ export function EpochConverter() {
                             {/* Main Input */}
                             <div className="relative flex-1 min-w-0 flex items-center">
                                 <Input
+                                    ref={inputRef}
                                     type="text"
                                     value={input}
                                     onChange={(e) => handleManualInput(e.target.value)}

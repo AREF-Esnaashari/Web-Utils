@@ -4790,7 +4790,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "cursive-text-generator",
         name: "Cursive Text Generator",
-        description: "Cursive Text Generator runs in your browser. Files stay on this device.",
+        description: "Convert plain text into Unicode cursive and calligraphic script styles in your browser — text stays on this device.",
         category: "social"
     },
     {

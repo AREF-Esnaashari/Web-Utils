@@ -1,4 +1,5 @@
 import { changeCase, countText, type CaseOption } from "@/lib/text-ops";
+import { generateCursiveText, parseCursiveOptionsFromFields } from "@/lib/cursive-text";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
 
@@ -282,7 +283,8 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "strikethrough")) return strike(text);
     if (has(slug, "small-caps")) return smallCaps(text);
     if (has(slug, "bubble")) return mapChars(text, BUBBLE);
-    if (has(slug, "italic-text") || has(slug, "cursive")) return mapChars(text, ITALIC);
+    if (has(slug, "cursive")) return generateCursiveText(text, parseCursiveOptionsFromFields(fields)).text;
+    if (has(slug, "italic-text")) return mapChars(text, ITALIC);
     if (has(slug, "bold-text") || has(slug, "fancy")) return mapChars(text, BOLD);
     if (has(slug, "fancy-to-plain")) return text.normalize("NFKD").replace(/[^\n\t\x20-\x7E]/g, "");
     if (has(slug, "caption-formatter") || has(slug, "thread-splitter") || has(slug, "youtube-chapters")) {

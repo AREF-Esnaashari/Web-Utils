@@ -12,7 +12,9 @@ test.describe("epoch converter", () => {
 
     test("keeps a typed timestamp", async ({ page }) => {
         await page.goto("/time");
+        await expect(page.locator("span.tabular-nums")).toHaveText(/^\d+$/);
         await timestampInput(page).fill("1700000000");
+        await expect(timestampInput(page)).toHaveValue("1700000000");
         await page.waitForTimeout(2500);
         await expect(timestampInput(page)).toHaveValue("1700000000");
     });

@@ -111,6 +111,13 @@ describe("tools", () => {
         expect((await tool("extract_emails", { text: "  " })).isError).toBe(true);
     });
 
+    it("converts text to cursive Unicode styles", async () => {
+        expect((await tool("to_cursive", { text: "Hello 2026" })).text).toBe("ℋℯ𝓁𝓁ℴ 2026");
+        expect((await tool("to_cursive", { text: "Hello 2026", style: "bold-script", digits: "bold", caseMode: "lower" })).text).toBe("𝓱𝓮𝓵𝓵𝓸 𝟮𝟬𝟮𝟲");
+        expect((await tool("to_cursive", { text: "  " })).isError).toBe(true);
+        expect((await tool("to_cursive", { text: "Hi", style: "unknown" })).isError).toBe(true);
+    });
+
     it("decodes a JWT without claiming to verify it", async () => {
         const b64url = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
         const token = `${b64url({ alg: "HS256", typ: "JWT" })}.${b64url({ sub: "42", exp: 1 })}.sig`;
