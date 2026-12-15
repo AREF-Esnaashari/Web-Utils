@@ -29,6 +29,8 @@ import { parseFacebookCoverOptionsFromFields } from "@/lib/facebook-cover-image"
 
 import { pngNameForTiff, tiffToPngBytes } from "@/lib/tiff-to-png";
 
+import { computeSpriteSheetLayout, spriteSheetOptionsFromFields } from "@/lib/sprite-sheet";
+
 export interface CatalogRunInput {
     files: File[];
     text: string;
@@ -152,6 +154,12 @@ async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRu
         }
         const exported = await renderFacebookCoverExport(options, file);
         return { files: [{ name: exported.name, bytes: exported.bytes, mime: exported.mime }] };
+
+    // Before the placeholder-generator shortcut below: this slug also
+    // contains "generator", but it needs real files instead of a placeholder.
+    if (slug === "sprite-sheet-generator") {
+        if (!input.files.length) throw new Error("Add an image first.");
+        return await runSpriteSheet(slug, input);
     }
     if (has(slug, "placeholder", "text-favicon") || (!input.files.length && has(slug, "generator"))) {
         const width = Math.max(16, Number(input.fields.width || input.fields.a || 1200));
@@ -202,6 +210,57 @@ async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRu
 
     const processed = await processImage(file, slug, input.fields);
     return { files: [processed] };
+}
+
+async function runSpriteSheet(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
+    const files = input.files;
+    if (!files.length) throw new Error("Add an image first.");
+    if (typeof document === "undefined") {
+        throw new Error("Could not read an image. Try PNG, JPEG or WebP files.");
+    }
+
+    const options = spriteSheetOptionsFromFields(input.fields);
+    const urls: string[] = [];
+    try {
+        const images: HTMLImageElement[] = [];
+        for (const file of files) {
+            const img = document.createElement("img");
+            const url = URL.createObjectURL(file);
+            urls.push(url);
+            const loaded = new Promise<void>((resolve, reject) => {
+                img.onload = () => resolve();
+                img.onerror = () => reject(new Error("Could not read an image. Try PNG, JPEG or WebP files."));
+            });
+            img.src = url;
+            await loaded;
+            images.push(img);
+        }
+        if (!images.length) throw new Error("Could not read an image. Try PNG, JPEG or WebP files.");
+
+        const layout = computeSpriteSheetLayout(
+            images.map((img) => ({ width: img.width, height: img.height })),
+            options,
+        );
+
+        const canvas = document.createElement("canvas");
+        canvas.width = layout.width;
+        canvas.height = layout.height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Canvas is not available.");
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, layout.width, layout.height);
+
+        images.forEach((img, index) => {
+            const placement = layout.placements[index];
+            ctx.drawImage(img, placement.x, placement.y, placement.width, placement.height);
+        });
+
+        const mime = "image/png";
+        const bytes = await canvasBytes(canvas, mime);
+        return { files: [{ name: `${slug}.png`, bytes, mime }] };
+    } finally {
+        for (const url of urls) URL.revokeObjectURL(url);
+    }
 }
 
 async function drawPlaceholder(width: number, height: number, text: string): Promise<Uint8Array> {

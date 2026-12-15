@@ -51,6 +51,8 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-ip-range-to-cidr": "tests/unit/ip-range-to-cidr.test.ts",
     "catalog-classical-ciphers": "tests/unit/classical-ciphers.test.ts",
     "unit-converter": "tests/unit/unit-converter.test.ts",
+
+    "catalog-sprite-sheet-generator": "tests/unit/sprite-sheet-generator.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

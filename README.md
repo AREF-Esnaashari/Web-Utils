@@ -131,6 +131,8 @@
 
 | **TIFF to PNG** | [`/tiff-to-png`](https://webutils.site/tiff-to-png) | Convert a .tif/.tiff image to PNG locally — preview it, then download. Transparency is preserved and nothing is uploaded. |
 
+| **Sprite Sheet Generator** | [`/sprite-sheet-generator`](https://webutils.site/sprite-sheet-generator) | Combine multiple images into one PNG sprite sheet with automatic or fixed columns, padding, and margin. Runs in the browser. |
+
 The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 
 ---
