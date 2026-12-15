@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Refreshes data/contributors.json from the GitHub API for the Contributors
- * page and README. Uses GITHUB_TOKEN or GH_TOKEN when set (higher rate limit).
+ * Refreshes data/contributors.json and the avatars in public/contributors/
+ * from the GitHub API for the Contributors page. Uses GITHUB_TOKEN or GH_TOKEN when set (higher rate limit).
  *
  *   node scripts/fetch-contributors.mjs
  *
@@ -97,78 +97,4 @@ for (const entry of output.contributors) {
 
 await writeFile(OUT, `${JSON.stringify(output, null, 2)}\n`);
 
-// Weekly commit graph as a self-contained SVG for the README.
-const weeks = output.weeklyCommits;
-const peak = Math.max(1, ...weeks.map((w) => w.commits));
-const W = 720, H = 180, PAD = 28, barGap = 4;
-const barW = weeks.length ? (W - PAD * 2 - barGap * (weeks.length - 1)) / weeks.length : 0;
-const escapeXml = (text) => String(text).replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" })[c]);
-const bars = weeks
-    .map((w, i) => {
-        const h = Math.round(((H - PAD * 2) * w.commits) / peak);
-        const x = PAD + i * (barW + barGap);
-        return `<rect x="${x.toFixed(1)}" y="${H - PAD - h}" width="${barW.toFixed(1)}" height="${Math.max(h, 1)}" rx="2" fill="#0ea5e9"><title>Week of ${escapeXml(w.week)}: ${w.commits} commits</title></rect>`;
-    })
-    .join("");
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Weekly commits to ${REPO}, last ${weeks.length} weeks">
-<rect width="${W}" height="${H}" rx="12" fill="#0b1220"/>
-<text x="${PAD}" y="20" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Weekly commits (last ${weeks.length} weeks, peak ${peak})</text>
-<line x1="${PAD}" y1="${H - PAD}" x2="${W - PAD}" y2="${H - PAD}" stroke="#334155"/>
-${bars}
-<text x="${PAD}" y="${H - 8}" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">${escapeXml(weeks[0]?.week ?? "")}</text>
-<text x="${W - PAD}" y="${H - 8}" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11" text-anchor="end">${escapeXml(weeks[weeks.length - 1]?.week ?? "")}</text>
-</svg>
-`;
-await writeFile(fileURLToPath(new URL("../public/contributors/activity.svg", import.meta.url)), svg);
-
-// README sections between markers.
-const completed = [];
-for (let page = 1; page <= 10; page += 1) {
-    const { data } = await get(`/search/issues?q=${encodeURIComponent(`repo:${REPO} is:issue is:closed reason:completed`)}&sort=created&order=asc&per_page=100&page=${page}`);
-    completed.push(...data.items);
-    if (data.items.length < 100) break;
-}
-const README = fileURLToPath(new URL("../README.md", import.meta.url));
-const { readFile } = await import("node:fs/promises");
-let readme = await readFile(README, "utf8");
-const eol = readme.includes("\r\n") ? "\r\n" : "\n";
-readme = readme.replace(/\r\n/g, "\n");
-const day = output.generatedAt.slice(0, 10);
-const cell = (text) => escapeXml(text).replace(/\|/g, "\\|");
-const completedBlock = [
-    `${completed.length} issues closed as completed (updated ${day}). [See all on GitHub](https://github.com/${REPO}/issues?q=is%3Aissue+is%3Aclosed+reason%3Acompleted).`,
-    "",
-    "<details>",
-    "<summary>Show the list</summary>",
-    "",
-    "| Issue | Title | Closed |",
-    "| :--- | :--- | :--- |",
-    ...completed.map((issue) => `| [#${issue.number}](${issue.html_url}) | ${cell(issue.title)} | ${issue.closed_at.slice(0, 10)} |`),
-    "",
-    "</details>",
-].join("\n");
-const avatars = output.contributors
-    .map((c) => `<a href="${c.profileUrl}" title="@${c.login}: ${c.commits} commits, ${c.mergedPrs} merged PRs"><img src="public${c.avatar}" width="64" height="64" alt="@${c.login}" /></a>`)
-    .join("\n");
-const table = ["| Contributor | Commits | Merged PRs |", "| :--- | ---: | ---: |", ...output.contributors.map((c) => `| [@${c.login}](${c.profileUrl}) | ${c.commits} | ${c.mergedPrs} |`)].join("\n");
-const s = output.stats;
-const contributorsBlock = [
-    `<p align="center">`,
-    avatars,
-    `</p>`,
-    "",
-    table,
-    "",
-    `**${s.mergedPrs}** merged pull requests · **${s.closedIssues}** issues completed · **${s.openIssues}** open · ⭐ **${s.stars}** · 🍴 **${s.forks}** (updated ${day}). See them all on the [Contributors page](https://webutils.site/contributors).`,
-    "",
-    `<img src="public/contributors/activity.svg" alt="Weekly commits over the last ${weeks.length} weeks" width="720" />`,
-].join("\n");
-const fill = (text, name, body) => {
-    const re = new RegExp(`(<!-- ${name}:start -->)[\\s\\S]*?(<!-- ${name}:end -->)`);
-    if (!re.test(text)) throw new Error(`README is missing the ${name} markers`);
-    return text.replace(re, `$1\n${body}\n$2`);
-};
-readme = fill(fill(readme, "completed", completedBlock), "contributors", contributorsBlock);
-await writeFile(README, readme.replace(/\n/g, eol));
-console.log(`Updated README: ${completed.length} completed issues, ${output.contributors.length} contributors.`);
 console.log(`Wrote ${OUT}: ${output.contributors.length} contributors, ${output.stats.mergedPrs} merged PRs, ${output.weeklyCommits.length} weeks of activity.`);
