@@ -60,6 +60,8 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-tap-tempo": "tests/unit/tap-tempo.test.ts",
 
     "catalog-git-command-reference": "tests/unit/git-command-reference.test.ts",
+
+    "catalog-stopwatch": "tests/unit/stopwatch.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

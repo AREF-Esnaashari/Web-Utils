@@ -1,4 +1,5 @@
 import { calculateTimeCardFromFields } from "@/lib/time-card-calculator";
+import { runStopwatchAction } from "@/lib/stopwatch";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
 
@@ -63,7 +64,8 @@ function toRoman(n: number): string {
 
 export function runCatalogCalc(slug: string, fields: Record<string, string>): string {
     if (slug === "time-card-calculator") return calculateTimeCardFromFields(fields);
-    if (has(slug, "todays-date", "cst-time-now", "est-time-now", "pst-time-now", "unix-timestamp", "week-number", "weeks-in-a-year", "world-clock", "stopwatch", "pomodoro")) {
+    if (slug === "stopwatch") return runStopwatchAction(fields);
+    if (has(slug, "todays-date", "cst-time-now", "est-time-now", "pst-time-now", "unix-timestamp", "week-number", "weeks-in-a-year", "world-clock", "pomodoro")) {
         const now = new Date();
         const unix = Math.floor(now.getTime() / 1000);
         const start = new Date(Date.UTC(now.getUTCFullYear(), 0, 1));

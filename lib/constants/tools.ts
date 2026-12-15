@@ -242,6 +242,8 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "http-status-codes",
 
     "ipv6-calculator",
+
+    "stopwatch",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

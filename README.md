@@ -149,6 +149,8 @@
 
 | **IPV6 Calculator** | [`/ipv6-calculator`](https://webutils.site/ipv6-calculator) | Parse an IPv6 address or subnet and show the network, range, mask and address count. |
 
+| **Stopwatch** | [`/stopwatch`](https://webutils.site/stopwatch) | Start, stop, reset and record lap times with millisecond precision. Runs in the browser. |
+
 The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 
 ---
