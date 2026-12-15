@@ -133,6 +133,8 @@
 
 | **Sprite Sheet Generator** | [`/sprite-sheet-generator`](https://webutils.site/sprite-sheet-generator) | Combine multiple images into one PNG sprite sheet with automatic or fixed columns, padding, and margin. Runs in the browser. |
 
+| **Halftone Effect** | [`/halftone-effect`](https://webutils.site/halftone-effect) | Turn an image into a halftone dot screen with adjustable dot size and angle, then download the result. Runs in the browser. |
+
 The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 
 ---

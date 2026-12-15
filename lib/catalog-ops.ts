@@ -31,6 +31,8 @@ import { pngNameForTiff, tiffToPngBytes } from "@/lib/tiff-to-png";
 
 import { computeSpriteSheetLayout, spriteSheetOptionsFromFields } from "@/lib/sprite-sheet";
 
+import { halftonePixels } from "@/lib/image/ops";
+
 export interface CatalogRunInput {
     files: File[];
     text: string;
@@ -207,7 +209,6 @@ async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRu
         };
     }
     const processed = await processImage(file, slug);
-
     const processed = await processImage(file, slug, input.fields);
     return { files: [processed] };
 }
@@ -318,6 +319,8 @@ async function processImage(file: File, slug: string, fields?: Record<string, st
     if (typeof createImageBitmap !== "function" || typeof document === "undefined") {
         return fallbackProcessImage(file, slug, fields);
     }
+
+async function processImage(file: File, slug: string, fields: Record<string, string> = {}): Promise<CatalogRunFile> {
     const bitmap = await createImageBitmap(file);
     let width = bitmap.width;
     let height = bitmap.height;
@@ -375,6 +378,16 @@ async function processImage(file: File, slug: string, fields?: Record<string, st
             image.data[i] = image.data[i + 1] = image.data[i + 2] = value;
         }
         ctx.putImageData(image, 0, 0);
+    }
+    if (has(slug, "halftone")) {
+        const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const sizeValue = Number(fields.size);
+        const angleValue = Number(fields.angle);
+        const size = Number.isFinite(sizeValue) && sizeValue > 0 ? sizeValue : 4;
+        const angle = fields.angle && Number.isFinite(angleValue) ? angleValue : 45;
+        const source = new Uint8ClampedArray(image.data);
+        const output = halftonePixels(canvas.width, canvas.height, source.buffer, size, angle);
+        ctx.putImageData(new ImageData(new Uint8ClampedArray(output), canvas.width, canvas.height), 0, 0);
     }
     if (has(slug, "circle-crop")) {
         ctx.globalCompositeOperation = "destination-in";

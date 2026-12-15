@@ -53,6 +53,8 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "unit-converter": "tests/unit/unit-converter.test.ts",
 
     "catalog-sprite-sheet-generator": "tests/unit/sprite-sheet-generator.test.ts",
+
+    "catalog-halftone-effect": "tests/unit/halftone-ops.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

@@ -131,6 +131,13 @@ A lightweight, high-performance canvas sketching tool.
 - **Use Cases**: System architecture sketches, wireframes, flow diagrams, or quick notes.
 - **Export**: Export sketches directly to PNG.
 
+### 🔘 Halftone Effect (`/halftone-effect`)
+Turn an image into a printable halftone dot screen.
+
+- **Dot size**: Adjust the spacing of the dot grid in pixels.
+- **Screen angle**: Rotate the dot grid from 0° to any angle for the classic 45° halftone look.
+- **Output**: Preview the result and download it as a PNG. Images stay in the tab.
+
 ---
 
 ## 3. PDF, text, encoding and files
