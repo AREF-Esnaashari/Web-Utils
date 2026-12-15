@@ -94,7 +94,14 @@
 | Tool | Route | Description |
 | :--- | :--- | :--- |
 | **Merge PDF** | [`/merge-pdf`](https://webutils.site/merge-pdf) | Combine PDF files in the order you choose. Runs in the browser. |
-| **Split PDF** | [`/split-pdf`](https://webutils.site/split-pdf) | Save every page as its own PDF, packed in a zip. |
+| **Split PDF** | [`/split-pdf`](https://webutils.site/split-pdf) | Save every page as its own PDF, packed in a zip.
+
+### 💼 Business & Finance
+
+| Tool | Route | Description |
+| :--- | :--- | :--- |
+| **Expense Report** | [`/expense-report`](https://webutils.site/expense-report) | Calculate simple interest expenses locally. Value, rate, and years stay on this device. |
+| **Email Signature Generator** | [`/email-signature-generator`](https://webutils.site/email-signature-generator) | Generate an email signature in the browser. Files stay on this device. |
 | **Rotate PDF** | [`/rotate-pdf`](https://webutils.site/rotate-pdf) | Rotate every page 90, 180 or 270 degrees. |
 | **Images to PDF** | [`/images-to-pdf`](https://webutils.site/images-to-pdf) | Put JPG or PNG images on their own pages in one PDF. |
 | **PDF to Text** | [`/pdf-to-text`](https://webutils.site/pdf-to-text) | Extract embedded text from a PDF, then copy it or download a .txt file. Runs in the browser. |

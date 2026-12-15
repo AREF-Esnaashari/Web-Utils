@@ -219,6 +219,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "join-split-lines",
     "classical-ciphers",
     "unit-converter",
+    "expense-report",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

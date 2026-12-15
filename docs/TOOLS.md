@@ -202,3 +202,14 @@ Generate mock files for upload limit testing and stress tests.
 
 - **Custom Sizes**: Generate files ranging from 1 KB up to multiple gigabytes directly in browser memory.
 - **Format Options**: Export as `.txt`, `.bin`, `.pdf`, `.jpg`, `.mp4`, or custom extensions.
+
+### 💼 Expense Report (`/expense-report`)
+
+Calculate simple interest expenses locally. All processing stays on this device — no uploads, no data leaves the browser.
+
+- **Value**: The expense principal amount
+- **Rate**: Interest rate percentage per year
+- **Years**: Time period in years
+- **Interest**: Calculated as `Value × Rate × Years ÷ 100`
+- **Total**: `Value + Interest`
+- **Privacy**: 100% client-side; inputs and results never leave the device
