@@ -1946,7 +1946,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "ip-range-to-cidr",
         name: "IP Range To CIDR",
-        description: "IP Range To CIDR runs in your browser. Files stay on this device.",
+        description: "Convert an IPv4 start–end range into the smallest set of CIDR blocks that covers it. Runs in your browser — nothing is uploaded.",
         category: "developer"
     },
     {

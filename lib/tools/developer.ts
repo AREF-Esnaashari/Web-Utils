@@ -125,8 +125,68 @@ export function ipAddressConverter(text: string, fields: Record<string, string> 
     return runCatalogTextDev("ip-address-converter", text, fields);
 }
 
+function ipToInt(ip: string): number {
+    const parts = ip.split(".");
+    if (parts.length !== 4 || parts.some((part) => !/^\d+$/.test(part))) {
+        throw new Error("Invalid IP address format. Use xxx.xxx.xxx.xxx");
+    }
+    const octets = parts.map(Number);
+    if (octets.some((octet) => octet > 255)) {
+        throw new Error("Invalid IP address format: octet out of range (0-255). Use xxx.xxx.xxx.xxx");
+    }
+    // >>> 0 keeps addresses at or above 128.0.0.0 unsigned instead of wrapping negative.
+    return ((octets[0] << 24) | (octets[1] << 16) | (octets[2] << 8) | octets[3]) >>> 0;
+}
+
+function intToIp(n: number): string {
+    return [(n >>> 24) & 0xff, (n >>> 16) & 0xff, (n >>> 8) & 0xff, n & 0xff].join(".");
+}
+
+function parseIpRange(text: string): [number, number] {
+    const parts = text.trim().split(/\s*-\s*|\s+/).filter(Boolean);
+    if (parts.length !== 2) {
+        throw new Error("Invalid range format. Use start-ip-end-ip or start-ip end-ip");
+    }
+
+    const start = ipToInt(parts[0]);
+    const end = ipToInt(parts[1]);
+
+    if (start > end) {
+        throw new Error("Start IP must be less than or equal to end IP");
+    }
+
+    return [start, end];
+}
+
 export function ipRangeToCidr(text: string, fields: Record<string, string> = {}): string | Promise<string> {
-    return runCatalogTextDev("ip-range-to-cidr", text, fields);
+    void fields;
+    try {
+        const [start, end] = parseIpRange(text);
+        const cidrs: string[] = [];
+
+        let current = start;
+        while (current <= end) {
+            // Largest block that stays aligned at `current` (its low set bit),
+            // capped by the addresses left in the range. 0.0.0.0 aligns to the whole space.
+            const alignment = current === 0 ? 2 ** 32 : (current & -current) >>> 0;
+            const maxBlockSize = Math.min(alignment, end - current + 1);
+
+            // Find the largest power of 2 <= maxBlockSize.
+            let blockSize = 1;
+            let prefix = 32;
+            while (blockSize * 2 <= maxBlockSize) {
+                blockSize *= 2;
+                prefix--;
+            }
+
+            cidrs.push(`${intToIp(current)}/${prefix}`);
+            current += blockSize;
+        }
+
+        return cidrs.join("\n");
+    } catch (error) {
+        return `Error: ${error instanceof Error ? error.message : error}`;
+    }
 }
 
 export function ipv6Calculator(text: string, fields: Record<string, string> = {}): string | Promise<string> {

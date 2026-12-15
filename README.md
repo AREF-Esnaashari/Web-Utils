@@ -114,6 +114,7 @@
 | **Cursive Text Generator** | [`/cursive-text-generator`](https://webutils.site/cursive-text-generator) | Convert plain text into Unicode cursive and calligraphic script styles (Script, Bold Script, Italic Serif, Gothic) for social bios and captions. Runs in the browser. |
 | **Facebook Cover Image** | [`/facebook-cover-image`](https://webutils.site/facebook-cover-image) | Create or resize Facebook profile, page, group and event cover images to exact dimensions with live mobile safe-zone guides. Runs in the browser. |
 | **TOTP Generator** | [`/totp-generator`](https://webutils.site/totp-generator) | Generate RFC 6238 2FA codes (SHA-1, SHA-256, SHA-512) and scannable `otpauth://` QR codes locally using Web Crypto. |
+| **IP Range To CIDR** | [`/ip-range-to-cidr`](https://webutils.site/ip-range-to-cidr) | Convert an IPv4 start–end range into the smallest set of CIDR blocks that covers it, then copy or download the blocks. Runs in the browser. |
 
 The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 
