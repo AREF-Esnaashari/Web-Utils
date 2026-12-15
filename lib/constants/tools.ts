@@ -218,6 +218,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "ip-range-to-cidr",
     "join-split-lines",
     "classical-ciphers",
+    "unit-converter",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;
