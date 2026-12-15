@@ -87,6 +87,7 @@
 | **AI Image Checker** | [`/ai-image-checker`](https://webutils.site/ai-image-checker) | See whether an image carries AI-generation metadata: C2PA Content Credentials, IPTC digital source type, and Stable Diffusion / ComfyUI parameters. Runs in the browser. |
 | **System Design** | [`/system-design`](https://webutils.site/system-design) | Drag-and-drop architecture diagrams with 22 system components, labelled sync/async connections, templates, and SVG/JSON export. |
 | **Dummy File Generator** | [`/dummy`](https://webutils.site/dummy) | Generate mock placeholder files of any size (KB, MB, GB) or extension for testing file upload limits and pipelines. |
+| **Fetch Code Generator** | [`/fetch-code-generator`](https://webutils.site/fetch-code-generator) | Build a JavaScript `fetch()` snippet from a URL, method, headers and body; copy or download the code. Runs in the browser. |
 
 ### 📄 PDF, Text, Encoding & Files
 

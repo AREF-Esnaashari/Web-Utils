@@ -513,6 +513,38 @@ function runDesign(slug: string, fields: Record<string, string>): string {
 }
 
 async function runDeveloper(slug: string, text: string, fields: Record<string, string> = {}): Promise<string> {
+    if (has(slug, "fetch-code-generator")) {
+        const url = (text || fields.url || "").trim();
+        if (!url) throw new Error("Enter a URL.");
+        const method = (fields.method || "GET").toUpperCase();
+        const headersText = fields.headers || "";
+        const body = fields.body || "";
+        const headers = headersText.split(/\r?\n/).reduce((acc, line) => {
+            const colonIdx = line.indexOf(":");
+            if (colonIdx === -1) return acc;
+            const key = line.slice(0, colonIdx).trim();
+            const value = line.slice(colonIdx + 1).trim();
+            if (key) acc[key] = value;
+            return acc;
+        }, {} as Record<string, string>);
+        let code = `fetch('${url}', {\n`;
+        code += `  method: '${method}',\n`;
+        if (Object.keys(headers).length > 0) {
+            code += `  headers: {\n`;
+            for (const [key, value] of Object.entries(headers)) {
+                code += `    '${key}': '${value}',\n`;
+            }
+            code += `  },\n`;
+        }
+        if (body) {
+            code += `  body: ${body},\n`;
+        }
+        code += `})\n`;
+        code += `.then(response => response.json())\n`;
+        code += `.then(data => console.log(data))\n`;
+        code += `.catch(error => console.error('Error:', error))`;
+        return code;
+    }
     if (has(slug, "uuid", "nanoid")) return crypto.randomUUID();
     if (has(slug, "url-encoder") || (has(slug, "url") && has(slug, "encode") && !has(slug, "decode"))) return encodeUrl(text, true);
     if (has(slug, "url-decoder") || (has(slug, "url") && has(slug, "decode"))) return decodeUrl(text);
