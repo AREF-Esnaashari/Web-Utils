@@ -234,6 +234,8 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "tap-tempo",
 
     "video-to-gif",
+
+    "git-command-reference",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

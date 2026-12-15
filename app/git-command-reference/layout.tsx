@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/git-command-reference",
     title: "GIT Command Reference",
-    description: "GIT Command Reference runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Look up Git commands by name or keyword, browse them by category, and copy syntax and examples. Free, private, runs 100% in your browser.",
     keywords: [
         "git command reference",
         "git",
@@ -21,10 +21,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Run GIT Command Reference on code and developer data",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Explain a pasted Git command, with or without arguments",
+        "Search and browse commands by category",
+        "Copy syntax and worked examples with one click",
+        "Runs entirely in your browser — nothing you type is uploaded",
         "Free, no signup",
     ],
 };

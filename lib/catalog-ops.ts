@@ -34,6 +34,8 @@ import { computeSpriteSheetLayout, spriteSheetOptionsFromFields } from "@/lib/sp
 
 import { halftonePixels } from "@/lib/image/ops";
 
+import { runGitCommandReference } from "@/lib/git-command-reference";
+
 export interface CatalogRunInput {
     files: File[];
     text: string;
@@ -845,6 +847,9 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
     }
     if (has(slug, "html-to-jsx")) {
         return htmlToJsx(text);
+
+    if (has(slug, "git-command-reference")) {
+        return runGitCommandReference(text);
     }
     return runCatalogText(slug, text, fields);
 }

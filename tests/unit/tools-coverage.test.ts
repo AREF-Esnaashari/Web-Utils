@@ -57,6 +57,8 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-halftone-effect": "tests/unit/halftone-ops.test.ts",
 
     "catalog-tap-tempo": "tests/unit/tap-tempo.test.ts",
+
+    "catalog-git-command-reference": "tests/unit/git-command-reference.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

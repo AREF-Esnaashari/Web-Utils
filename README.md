@@ -142,6 +142,8 @@
 
 | **Tap Tempo** | [`/tap-tempo`](https://webutils.site/tap-tempo) | Tap in time with a beat (button, Space key, microphone claps, or along to a loaded file) to measure BPM, then play a metronome at that tempo. |
 
+| **GIT Command Reference** | [`/git-command-reference`](https://webutils.site/git-command-reference) | Look up a Git command by pasting it, search the reference, browse by category, and copy syntax and examples. Runs in the browser. |
+
 The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 
 ---

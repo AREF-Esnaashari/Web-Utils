@@ -195,6 +195,8 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 
 - **Tap Tempo** (`/tap-tempo`): Tap a button, press Space, clap into the microphone, or tap along to a loaded audio/video file to measure BPM. A metronome can then click at the measured tempo, and the result can be copied or downloaded. Audio is analysed only in the browser.
 
+- **GIT Command Reference** (`/git-command-reference`): Paste a Git command to get its description, syntax and an example; search the reference or browse it by category (getting started, everyday work, branching & history, syncing, fixing mistakes) and copy entries. Input stays in the tab.
+
 The homepage lists 800+ tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 
 ---

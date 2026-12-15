@@ -93,6 +93,19 @@ describe("catalog tool behavior", () => {
         expect(mockCsv.text).toMatch(/col_1/);
     });
 
+    it("git-command-reference returns git command explanations", async () => {
+        const result = await runCatalogTool("git-command-reference", { files: [], text: "git clone", fields: {} });
+        expect(result.text).toContain("clone");
+        expect(result.text).toContain("git");
+
+        const result2 = await runCatalogTool("git-command-reference", { files: [], text: "git status\ngit commit", fields: {} });
+        expect(result2.text).toMatch(/status/);
+        expect(result2.text).toMatch(/commit/);
+
+        const result3 = await runCatalogTool("git-command-reference", { files: [], text: "", fields: {} });
+        expect(result3.text).toContain("Enter a git command");
+    });
+
     it("runs every text, calc, design, developer, business and security catalog tool", async () => {
         const failures: string[] = [];
         let ran = 0;
