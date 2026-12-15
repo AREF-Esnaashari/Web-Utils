@@ -61,6 +61,16 @@ Send HTTP requests straight from the browser and inspect the response.
 - **Extras**: Copy any request as a cURL command, `Ctrl + Enter` to send, cancel in-flight requests, and a history kept only in `localStorage`.
 - **Limits**: Requests go directly from the browser with no proxy, so the target server must allow CORS.
 
+### 🔢 HTTP Status Codes (`/http-status-codes`)
+Look up HTTP status codes and browse the full 1xx to 5xx reference.
+
+- **Lookup**: Enter a code such as `200`, `404` or `500` to see its description and category.
+- **Search**: Filter the list by code or by description text.
+- **Browse**: Filter by category (`1xx`, `2xx`, `3xx`, `4xx`, `5xx`) and select a row to load its code into the lookup.
+- **Copy / download**: Copy or download the currently filtered list as plain text.
+- **Errors**: Unknown numeric codes and searches with no matches explain what to try next.
+- **Privacy**: The reference is built in; nothing is uploaded.
+
 ---
 
 ## 2. Creative & Media Tools

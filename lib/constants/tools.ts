@@ -238,6 +238,8 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "video-to-gif",
 
     "git-command-reference",
+
+    "http-status-codes",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;
