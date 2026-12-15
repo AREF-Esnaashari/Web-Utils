@@ -127,6 +127,8 @@
 | **IP Range To CIDR** | [`/ip-range-to-cidr`](https://webutils.site/ip-range-to-cidr) | Convert an IPv4 start–end range into the smallest set of CIDR blocks that covers it, then copy or download the blocks. Runs in the browser. |
 | **Classical Ciphers** | [`/classical-ciphers`](https://webutils.site/classical-ciphers) | Encrypt or decrypt text with a Caesar shift or ROT13; case, punctuation and digits stay intact. Runs in the browser. |
 
+| **Image Color Blindness Preview** | [`/image-color-blindness-preview`](https://webutils.site/image-color-blindness-preview) | Preview an image as it may appear with deuteranopia, protanopia or tritanopia. Runs in the browser. |
+
 The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 
 ---

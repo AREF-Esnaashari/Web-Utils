@@ -174,7 +174,8 @@ export default function RootLayout({
                             "/csv-to-xlsx",
                             "/xlsx-to-csv",
                             "/excel-viewer",
-                            "/excel-to-pdf"
+                            "/excel-to-pdf",
+                            "/image-color-blindness-preview"
                           ]
                         }
                       }

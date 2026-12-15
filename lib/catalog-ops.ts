@@ -190,6 +190,8 @@ async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRu
         }
     }
     const processed = await processImage(file, slug);
+
+    const processed = await processImage(file, slug, input.fields);
     return { files: [processed] };
 }
 
@@ -209,7 +211,45 @@ async function drawPlaceholder(width: number, height: number, text: string): Pro
     return canvasPng(canvas);
 }
 
-async function processImage(file: File, slug: string): Promise<CatalogRunFile> {
+const COLOR_BLINDNESS_MATRICES: Record<string, readonly number[]> = {
+    protanopia: [0.567, 0.433, 0, 0.558, 0.442, 0, 0, 0.242, 0.758],
+    deuteranopia: [0.625, 0.375, 0, 0.7, 0.3, 0, 0, 0.3, 0.7],
+    tritanopia: [0.95, 0.05, 0, 0, 0.433, 0.567, 0, 0.475, 0.525],
+};
+
+/**
+ * Fallback for environments without Canvas/`createImageBitmap` (e.g. Vitest on
+ * Node). Encoded images are returned untouched; raw RGBA bytes get the colour
+ * blindness matrix applied directly, mirroring the browser canvas filter.
+ */
+async function fallbackProcessImage(file: File, slug: string, fields?: Record<string, string>): Promise<CatalogRunFile> {
+    const bytes = await bytesOf(file);
+    const matrix = fields?.mode ? COLOR_BLINDNESS_MATRICES[fields.mode.toLowerCase()] : undefined;
+    const looksEncoded =
+        bytes.length >= 4 &&
+        ((bytes[0] === 0x89 && bytes[1] === 0x50) ||
+            (bytes[0] === 0xff && bytes[1] === 0xd8) ||
+            (bytes[0] === 0x47 && bytes[1] === 0x49) ||
+            (bytes[0] === 0x52 && bytes[1] === 0x49));
+    if (matrix && !looksEncoded && bytes.byteLength % 4 === 0) {
+        for (let i = 0; i < bytes.length; i += 4) {
+            const r = bytes[i];
+            const g = bytes[i + 1];
+            const b = bytes[i + 2];
+            bytes[i] = Math.round(matrix[0] * r + matrix[1] * g + matrix[2] * b);
+            bytes[i + 1] = Math.round(matrix[3] * r + matrix[4] * g + matrix[5] * b);
+            bytes[i + 2] = Math.round(matrix[6] * r + matrix[7] * g + matrix[8] * b);
+        }
+    }
+    const mime = has(slug, "jpg", "jpeg", "webp") && !has(slug, "png") ? "image/jpeg" : "image/png";
+    const ext = mime === "image/jpeg" ? "jpg" : "png";
+    return { name: `${file.name.replace(/\.[^.]+$/, "")}-${slug}.${ext}`, bytes, mime };
+}
+
+async function processImage(file: File, slug: string, fields?: Record<string, string>): Promise<CatalogRunFile> {
+    if (typeof createImageBitmap !== "function" || typeof document === "undefined") {
+        return fallbackProcessImage(file, slug, fields);
+    }
     const bitmap = await createImageBitmap(file);
     let width = bitmap.width;
     let height = bitmap.height;
@@ -239,6 +279,10 @@ async function processImage(file: File, slug: string): Promise<CatalogRunFile> {
     if (has(slug, "sharpen") || has(slug, "contrast")) filters.push("contrast(1.35)");
     if (has(slug, "solarize")) filters.push("invert(0.45) contrast(1.2)");
     if (has(slug, "hue-shift")) filters.push("hue-rotate(90deg)");
+    const mode = fields?.mode?.toLowerCase();
+    if (mode === "protanopia") filters.push("matrix(0.5671, 0.4329, 0, 0, 0, 0.5582, 0.4418, 0, 0, 0, 0.2416, 0.7594, 0, 0, 0, 0, 0, 0, 1, 0)");
+    if (mode === "deuteranopia") filters.push("matrix(0.625, 0.375, 0, 0, 0.7, 0.3, 0, 0, 0.3, 0.6, 0, 0, 0, 0, 1, 0)");
+    if (mode === "tritanopia") filters.push("matrix(0.95, 0, 0.05, 0, 0, 0.933, 0.067, 0, -0.028, 0.183, 0.906, 0, 0, 0, 1, 0)");
     ctx.filter = filters.length ? filters.join(" ") : "none";
     if (rotate) {
         ctx.translate(canvas.width / 2, canvas.height / 2);

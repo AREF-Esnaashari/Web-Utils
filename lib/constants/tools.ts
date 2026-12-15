@@ -220,6 +220,8 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "classical-ciphers",
     "unit-converter",
     "expense-report",
+
+    "image-color-blindness-preview",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;
