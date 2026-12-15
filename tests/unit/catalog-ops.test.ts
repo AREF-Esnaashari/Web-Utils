@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { PDFDocument } from "pdf-lib";
 import { TOOLBOX_CATALOG } from "@/lib/constants/toolbox-catalog";
 import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
@@ -168,16 +168,34 @@ describe("catalog tool behavior", () => {
     });
 
     it("image-combiner combines two images side-by-side", async () => {
-        const left = SAMPLE_IMAGE_FILE("left.png", "image/png", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9AwADCoPWT/cG2wAAAABJRU5ErkJggg==");
-        const right = SAMPLE_IMAGE_FILE("right.png", "image/png", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9AwADCoPWT/cG2wAAAABJRU5ErkJggg==");
-        const result = await runCatalogTool("image-combiner", { files: [left, right], text: "", fields: {} });
-        expect(result.files).toBeDefined();
-        expect(result.files![0].bytes.byteLength).toBeGreaterThan(0);
-        expect(result.files![0].mime).toBe("image/png");
+        const left = SAMPLE_IMAGE_FILE("left.png", "image/png", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==");
+        const right = SAMPLE_IMAGE_FILE("right.png", "image/png", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==");
+        const drawImage = vi.fn();
+        const mockCanvas = {
+            width: 0,
+            height: 0,
+            getContext: () => ({ drawImage }),
+            toBlob: (cb: (blob: Blob | null) => void, mime?: string) => {
+                cb(new Blob([new Uint8Array([137, 80, 78, 71])], { type: mime || "image/png" }));
+            },
+        };
+        vi.stubGlobal("createImageBitmap", vi.fn(async () => ({ width: 10, height: 20 })));
+        vi.stubGlobal("document", { createElement: () => mockCanvas });
+        try {
+            const result = await runCatalogTool("image-combiner", { files: [left, right], text: "", fields: {} });
+            expect(mockCanvas.width).toBe(20);
+            expect(mockCanvas.height).toBe(20);
+            expect(drawImage).toHaveBeenCalledTimes(2);
+            expect(result.files).toBeDefined();
+            expect(result.files![0].bytes.byteLength).toBeGreaterThan(0);
+            expect(result.files![0].mime).toBe("image/png");
+        } finally {
+            vi.unstubAllGlobals();
+        }
     });
 
     it("image-combiner requires two images", async () => {
-        const left = SAMPLE_IMAGE_FILE("left.png", "image/png", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9AwADCoPWT/cG2wAAAABJRU5ErkJggg==");
+        const left = SAMPLE_IMAGE_FILE("left.png", "image/png", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==");
         await expect(
             runCatalogTool("image-combiner", { files: [left], text: "", fields: {} })
         ).rejects.toThrow("Add two images.");
