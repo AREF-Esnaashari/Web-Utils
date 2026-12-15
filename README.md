@@ -162,7 +162,7 @@
 
 | **HTML Validator** | [`/html-validator`](https://webutils.site/html-validator) | Paste HTML to check for a missing DOCTYPE, missing html/head/body tags, mismatched closing tags and unclosed tags, with line numbers. Runs in the browser. |
 
-| **Time Calculator** | [`/time-calculator`](https://webutils.site/time-calculator) | Grow a value by a percentage rate over a number of years. Runs in the browser. |
+| **Time Calculator** | [`/time-calculator`](https://webutils.site/time-calculator) | Add and subtract durations, find the time between two clock times (overnight too), or add/subtract a duration from a time. Runs in the browser. |
 
 | **Bubble Text Generator** | [`/bubble-text-generator`](https://webutils.site/bubble-text-generator) | Turn letters and digits into circled bubble characters with outline, filled and squared styles. Runs in the browser. |
 

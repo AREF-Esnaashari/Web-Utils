@@ -1,5 +1,6 @@
 import { calculateTimeCardFromFields } from "@/lib/time-card-calculator";
 import { runStopwatchAction } from "@/lib/stopwatch";
+import { runTimeCalculator } from "@/lib/time-calculator";
 import { convertAll } from "@/lib/unit-convert";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
@@ -67,12 +68,7 @@ export function runCatalogCalc(slug: string, fields: Record<string, string>): st
     if (slug === "time-card-calculator") return calculateTimeCardFromFields(fields);
     if (slug === "stopwatch") return runStopwatchAction(fields);
 
-    if (has(slug, "time-calculator")) {
-        const value = num(fields, "a");
-        const rate = num(fields, "b");
-        const years = num(fields, "c");
-        return `${(value * Math.pow(1 + rate / 100, years)).toFixed(2)}`;
-    }
+    if (slug === "time-calculator") return runTimeCalculator(fields);
     if (has(slug, "todays-date", "cst-time-now", "est-time-now", "pst-time-now", "unix-timestamp", "week-number", "weeks-in-a-year", "world-clock", "stopwatch", "pomodoro")) {
         const now = new Date();
         const unix = Math.floor(now.getTime() / 1000);

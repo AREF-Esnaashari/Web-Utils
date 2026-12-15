@@ -228,7 +228,7 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 
 - **HTML Validator** (`/html-validator`): Paste HTML to check for a missing DOCTYPE, missing html/head/body tags, mismatched closing tags and unclosed tags, with line-and-column reports and copyable results. Markup stays in the tab.
 
-- **Time Calculator** (`/time-calculator`): Grow a value by a percentage rate over a number of years. Inputs stay in the tab.
+- **Time Calculator** (`/time-calculator`): Three modes. **Add up durations**: one per line (`1h 30m`, `90m`, `1.5h`, `1:30:00`; start a line with `-` to subtract) for a total as H:MM:SS, in words, decimal hours and minutes. **Time between**: start and end clock times (24-hour or am/pm); an earlier end time counts as the next day. **Clock ± duration**: move a time forward or back and see whether it lands on another day. Invalid lines and times are reported by line. Inputs stay in the tab.
 
 - **Bubble Text Generator** (`/bubble-text-generator`): Turn letters and digits into circled bubble text. Pick outline (default), filled or squared; punctuation, spaces, newlines and emoji pass through, and nothing leaves the tab.
 
