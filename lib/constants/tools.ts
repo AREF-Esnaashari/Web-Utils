@@ -207,6 +207,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "cursive-text-generator",
     "facebook-cover-image",
     "totp-generator",
+    "stereo-mono-converter",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

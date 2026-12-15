@@ -20,6 +20,7 @@ import { parseCsv, stringifyCsv } from "@/lib/csv";
 import { csvToXlsx, sheetToCsv, xlsxToSheets } from "@/lib/xlsx-ops";
 import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
 import { catalogEntry } from "@/lib/catalog";
+import { stereoToMonoWav } from "@/lib/audio-ops";
 import { pickHex, pickOptionsFromFields } from "@/lib/image-color-picker";
 import { renderFacebookCoverExport } from "@/lib/facebook-cover-canvas";
 import { parseFacebookCoverOptionsFromFields } from "@/lib/facebook-cover-image";
@@ -301,6 +302,9 @@ async function runAudio(slug: string, input: CatalogRunInput): Promise<CatalogRu
     if (has(slug, "extract-audio", "video-to-mp3", "to-wav", "to-mp3")) {
         return { files: [{ name: file.name.replace(/\.[^.]+$/, ".bin"), bytes: await bytesOf(file), mime: file.type || "application/octet-stream" }] };
     }
+    if (has(slug, "stereo-mono-converter")) {
+        return await stereoMonoConvert(file);
+    }
     return { text: `${file.name}\n${file.type || "file"}\n${file.size} bytes\nProcessed locally. Converted copy is the original bytes when the browser cannot re-encode this format.` };
 }
 
@@ -331,6 +335,15 @@ function toneWav(hz: number, seconds: number): Uint8Array {
     view.setUint32(40, data.byteLength, true);
     new Uint8Array(buffer, 44).set(new Uint8Array(data.buffer));
     return new Uint8Array(buffer);
+}
+
+async function stereoMonoConvert(file: File): Promise<CatalogRunResult> {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const mono = stereoToMonoWav(bytes);
+    if (!mono) throw new Error("This converter reads uncompressed WAV audio. Choose a .wav file with 8, 16, 24 or 32-bit PCM samples.");
+    return {
+        files: [{ name: `${file.name.replace(/\.[^.]+$/, "")}-mono.wav`, bytes: mono, mime: "audio/wav" }],
+    };
 }
 
 async function runFiles(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {

@@ -115,6 +115,7 @@ These tools run in the tab. Files are not uploaded.
 - **Cursive Text Generator** (`/cursive-text-generator`): Convert plain text into Unicode Mathematical Script (`𝒜𝒷𝒸`), Bold Script (`𝓐𝓫𝓬`), Italic Serif, Bold Italic, and Gothic Fraktur styles with case transforms (`preserve`, `title`, `lower`, `upper`), optional bold digits, live all-style comparison, one-click copy, and `.txt` export. Text stays in the tab.
 - **Facebook Cover Image** (`/facebook-cover-image`): Crop, zoom, pan, or design Facebook Profile/Page (`851 × 315`), Page HD (`1640 × 624`), Group (`1640 × 856`), and Event (`1920 × 1005`) cover banners with preview-only mobile safe-zone and profile-avatar guides, custom gradient/solid themes, text overlays, and PNG/JPEG/WebP export (`1×` or `2×`). Images stay in the tab.
 - **TOTP Generator** (`/totp-generator`): Generate RFC 6238 time-based one-time passwords (6–10 digits, SHA-1/SHA-256/SHA-512, configurable period) with live countdown, previous/next window preview, random Base32 secret generation, and `otpauth://` URI + QR code generation. Secrets stay in the tab.
+- **Stereo Mono Converter** (`/stereo-mono-converter`): Mix a stereo or multi-channel WAV file down to mono while keeping its sample rate and 8/16/24/32-bit PCM depth. Audio stays in the tab.
 
 The homepage lists 800+ tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 

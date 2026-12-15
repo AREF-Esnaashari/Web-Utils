@@ -4,6 +4,10 @@ export function audioInspector(files: File[], fields: Record<string, string>, te
     return runCatalogTool("audio-inspector", { files, fields, text });
 }
 
+export function stereoMonoConverter(files: File[], fields: Record<string, string>, text: string) {
+    return runCatalogTool("stereo-mono-converter", { files, fields, text });
+}
+
 export function audioSpectrogram(files: File[], fields: Record<string, string>, text: string) {
     return runCatalogTool("audio-spectrogram", { files, fields, text });
 }
