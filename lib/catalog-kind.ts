@@ -76,7 +76,7 @@ function imageSpec(slug: string): CatalogSpec {
     return {
         ui: has(slug, "placeholder", "text-favicon", "signature-generator") || isColorBlindPreview ? "form" : "files",
         op: "image",
-        accept: "image/*",
+        accept: slug === "tiff-to-png" ? "image/tiff,.tif,.tiff" : "image/*",
         multiple: has(slug, "batch", "collage", "stitch", "combine", "contact-sheet", "sprite", "gif-maker"),
         fields: has(slug, "placeholder")
             ? [

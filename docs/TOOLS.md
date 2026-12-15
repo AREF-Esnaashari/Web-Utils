@@ -156,6 +156,8 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 - **IP Range To CIDR** (`/ip-range-to-cidr`): Enter an IPv4 start and end address to get the smallest set of CIDR blocks covering the range (for example `192.168.1.0`–`192.168.1.255` is `192.168.1.0/24`). Copy a block, copy all, or download them as text. Addresses stay in the tab.
 - **Classical Ciphers** (`/classical-ciphers`): Encrypt or decrypt text with a Caesar shift (ROT13 by default); case, punctuation and digits stay intact. Text stays in the tab.
 
+- **TIFF to PNG** (`/tiff-to-png`): Decode a TIFF in the tab (uncompressed or PackBits; grayscale, RGB, palette; 1/8/16-bit), preview the PNG, and download it with alpha preserved.
+
 The homepage lists 800+ tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 
 ---

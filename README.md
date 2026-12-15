@@ -129,6 +129,8 @@
 
 | **Image Color Blindness Preview** | [`/image-color-blindness-preview`](https://webutils.site/image-color-blindness-preview) | Preview an image as it may appear with deuteranopia, protanopia or tritanopia. Runs in the browser. |
 
+| **TIFF to PNG** | [`/tiff-to-png`](https://webutils.site/tiff-to-png) | Convert a .tif/.tiff image to PNG locally — preview it, then download. Transparency is preserved and nothing is uploaded. |
+
 The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 
 ---
