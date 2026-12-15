@@ -273,7 +273,7 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     }
     if (has(slug, "morse")) return [...text.toLowerCase()].map((ch) => MORSE[ch] ?? ch).join(" ");
     if (has(slug, "nato")) return [...text.toLowerCase()].map((ch) => NATO[ch] ?? ch).join(" ");
-    if (has(slug, "braille")) return mapChars(text.toLowerCase(), BRAILLE);
+    if (has(slug, "braille")) return mapChars(String(text ?? "").toLowerCase(), BRAILLE);
     if (has(slug, "ascii-art") || has(slug, "ascii-art-banner")) {
         return text
             .split(/\r?\n/)
