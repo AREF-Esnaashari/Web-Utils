@@ -1,3 +1,4 @@
+import { htmlToMarkdown } from "@/lib/html-to-markdown";
 import { changeCase, countText, type CaseOption } from "@/lib/text-ops";
 import { generateCursiveText, parseCursiveOptionsFromFields } from "@/lib/cursive-text";
 
@@ -281,6 +282,13 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "rich-text")) return stripHtmlTags(text);
     if (has(slug, "docx-to-markdown")) return docxToMarkdown(text);
     if (has(slug, "epub-to-text")) return epubToText(text);
+
+    if (has(slug, "strip-html")) {
+        return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    }
+    if (has(slug, "rich-text") || has(slug, "docx-to-markdown") || has(slug, "epub-to-text")) {
+        return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    }
     if (has(slug, "markdown-to-html")) {
         return text
             .split(/\r?\n/)

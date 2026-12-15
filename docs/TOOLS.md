@@ -178,6 +178,8 @@ These tools run in the tab. Files are not uploaded.
 - **Word Counter** (`/word-counter`): Words, characters, lines, sentences, paragraphs and reading time.
 - **Case Converter** (`/case-converter`): Upper, lower, title, sentence, camel, pascal, snake, kebab and constant case.
 - **Extract Emails** (`/extract-emails`): Pull email addresses out of pasted text, remove duplicates, lowercase or sort them, then copy or download the list.
+
+- **HTML To Markdown** (`/html-to-markdown`): Transform HTML into Markdown, running entirely in the browser.
 - **Base64** (`/base64`): Encode and decode UTF-8 text.
 - **Hash Generator** (`/hash-generator`): SHA-1, SHA-256, SHA-384 and SHA-512.
 - **HTML to JSX** (`/html-to-jsx`): Convert HTML markup to JSX, including `className` attributes and self-closing void elements.

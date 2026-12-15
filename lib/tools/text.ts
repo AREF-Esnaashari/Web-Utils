@@ -3,6 +3,8 @@ import { extractEmailsFromText, type ExtractEmailsSeparator, type ExtractEmailsS
 
 import { findAndReplace as localFindAndReplace } from "@/lib/find-and-replace";
 
+import { htmlToMarkdown as convertHtmlToMarkdown } from "@/lib/html-to-markdown";
+
 
 export function lineNumbers(text: string, fields: Record<string, string> = {}): string {
     return runCatalogText("line-numbers", text, fields);
@@ -61,7 +63,8 @@ export function findAndReplace(text: string, fields: Record<string, string> = {}
 }
 
 export function htmlToMarkdown(text: string, fields: Record<string, string> = {}): string {
-    return runCatalogText("html-to-markdown", text, fields);
+    void fields;
+    return convertHtmlToMarkdown(text);
 }
 
 export function joinSplitLines(text: string, fields: Record<string, string> = {}): string {

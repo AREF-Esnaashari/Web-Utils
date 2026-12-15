@@ -191,6 +191,8 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "braille-translator",
 
     "http-headers-reference",
+
+    "html-to-markdown",
     "merge-pdf",
     "split-pdf",
     "rotate-pdf",
