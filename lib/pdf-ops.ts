@@ -733,4 +733,44 @@ export async function extractPdfText(file: PdfBytes): Promise<string> {
     return textParts.join("\n").trim();
 }
 
+export interface PdfPageCount {
+    pageCount: number;
+    fileSize: number;
+}
+
+/** Count pages in one PDF and report its size in bytes. Throws on empty or corrupt input. */
+export async function countPdfPages(file: PdfBytes, fileSize?: number): Promise<PdfPageCount> {
+    const size = fileSize ?? file.byteLength;
+    if (!file || file.byteLength === 0) {
+        throw new Error("This PDF is empty. Choose a PDF file with content.");
+    }
+    if (!Number.isFinite(size) || size < 0) {
+        throw new Error("Could not read this PDF's size. Try the file again.");
+    }
+    let doc;
+    try {
+        doc = await PDFDocument.load(file);
+    } catch {
+        throw new Error("Could not read this PDF. It may be corrupt or not a real PDF — try another file.");
+    }
+    const pageCount = doc.getPageCount();
+    if (!Number.isFinite(pageCount) || pageCount < 1) {
+        throw new Error("This PDF has no pages to count.");
+    }
+    return { pageCount, fileSize: size };
+}
+
+/** Sum page counts and sizes for a set of counted PDFs. */
+export function summarizePdfPageCounts(counts: PdfPageCount[]): { totalPages: number; totalSize: number } {
+    return counts.reduce(
+        (acc, curr) => ({ totalPages: acc.totalPages + curr.pageCount, totalSize: acc.totalSize + curr.fileSize }),
+        { totalPages: 0, totalSize: 0 },
+    );
+}
+
+export async function pdfPageCounter(file: PdfBytes, fileSize: number): Promise<string> {
+    const { pageCount, fileSize: size } = await countPdfPages(file, fileSize);
+    return `Pages: ${pageCount}, Size: ${size} bytes`;
+}
+
 

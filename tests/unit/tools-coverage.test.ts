@@ -66,6 +66,7 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-html-validator": "tests/unit/html-validator.test.ts",
 
     "time-calculator": "tests/unit/time-calculator.test.ts",
+    "catalog-pdf-page-counter": "tests/unit/pdf-page-counter.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

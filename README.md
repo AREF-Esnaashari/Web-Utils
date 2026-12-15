@@ -113,6 +113,7 @@
 | **Images to PDF** | [`/images-to-pdf`](https://webutils.site/images-to-pdf) | Put JPG or PNG images on their own pages in one PDF. |
 | **PDF to Text** | [`/pdf-to-text`](https://webutils.site/pdf-to-text) | Extract embedded text from a PDF, then copy it or download a .txt file. Runs in the browser. |
 | **PDF Page Dimensions** | [`/pdf-page-dimensions`](https://webutils.site/pdf-page-dimensions) | Show each page's width and height in points and millimetres, with paper size names and a CSV export. |
+| **PDF Page Counter** | [`/pdf-page-counter`](https://webutils.site/pdf-page-counter) | Drop a PDF to see its page count and file size instantly — or several PDFs for combined totals. Runs in the browser, nothing is uploaded. |
 | **Word Counter** | [`/word-counter`](https://webutils.site/word-counter) | Count words, characters, lines and reading time. |
 | **Email List Cleaner** | [`/email-list-cleaner`](https://webutils.site/email-list-cleaner) | Extract and validate email addresses from pasted text, remove duplicates and invalid entries, drop role inboxes, sort and export the cleaned list. |
 | **Case Converter** | [`/case-converter`](https://webutils.site/case-converter) | Switch text between upper, lower, title, camel, snake and kebab case. |

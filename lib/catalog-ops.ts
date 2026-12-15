@@ -7,6 +7,7 @@ import { validateHtml } from "@/lib/html-validator";
 import { runCatalogCalc } from "@/lib/catalog-calc";
 import { runCatalogText } from "@/lib/catalog-text";
 import {
+    countPdfPages,
     extractPdfPages,
     extractPdfText,
     imagesToPdf,
@@ -19,6 +20,7 @@ import {
     rotatePdf,
     splitPdf,
     stripPdfMetadata,
+    summarizePdfPageCounts,
     textToPdf,
     watermarkPdf,
 } from "@/lib/pdf-ops";
@@ -154,6 +156,21 @@ async function runPdf(slug: string, input: CatalogRunInput): Promise<CatalogRunR
     if (has(slug, "pdf-to-text")) {
         const text = await extractPdfText(first);
         return { text };
+    }
+    if (has(slug, "pdf-page-counter")) {
+        const lines: string[] = [];
+        const counts = [];
+        for (const file of input.files) {
+            const count = await countPdfPages(await bytesOf(file), file.size);
+            counts.push(count);
+            const line = `Pages: ${count.pageCount}, Size: ${count.fileSize} bytes`;
+            lines.push(input.files.length > 1 ? `${file.name}: ${line}` : line);
+        }
+        if (counts.length > 1) {
+            const { totalPages, totalSize } = summarizePdfPageCounts(counts);
+            lines.push(`Total: Pages: ${totalPages}, Size: ${totalSize} bytes`);
+        }
+        return { text: lines.join("\n") };
     }
     return { text: await inspectPdf(first) };
 }

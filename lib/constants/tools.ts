@@ -199,6 +199,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "sprite-sheet-generator",
     "images-to-pdf",
     "pdf-to-text",
+    "pdf-page-counter",
 
     "tiff-to-png",
 
