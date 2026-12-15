@@ -226,6 +226,8 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "expense-report",
 
     "image-color-blindness-preview",
+
+    "subtitle-sync-shifter",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

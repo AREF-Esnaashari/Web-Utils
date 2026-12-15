@@ -138,6 +138,15 @@ Turn an image into a printable halftone dot screen.
 - **Screen angle**: Rotate the dot grid from 0° to any angle for the classic 45° halftone look.
 - **Output**: Preview the result and download it as a PNG. Images stay in the tab.
 
+### 🔄 Subtitle Sync Shifter (`/subtitle-sync-shifter`)
+Line subtitle timings up with a video without leaving the tab.
+
+- **Formats**: SRT, VTT, ASS and SSA, detected from the file contents.
+- **Shift**: Move every cue by a positive or negative offset in seconds or a timecode.
+- **Align**: Set the time of the first cue and move the rest of the file by the same amount.
+- **Edge handling**: Optionally clamp cues at 0:00, or get an error when an offset would push cues before the start. Cues that end before 0:00 are removed and reported.
+- **Output**: Preview the shifted subtitles and download them in the same format.
+
 ---
 
 ## 3. PDF, text, encoding and files
