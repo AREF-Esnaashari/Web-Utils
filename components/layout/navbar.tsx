@@ -33,7 +33,10 @@ export function Navbar() {
             <div className="flex h-full w-full items-center justify-between gap-3 px-3 sm:px-4">
                 <div className="flex min-w-0 shrink items-center gap-2.5">
                     <SidebarTrigger
-                        className="size-8 shrink-0 text-muted-foreground hover:text-foreground"
+                        className={cn(
+                            "size-8 shrink-0 text-muted-foreground hover:text-foreground",
+                            open && "md:hidden",
+                        )}
                         aria-label={sidebarOpen ? t("sidebar.close") : t("sidebar.open")}
                     />
 
