@@ -538,11 +538,19 @@ function decodeStreamText(stream: unknown): string {
         if (text !== null) return text;
     }
     if (typeof decodePDFRawStream === "function") {
-        // decodePDFRawStream returns a decoded stream object, not bytes.
+        // decodePDFRawStream returns a decoded stream object (e.g. FlateStream) with decode()/getBytes().
         try {
             const decodedStream = decodePDFRawStream(
                 target as Parameters<typeof decodePDFRawStream>[0],
-            ) as unknown as PdfStreamLike;
+            ) as unknown as PdfStreamLike & { getBytes?: () => Uint8Array };
+            if (typeof decodedStream.decode === "function") {
+                const text = tryBytes(() => decodedStream.decode!());
+                if (text !== null) return text;
+            }
+            if (typeof decodedStream.getBytes === "function") {
+                const text = tryBytes(() => decodedStream.getBytes!());
+                if (text !== null) return text;
+            }
             if (typeof decodedStream.getContents === "function") {
                 const text = tryBytes(() => decodedStream.getContents!());
                 if (text !== null) return text;

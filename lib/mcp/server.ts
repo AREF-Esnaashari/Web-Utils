@@ -300,11 +300,6 @@ export const TOOLS: ToolDef[] = [
         name: "to_cursive",
         title: "Convert text to cursive",
         description: "Convert plain text into Unicode cursive and calligraphic script characters (Script, Bold Script, Italic Serif, Bold Italic, Fraktur, Bold Fraktur).",
-
-        name: "clean_email_list",
-        title: "Clean an email list",
-        description:
-            "Extract and validate email addresses from text, remove duplicates and invalid entries, optionally drop role inboxes such as info@, then return the cleaned list and a summary.",
         inputSchema: {
             type: "object",
             properties: {
@@ -321,11 +316,22 @@ export const TOOLS: ToolDef[] = [
                 digits: oneOf(a, "digits", CURSIVE_DIGIT_MODES, "keep"),
                 caseMode: oneOf(a, "caseMode", CURSIVE_CASE_MODES, "preserve"),
             }).text,
-
+    },
+    {
+        name: "clean_email_list",
+        title: "Clean an email list",
+        description: "Extract, normalize, and deduplicate email addresses from text.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                text: { type: "string" },
                 lowercase: { type: "boolean" },
                 removeDuplicates: { type: "boolean" },
                 removeRoleAddresses: { type: "boolean" },
                 sort: { type: "boolean" },
+            },
+            required: ["text"],
+        },
         run: (a) => {
             const result = cleanEmailList(str(a, "text"), {
                 lowercase: bool(a, "lowercase", true),
@@ -334,6 +340,7 @@ export const TOOLS: ToolDef[] = [
                 sort: bool(a, "sort", false),
             });
             return JSON.stringify(result, null, 2);
+        },
     },
     {
         name: "decode_jwt",

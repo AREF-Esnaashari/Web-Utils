@@ -65,7 +65,6 @@ function toRoman(n: number): string {
 export function runCatalogCalc(slug: string, fields: Record<string, string>): string {
     if (slug === "time-card-calculator") return calculateTimeCardFromFields(fields);
     if (slug === "stopwatch") return runStopwatchAction(fields);
-    if (has(slug, "todays-date", "cst-time-now", "est-time-now", "pst-time-now", "unix-timestamp", "week-number", "weeks-in-a-year", "world-clock", "pomodoro")) {
 
     if (has(slug, "time-calculator")) {
         const value = num(fields, "a");

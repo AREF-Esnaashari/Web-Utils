@@ -116,6 +116,7 @@ describe("tools", () => {
         expect((await tool("to_cursive", { text: "Hello 2026", style: "bold-script", digits: "bold", caseMode: "lower" })).text).toBe("𝓱𝓮𝓵𝓵𝓸 𝟮𝟬𝟮𝟲");
         expect((await tool("to_cursive", { text: "  " })).isError).toBe(true);
         expect((await tool("to_cursive", { text: "Hi", style: "unknown" })).isError).toBe(true);
+    });
 
     it("cleans an email list", async () => {
         const out = JSON.parse(

@@ -167,6 +167,7 @@ async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRu
         }
         const exported = await renderFacebookCoverExport(options, file);
         return { files: [{ name: exported.name, bytes: exported.bytes, mime: exported.mime }] };
+    }
 
     // Before the placeholder-generator shortcut below: this slug also
     // contains "generator", but it needs real files instead of a placeholder.
@@ -219,7 +220,6 @@ async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRu
             files: [{ name: pngNameForTiff(file.name), bytes: png, mime: "image/png" }],
         };
     }
-    const processed = await processImage(file, slug);
     const processed = await processImage(file, slug, input.fields);
     return { files: [processed] };
 }
@@ -326,12 +326,10 @@ async function fallbackProcessImage(file: File, slug: string, fields?: Record<st
     return { name: `${file.name.replace(/\.[^.]+$/, "")}-${slug}.${ext}`, bytes, mime };
 }
 
-async function processImage(file: File, slug: string, fields?: Record<string, string>): Promise<CatalogRunFile> {
+async function processImage(file: File, slug: string, fields: Record<string, string> = {}): Promise<CatalogRunFile> {
     if (typeof createImageBitmap !== "function" || typeof document === "undefined") {
         return fallbackProcessImage(file, slug, fields);
     }
-
-async function processImage(file: File, slug: string, fields: Record<string, string> = {}): Promise<CatalogRunFile> {
     const bitmap = await createImageBitmap(file);
     let width = bitmap.width;
     let height = bitmap.height;
@@ -865,6 +863,7 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
     }
     if (has(slug, "html-to-jsx")) {
         return htmlToJsx(text);
+    }
 
     if (has(slug, "git-command-reference")) {
         return runGitCommandReference(text);

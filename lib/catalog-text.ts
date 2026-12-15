@@ -127,28 +127,6 @@ function stripHtmlTags(text: string): string {
     return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 }
 
-function htmlToMarkdown(text: string): string {
-    return text
-        .replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, "# $1")
-        .replace(/<h2[^>]*>([\s\S]*?)<\/h2>/gi, "## $1")
-        .replace(/<h3[^>]*>([\s\S]*?)<\/h3>/gi, "### $1")
-        .replace(/<h4[^>]*>([\s\S]*?)<\/h4>/gi, "#### $1")
-        .replace(/<h5[^>]*>([\s\S]*?)<\/h5>/gi, "##### $1")
-        .replace(/<h6[^>]*>([\s\S]*?)<\/h6>/gi, "###### $1")
-        .replace(/<b[^>]*>([\s\S]*?)<\/b>/gi, "**$1**")
-        .replace(/<\/b>/gi, "**")
-        .replace(/<strong[^>]*>([\s\S]*?)<\/strong>/gi, "**$1**")
-        .replace(/<\/strong>/gi, "**")
-        .replace(/<i[^>]*>([\s\S]*?)<\/i>/gi, "*$1*")
-        .replace(/<\/i>/gi, "*")
-        .replace(/<em[^>]*>([\s\S]*?)<\/em>/gi, "*$1*")
-        .replace(/<\/em>/gi, "*")
-        .replace(/<a[^>]*href=\"([^\"]*)\"[^>]*>([\s\S]*?)<\/a>/gi, "[$2]($1)")
-        .replace(/<br[\/]?>/gi, "\n")
-        .replace(/<[^>]+>/g, "")
-        .replace(/\n{3,}/g, "\n\n")
-        .trim();
-}
 
 function docxToMarkdown(text: string): string {
     const markdown = text
@@ -348,12 +326,10 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "upside-down")) return mapChars([...text].reverse().join(""), FLIP);
     if (has(slug, "strikethrough")) return strike(text);
     if (has(slug, "small-caps")) return smallCaps(text);
-    if (has(slug, "bubble")) return mapChars(text, BUBBLE);
     if (has(slug, "cursive")) return generateCursiveText(text, parseCursiveOptionsFromFields(fields)).text;
     if (has(slug, "italic-text")) return mapChars(text, ITALIC);
 
     if (has(slug, "bubble")) return bubbleText(text, { style: fields.style });
-    if (has(slug, "italic-text") || has(slug, "cursive")) return mapChars(text, ITALIC);
     if (has(slug, "bold-text") || has(slug, "fancy")) return mapChars(text, BOLD);
     if (has(slug, "fancy-to-plain")) return text.normalize("NFKD").replace(/[^\n\t\x20-\x7E]/g, "");
     if (has(slug, "caption-formatter") || has(slug, "thread-splitter") || has(slug, "youtube-chapters")) {

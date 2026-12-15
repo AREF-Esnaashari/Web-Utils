@@ -326,11 +326,11 @@ interface HtmlElement {
     kind: "element";
     tag: string;
     attributes: HtmlAttribute[];
-    children: HtmlNode[];
+    children: JsxHtmlNode[];
     selfClosing: boolean;
 }
 
-type HtmlNode = HtmlElement | { kind: "text"; value: string };
+type JsxHtmlNode = HtmlElement | { kind: "text"; value: string };
 
 const VOID_HTML_TAGS = new Set([
     "area", "base", "br", "col", "embed", "hr", "img", "input",
@@ -395,9 +395,9 @@ function findHtmlTagEnd(input: string, from: number): number {
     return -1;
 }
 
-function parseHtml(input: string): HtmlNode[] {
-    const root: { tag: string; children: HtmlNode[] } = { tag: "", children: [] };
-    const stack: { tag: string; children: HtmlNode[] }[] = [root];
+function parseHtml(input: string): JsxHtmlNode[] {
+    const root: { tag: string; children: JsxHtmlNode[] } = { tag: "", children: [] };
+    const stack: { tag: string; children: JsxHtmlNode[] }[] = [root];
     let index = 0;
 
     const pushText = (value: string) => {
@@ -485,7 +485,7 @@ function htmlAttributeToJsx(attribute: HtmlAttribute): string {
     return `${name}=${value}`;
 }
 
-function htmlNodeToJsx(node: HtmlNode): string {
+function htmlNodeToJsx(node: JsxHtmlNode): string {
     if (node.kind === "text") return node.value;
 
     const attributes = node.attributes.map(htmlAttributeToJsx).filter((attribute) => attribute.trim());
