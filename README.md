@@ -156,6 +156,8 @@
 
 | **HTML Validator** | [`/html-validator`](https://webutils.site/html-validator) | Paste HTML to check for a missing DOCTYPE, missing html/head/body tags, mismatched closing tags and unclosed tags, with line numbers. Runs in the browser. |
 
+| **Time Calculator** | [`/time-calculator`](https://webutils.site/time-calculator) | Grow a value by a percentage rate over a number of years. Runs in the browser. |
+
 The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 
 ---

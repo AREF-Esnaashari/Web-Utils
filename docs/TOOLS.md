@@ -216,6 +216,8 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 
 - **HTML Validator** (`/html-validator`): Paste HTML to check for a missing DOCTYPE, missing html/head/body tags, mismatched closing tags and unclosed tags, with line-and-column reports and copyable results. Markup stays in the tab.
 
+- **Time Calculator** (`/time-calculator`): Grow a value by a percentage rate over a number of years. Inputs stay in the tab.
+
 The homepage lists 800+ tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 
 ---

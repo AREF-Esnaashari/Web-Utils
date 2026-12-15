@@ -201,6 +201,8 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "pdf-to-text",
 
     "tiff-to-png",
+
+    "time-calculator",
     "word-counter",
     "case-converter",
     "extract-emails",

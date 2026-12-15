@@ -64,6 +64,8 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-stopwatch": "tests/unit/stopwatch.test.ts",
 
     "catalog-html-validator": "tests/unit/html-validator.test.ts",
+
+    "time-calculator": "tests/unit/time-calculator.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {
