@@ -62,6 +62,8 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-git-command-reference": "tests/unit/git-command-reference.test.ts",
 
     "catalog-stopwatch": "tests/unit/stopwatch.test.ts",
+
+    "catalog-html-validator": "tests/unit/html-validator.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

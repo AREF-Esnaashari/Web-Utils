@@ -211,6 +211,8 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 
 - **Stopwatch** (`/stopwatch`): Start, stop, reset and record lap times with millisecond precision, then copy the lap list. Timing stays in the tab.
 
+- **HTML Validator** (`/html-validator`): Paste HTML to check for a missing DOCTYPE, missing html/head/body tags, mismatched closing tags and unclosed tags, with line-and-column reports and copyable results. Markup stays in the tab.
+
 The homepage lists 800+ tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 
 ---

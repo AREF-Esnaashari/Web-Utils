@@ -4,11 +4,14 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/html-validator",
     title: "HTML Validator",
-    description: "HTML Validator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Validate HTML in your browser: check for a missing DOCTYPE, missing html, head or body tags, mismatched closing tags and unclosed tags, with line numbers. Free, private, no uploads.",
     keywords: [
         "html validator",
-        "html",
-        "validator",
+        "html validation",
+        "validate html online",
+        "html checker",
+        "unclosed tag checker",
+        "missing doctype",
         "developer tool",
         "online dev utility",
         "browser code tool",
@@ -20,10 +23,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Run HTML Validator on code and developer data",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Check for a missing DOCTYPE and missing html, head or body tags",
+        "Report mismatched closing tags and unclosed tags with line and column",
+        "Valid and invalid samples to try",
+        "Copy the validation report",
+        "Runs entirely in your browser — markup never leaves your device",
         "Free, no signup",
     ],
 };

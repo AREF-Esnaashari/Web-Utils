@@ -2,6 +2,8 @@ import { base64ToUtf8, decodeUrl, encodeUrl, hashText, utf8ToBase64 } from "@/li
 import { htmlToJsx } from "@/lib/tools/developer";
 
 import { lookupStatusCode, validateStatusCode } from "@/lib/http-status-codes";
+
+import { validateHtml } from "@/lib/html-validator";
 import { runCatalogCalc } from "@/lib/catalog-calc";
 import { runCatalogText } from "@/lib/catalog-text";
 import {
@@ -717,6 +719,7 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
     if (has(slug, "css-formatter") || has(slug, "html-formatter") || has(slug, "javascript-formatter") || has(slug, "sql-formatter") || has(slug, "graphql")) {
         return text.replace(/;\s*/g, ";\n").replace(/\{\s*/g, " {\n  ").replace(/\s*\}/g, "\n}\n").trim();
     }
+    if (has(slug, "html-validator")) return validateHtml(text);
     if (has(slug, "regex-escape")) return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     if (has(slug, "regex")) {
         const pattern = fields.a || text.split("\n")[0] || ".";
