@@ -3,6 +3,7 @@ import { htmlToMarkdown } from "@/lib/html-to-markdown";
 import { cleanEmailList } from "@/lib/email-list-cleaner";
 
 import { bubbleText } from "@/lib/bubble-text";
+import { brailleFromFields } from "@/lib/braille";
 import { cipherFromFields } from "@/lib/classical-ciphers";
 import { changeCase, countText, type CaseOption } from "@/lib/text-ops";
 import { generateCursiveText, parseCursiveOptionsFromFields } from "@/lib/cursive-text";
@@ -65,12 +66,6 @@ const NATO: Record<string, string> = {
     h: "Hotel", i: "India", j: "Juliett", k: "Kilo", l: "Lima", m: "Mike", n: "November",
     o: "Oscar", p: "Papa", q: "Quebec", r: "Romeo", s: "Sierra", t: "Tango", u: "Uniform",
     v: "Victor", w: "Whiskey", x: "X-ray", y: "Yankee", z: "Zulu",
-};
-
-const BRAILLE: Record<string, string> = {
-    a: "⠁", b: "⠃", c: "⠉", d: "⠙", e: "⠑", f: "⠋", g: "⠛", h: "⠓", i: "⠊", j: "⠚",
-    k: "⠅", l: "⠇", m: "⠍", n: "⠝", o: "⠕", p: "⠏", q: "⠟", r: "⠗", s: "⠎", t: "⠞",
-    u: "⠥", v: "⠧", w: "⠺", x: "⠭", y: "⠽", z: "⠵", " ": " ",
 };
 
 function mapChars(text: string, table: Record<string, string>): string {
@@ -287,7 +282,7 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     }
     if (has(slug, "morse")) return [...text.toLowerCase()].map((ch) => MORSE[ch] ?? ch).join(" ");
     if (has(slug, "nato")) return [...text.toLowerCase()].map((ch) => NATO[ch] ?? ch).join(" ");
-    if (has(slug, "braille")) return mapChars(String(text ?? "").toLowerCase(), BRAILLE);
+    if (has(slug, "braille")) return brailleFromFields(String(text ?? ""), fields);
     if (has(slug, "ascii-art") || has(slug, "ascii-art-banner")) {
         return text
             .split(/\r?\n/)
