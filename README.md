@@ -57,6 +57,7 @@
 | **Video Editor** | [`/video-editor`](https://webutils.site/video-editor) | Browser-based video trimmer with interactive playhead scrubbing, visual filters, rotations, flips, and client-side WebM export. |
 | **Stereo Mono Converter** | [`/stereo-mono-converter`](https://webutils.site/stereo-mono-converter) | Mix stereo or multi-channel WAV audio down to mono in the browser. Keeps the sample rate and bit depth; the file never leaves your device. |
 | **Screen Recorder** | [`/screen-recorder`](https://webutils.site/screen-recorder) | Record your screen in the browser (up to 60 seconds), preview the clip, and download it as WebM. Recordings stay on this device. |
+| **Video Converter** | [`/video-converter`](https://webutils.site/video-converter) | Convert video to WebM or MP4, or extract the audio track as WAV, with resolution, frame rate and quality controls. |
 | **Quick Draw** | [`/draw`](https://webutils.site/draw) | Smooth freehand sketching canvas for rapid architectural diagrams, wireframes, and quick ideas. |
 
 ### 📄 Document Formats & Previewers

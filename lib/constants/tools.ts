@@ -209,6 +209,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "totp-generator",
     "stereo-mono-converter",
     "screen-recorder",
+    "video-converter",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

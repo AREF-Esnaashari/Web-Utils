@@ -79,12 +79,18 @@ Client-side video trimmer and filter processor.
 
 ### 📹 Screen Recorder (`/screen-recorder`)
 Screen Recorder captures your screen directly in the browser. Files stay on this device.
-
 - **Input**: The screen, window or tab chosen in the browser capture picker; any audio the browser shares with the capture is included
 - **Output**: WebM video file downloadable to the local device
 - **Features**: Start and stop recording manually, automatic stop after 60 seconds, preview of the finished clip with its size and file name
 - **Export**: Download the recorded clip as a WebM file
 - **Privacy**: 100% client-side; no files uploaded, no server interaction
+### 🎞️ Video Converter (`/video-converter`)
+Re-encode a video in the browser or pull its audio track out as WAV.
+- **Inputs**: Any video or audio file the browser can decode (MP4, WebM, MOV, MP3, WAV and similar), up to 2 GB. Empty, unsupported and oversized files are rejected with a message that says what to do next.
+- **Video outputs**: WebM (VP9 or VP8 with Opus) and MP4 (H.264 with AAC) when this browser's `MediaRecorder` supports them. Formats the browser cannot record are hidden instead of failing silently.
+- **Options**: Resolution cap (original, 1080p, 720p, 480p), frame rate (30, 24, 15 fps), quality preset and a keep-audio switch. Every option changes the encoded output.
+- **WAV output**: Decodes the audio with Web Audio and writes 16-bit PCM at the source sample rate, for both video and audio inputs.
+- **Limits**: Video re-encoding records in real time through `canvas.captureStream()` and `MediaRecorder`, so a long clip takes about as long as it plays; keep the tab visible. Progress can be cancelled, and the result is previewed and downloaded as `name.<ext>` before starting over.
 
 ### 🔍 AI Image Checker (`/ai-image-checker`)
 Shows whether an image carries AI-generation or provenance metadata.
