@@ -3,6 +3,7 @@ import { runCatalogCalc } from "@/lib/catalog-calc";
 import { runCatalogText } from "@/lib/catalog-text";
 import {
     extractPdfPages,
+    extractPdfText,
     imagesToPdf,
     inspectPdf,
     mergePdfs,
@@ -126,6 +127,10 @@ async function runPdf(slug: string, input: CatalogRunInput): Promise<CatalogRunR
         const text = new TextDecoder().decode(first);
         const bytes = await textToPdf(text, files[0].name);
         return { files: [{ name: "table.pdf", bytes, mime: "application/pdf" }] };
+    }
+    if (has(slug, "pdf-to-text")) {
+        const text = await extractPdfText(first);
+        return { text };
     }
     return { text: await inspectPdf(first) };
 }

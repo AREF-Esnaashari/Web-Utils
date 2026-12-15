@@ -96,6 +96,7 @@
 | **Split PDF** | [`/split-pdf`](https://webutils.site/split-pdf) | Save every page as its own PDF, packed in a zip. |
 | **Rotate PDF** | [`/rotate-pdf`](https://webutils.site/rotate-pdf) | Rotate every page 90, 180 or 270 degrees. |
 | **Images to PDF** | [`/images-to-pdf`](https://webutils.site/images-to-pdf) | Put JPG or PNG images on their own pages in one PDF. |
+| **PDF to Text** | [`/pdf-to-text`](https://webutils.site/pdf-to-text) | Extract embedded text from a PDF, then copy it or download a .txt file. Runs in the browser. |
 | **Word Counter** | [`/word-counter`](https://webutils.site/word-counter) | Count words, characters, lines and reading time. |
 | **Case Converter** | [`/case-converter`](https://webutils.site/case-converter) | Switch text between upper, lower, title, camel, snake and kebab case. |
 | **Extract Emails** | [`/extract-emails`](https://webutils.site/extract-emails) | Pull email addresses out of text, remove duplicates, and copy or download the list. |

@@ -132,6 +132,14 @@ These tools run in the tab. Files are not uploaded.
 - **TOTP Generator** (`/totp-generator`): Generate RFC 6238 time-based one-time passwords (6–10 digits, SHA-1/SHA-256/SHA-512, configurable period) with live countdown, previous/next window preview, random Base32 secret generation, and `otpauth://` URI + QR code generation. Secrets stay in the tab.
 - **Stereo Mono Converter** (`/stereo-mono-converter`): Mix a stereo or multi-channel WAV file down to mono while keeping its sample rate and 8/16/24/32-bit PCM depth. Audio stays in the tab.
 
+### 📝 PDF to Text (`/pdf-to-text`)
+Extract the embedded text from a PDF in this tab, then copy it or download it as a `.txt` file.
+
+- **Extract**: Choose one PDF; the text of every page is extracted in reading order and shown in a preview.
+- **Copy / download**: Copy the extracted text to the clipboard or save it as a `.txt` file named after the PDF.
+- **Scanned PDFs**: Image-only or scanned PDFs have no embedded text, so the tool says so instead of returning empty output.
+- **Privacy**: The file is processed locally in the browser and is never uploaded.
+
 The homepage lists 800+ tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 
 ---
