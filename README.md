@@ -136,6 +136,8 @@
 
 | **Halftone Effect** | [`/halftone-effect`](https://webutils.site/halftone-effect) | Turn an image into a halftone dot screen with adjustable dot size and angle, then download the result. Runs in the browser. |
 
+| **Tap Tempo** | [`/tap-tempo`](https://webutils.site/tap-tempo) | Tap in time with a beat (button, Space key, microphone claps, or along to a loaded file) to measure BPM, then play a metronome at that tempo. |
+
 The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 
 ---

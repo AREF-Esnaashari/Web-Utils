@@ -184,6 +184,8 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 
 - **TIFF to PNG** (`/tiff-to-png`): Decode a TIFF in the tab (uncompressed or PackBits; grayscale, RGB, palette; 1/8/16-bit), preview the PNG, and download it with alpha preserved.
 
+- **Tap Tempo** (`/tap-tempo`): Tap a button, press Space, clap into the microphone, or tap along to a loaded audio/video file to measure BPM. A metronome can then click at the measured tempo, and the result can be copied or downloaded. Audio is analysed only in the browser.
+
 The homepage lists 800+ tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 
 ---

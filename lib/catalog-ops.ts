@@ -20,6 +20,7 @@ import {
 import { extractZip, makeZip, textFile } from "@/lib/zip-ops";
 import { parseCsv, stringifyCsv } from "@/lib/csv";
 import { csvToXlsx, sheetToCsv, xlsxToSheets } from "@/lib/xlsx-ops";
+import { computeTapTempo, formatTapTempoReport, parseTapTimestamps } from "@/lib/tap-tempo";
 import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
 import { catalogEntry } from "@/lib/catalog";
 import { stereoToMonoWav } from "@/lib/audio-ops";
@@ -419,6 +420,21 @@ function canvasBytes(canvas: HTMLCanvasElement, mime: string): Promise<Uint8Arra
 }
 
 async function runAudio(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
+    if (slug === "tap-tempo") {
+        const source = input.text.trim() ? input.text : input.fields.timestamps ?? "";
+        if (!source.trim()) {
+            throw new Error(
+                input.files.length
+                    ? "A loaded file only plays in the Tap Tempo page so you can tap along to it. Tap the button at least twice, or paste tap timestamps in milliseconds (for example: 0, 500, 1000)."
+                    : "Tap the button at least twice, or paste tap timestamps in milliseconds (for example: 0, 500, 1000).",
+            );
+        }
+        const windowField = Number(input.fields.window);
+        const stats = computeTapTempo(parseTapTimestamps(source), {
+            window: Number.isInteger(windowField) && windowField > 0 ? windowField : "all",
+        });
+        return { text: formatTapTempoReport(stats) };
+    }
     if (has(slug, "tone", "noise", "dtmf", "binaural", "frequency-sweep", "metronome", "piano") && !input.files.length) {
         const hz = Number(input.fields.hz || 440);
         const seconds = Math.min(10, Math.max(0.2, Number(input.fields.seconds || 2)));
