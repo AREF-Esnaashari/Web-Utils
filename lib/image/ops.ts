@@ -66,6 +66,14 @@ export type ImageJob =
           filter?: string;
           format: ImageExportFormat;
           quality: number;
+      }
+    | {
+          op: "halftone";
+          width: number;
+          height: number;
+          pixels: ArrayBuffer;
+          size: number;
+          angle: number;
       };
 
 export interface ImageJobResult {
@@ -406,6 +414,43 @@ export function resizePixels(
     return { width: tw, height: th, pixels: asArrayBuffer(dest) };
 }
 
+export function halftonePixels(
+    width: number,
+    height: number,
+    source: ArrayBuffer,
+    size = 4,
+    angle = 45
+): ArrayBuffer {
+    const src = pixelsOf(source);
+    const dest = new Uint8ClampedArray(src.length);
+    const cell = Math.max(1, size);
+    const radians = (angle * Math.PI) / 180;
+    const cos = Math.cos(radians);
+    const sin = Math.sin(radians);
+    const half = cell / 2;
+    const maxDistance = half * Math.SQRT2;
+
+    for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+            const i = (y * width + x) * 4;
+            const luma = 0.2126 * src[i] + 0.7152 * src[i + 1] + 0.0722 * src[i + 2];
+            const u = x * cos - y * sin;
+            const v = x * sin + y * cos;
+            const du = (((u % cell) + cell) % cell) - half;
+            const dv = (((v % cell) + cell) % cell) - half;
+            const distance = Math.hypot(du, dv);
+            const radius = (1 - luma / 255) * maxDistance;
+            const value = distance < radius ? 0 : 255;
+            dest[i] = value;
+            dest[i + 1] = value;
+            dest[i + 2] = value;
+            dest[i + 3] = src[i + 3];
+        }
+    }
+
+    return asArrayBuffer(dest);
+}
+
 async function exportWithCanvasFilter(job: Extract<ImageJob, { op: "export" }>): Promise<{
     pixels: ArrayBuffer;
     encoded: ArrayBuffer;
@@ -497,6 +542,12 @@ export async function applyImageJob(job: ImageJob, ctx: WorkerHandlerContext): P
                 encoded: encoded?.encoded,
                 mimeType: encoded?.mimeType,
             };
+        }
+        case "halftone": {
+            const { width, height, pixels, size = 4, angle = 45 } = job;
+            const output = halftonePixels(width, height, pixels, size, angle);
+            ctx?.reportProgress(1, "Halftone applied.", "filters");
+            return { width, height, pixels: output };
         }
     }
 }

@@ -4,12 +4,13 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/halftone-effect",
     title: "Halftone Effect",
-    description: "Halftone Effect runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Turn an image into a halftone dot screen: adjust dot size and screen angle, preview the result and download it as a PNG. Free, private, runs 100% in your browser with no file uploads.",
     keywords: [
         "halftone effect",
         "halftone",
+        "halftone generator",
+        "dot screen",
         "effect",
-        "image tool",
         "online image editor",
         "browser image converter",
         "no upload",
@@ -21,10 +22,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "MultimediaApplication",
     featureList: [
-        "Edit or convert images with Halftone Effect",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Turn an image into a halftone dot screen with adjustable dot size",
+        "Rotate the dot grid with an adjustable screen angle",
+        "Preview the result and download it as a PNG",
+        "Runs entirely in your browser — images never leave your device",
         "Free, no signup",
     ],
 };

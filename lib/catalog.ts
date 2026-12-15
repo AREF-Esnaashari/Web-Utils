@@ -11,6 +11,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "split-pdf",
     "rotate-pdf",
     "images-to-pdf",
+    "pdf-to-text",
     "word-counter",
     "case-converter",
     "extract-emails",
@@ -26,6 +27,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "time-card-calculator",
     "cursive-text-generator",
     "facebook-cover-image",
+    "pdf-page-counter",
 ]);
 
 const TAKEN_SLUGS = new Set([

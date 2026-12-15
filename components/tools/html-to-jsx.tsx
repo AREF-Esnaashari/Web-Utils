@@ -9,7 +9,7 @@ export function HtmlToJsxPage() {
             name="HTML To Jsx"
             description="HTML To Jsx runs on code and developer data in this tab."
             fields={[]}
-            transform={(text, fields) => htmlToJsx(text, fields)}
+            transform={(text) => htmlToJsx(text)}
         />
     );
 }

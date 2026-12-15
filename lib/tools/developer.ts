@@ -1,4 +1,5 @@
 import { runCatalogTool } from "@/lib/catalog-ops";
+import { formatHeaderBlock } from "@/lib/http-headers";
 
 async function runCatalogTextDev(slug: string, text: string, fields: Record<string, string>): Promise<string> {
     const result = await runCatalogTool(slug, { files: [], fields, text });
@@ -97,8 +98,215 @@ export function htmlEntityEncoder(text: string, fields: Record<string, string> =
     return runCatalogTextDev("html-entity-encoder", text, fields);
 }
 
-export function htmlFormatter(text: string, fields: Record<string, string> = {}): string | Promise<string> {
-    return runCatalogTextDev("html-formatter", text, fields);
+const VOID_ELEMENTS = new Set([
+    "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
+    "param", "source", "track", "wbr"
+]);
+
+const INLINE_ELEMENTS = new Set([
+    "a", "abbr", "b", "bdi", "bdo", "br", "cite", "code", "data", "dfn", "em",
+    "i", "img", "kbd", "mark", "q", "ruby", "s", "samp", "small", "span",
+    "strong", "sub", "sup", "time", "u", "var", "wbr",
+]);
+
+const RAW_TEXT_ELEMENTS = new Set(["pre", "script", "style", "textarea"]);
+
+type HtmlToken =
+    | { kind: "open"; raw: string; tagName: string; selfClosing: boolean }
+    | { kind: "close"; raw: string; tagName: string }
+    | { kind: "leaf"; raw: string }
+    | { kind: "text"; raw: string; preserve?: boolean };
+
+interface HtmlElementNode {
+    type: "element";
+    tagName: string;
+    open: string;
+    close: string | null;
+    selfClosing: boolean;
+    children: HtmlNode[];
+}
+
+type HtmlNode =
+    | { type: "text"; raw: string; preserve?: boolean }
+    | { type: "leaf"; raw: string }
+    | HtmlElementNode;
+
+function htmlTagName(raw: string, closing: boolean): string {
+    const match = raw.match(closing ? /^<\/\s*([A-Za-z][^\s/>]*)/ : /^<\s*([A-Za-z][^\s/>]*)/);
+    return match?.[1]?.toLowerCase() ?? "";
+}
+
+/** Index of the `>` ending the tag at `start`, ignoring `>` inside quoted attributes. */
+function findTagEnd(html: string, start: number): number {
+    let quote: string | null = null;
+    for (let i = start; i < html.length; i += 1) {
+        const ch = html.charAt(i);
+        if (quote) {
+            if (ch === quote) quote = null;
+        } else if (ch === '"' || ch === "'") {
+            quote = ch;
+        } else if (ch === ">") {
+            return i;
+        }
+    }
+    return -1;
+}
+
+function tokenizeHtml(html: string): HtmlToken[] {
+    const tokens: HtmlToken[] = [];
+    let i = 0;
+    while (i < html.length) {
+        if (html.charAt(i) !== "<") {
+            const lt = html.indexOf("<", i);
+            const txt = lt !== -1 ? html.slice(i, lt) : html.slice(i);
+            if (txt.trim()) tokens.push({ kind: "text", raw: txt });
+            i = lt !== -1 ? lt : html.length;
+            continue;
+        }
+        if (html.startsWith("<!--", i)) {
+            const end = html.indexOf("-->", i + 4);
+            const stop = end === -1 ? html.length : end + 3;
+            tokens.push({ kind: "leaf", raw: html.slice(i, stop) });
+            i = stop;
+            continue;
+        }
+        const gt = findTagEnd(html, i);
+        if (gt === -1) {
+            tokens.push({ kind: "leaf", raw: html.slice(i) });
+            break;
+        }
+        const raw = html.slice(i, gt + 1);
+        if (raw.startsWith("</")) {
+            tokens.push({ kind: "close", raw, tagName: htmlTagName(raw, true) });
+            i = gt + 1;
+            continue;
+        }
+        if (raw.startsWith("<!") || raw.startsWith("<?")) {
+            tokens.push({ kind: "leaf", raw });
+            i = gt + 1;
+            continue;
+        }
+        const tagName = htmlTagName(raw, false);
+        const selfClosing = raw.endsWith("/>") || VOID_ELEMENTS.has(tagName);
+        tokens.push({ kind: "open", raw, tagName, selfClosing });
+        i = gt + 1;
+        if (!selfClosing && RAW_TEXT_ELEMENTS.has(tagName)) {
+            const closeIndex = html.slice(i).search(new RegExp(`</${tagName}\\s*>`, "i"));
+            if (closeIndex !== -1) {
+                const content = html.slice(i, i + closeIndex);
+                if (content) tokens.push({ kind: "text", raw: content, preserve: true });
+                const closeEnd = findTagEnd(html, i + closeIndex);
+                const stop = closeEnd === -1 ? html.length : closeEnd + 1;
+                tokens.push({ kind: "close", raw: html.slice(i + closeIndex, stop), tagName });
+                i = stop;
+            } else if (i < html.length) {
+                tokens.push({ kind: "text", raw: html.slice(i), preserve: true });
+                i = html.length;
+            }
+        }
+    }
+    return tokens;
+}
+
+function indentUnitFromFields(fields: Record<string, string>): string {
+    const raw = fields.indentSize ?? fields.indent ?? fields.tabSize;
+    if (raw == null || raw === "") return "  ";
+    if (raw === "tab" || raw === "\t") return "\t";
+    const size = Number.parseInt(raw, 10);
+    if (Number.isFinite(size)) return " ".repeat(Math.min(8, Math.max(0, size)));
+    return "  ";
+}
+
+export function htmlFormatter(
+    text: string | null | undefined,
+    fields: Record<string, string> = {}
+): string {
+    if (text == null || text === "") return "";
+
+    const html = String(text).replace(/\r\n|\r/g, "\n");
+    if (!html.trim()) return "";
+
+    const indentUnit = indentUnitFromFields(fields);
+
+    // Build a tolerant tree: unclosed elements keep whatever children they have.
+    const root: HtmlNode[] = [];
+    const stack: HtmlElementNode[] = [];
+    const append = (node: HtmlNode) => {
+        (stack[stack.length - 1]?.children ?? root).push(node);
+    };
+
+    for (const token of tokenizeHtml(html)) {
+        if (token.kind === "text") {
+            append({ type: "text", raw: token.raw, preserve: token.preserve });
+        } else if (token.kind === "leaf") {
+            append({ type: "leaf", raw: token.raw });
+        } else if (token.kind === "close") {
+            let matched = false;
+            for (let s = stack.length - 1; s >= 0; s -= 1) {
+                if (stack[s].tagName === token.tagName) {
+                    stack[s].close = token.raw;
+                    stack.length = s;
+                    matched = true;
+                    break;
+                }
+            }
+            if (!matched) append({ type: "leaf", raw: token.raw });
+        } else {
+            const node: HtmlElementNode = {
+                type: "element",
+                tagName: token.tagName,
+                open: token.raw,
+                close: null,
+                selfClosing: token.selfClosing,
+                children: [],
+            };
+            append(node);
+            if (!token.selfClosing) stack.push(node);
+        }
+    }
+
+    // Single-line text keeps its spacing (` Hello `); multiline text is
+    // collapsed so pretty-printed input does not leak stray indentation.
+    const inlineText = (node: Extract<HtmlNode, { type: "text" }>): string => {
+        if (node.preserve) return node.raw;
+        return node.raw.includes("\n") ? node.raw.trim().replace(/\s+/g, " ") : node.raw;
+    };
+
+    const isInline = (node: HtmlNode): boolean => {
+        if (node.type === "text") return true;
+        if (node.type === "element") return INLINE_ELEMENTS.has(node.tagName);
+        return false;
+    };
+
+    const renderInline = (node: HtmlNode): string => {
+        if (node.type === "text") return inlineText(node);
+        if (node.type === "leaf") return node.raw.trim();
+        if (node.selfClosing) return node.open.trim();
+        return node.open + node.children.map(renderInline).join("") + (node.close ?? "");
+    };
+
+    const render = (node: HtmlNode, depth: number): string => {
+        const pad = indentUnit.repeat(depth);
+        if (node.type === "text") {
+            return pad + (node.preserve ? node.raw : inlineText(node).trim());
+        }
+        if (node.type === "leaf") return pad + node.raw.trim();
+        if (node.selfClosing) return pad + node.open.trim();
+        if (node.children.length === 0) {
+            return pad + node.open + (node.close ?? "");
+        }
+        // Text-only and inline-content elements stay on one line, e.g.
+        // `<p>Hello</p>`, `<span>inner</span>` or `<p>Hello <b>world</b></p>`.
+        if (node.children.every(isInline)) {
+            return pad + renderInline(node);
+        }
+        const lines = [pad + node.open];
+        for (const child of node.children) lines.push(render(child, depth + 1));
+        if (node.close) lines.push(pad + node.close);
+        return lines.join("\n");
+    };
+
+    return root.map((node) => render(node, 0)).join("\n").trim();
 }
 
 export function htmlValidator(text: string, fields: Record<string, string> = {}): string | Promise<string> {
@@ -109,12 +317,214 @@ export function htmlTableGenerator(text: string, fields: Record<string, string> 
     return runCatalogTextDev("html-table-generator", text, fields);
 }
 
-export function htmlToJsx(text: string, fields: Record<string, string> = {}): string | Promise<string> {
-    return runCatalogTextDev("html-to-jsx", text, fields);
+interface HtmlAttribute {
+    name: string;
+    value: string | null;
 }
 
-export function httpHeadersReference(text: string, fields: Record<string, string> = {}): string | Promise<string> {
-    return runCatalogTextDev("http-headers-reference", text, fields);
+interface HtmlElement {
+    kind: "element";
+    tag: string;
+    attributes: HtmlAttribute[];
+    children: JsxHtmlNode[];
+    selfClosing: boolean;
+}
+
+type JsxHtmlNode = HtmlElement | { kind: "text"; value: string };
+
+const VOID_HTML_TAGS = new Set([
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "keygen", "link", "meta", "param", "source", "track", "wbr",
+]);
+
+function parseHtmlAttributes(raw: string): HtmlAttribute[] {
+    const attributes: HtmlAttribute[] = [];
+    let index = 0;
+
+    while (index < raw.length) {
+        while (index < raw.length && /\s/.test(raw[index])) index += 1;
+        if (index >= raw.length) break;
+        if (raw[index] === "/") {
+            index += 1;
+            continue;
+        }
+
+        const nameStart = index;
+        while (index < raw.length && !/[\s=]/.test(raw[index])) index += 1;
+        const name = raw.slice(nameStart, index);
+
+        while (index < raw.length && /\s/.test(raw[index])) index += 1;
+
+        let value: string | null = null;
+        if (raw[index] === "=") {
+            index += 1;
+            while (index < raw.length && /\s/.test(raw[index])) index += 1;
+            const quote = raw[index];
+            if (quote === '"' || quote === "'") {
+                const end = raw.indexOf(quote, index + 1);
+                const stop = end === -1 ? raw.length : end + 1;
+                value = raw.slice(index, stop);
+                index = stop;
+            } else {
+                const valueStart = index;
+                while (index < raw.length && !/\s/.test(raw[index])) index += 1;
+                value = raw.slice(valueStart, index);
+            }
+        }
+
+        if (name) attributes.push({ name, value });
+    }
+
+    return attributes;
+}
+
+function findHtmlTagEnd(input: string, from: number): number {
+    let quote: string | null = null;
+
+    for (let index = from; index < input.length; index += 1) {
+        const char = input[index];
+        if (quote) {
+            if (char === quote) quote = null;
+        } else if (char === '"' || char === "'") {
+            quote = char;
+        } else if (char === ">") {
+            return index;
+        }
+    }
+
+    return -1;
+}
+
+function parseHtml(input: string): JsxHtmlNode[] {
+    const root: { tag: string; children: JsxHtmlNode[] } = { tag: "", children: [] };
+    const stack: { tag: string; children: JsxHtmlNode[] }[] = [root];
+    let index = 0;
+
+    const pushText = (value: string) => {
+        if (value) stack[stack.length - 1].children.push({ kind: "text", value });
+    };
+
+    while (index < input.length) {
+        const tagStart = input.indexOf("<", index);
+        if (tagStart === -1) {
+            pushText(input.slice(index));
+            break;
+        }
+
+        pushText(input.slice(index, tagStart));
+
+        if (input.startsWith("<!--", tagStart)) {
+            const commentEnd = input.indexOf("-->", tagStart + 4);
+            const stop = commentEnd === -1 ? input.length : commentEnd + 3;
+            pushText(input.slice(tagStart, stop));
+            index = stop;
+            continue;
+        }
+
+        const tagEnd = findHtmlTagEnd(input, tagStart + 1);
+        if (tagEnd === -1) {
+            pushText(input.slice(tagStart));
+            break;
+        }
+
+        const raw = input.slice(tagStart + 1, tagEnd).trim();
+        index = tagEnd + 1;
+
+        if (!raw || raw.startsWith("!") || raw.startsWith("?")) continue;
+
+        if (raw.startsWith("/")) {
+            const tag = raw.slice(1).trim().toLowerCase();
+            for (let depth = stack.length - 1; depth > 0; depth -= 1) {
+                if (stack[depth].tag.toLowerCase() === tag) {
+                    stack.length = depth;
+                    break;
+                }
+            }
+            continue;
+        }
+
+        const selfClosing = raw.endsWith("/");
+        const content = selfClosing ? raw.slice(0, -1) : raw;
+        const match = content.match(/^([a-zA-Z][a-zA-Z0-9:-]*)([\s\S]*)$/);
+        if (!match) {
+            pushText("<");
+            index = tagStart + 1;
+            continue;
+        }
+
+        const element: HtmlElement = {
+            kind: "element",
+            tag: match[1],
+            attributes: parseHtmlAttributes(match[2]),
+            children: [],
+            selfClosing,
+        };
+        stack[stack.length - 1].children.push(element);
+
+        if (!selfClosing && !VOID_HTML_TAGS.has(element.tag.toLowerCase())) {
+            stack.push({ tag: element.tag, children: element.children });
+        }
+    }
+
+    return root.children;
+}
+
+function htmlAttributeToJsx(attribute: HtmlAttribute): string {
+    const name = attribute.name === "class"
+        ? "className"
+        : attribute.name === "for"
+            ? "htmlFor"
+            : attribute.name;
+
+    if (attribute.value === null) return name;
+
+    const value = attribute.value.startsWith('"') || attribute.value.startsWith("'")
+        ? attribute.value
+        : `"${attribute.value}"`;
+
+    return `${name}=${value}`;
+}
+
+function htmlNodeToJsx(node: JsxHtmlNode): string {
+    if (node.kind === "text") return node.value;
+
+    const attributes = node.attributes.map(htmlAttributeToJsx).filter((attribute) => attribute.trim());
+    const attrStr = attributes.length > 0 ? " " + attributes.join(" ") : "";
+    const open = `<${node.tag}${attrStr}`;
+
+    if (node.selfClosing || VOID_HTML_TAGS.has(node.tag.toLowerCase())) {
+        return `${open} />`;
+    }
+
+    const children = node.children.map(htmlNodeToJsx).join("");
+    if (!children.trim()) return `${open} />`;
+
+    return `${open}>${children}</${node.tag}>`;
+}
+
+export function htmlToJsx(text: string): string | Promise<string> {
+    if (!text || !text.trim()) return "";
+
+    let html = text.trim();
+
+    if (html.startsWith("<!DOCTYPE")) {
+        html = html.replace(/<!DOCTYPE[^>]*>/i, "");
+    }
+    if (html.startsWith("<html")) {
+        html = html.replace(/<html[^>]*>/, "").replace(/<\/html>/i, "");
+    }
+    if (html.startsWith("<head")) {
+        html = html.replace(/<head[^>]*>/, "").replace(/<\/head>/i, "");
+    }
+    if (html.startsWith("<body")) {
+        html = html.replace(/<body[^>]*>/, "").replace(/<\/body>/i, "");
+    }
+
+    return parseHtml(html).map(htmlNodeToJsx).join("").trim();
+}
+
+export function httpHeadersReference(text: string): string {
+    return formatHeaderBlock(text);
 }
 
 export function httpStatusCodes(text: string, fields: Record<string, string> = {}): string | Promise<string> {
@@ -125,8 +535,68 @@ export function ipAddressConverter(text: string, fields: Record<string, string> 
     return runCatalogTextDev("ip-address-converter", text, fields);
 }
 
+function ipToInt(ip: string): number {
+    const parts = ip.split(".");
+    if (parts.length !== 4 || parts.some((part) => !/^\d+$/.test(part))) {
+        throw new Error("Invalid IP address format. Use xxx.xxx.xxx.xxx");
+    }
+    const octets = parts.map(Number);
+    if (octets.some((octet) => octet > 255)) {
+        throw new Error("Invalid IP address format: octet out of range (0-255). Use xxx.xxx.xxx.xxx");
+    }
+    // >>> 0 keeps addresses at or above 128.0.0.0 unsigned instead of wrapping negative.
+    return ((octets[0] << 24) | (octets[1] << 16) | (octets[2] << 8) | octets[3]) >>> 0;
+}
+
+function intToIp(n: number): string {
+    return [(n >>> 24) & 0xff, (n >>> 16) & 0xff, (n >>> 8) & 0xff, n & 0xff].join(".");
+}
+
+function parseIpRange(text: string): [number, number] {
+    const parts = text.trim().split(/\s*-\s*|\s+/).filter(Boolean);
+    if (parts.length !== 2) {
+        throw new Error("Invalid range format. Use start-ip-end-ip or start-ip end-ip");
+    }
+
+    const start = ipToInt(parts[0]);
+    const end = ipToInt(parts[1]);
+
+    if (start > end) {
+        throw new Error("Start IP must be less than or equal to end IP");
+    }
+
+    return [start, end];
+}
+
 export function ipRangeToCidr(text: string, fields: Record<string, string> = {}): string | Promise<string> {
-    return runCatalogTextDev("ip-range-to-cidr", text, fields);
+    void fields;
+    try {
+        const [start, end] = parseIpRange(text);
+        const cidrs: string[] = [];
+
+        let current = start;
+        while (current <= end) {
+            // Largest block that stays aligned at `current` (its low set bit),
+            // capped by the addresses left in the range. 0.0.0.0 aligns to the whole space.
+            const alignment = current === 0 ? 2 ** 32 : (current & -current) >>> 0;
+            const maxBlockSize = Math.min(alignment, end - current + 1);
+
+            // Find the largest power of 2 <= maxBlockSize.
+            let blockSize = 1;
+            let prefix = 32;
+            while (blockSize * 2 <= maxBlockSize) {
+                blockSize *= 2;
+                prefix--;
+            }
+
+            cidrs.push(`${intToIp(current)}/${prefix}`);
+            current += blockSize;
+        }
+
+        return cidrs.join("\n");
+    } catch (error) {
+        return `Error: ${error instanceof Error ? error.message : error}`;
+    }
 }
 
 export function ipv6Calculator(text: string, fields: Record<string, string> = {}): string | Promise<string> {

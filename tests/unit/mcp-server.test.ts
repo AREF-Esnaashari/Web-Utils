@@ -118,6 +118,21 @@ describe("tools", () => {
         expect((await tool("to_cursive", { text: "Hi", style: "unknown" })).isError).toBe(true);
     });
 
+    it("cleans an email list", async () => {
+        const out = JSON.parse(
+            (await tool("clean_email_list", {
+                text: "Ada <Ada@Example.com>, ada@example.com; info@example.com bad@domain",
+                removeRoleAddresses: true,
+                sort: true,
+            })).text,
+        );
+        expect(out.emails).toEqual(["ada@example.com"]);
+        expect(out.invalid).toEqual(["bad@domain"]);
+        expect(out.duplicatesRemoved).toBe(1);
+        expect(out.roleRemoved).toBe(1);
+        expect((await tool("clean_email_list", { text: "a@example.com", sort: "yes" })).isError).toBe(true);
+    });
+
     it("decodes a JWT without claiming to verify it", async () => {
         const b64url = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
         const token = `${b64url({ alg: "HS256", typ: "JWT" })}.${b64url({ sub: "42", exp: 1 })}.sig`;

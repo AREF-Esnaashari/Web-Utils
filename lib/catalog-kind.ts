@@ -1,3 +1,4 @@
+import { BUBBLE_TEXT_STYLES } from "@/lib/bubble-text";
 import type { CatalogCategoryId } from "@/lib/constants/toolbox-catalog";
 import { catalogEntry } from "@/lib/catalog";
 
@@ -72,16 +73,25 @@ function pdfSpec(slug: string): CatalogSpec {
 }
 
 function imageSpec(slug: string): CatalogSpec {
+    const isColorBlindPreview = slug === "image-color-blindness-preview";
     return {
-        ui: has(slug, "placeholder", "text-favicon", "signature-generator") ? "form" : "files",
+        ui: has(slug, "placeholder", "text-favicon", "signature-generator") || isColorBlindPreview ? "form" : "files",
         op: "image",
-        accept: "image/*",
-        multiple: has(slug, "batch", "collage", "stitch", "combine", "contact-sheet", "sprite", "gif-maker"),
+        accept: slug === "tiff-to-png" ? "image/tiff,.tif,.tiff" : "image/*",
+        multiple: has(slug, "batch", "collage", "stitch", "combine", "contact-sheet", "sprite", "gif-maker") || slug === "image-combiner",
         fields: has(slug, "placeholder")
             ? [
                   { id: "width", label: "Width", type: "number", placeholder: "1200" },
                   { id: "height", label: "Height", type: "number", placeholder: "630" },
                   { id: "text", label: "Text", type: "text", placeholder: "Preview" },
+              ]
+            : isColorBlindPreview
+            ? [
+                  { id: "mode", label: "Color Blindness Mode", type: "select", options: ["deuteranopia", "protanopia", "tritanopia"], placeholder: "deuteranopia" },
+              ]
+            : has(slug, "image-combiner")
+            ? [
+                  { id: "mode", label: "Mode", type: "select", options: ["side-by-side", "overlay"], placeholder: "side-by-side" },
               ]
             : undefined,
     };
@@ -168,6 +178,17 @@ function designSpec(slug: string): CatalogSpec {
 
 function developerSpec(slug: string): CatalogSpec {
     if (has(slug, "image", "screenshot")) return { ui: "files", op: "image", accept: "image/*" };
+    if (has(slug, "fetch-code-generator")) {
+        return {
+            ui: "form",
+            op: "developer",
+            fields: [
+                { id: "method", label: "Method", type: "select", options: ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+                { id: "headers", label: "Headers", type: "text" },
+                { id: "body", label: "Body", type: "text" },
+            ],
+        };
+    }
     const fields: CatalogField[] = [];
     if (has(slug, "regex") && !has(slug, "escape")) {
         fields.push({ id: "a", label: "Pattern", type: "text", placeholder: "\\w+" });
@@ -212,6 +233,9 @@ function textSpec(slug: string): CatalogSpec {
 }
 
 function extraTextFields(slug: string): CatalogField[] | undefined {
+    if (has(slug, "bubble-text")) {
+        return [{ id: "style", label: "Style", type: "select", options: [...BUBBLE_TEXT_STYLES] }];
+    }
     if (has(slug, "find-and-replace")) {
         return [
             { id: "a", label: "Find", type: "text", placeholder: "old" },
@@ -319,6 +343,11 @@ function numberFields(slug: string): CatalogField[] {
         return [
             { id: "a", label: "Value", type: "number", placeholder: "100" },
             { id: "b", label: "Percent", type: "number", placeholder: "10" },
+        ];
+    }
+    if (has(slug, "classical-ciphers")) {
+        return [
+            { id: "a", label: "Shift", type: "number", placeholder: "13" },
         ];
     }
     return [

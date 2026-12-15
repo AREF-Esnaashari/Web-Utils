@@ -7,6 +7,7 @@ import { ToolPageShell } from "@/components/shared/tool-page-shell";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { useI18n } from "@/components/layout/locale-provider";
 import {
     Select,
@@ -19,6 +20,7 @@ import { downloadBytes } from "@/components/offline/download";
 import { imagesToPdf, mergePdfs, rotatePdf, splitPdf, tableToPdf } from "@/lib/pdf-ops";
 import { extractZip, makeZip } from "@/lib/zip-ops";
 import { CASE_OPTIONS, changeCase, countText, type CaseOption } from "@/lib/text-ops";
+import { classicalCiphers } from "@/lib/tools/text";
 import { base64ToUtf8, decodeUrl, encodeUrl, hashText, utf8ToBase64 } from "@/lib/encoding-ops";
 import { csvToXlsx, sheetToCsv, xlsxToSheets, type WorkbookSheet } from "@/lib/xlsx-ops";
 import { parseCsv } from "@/lib/csv";
@@ -69,6 +71,7 @@ export function OfflineToolPage({ slug }: { slug: string }) {
 
 function ToolBody({ slug }: { slug: string }) {
     const { t } = useI18n();
+    if (slug === "classical-ciphers") return <ClassicalCiphersTool />;
     if (slug === "merge-pdf") return <MergePdfTool />;
     if (slug === "split-pdf") return <SplitPdfTool />;
     if (slug === "rotate-pdf") return <RotatePdfTool />;
@@ -581,6 +584,49 @@ function ExcelViewerTool() {
             ) : null}
             {busy ? <p className="text-sm text-muted-foreground">{t("catalog.working")}</p> : null}
             {error ? <p className="text-sm text-destructive">{error}</p> : null}
+        </div>
+    );
+}
+
+function ClassicalCiphersTool() {
+    const { t } = useI18n();
+    const { busy } = useBusy();
+    const [text, setText] = useState("");
+    const [shift, setShift] = useState("13");
+    const [result, setResult] = useState("");
+    const [error, setError] = useState<string | null>(null);
+    return (
+        <div className="space-y-4">
+            <Textarea
+                value={text}
+                onChange={(event) => setText(event.target.value)}
+                rows={8}
+                aria-label={t("catalog.input")}
+            />
+            <div className="flex gap-2">
+                <Input
+                    type="number"
+                    placeholder="13"
+                    value={shift}
+                    onChange={(event) => setShift(event.target.value)}
+                />
+            </div>
+            <Button
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                    try {
+                        setError(null);
+                        setResult(classicalCiphers(text, { a: shift }));
+                    } catch (caught) {
+                        setError(caught instanceof Error ? caught.message : t("catalog.error"));
+                    }
+                }}
+            >
+                {t("catalog.run")}
+            </Button>
+            {error ? <p className="text-sm text-destructive">{error}</p> : null}
+            <Textarea readOnly value={result} rows={8} aria-label={t("catalog.result")} />
         </div>
     );
 }

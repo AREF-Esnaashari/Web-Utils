@@ -1,5 +1,11 @@
+import { bubbleText } from "@/lib/bubble-text";
 import { runCatalogText } from "@/lib/catalog-text";
 import { extractEmailsFromText, type ExtractEmailsSeparator, type ExtractEmailsSort } from "@/lib/extract-emails";
+import { cleanEmailList } from "@/lib/email-list-cleaner";
+
+import { findAndReplace as localFindAndReplace } from "@/lib/find-and-replace";
+
+import { htmlToMarkdown as convertHtmlToMarkdown } from "@/lib/html-to-markdown";
 
 
 export function lineNumbers(text: string, fields: Record<string, string> = {}): string {
@@ -42,7 +48,12 @@ export function extractEmails(text: string, fields: Record<string, string> = {})
 }
 
 export function emailListCleaner(text: string, fields: Record<string, string> = {}): string {
-    return runCatalogText("email-list-cleaner", text, fields);
+    return cleanEmailList(text, {
+        lowercase: fields.lowercase !== "false",
+        removeDuplicates: fields.removeDuplicates !== "false",
+        removeRoleAddresses: fields.removeRoleAddresses === "true",
+        sort: fields.sort === "true",
+    }).emails.join("\n");
 }
 
 export function epubToText(text: string, fields: Record<string, string> = {}): string {
@@ -50,11 +61,17 @@ export function epubToText(text: string, fields: Record<string, string> = {}): s
 }
 
 export function findAndReplace(text: string, fields: Record<string, string> = {}): string {
-    return runCatalogText("find-and-replace", text, fields);
+    const find = fields.a ?? "";
+    const replace = fields.b ?? "";
+    if (!find) return text;
+    const result = localFindAndReplace(text, find, replace, { caseSensitive: true, replaceAll: true });
+    if (result.error) return text;
+    return result.text;
 }
 
 export function htmlToMarkdown(text: string, fields: Record<string, string> = {}): string {
-    return runCatalogText("html-to-markdown", text, fields);
+    void fields;
+    return convertHtmlToMarkdown(text);
 }
 
 export function joinSplitLines(text: string, fields: Record<string, string> = {}): string {
@@ -394,7 +411,7 @@ export function boldTextGenerator(text: string, fields: Record<string, string> =
 }
 
 export function bubbleTextGenerator(text: string, fields: Record<string, string> = {}): string {
-    return runCatalogText("bubble-text-generator", text, fields);
+    return bubbleText(text, { style: fields.style });
 }
 
 export function cursiveTextGenerator(text: string, fields: Record<string, string> = {}): string {

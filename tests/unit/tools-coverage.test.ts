@@ -9,6 +9,7 @@ import { PREVIEWABLE_FORMATS } from "@/lib/formats";
 const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "draw-tool": "tests/e2e/smoke.spec.ts",
     editor: "tests/unit/copy-as-code.test.ts",
+    "catalog-http-headers-reference": "tests/unit/http-headers-reference.test.ts",
     "epoch-converter": "tests/unit/time-utils.test.ts",
     "password-tool": "tests/unit/password-crack.test.ts",
     "uuid-generator": "tests/unit/mcp-server.test.ts",
@@ -24,6 +25,7 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "api-client": "tests/unit/api-client.test.ts",
     "digital-signature": "tests/unit/digital-signature.test.ts",
     "ai-image-checker": "tests/unit/ai-provenance.test.ts",
+    "image-color-blindness-preview": "tests/unit/image-color-blindness-preview.test.ts",
     "system-design": "tests/unit/system-design.test.ts",
     "catalog-merge-pdf": "tests/unit/pdf-ops.test.ts",
     "catalog-split-pdf": "tests/unit/pdf-ops.test.ts",
@@ -34,6 +36,7 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-base64": "tests/unit/encoding-ops.test.ts",
     "catalog-hash-generator": "tests/unit/encoding-ops.test.ts",
     "catalog-url-encoder": "tests/unit/encoding-ops.test.ts",
+    "catalog-html-formatter": "tests/unit/html-formatter.test.ts",
     "catalog-zip-maker": "tests/unit/zip-ops.test.ts",
     "catalog-zip-extractor": "tests/unit/zip-ops.test.ts",
     "catalog-csv-to-xlsx": "tests/unit/xlsx-ops.test.ts",
@@ -45,6 +48,25 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-cursive-text-generator": "tests/unit/cursive-text.test.ts",
     "catalog-facebook-cover-image": "tests/unit/facebook-cover-image.test.ts",
     "catalog-totp-generator": "tests/unit/totp.test.ts",
+    "catalog-screen-recorder": "tests/unit/screen-recorder.test.ts",
+    "catalog-ip-range-to-cidr": "tests/unit/ip-range-to-cidr.test.ts",
+    "catalog-classical-ciphers": "tests/unit/classical-ciphers.test.ts",
+    "unit-converter": "tests/unit/unit-converter.test.ts",
+
+    "catalog-sprite-sheet-generator": "tests/unit/sprite-sheet-generator.test.ts",
+
+    "catalog-halftone-effect": "tests/unit/halftone-ops.test.ts",
+
+    "catalog-tap-tempo": "tests/unit/tap-tempo.test.ts",
+
+    "catalog-git-command-reference": "tests/unit/git-command-reference.test.ts",
+
+    "catalog-stopwatch": "tests/unit/stopwatch.test.ts",
+
+    "catalog-html-validator": "tests/unit/html-validator.test.ts",
+
+    "time-calculator": "tests/unit/time-calculator.test.ts",
+    "catalog-pdf-page-counter": "tests/unit/pdf-page-counter.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

@@ -7,7 +7,6 @@ import { CodeVideoContainer } from "./code-video-container";
 // route — every other page keeps using Geist Mono.
 const jetbrainsMono = JetBrains_Mono({
     subsets: ["latin"],
-    weight: ["400", "500", "600", "700"],
     display: "swap",
 });
 

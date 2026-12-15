@@ -1,12 +1,15 @@
 "use client";
 
-import { ComingSoonTool } from "@/components/tools/_coming-soon";
+import { FileTool } from "@/components/tools/_file-tool";
+import { stereoMonoConverter } from "@/lib/tools/audio";
 
 export function StereoMonoConverterPage() {
     return (
-        <ComingSoonTool
+        <FileTool
             name="Stereo Mono Converter"
-            description="Stereo Mono Converter works with audio or video in this browser."
+            description="Convert a stereo or multi-channel WAV file to mono in this browser. Files stay on your device."
+            accept="audio/wav,audio/x-wav,audio/wave,.wav"
+            runTool={stereoMonoConverter}
         />
     );
 }

@@ -186,14 +186,29 @@ const CATALOG_ICONS: Record<CatalogCategoryId, LucideIcon> = {
 
 /** Dedicated OfflineToolPage slugs that actually run. The rest of the catalog is Coming Soon. */
 export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
+    "fetch-code-generator",
+    "html-to-jsx",
+    "braille-translator",
+
+    "http-headers-reference",
+
+    "html-to-markdown",
     "merge-pdf",
     "split-pdf",
     "rotate-pdf",
+    "sprite-sheet-generator",
     "images-to-pdf",
+    "pdf-to-text",
+    "pdf-page-counter",
+
+    "tiff-to-png",
+
+    "time-calculator",
     "word-counter",
     "case-converter",
     "extract-emails",
     "base64",
+    "html-formatter",
     "hash-generator",
     "url-encoder",
     "zip-maker",
@@ -202,11 +217,47 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "xlsx-to-csv",
     "excel-viewer",
     "excel-to-pdf",
+    "halftone-effect",
+
+    "github-url-parser",
     "image-color-picker",
     "time-card-calculator",
     "cursive-text-generator",
     "facebook-cover-image",
     "totp-generator",
+    "stereo-mono-converter",
+    "screen-recorder",
+    "video-converter",
+    "ip-range-to-cidr",
+    "join-split-lines",
+    "classical-ciphers",
+    "unit-converter",
+    "expense-report",
+
+    "image-color-blindness-preview",
+
+    "subtitle-sync-shifter",
+
+    "tap-tempo",
+
+    "video-to-gif",
+
+    "git-command-reference",
+
+    "http-status-codes",
+
+    "ipv6-calculator",
+
+    "stopwatch",
+
+    "html-validator",
+
+    "find-and-replace",
+
+    "email-list-cleaner",
+
+    "bubble-text-generator",
+    "pdf-page-dimensions",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

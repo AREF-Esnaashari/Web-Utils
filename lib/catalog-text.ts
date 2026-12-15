@@ -1,3 +1,8 @@
+import { htmlToMarkdown } from "@/lib/html-to-markdown";
+
+import { cleanEmailList } from "@/lib/email-list-cleaner";
+
+import { bubbleText } from "@/lib/bubble-text";
 import { changeCase, countText, type CaseOption } from "@/lib/text-ops";
 import { generateCursiveText, parseCursiveOptionsFromFields } from "@/lib/cursive-text";
 
@@ -34,17 +39,6 @@ const ITALIC: Record<string, string> = Object.fromEntries(
         const lower = "𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻";
         const upper = "𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡";
         return [ch, i < 26 ? [...lower][i] : [...upper][i - 26]];
-    }),
-);
-
-const BUBBLE: Record<string, string> = Object.fromEntries(
-    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("").map((ch, i) => {
-        const letters = "ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ";
-        const upper = "ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ";
-        const digits = "⓪①②③④⑤⑥⑦⑧⑨";
-        if (i < 26) return [ch, [...letters][i]];
-        if (i < 52) return [ch, [...upper][i - 26]];
-        return [ch, [...digits][i - 52]];
     }),
 );
 
@@ -129,6 +123,38 @@ function wrap(text: string, width: number): string {
         .join("\n");
 }
 
+function stripHtmlTags(text: string): string {
+    return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+
+
+function docxToMarkdown(text: string): string {
+    const markdown = text
+        .replace(/<br\s*\/?>/gi, "\n")
+        .replace(/<hr\s*\/?>/gi, "\n---\n")
+        .replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, (_match, level: string, content: string) => `\n${"#".repeat(Number(level))} ${content.trim()}\n`)
+        .replace(/<ul[^>]*>([\s\S]*?)<\/ul>/gi, (_match, inner: string) =>
+            `\n${inner.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_item, item: string) => `- ${item.trim()}\n`)}`,
+        )
+        .replace(/<ol[^>]*>([\s\S]*?)<\/ol>/gi, (_match, inner: string) => {
+            let index = 0;
+            return `\n${inner.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_item, item: string) => `${(index += 1)}. ${item.trim()}\n`)}`;
+        })
+        .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_match, item: string) => `- ${item.trim()}\n`)
+        .replace(/<p[^>]*>([\s\S]*?)<\/p>/gi, (_match, content: string) => `\n${content}\n`)
+        .replace(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/gi, (_match, content: string) => `\n> ${content.trim()}\n`)
+        .replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, "`$1`");
+    return htmlToMarkdown(markdown)
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .join("\n");
+}
+
+function epubToText(text: string): string {
+    return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+
 /** Transform pasted text for a catalog text/social tool. Never silently returns the input for a named transform. */
 export function runCatalogText(slug: string, text: string, fields: Record<string, string> = {}): string {
     if (has(slug, "lorem")) {
@@ -197,12 +223,21 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "whitespace-visualizer")) return text.replace(/ /g, "·").replace(/\t/g, "→\t").replace(/\n/g, "↵\n");
     if (has(slug, "slug-generator")) return text.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     if (has(slug, "rot13") || has(slug, "classical-ciphers")) {
+        const shift = Number(fields.a ?? "13");
         return text.replace(/[a-z]/gi, (char) => {
             const base = char <= "Z" ? 65 : 97;
-            return String.fromCharCode(base + ((char.charCodeAt(0) - base + 13) % 26));
+            return String.fromCharCode(base + ((char.charCodeAt(0) - base + shift) % 26));
         });
     }
-    if (has(slug, "extract-emails") || has(slug, "email-list")) {
+    if (has(slug, "email-list-cleaner")) {
+        return cleanEmailList(text, {
+            lowercase: fields.lowercase !== "false",
+            removeDuplicates: fields.removeDuplicates !== "false",
+            removeRoleAddresses: fields.removeRoleAddresses === "true",
+            sort: fields.sort === "true",
+        }).emails.join("\n");
+    }
+    if (has(slug, "extract-emails")) {
         return [...new Set(text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) ?? [])].join("\n") || "No emails found.";
     }
     if (has(slug, "extract-urls") || has(slug, "markdown-link")) {
@@ -221,7 +256,16 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "extract-mentions")) {
         return (text.match(/@\w+/g) ?? []).join("\n") || "No mentions found.";
     }
-    if (has(slug, "strip-html") || has(slug, "html-to-markdown") || has(slug, "rich-text") || has(slug, "docx-to-markdown") || has(slug, "epub-to-text")) {
+    if (has(slug, "strip-html")) return stripHtmlTags(text);
+    if (has(slug, "html-to-markdown")) return htmlToMarkdown(text);
+    if (has(slug, "rich-text")) return stripHtmlTags(text);
+    if (has(slug, "docx-to-markdown")) return docxToMarkdown(text);
+    if (has(slug, "epub-to-text")) return epubToText(text);
+
+    if (has(slug, "strip-html")) {
+        return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    }
+    if (has(slug, "rich-text") || has(slug, "docx-to-markdown") || has(slug, "epub-to-text")) {
         return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     }
     if (has(slug, "markdown-to-html")) {
@@ -272,7 +316,7 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     }
     if (has(slug, "morse")) return [...text.toLowerCase()].map((ch) => MORSE[ch] ?? ch).join(" ");
     if (has(slug, "nato")) return [...text.toLowerCase()].map((ch) => NATO[ch] ?? ch).join(" ");
-    if (has(slug, "braille")) return mapChars(text.toLowerCase(), BRAILLE);
+    if (has(slug, "braille")) return mapChars(String(text ?? "").toLowerCase(), BRAILLE);
     if (has(slug, "ascii-art") || has(slug, "ascii-art-banner")) {
         return text
             .split(/\r?\n/)
@@ -282,9 +326,10 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "upside-down")) return mapChars([...text].reverse().join(""), FLIP);
     if (has(slug, "strikethrough")) return strike(text);
     if (has(slug, "small-caps")) return smallCaps(text);
-    if (has(slug, "bubble")) return mapChars(text, BUBBLE);
     if (has(slug, "cursive")) return generateCursiveText(text, parseCursiveOptionsFromFields(fields)).text;
     if (has(slug, "italic-text")) return mapChars(text, ITALIC);
+
+    if (has(slug, "bubble")) return bubbleText(text, { style: fields.style });
     if (has(slug, "bold-text") || has(slug, "fancy")) return mapChars(text, BOLD);
     if (has(slug, "fancy-to-plain")) return text.normalize("NFKD").replace(/[^\n\t\x20-\x7E]/g, "");
     if (has(slug, "caption-formatter") || has(slug, "thread-splitter") || has(slug, "youtube-chapters")) {

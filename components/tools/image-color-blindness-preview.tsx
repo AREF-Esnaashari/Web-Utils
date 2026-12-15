@@ -10,6 +10,7 @@ export function ImageColorBlindnessPreviewPage() {
             description="Image Color Blindness Preview edits images in this tab. Nothing is uploaded."
             accept="image/*"
             multiple={false}
+            fields={[{ id: "mode", label: "Color Blindness Mode (deuteranopia, protanopia or tritanopia)", placeholder: "deuteranopia" }]}
             runTool={(files, fields, text) => imageColorBlindnessPreview(files, fields, text)}
         />
     );

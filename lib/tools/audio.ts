@@ -4,6 +4,10 @@ export function audioInspector(files: File[], fields: Record<string, string>, te
     return runCatalogTool("audio-inspector", { files, fields, text });
 }
 
+export function stereoMonoConverter(files: File[], fields: Record<string, string>, text: string) {
+    return runCatalogTool("stereo-mono-converter", { files, fields, text });
+}
+
 export function audioSpectrogram(files: File[], fields: Record<string, string>, text: string) {
     return runCatalogTool("audio-spectrogram", { files, fields, text });
 }
@@ -46,10 +50,6 @@ export function speakerTest(files: File[], fields: Record<string, string>, text:
 
 export function subtitleConverter(files: File[], fields: Record<string, string>, text: string) {
     return runCatalogTool("subtitle-converter", { files, fields, text });
-}
-
-export function subtitleSyncShifter(files: File[], fields: Record<string, string>, text: string) {
-    return runCatalogTool("subtitle-sync-shifter", { files, fields, text });
 }
 
 export function tapTempo(files: File[], fields: Record<string, string>, text: string) {

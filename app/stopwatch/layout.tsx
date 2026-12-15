@@ -4,13 +4,14 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/stopwatch",
     title: "Stopwatch",
-    description: "Stopwatch runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description:
+        "Online stopwatch with millisecond precision: start, stop, reset and record lap times. Free, private, runs 100% in your browser with no file uploads.",
     keywords: [
         "stopwatch",
-        "online calculator",
-        "free calculator",
-        "instant math tool",
-        "free online tool",
+        "online stopwatch",
+        "stopwatch online free",
+        "lap timer",
+        "millisecond timer",
         "client-side",
         "privacy first",
         "no signup",
@@ -18,9 +19,9 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Stopwatch",
+        "Start, stop and reset with millisecond precision",
+        "Record lap times with split and total times, and copy them",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
         "Nothing is uploaded",
         "Free, no signup",
     ],

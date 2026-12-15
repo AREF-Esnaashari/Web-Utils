@@ -1,7 +1,17 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { PDFDocument } from "pdf-lib";
 import { TOOLBOX_CATALOG } from "@/lib/constants/toolbox-catalog";
 import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
 import { runCatalogTool } from "@/lib/catalog-ops";
+
+const SAMPLE_IMAGE_FILE = (name: string, mime: string, dataURL: string) => {
+    const blob = atob(dataURL.split(",")[1]);
+    const buffer = new Uint8Array(blob.length);
+    for (let i = 0; i < blob.length; i++) {
+        buffer[i] = blob.charCodeAt(i);
+    }
+    return new File([buffer], name, { type: mime });
+};
 
 const SAMPLE_TEXT = [
     "Hello World",
@@ -93,6 +103,40 @@ describe("catalog tool behavior", () => {
         expect(mockCsv.text).toMatch(/col_1/);
     });
 
+    it("git-command-reference returns git command explanations", async () => {
+        const result = await runCatalogTool("git-command-reference", { files: [], text: "git clone", fields: {} });
+        expect(result.text).toContain("clone");
+        expect(result.text).toContain("git");
+
+        const result2 = await runCatalogTool("git-command-reference", { files: [], text: "git status\ngit commit", fields: {} });
+        expect(result2.text).toMatch(/status/);
+        expect(result2.text).toMatch(/commit/);
+
+        const result3 = await runCatalogTool("git-command-reference", { files: [], text: "", fields: {} });
+        expect(result3.text).toContain("Enter a git command");
+    });
+
+    it("reads PDF page dimensions instead of echoing a generic inspector", async () => {
+        const doc = await PDFDocument.create();
+        doc.addPage([595.28, 841.89]);
+        doc.addPage([612, 792]);
+        const bytes = await doc.save();
+        const result = await runCatalogTool("pdf-page-dimensions", {
+            files: [new File([bytes as BlobPart], "mixed.pdf", { type: "application/pdf" })],
+            text: "",
+            fields: {},
+        });
+        expect(result.files).toBeUndefined();
+        expect(result.text).toContain("mixed.pdf - 2 pages");
+        expect(result.text).toContain("A4");
+        expect(result.text).toContain("Letter");
+        expect(result.text).toContain("210");
+        expect(result.text).toContain("297");
+        await expect(
+            runCatalogTool("pdf-page-dimensions", { files: [], text: "", fields: {} }),
+        ).rejects.toThrow(/file/i);
+    });
+
     it("runs every text, calc, design, developer, business and security catalog tool", async () => {
         const failures: string[] = [];
         let ran = 0;
@@ -121,5 +165,53 @@ describe("catalog tool behavior", () => {
         }
         expect(ran).toBeGreaterThan(300);
         expect(failures, failures.slice(0, 20).join("\n")).toEqual([]);
+    });
+
+    it("image-combiner combines two images side-by-side", async () => {
+        const left = SAMPLE_IMAGE_FILE("left.png", "image/png", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==");
+        const right = SAMPLE_IMAGE_FILE("right.png", "image/png", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==");
+        const drawImage = vi.fn();
+        const mockCanvas = {
+            width: 0,
+            height: 0,
+            getContext: () => ({ drawImage }),
+            toBlob: (cb: (blob: Blob | null) => void, mime?: string) => {
+                cb(new Blob([new Uint8Array([137, 80, 78, 71])], { type: mime || "image/png" }));
+            },
+        };
+        vi.stubGlobal("createImageBitmap", vi.fn(async () => ({ width: 10, height: 20 })));
+        vi.stubGlobal("document", { createElement: () => mockCanvas });
+        try {
+            const result = await runCatalogTool("image-combiner", { files: [left, right], text: "", fields: {} });
+            expect(mockCanvas.width).toBe(20);
+            expect(mockCanvas.height).toBe(20);
+            expect(drawImage).toHaveBeenCalledTimes(2);
+            expect(result.files).toBeDefined();
+            expect(result.files![0].bytes.byteLength).toBeGreaterThan(0);
+            expect(result.files![0].mime).toBe("image/png");
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
+
+    it("image-combiner requires two images", async () => {
+        const left = SAMPLE_IMAGE_FILE("left.png", "image/png", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==");
+        await expect(
+            runCatalogTool("image-combiner", { files: [left], text: "", fields: {} })
+        ).rejects.toThrow("Add two images.");
+
+        await expect(
+            runCatalogTool("image-combiner", { files: [], text: "", fields: {} })
+        ).rejects.toThrow("Add two images.");
+    });
+
+    it("image-combiner spec has multiple true and correct fields", () => {
+        const spec = catalogSpec("image-combiner");
+        expect(spec.multiple).toBe(true);
+        expect(spec.ui).toBe("files");
+        expect(spec.op).toBe("image");
+        expect(spec.accept).toBe("image/*");
+        expect(spec.fields).toBeDefined();
+        expect(spec.fields!.map((f) => f.id)).toContain("mode");
     });
 });

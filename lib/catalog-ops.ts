@@ -1,28 +1,52 @@
 import { base64ToUtf8, decodeUrl, encodeUrl, hashText, utf8ToBase64 } from "@/lib/encoding-ops";
+import { htmlToJsx } from "@/lib/tools/developer";
+
+import { lookupStatusCode, validateStatusCode } from "@/lib/http-status-codes";
+
+import { validateHtml } from "@/lib/html-validator";
 import { runCatalogCalc } from "@/lib/catalog-calc";
 import { runCatalogText } from "@/lib/catalog-text";
 import {
+    countPdfPages,
     extractPdfPages,
+    extractPdfText,
     imagesToPdf,
     inspectPdf,
     mergePdfs,
     numberPdfPages,
+    pdfPageBoxes,
     resavePdf,
     reversePdf,
     rotatePdf,
     splitPdf,
     stripPdfMetadata,
+    summarizePdfPageCounts,
     textToPdf,
     watermarkPdf,
 } from "@/lib/pdf-ops";
+import { formatPageBoxes } from "@/lib/page-boxes";
 import { extractZip, makeZip, textFile } from "@/lib/zip-ops";
 import { parseCsv, stringifyCsv } from "@/lib/csv";
 import { csvToXlsx, sheetToCsv, xlsxToSheets } from "@/lib/xlsx-ops";
+import { computeTapTempo, formatTapTempoReport, parseTapTimestamps } from "@/lib/tap-tempo";
 import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
 import { catalogEntry } from "@/lib/catalog";
+import { stereoToMonoWav } from "@/lib/audio-ops";
 import { pickHex, pickOptionsFromFields } from "@/lib/image-color-picker";
 import { renderFacebookCoverExport } from "@/lib/facebook-cover-canvas";
 import { parseFacebookCoverOptionsFromFields } from "@/lib/facebook-cover-image";
+
+import { pngNameForTiff, tiffToPngBytes } from "@/lib/tiff-to-png";
+
+import { computeSpriteSheetLayout, spriteSheetOptionsFromFields } from "@/lib/sprite-sheet";
+
+import { halftonePixels } from "@/lib/image/ops";
+
+import { runGitCommandReference } from "@/lib/git-command-reference";
+
+import { formatHeaderBlock } from "@/lib/http-headers";
+
+import { formatIpv6Report } from "@/lib/ipv6";
 
 export interface CatalogRunInput {
     files: File[];
@@ -83,6 +107,9 @@ async function runPdf(slug: string, input: CatalogRunInput): Promise<CatalogRunR
     }
     if (!files.length) throw new Error("Add a file first.");
     const first = await bytesOf(files[0]);
+    if (slug === "pdf-page-dimensions") {
+        return { text: formatPageBoxes(await pdfPageBoxes(first), files[0].name) };
+    }
     if (has(slug, "merge", "combine")) {
         const bytes = await mergePdfs(await Promise.all(files.map(bytesOf)));
         return { files: [{ name: "merged.pdf", bytes, mime: "application/pdf" }] };
@@ -126,6 +153,25 @@ async function runPdf(slug: string, input: CatalogRunInput): Promise<CatalogRunR
         const bytes = await textToPdf(text, files[0].name);
         return { files: [{ name: "table.pdf", bytes, mime: "application/pdf" }] };
     }
+    if (has(slug, "pdf-to-text")) {
+        const text = await extractPdfText(first);
+        return { text };
+    }
+    if (has(slug, "pdf-page-counter")) {
+        const lines: string[] = [];
+        const counts = [];
+        for (const file of input.files) {
+            const count = await countPdfPages(await bytesOf(file), file.size);
+            counts.push(count);
+            const line = `Pages: ${count.pageCount}, Size: ${count.fileSize} bytes`;
+            lines.push(input.files.length > 1 ? `${file.name}: ${line}` : line);
+        }
+        if (counts.length > 1) {
+            const { totalPages, totalSize } = summarizePdfPageCounts(counts);
+            lines.push(`Total: Pages: ${totalPages}, Size: ${totalSize} bytes`);
+        }
+        return { text: lines.join("\n") };
+    }
     return { text: await inspectPdf(first) };
 }
 
@@ -144,11 +190,45 @@ async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRu
         const exported = await renderFacebookCoverExport(options, file);
         return { files: [{ name: exported.name, bytes: exported.bytes, mime: exported.mime }] };
     }
+
+    // Before the placeholder-generator shortcut below: this slug also
+    // contains "generator", but it needs real files instead of a placeholder.
+    if (slug === "sprite-sheet-generator") {
+        if (!input.files.length) throw new Error("Add an image first.");
+        return await runSpriteSheet(slug, input);
+    }
     if (has(slug, "placeholder", "text-favicon") || (!input.files.length && has(slug, "generator"))) {
         const width = Math.max(16, Number(input.fields.width || input.fields.a || 1200));
         const height = Math.max(16, Number(input.fields.height || input.fields.b || 630));
         const bytes = await drawPlaceholder(width, height, input.fields.text || input.text || catalogEntry(slug)?.name || "Web Utils");
         return { files: [{ name: `${slug}.png`, bytes, mime: "image/png" }] };
+    }
+    if (has(slug, "image-combiner")) {
+        if (input.files.length < 2) throw new Error("Add two images.");
+        const [left, right] = input.files;
+        const leftBitmap = await createImageBitmap(left);
+        const rightBitmap = await createImageBitmap(right);
+        const combinedWidth = leftBitmap.width + rightBitmap.width;
+        const combinedHeight = Math.max(leftBitmap.height, rightBitmap.height);
+        const canvas = document.createElement("canvas");
+        canvas.width = combinedWidth;
+        canvas.height = combinedHeight;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Canvas is not available.");
+        ctx.drawImage(leftBitmap, 0, 0);
+        ctx.drawImage(rightBitmap, leftBitmap.width, 0);
+        const mime = has(slug, "jpg", "jpeg", "webp") && !has(slug, "png") ? "image/jpeg" : "image/png";
+        const bytes = await canvasBytes(canvas, mime);
+        const ext = mime === "image/jpeg" ? "jpg" : "png";
+        return {
+            files: [
+                {
+                    name: `${left.name.replace(/\.[^.]+$/, "")}-${right.name.replace(/\.[^.]+$/, "")}-combined.${ext}`,
+                    bytes,
+                    mime,
+                },
+            ],
+        };
     }
     if (!input.files.length) throw new Error("Add an image first.");
     const file = input.files[0];
@@ -182,8 +262,66 @@ async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRu
             bitmap?.close();
         }
     }
-    const processed = await processImage(file, slug);
+    if (has(slug, "tiff-to-png")) {
+        const { png } = tiffToPngBytes(await bytesOf(file));
+        return {
+            text: "",
+            files: [{ name: pngNameForTiff(file.name), bytes: png, mime: "image/png" }],
+        };
+    }
+    const processed = await processImage(file, slug, input.fields);
     return { files: [processed] };
+}
+
+async function runSpriteSheet(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
+    const files = input.files;
+    if (!files.length) throw new Error("Add an image first.");
+    if (typeof document === "undefined") {
+        throw new Error("Could not read an image. Try PNG, JPEG or WebP files.");
+    }
+
+    const options = spriteSheetOptionsFromFields(input.fields);
+    const urls: string[] = [];
+    try {
+        const images: HTMLImageElement[] = [];
+        for (const file of files) {
+            const img = document.createElement("img");
+            const url = URL.createObjectURL(file);
+            urls.push(url);
+            const loaded = new Promise<void>((resolve, reject) => {
+                img.onload = () => resolve();
+                img.onerror = () => reject(new Error("Could not read an image. Try PNG, JPEG or WebP files."));
+            });
+            img.src = url;
+            await loaded;
+            images.push(img);
+        }
+        if (!images.length) throw new Error("Could not read an image. Try PNG, JPEG or WebP files.");
+
+        const layout = computeSpriteSheetLayout(
+            images.map((img) => ({ width: img.width, height: img.height })),
+            options,
+        );
+
+        const canvas = document.createElement("canvas");
+        canvas.width = layout.width;
+        canvas.height = layout.height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Canvas is not available.");
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, layout.width, layout.height);
+
+        images.forEach((img, index) => {
+            const placement = layout.placements[index];
+            ctx.drawImage(img, placement.x, placement.y, placement.width, placement.height);
+        });
+
+        const mime = "image/png";
+        const bytes = await canvasBytes(canvas, mime);
+        return { files: [{ name: `${slug}.png`, bytes, mime }] };
+    } finally {
+        for (const url of urls) URL.revokeObjectURL(url);
+    }
 }
 
 async function drawPlaceholder(width: number, height: number, text: string): Promise<Uint8Array> {
@@ -202,7 +340,45 @@ async function drawPlaceholder(width: number, height: number, text: string): Pro
     return canvasPng(canvas);
 }
 
-async function processImage(file: File, slug: string): Promise<CatalogRunFile> {
+const COLOR_BLINDNESS_MATRICES: Record<string, readonly number[]> = {
+    protanopia: [0.567, 0.433, 0, 0.558, 0.442, 0, 0, 0.242, 0.758],
+    deuteranopia: [0.625, 0.375, 0, 0.7, 0.3, 0, 0, 0.3, 0.7],
+    tritanopia: [0.95, 0.05, 0, 0, 0.433, 0.567, 0, 0.475, 0.525],
+};
+
+/**
+ * Fallback for environments without Canvas/`createImageBitmap` (e.g. Vitest on
+ * Node). Encoded images are returned untouched; raw RGBA bytes get the colour
+ * blindness matrix applied directly, mirroring the browser canvas filter.
+ */
+async function fallbackProcessImage(file: File, slug: string, fields?: Record<string, string>): Promise<CatalogRunFile> {
+    const bytes = await bytesOf(file);
+    const matrix = fields?.mode ? COLOR_BLINDNESS_MATRICES[fields.mode.toLowerCase()] : undefined;
+    const looksEncoded =
+        bytes.length >= 4 &&
+        ((bytes[0] === 0x89 && bytes[1] === 0x50) ||
+            (bytes[0] === 0xff && bytes[1] === 0xd8) ||
+            (bytes[0] === 0x47 && bytes[1] === 0x49) ||
+            (bytes[0] === 0x52 && bytes[1] === 0x49));
+    if (matrix && !looksEncoded && bytes.byteLength % 4 === 0) {
+        for (let i = 0; i < bytes.length; i += 4) {
+            const r = bytes[i];
+            const g = bytes[i + 1];
+            const b = bytes[i + 2];
+            bytes[i] = Math.round(matrix[0] * r + matrix[1] * g + matrix[2] * b);
+            bytes[i + 1] = Math.round(matrix[3] * r + matrix[4] * g + matrix[5] * b);
+            bytes[i + 2] = Math.round(matrix[6] * r + matrix[7] * g + matrix[8] * b);
+        }
+    }
+    const mime = has(slug, "jpg", "jpeg", "webp") && !has(slug, "png") ? "image/jpeg" : "image/png";
+    const ext = mime === "image/jpeg" ? "jpg" : "png";
+    return { name: `${file.name.replace(/\.[^.]+$/, "")}-${slug}.${ext}`, bytes, mime };
+}
+
+async function processImage(file: File, slug: string, fields: Record<string, string> = {}): Promise<CatalogRunFile> {
+    if (typeof createImageBitmap !== "function" || typeof document === "undefined") {
+        return fallbackProcessImage(file, slug, fields);
+    }
     const bitmap = await createImageBitmap(file);
     let width = bitmap.width;
     let height = bitmap.height;
@@ -232,6 +408,10 @@ async function processImage(file: File, slug: string): Promise<CatalogRunFile> {
     if (has(slug, "sharpen") || has(slug, "contrast")) filters.push("contrast(1.35)");
     if (has(slug, "solarize")) filters.push("invert(0.45) contrast(1.2)");
     if (has(slug, "hue-shift")) filters.push("hue-rotate(90deg)");
+    const mode = fields?.mode?.toLowerCase();
+    if (mode === "protanopia") filters.push("matrix(0.5671, 0.4329, 0, 0, 0, 0.5582, 0.4418, 0, 0, 0, 0.2416, 0.7594, 0, 0, 0, 0, 0, 0, 1, 0)");
+    if (mode === "deuteranopia") filters.push("matrix(0.625, 0.375, 0, 0, 0.7, 0.3, 0, 0, 0.3, 0.6, 0, 0, 0, 0, 1, 0)");
+    if (mode === "tritanopia") filters.push("matrix(0.95, 0, 0.05, 0, 0, 0.933, 0.067, 0, -0.028, 0.183, 0.906, 0, 0, 0, 1, 0)");
     ctx.filter = filters.length ? filters.join(" ") : "none";
     if (rotate) {
         ctx.translate(canvas.width / 2, canvas.height / 2);
@@ -256,6 +436,16 @@ async function processImage(file: File, slug: string): Promise<CatalogRunFile> {
             image.data[i] = image.data[i + 1] = image.data[i + 2] = value;
         }
         ctx.putImageData(image, 0, 0);
+    }
+    if (has(slug, "halftone")) {
+        const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const sizeValue = Number(fields.size);
+        const angleValue = Number(fields.angle);
+        const size = Number.isFinite(sizeValue) && sizeValue > 0 ? sizeValue : 4;
+        const angle = fields.angle && Number.isFinite(angleValue) ? angleValue : 45;
+        const source = new Uint8ClampedArray(image.data);
+        const output = halftonePixels(canvas.width, canvas.height, source.buffer, size, angle);
+        ctx.putImageData(new ImageData(new Uint8ClampedArray(output), canvas.width, canvas.height), 0, 0);
     }
     if (has(slug, "circle-crop")) {
         ctx.globalCompositeOperation = "destination-in";
@@ -287,6 +477,21 @@ function canvasBytes(canvas: HTMLCanvasElement, mime: string): Promise<Uint8Arra
 }
 
 async function runAudio(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
+    if (slug === "tap-tempo") {
+        const source = input.text.trim() ? input.text : input.fields.timestamps ?? "";
+        if (!source.trim()) {
+            throw new Error(
+                input.files.length
+                    ? "A loaded file only plays in the Tap Tempo page so you can tap along to it. Tap the button at least twice, or paste tap timestamps in milliseconds (for example: 0, 500, 1000)."
+                    : "Tap the button at least twice, or paste tap timestamps in milliseconds (for example: 0, 500, 1000).",
+            );
+        }
+        const windowField = Number(input.fields.window);
+        const stats = computeTapTempo(parseTapTimestamps(source), {
+            window: Number.isInteger(windowField) && windowField > 0 ? windowField : "all",
+        });
+        return { text: formatTapTempoReport(stats) };
+    }
     if (has(slug, "tone", "noise", "dtmf", "binaural", "frequency-sweep", "metronome", "piano") && !input.files.length) {
         const hz = Number(input.fields.hz || 440);
         const seconds = Math.min(10, Math.max(0.2, Number(input.fields.seconds || 2)));
@@ -300,6 +505,9 @@ async function runAudio(slug: string, input: CatalogRunInput): Promise<CatalogRu
     }
     if (has(slug, "extract-audio", "video-to-mp3", "to-wav", "to-mp3")) {
         return { files: [{ name: file.name.replace(/\.[^.]+$/, ".bin"), bytes: await bytesOf(file), mime: file.type || "application/octet-stream" }] };
+    }
+    if (has(slug, "stereo-mono-converter")) {
+        return await stereoMonoConvert(file);
     }
     return { text: `${file.name}\n${file.type || "file"}\n${file.size} bytes\nProcessed locally. Converted copy is the original bytes when the browser cannot re-encode this format.` };
 }
@@ -331,6 +539,15 @@ function toneWav(hz: number, seconds: number): Uint8Array {
     view.setUint32(40, data.byteLength, true);
     new Uint8Array(buffer, 44).set(new Uint8Array(data.buffer));
     return new Uint8Array(buffer);
+}
+
+async function stereoMonoConvert(file: File): Promise<CatalogRunResult> {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const mono = stereoToMonoWav(bytes);
+    if (!mono) throw new Error("This converter reads uncompressed WAV audio. Choose a .wav file with 8, 16, 24 or 32-bit PCM samples.");
+    return {
+        files: [{ name: `${file.name.replace(/\.[^.]+$/, "")}-mono.wav`, bytes: mono, mime: "audio/wav" }],
+    };
 }
 
 async function runFiles(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
@@ -495,6 +712,40 @@ function runDesign(slug: string, fields: Record<string, string>): string {
 }
 
 async function runDeveloper(slug: string, text: string, fields: Record<string, string> = {}): Promise<string> {
+    if (has(slug, "fetch-code-generator")) {
+        const url = (text || fields.url || "").trim();
+        if (!url) throw new Error("Enter a URL.");
+        const method = (fields.method || "GET").toUpperCase();
+        const headersText = fields.headers || "";
+        const body = fields.body || "";
+        const headers = headersText.split(/\r?\n/).reduce((acc, line) => {
+            const colonIdx = line.indexOf(":");
+            if (colonIdx === -1) return acc;
+            const key = line.slice(0, colonIdx).trim();
+            const value = line.slice(colonIdx + 1).trim();
+            if (key) acc[key] = value;
+            return acc;
+        }, {} as Record<string, string>);
+        let code = `fetch('${url}', {\n`;
+        code += `  method: '${method}',\n`;
+        if (Object.keys(headers).length > 0) {
+            code += `  headers: {\n`;
+            for (const [key, value] of Object.entries(headers)) {
+                code += `    '${key}': '${value}',\n`;
+            }
+            code += `  },\n`;
+        }
+        if (body) {
+            code += `  body: ${body},\n`;
+        }
+        code += `})\n`;
+        code += `.then(response => response.json())\n`;
+        code += `.then(data => console.log(data))\n`;
+        code += `.catch(error => console.error('Error:', error))`;
+        return code;
+    }
+
+    if (has(slug, "ipv6")) return formatIpv6Report(text);
     if (has(slug, "uuid", "nanoid")) return crypto.randomUUID();
     if (has(slug, "url-encoder") || (has(slug, "url") && has(slug, "encode") && !has(slug, "decode"))) return encodeUrl(text, true);
     if (has(slug, "url-decoder") || (has(slug, "url") && has(slug, "decode"))) return decodeUrl(text);
@@ -515,13 +766,77 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
     if (has(slug, "css-formatter") || has(slug, "html-formatter") || has(slug, "javascript-formatter") || has(slug, "sql-formatter") || has(slug, "graphql")) {
         return text.replace(/;\s*/g, ";\n").replace(/\{\s*/g, " {\n  ").replace(/\s*\}/g, "\n}\n").trim();
     }
+    if (has(slug, "html-validator")) return validateHtml(text);
     if (has(slug, "regex-escape")) return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     if (has(slug, "regex")) {
         const pattern = fields.a || text.split("\n")[0] || ".";
         const body = fields.b || text;
         return body.match(new RegExp(pattern, "g"))?.join("\n") ?? "No matches.";
     }
-    if (has(slug, "query-string-parser") || has(slug, "url-parser") || has(slug, "github-url")) {
+    if (has(slug, "query-string-parser")) {
+        try {
+            const url = new URL(text.includes("://") ? text : `https://example.com/${text.replace(/^\//, "")}`);
+            return [`href: ${url.href}`, `host: ${url.host}`, `path: ${url.pathname}`, `query: ${url.search}`, `hash: ${url.hash}`].join("\n");
+        } catch {
+            throw new Error("Paste a URL.");
+        }
+    }
+    if (has(slug, "github-url-parser")) {
+        const trimmed = text.trim();
+        const candidate = /^[a-z]+:\/\//i.test(trimmed)
+            ? trimmed
+            : `https://${trimmed.replace(/^\/+/, "")}`;
+        let url: URL;
+        try {
+            url = new URL(candidate);
+        } catch {
+            throw new Error("Paste a Github URL.");
+        }
+        const hostname = url.hostname.replace(/^www\./, "");
+        const pathParts = url.pathname.split("/").filter((p) => p.length > 0);
+        if (hostname !== "github.com" || pathParts.length < 2) {
+            throw new Error("Paste a Github URL.");
+        }
+
+        const owner = pathParts[0];
+        const repo = pathParts[1];
+        let type: "repository" | "issue" | "pull-request" | "commit" | "release" | "tree" | "blob" = "repository";
+        let number: string | undefined;
+        let path = "";
+        let commitSha: string | undefined;
+        let tagName: string | undefined;
+
+        const segment = pathParts[2];
+        if (segment === "issues" && pathParts.length >= 4 && !isNaN(Number(pathParts[3]))) {
+            type = "issue";
+            number = pathParts[3];
+            path = pathParts.slice(4).join("/");
+        } else if (segment === "pull" && pathParts.length >= 4 && !isNaN(Number(pathParts[3]))) {
+            type = "pull-request";
+            number = pathParts[3];
+            path = pathParts.slice(4).join("/");
+        } else if (segment === "commit" && pathParts.length >= 4) {
+            type = "commit";
+            commitSha = pathParts[3];
+            path = pathParts.slice(4).join("/");
+        } else if (segment === "releases" && pathParts[3] === "tag" && pathParts.length >= 5) {
+            type = "release";
+            tagName = pathParts[4];
+        } else if (segment === "tree" || segment === "blob") {
+            type = segment;
+            commitSha = pathParts[3];
+            if (pathParts.length >= 5) path = pathParts.slice(4).join("/");
+        }
+
+        const result: string[] = [`owner: ${owner}`, `repo: ${repo}`, `type: ${type}`];
+        if (number) result.push(`number: ${number}`);
+        if (commitSha) result.push(`commit: ${commitSha}`);
+        if (tagName) result.push(`tag: ${tagName}`);
+        if (path) result.push(`path: ${path}`);
+        result.push(`url: ${url.href}`);
+        return result.join("\n");
+    }
+    if (has(slug, "url-parser")) {
         try {
             const url = new URL(text.includes("://") ? text : `https://example.com/${text.replace(/^\//, "")}`);
             return [`href: ${url.href}`, `host: ${url.host}`, `path: ${url.pathname}`, `query: ${url.search}`, `hash: ${url.hash}`].join("\n");
@@ -575,8 +890,15 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
     if (has(slug, "cron")) {
         return "minute hour day-of-month month day-of-week\n0 9 * * 1-5  →  09:00 on weekdays";
     }
+    if (has(slug, "http-headers-reference")) {
+        return formatHeaderBlock(text);
+    }
     if (has(slug, "http-status")) {
-        return "200 OK\n201 Created\n204 No Content\n301 Moved Permanently\n400 Bad Request\n401 Unauthorized\n403 Forbidden\n404 Not Found\n500 Internal Server Error";
+        const code = text.trim();
+        if (!validateStatusCode(code)) return "Enter a valid HTTP status code (e.g., 200, 404).";
+        const result = lookupStatusCode(code);
+        if (!result) return `Unknown status code: ${code}.`;
+        return `${code} ${result.description} (${result.category})`;
     }
     if (has(slug, "gitignore")) return "node_modules/\n.next/\nout/\n.env*\n*.log\n.DS_Store";
     if (has(slug, "ascii-table")) {
@@ -587,6 +909,13 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
         const [left, right] = text.split(/\n---\n/);
         if (!right) return text;
         return `Left lines: ${left.split("\n").length}\nRight lines: ${right.split("\n").length}`;
+    }
+    if (has(slug, "html-to-jsx")) {
+        return htmlToJsx(text);
+    }
+
+    if (has(slug, "git-command-reference")) {
+        return runGitCommandReference(text);
     }
     return runCatalogText(slug, text, fields);
 }

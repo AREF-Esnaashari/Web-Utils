@@ -4,14 +4,14 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/tiff-to-png",
     title: "TIFF To PNG",
-    description: "TIFF To PNG runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description:
+        "Convert a TIFF (.tif/.tiff) image to PNG in your browser — uncompressed or PackBits, grayscale, RGB or palette, with transparency preserved. Files stay on this device; nothing is uploaded.",
     keywords: [
         "tiff to png",
-        "tiff",
-        "to",
-        "png",
-        "image tool",
-        "online image editor",
+        "tif to png",
+        "TIFF converter",
+        "convert TIFF online",
+        "image converter",
         "browser image converter",
         "no upload",
         "free online tool",
@@ -22,10 +22,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "MultimediaApplication",
     featureList: [
-        "Edit or convert images with TIFF To PNG",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Convert TIFF to PNG without uploading the file",
+        "Preview the converted PNG before downloading",
+        "Preserves transparency (alpha channel)",
+        "Supports grayscale, RGB and palette TIFFs (1, 8 or 16-bit)",
+        "Runs entirely in your browser — files never leave your device",
         "Free, no signup",
     ],
 };

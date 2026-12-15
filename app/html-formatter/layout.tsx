@@ -4,12 +4,13 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/html-formatter",
     title: "HTML Formatter",
-    description: "HTML Formatter runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Format HTML online: paste markup and get it indented and readable, with inline text kept on one line. Free, private, runs 100% in your browser with no uploads.",
     keywords: [
         "html formatter",
+        "html beautifier",
+        "indent html",
+        "format html online",
         "html",
-        "formatter",
-        "developer tool",
         "online dev utility",
         "browser code tool",
         "free online tool",
@@ -20,10 +21,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Run HTML Formatter on code and developer data",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Indent nested HTML tags with 2 spaces, 4 spaces or tabs",
+        "Keep text-only and inline elements on one line",
+        "Copy the formatted HTML or download it as a .html file",
+        "Runs entirely in your browser — markup never leaves your device",
         "Free, no signup",
     ],
 };

@@ -242,7 +242,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "pdf-page-counter",
         name: "PDF Page Counter",
-        description: "PDF Page Counter runs in your browser. Files stay on this device.",
+        description: "Drop a PDF to see its page count and file size instantly. Runs in your browser — nothing is uploaded.",
         category: "pdf"
     },
     {
@@ -1526,7 +1526,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "screen-recorder",
         name: "Screen Recorder",
-        description: "Screen Recorder runs in your browser. Files stay on this device.",
+        description: "Record your screen in the browser and download the clip as WebM. Runs in your browser — nothing is uploaded.",
         category: "audio"
     },
     {
@@ -1868,7 +1868,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "fetch-code-generator",
         name: "Fetch Code Generator",
-        description: "Fetch Code Generator runs in your browser. Files stay on this device.",
+        description: "Generate fetch() code for a URL, method, headers and body. Runs in your browser.",
         category: "developer"
     },
     {
@@ -1880,7 +1880,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "git-command-reference",
         name: "GIT Command Reference",
-        description: "GIT Command Reference runs in your browser. Files stay on this device.",
+        description: "Paste a Git command to explain it, search or browse by category, and copy syntax and examples. Runs in your browser.",
         category: "developer"
     },
     {
@@ -1910,7 +1910,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "html-validator",
         name: "HTML Validator",
-        description: "HTML Validator runs in your browser. Files stay on this device.",
+        description: "Check HTML for a missing DOCTYPE, missing html, head or body tags, mismatched and unclosed tags. Runs in your browser — nothing is uploaded.",
         category: "developer"
     },
     {
@@ -1928,7 +1928,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "http-headers-reference",
         name: "HTTP Headers Reference",
-        description: "HTTP Headers Reference runs in your browser. Files stay on this device.",
+        description: "Browse HTTP headers and validate a pasted header block in your browser. Nothing is uploaded.",
         category: "developer"
     },
     {
@@ -1946,7 +1946,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "ip-range-to-cidr",
         name: "IP Range To CIDR",
-        description: "IP Range To CIDR runs in your browser. Files stay on this device.",
+        description: "Convert an IPv4 start–end range into the smallest set of CIDR blocks that covers it. Runs in your browser — nothing is uploaded.",
         category: "developer"
     },
     {
@@ -2672,7 +2672,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "classical-ciphers",
         name: "Classical Ciphers",
-        description: "Classical Ciphers runs in your browser. Files stay on this device.",
+        description: "Encrypt or decrypt text with a Caesar shift or ROT13. Runs in your browser — nothing is uploaded.",
         category: "text"
     },
     {
@@ -3806,7 +3806,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "stopwatch",
         name: "Stopwatch",
-        description: "Stopwatch runs in your browser. Files stay on this device.",
+        description: "Start, stop, reset and record lap times with millisecond precision. Runs in your browser — nothing is uploaded.",
         category: "calc"
     },
     {

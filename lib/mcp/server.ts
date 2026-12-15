@@ -14,6 +14,7 @@ import {
     generateCursiveText,
 } from "@/lib/cursive-text";
 import { extractEmailsFromText } from "@/lib/extract-emails";
+import { cleanEmailList } from "@/lib/email-list-cleaner";
 import { parseMultipleJson } from "@/lib/json-parser";
 import { findXmlError, formatXml } from "@/lib/xml";
 
@@ -38,6 +39,13 @@ function str(args: Args, key: string, { optional = false } = {}): string {
     const v = args[key];
     if (v === undefined && optional) return "";
     if (typeof v !== "string") throw new ToolInputError(`"${key}" must be a string.`);
+    return v;
+}
+
+function bool(args: Args, key: string, fallback: boolean): boolean {
+    const v = args[key];
+    if (v === undefined) return fallback;
+    if (typeof v !== "boolean") throw new ToolInputError(`"${key}" must be a boolean.`);
     return v;
 }
 
@@ -308,6 +316,31 @@ export const TOOLS: ToolDef[] = [
                 digits: oneOf(a, "digits", CURSIVE_DIGIT_MODES, "keep"),
                 caseMode: oneOf(a, "caseMode", CURSIVE_CASE_MODES, "preserve"),
             }).text,
+    },
+    {
+        name: "clean_email_list",
+        title: "Clean an email list",
+        description: "Extract, normalize, and deduplicate email addresses from text.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                text: { type: "string" },
+                lowercase: { type: "boolean" },
+                removeDuplicates: { type: "boolean" },
+                removeRoleAddresses: { type: "boolean" },
+                sort: { type: "boolean" },
+            },
+            required: ["text"],
+        },
+        run: (a) => {
+            const result = cleanEmailList(str(a, "text"), {
+                lowercase: bool(a, "lowercase", true),
+                removeDuplicates: bool(a, "removeDuplicates", true),
+                removeRoleAddresses: bool(a, "removeRoleAddresses", false),
+                sort: bool(a, "sort", false),
+            });
+            return JSON.stringify(result, null, 2);
+        },
     },
     {
         name: "decode_jwt",

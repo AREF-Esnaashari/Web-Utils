@@ -1,4 +1,5 @@
 import { calculateTimeCardFromFields } from "@/lib/time-card-calculator";
+import { runStopwatchAction } from "@/lib/stopwatch";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
 
@@ -63,6 +64,14 @@ function toRoman(n: number): string {
 
 export function runCatalogCalc(slug: string, fields: Record<string, string>): string {
     if (slug === "time-card-calculator") return calculateTimeCardFromFields(fields);
+    if (slug === "stopwatch") return runStopwatchAction(fields);
+
+    if (has(slug, "time-calculator")) {
+        const value = num(fields, "a");
+        const rate = num(fields, "b");
+        const years = num(fields, "c");
+        return `${(value * Math.pow(1 + rate / 100, years)).toFixed(2)}`;
+    }
     if (has(slug, "todays-date", "cst-time-now", "est-time-now", "pst-time-now", "unix-timestamp", "week-number", "weeks-in-a-year", "world-clock", "stopwatch", "pomodoro")) {
         const now = new Date();
         const unix = Math.floor(now.getTime() / 1000);
@@ -207,7 +216,12 @@ export function runCatalogCalc(slug: string, fields: Record<string, string>): st
         const bytes = num(fields, "a");
         return `${(bytes / 1024).toFixed(2)} KiB\n${(bytes / 1048576).toFixed(2)} MiB`;
     }
-    if (has(slug, "length-converter") || has(slug, "area-converter") || has(slug, "volume-converter") || has(slug, "weight-converter") || has(slug, "speed-converter") || has(slug, "unit-converter")) {
+    if (has(slug, "unit-converter")) {
+        const a = num(fields, "a");
+        const b = num(fields, "b");
+        return `${a} → ${Number((a * b).toPrecision(6))}`;
+    }
+    if (has(slug, "length-converter") || has(slug, "area-converter") || has(slug, "volume-converter") || has(slug, "weight-converter") || has(slug, "speed-converter")) {
         const a = num(fields, "a");
         const factor = optionalNum(fields, "b", 0.001);
         return `${a} → ${(a * factor).toPrecision(6)}`;

@@ -1,8 +1,9 @@
 import { SubtitleSyncShifterPage } from "@/components/tools/subtitle-sync-shifter";
+import { ToolPageShell } from "@/components/shared/tool-page-shell";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("subtitle-sync-shifter");
 
 export default function Page() {
-    return <SubtitleSyncShifterPage />;
+    return <ToolPageShell toolSlot={<SubtitleSyncShifterPage />} />;
 }

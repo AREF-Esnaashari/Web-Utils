@@ -45,6 +45,13 @@ Turn code snippets into animated typing recordings.
 - **Customization**: Select programming languages, syntax highlighting themes, typing speed, and background styles.
 - **Export Options**: Export as high-resolution MP4 video (up to 4K / 120 FPS) or take high-DPI PNG snapshots.
 
+### 🧾 Fetch Code Generator (`/fetch-code-generator`)
+Turn an HTTP request into a ready-to-paste JavaScript `fetch()` call.
+
+- **Request**: URL plus GET, POST, PUT, PATCH or DELETE.
+- **Headers & body**: One `Name: value` header per line, and a free-form body sent as-is.
+- **Output**: Copy the snippet or download it as `fetch-code.js`; invalid input shows a clear error instead of broken code.
+
 ### 🔀 API Client (`/api-client`)
 Send HTTP requests straight from the browser and inspect the response.
 
@@ -53,6 +60,16 @@ Send HTTP requests straight from the browser and inspect the response.
 - **Response**: Status, time, size, headers and a pretty-printed JSON body, with copy buttons.
 - **Extras**: Copy any request as a cURL command, `Ctrl + Enter` to send, cancel in-flight requests, and a history kept only in `localStorage`.
 - **Limits**: Requests go directly from the browser with no proxy, so the target server must allow CORS.
+
+### 🔢 HTTP Status Codes (`/http-status-codes`)
+Look up HTTP status codes and browse the full 1xx to 5xx reference.
+
+- **Lookup**: Enter a code such as `200`, `404` or `500` to see its description and category.
+- **Search**: Filter the list by code or by description text.
+- **Browse**: Filter by category (`1xx`, `2xx`, `3xx`, `4xx`, `5xx`) and select a row to load its code into the lookup.
+- **Copy / download**: Copy or download the currently filtered list as plain text.
+- **Errors**: Unknown numeric codes and searches with no matches explain what to try next.
+- **Privacy**: The reference is built in; nothing is uploaded.
 
 ---
 
@@ -69,6 +86,23 @@ Comprehensive in-browser photo and image manipulator.
 - **Export**: Save edited images as PNG or JPEG with a quality compression slider. Large rasters (about 4 megapixels and up) run rotate, crop, resize and export in a Web Worker so the rest of the page stays responsive; smaller images stay on the canvas path that matches the live preview.
 - **Files**: Drag-and-drop shows name, type and size, and warns when a file is large enough to strain the tab.
 
+### 🎯 Sprite Sheet Generator (`/sprite-sheet-generator`)
+Generate a sprite sheet from multiple images.
+
+- **Input**: Multiple image files (PNG, JPEG, WebP)
+- **Output**: A single PNG sprite sheet arranging all input images in a grid
+- **Grid Layout**: Automatic columns (roughly square) or a fixed column count, in reading order
+- **Padding**: Configurable padding around each sprite (default 4px) and margin around the sheet (default 4px)
+- **Processing**: 100% client-side; no files uploaded or transmitted
+- **Export**: Download the generated sprite sheet as a PNG file
+
+### 🧩 Image Combiner (`/image-combiner`)
+Stitch two images into a single side-by-side picture.
+
+- **Input**: Two images (PNG, JPEG, WebP, …), picked from disk or dragged onto the page.
+- **Output**: One PNG as wide as both images together and as tall as the taller one.
+- **Privacy**: Combined on a canvas in your browser; the files never leave your device.
+
 ### 🎥 Video Editor (`/video-editor`)
 Client-side video trimmer and filter processor.
 
@@ -76,6 +110,29 @@ Client-side video trimmer and filter processor.
 - **Live Video Preview**: Canvas-rendered playback preview applying active adjustments in real time.
 - **Visual Filters**: Brightness, contrast, saturation, rotation, and flip transforms.
 - **WebM Export**: Direct browser-based clip encoding via `MediaRecorder` without uploading large files. Progress, elapsed time and a remaining-time estimate (once the rate is stable) sit in the shared operation status control; cancel stops the recorder. Export stays on the window thread because it needs `HTMLVideoElement` and `captureStream`.
+
+### 📹 Screen Recorder (`/screen-recorder`)
+Screen Recorder captures your screen directly in the browser. Files stay on this device.
+- **Input**: The screen, window or tab chosen in the browser capture picker; any audio the browser shares with the capture is included
+- **Output**: WebM video file downloadable to the local device
+- **Features**: Start and stop recording manually, automatic stop after 60 seconds, preview of the finished clip with its size and file name
+- **Export**: Download the recorded clip as a WebM file
+- **Privacy**: 100% client-side; no files uploaded, no server interaction
+### 🎞️ Video Converter (`/video-converter`)
+Re-encode a video in the browser or pull its audio track out as WAV.
+- **Inputs**: Any video or audio file the browser can decode (MP4, WebM, MOV, MP3, WAV and similar), up to 2 GB. Empty, unsupported and oversized files are rejected with a message that says what to do next.
+- **Video outputs**: WebM (VP9 or VP8 with Opus) and MP4 (H.264 with AAC) when this browser's `MediaRecorder` supports them. Formats the browser cannot record are hidden instead of failing silently.
+- **Options**: Resolution cap (original, 1080p, 720p, 480p), frame rate (30, 24, 15 fps), quality preset and a keep-audio switch. Every option changes the encoded output.
+- **WAV output**: Decodes the audio with Web Audio and writes 16-bit PCM at the source sample rate, for both video and audio inputs.
+- **Limits**: Video re-encoding records in real time through `canvas.captureStream()` and `MediaRecorder`, so a long clip takes about as long as it plays; keep the tab visible. Progress can be cancelled, and the result is previewed and downloaded as `name.<ext>` before starting over.
+
+### 🎞️ Video To GIF (`/video-to-gif`)
+Turn a clip from a video into an animated GIF without leaving the tab.
+
+- **Input**: MP4, WebM, MOV or OGV video. The file is read locally and never uploaded.
+- **Range**: Start and end time in seconds, frame rate (1 to 30 fps), output width (16 to 960 px) and a loop toggle.
+- **Output**: A GIF89a preview with the frame count, palette size and file size, plus a download named after the source video.
+- **Limits**: Clips up to 60 seconds and 300 frames. Long or wide selections automatically reduce the output width to keep memory in check. GIF has a 256 colour palette per file, so gradients may show slight banding.
 
 ### 🔍 AI Image Checker (`/ai-image-checker`)
 Shows whether an image carries AI-generation or provenance metadata.
@@ -85,12 +142,35 @@ Shows whether an image carries AI-generation or provenance metadata.
 - **Generator parameters**: Stable Diffusion `parameters`, ComfyUI `prompt`/`workflow`, InvokeAI and NovelAI PNG text chunks.
 - **Limits**: Metadata only. Invisible pixel watermarks can't be read, and stripped metadata proves nothing either way.
 
+### 👁️ Image Color Blindness Preview (`/image-color-blindness-preview`)
+Preview an image as it may appear with a colour-vision deficiency, without uploading it.
+
+- **Modes**: Deuteranopia (green-blind, the default), protanopia (red-blind) and tritanopia (blue-blind), selected with the Color Blindness Mode field.
+- **Processing**: Applies the matching colour matrix to the image on a canvas in this tab and downloads the result as a PNG.
+- **Privacy**: The image stays on this device; nothing is uploaded.
+
 ### ✏️ Quick Draw (`/draw`)
 A lightweight, high-performance canvas sketching tool.
 
 - **Tools**: Freehand drawing brush, eraser, stroke color picker, and brush width slider.
 - **Use Cases**: System architecture sketches, wireframes, flow diagrams, or quick notes.
 - **Export**: Export sketches directly to PNG.
+
+### 🔘 Halftone Effect (`/halftone-effect`)
+Turn an image into a printable halftone dot screen.
+
+- **Dot size**: Adjust the spacing of the dot grid in pixels.
+- **Screen angle**: Rotate the dot grid from 0° to any angle for the classic 45° halftone look.
+- **Output**: Preview the result and download it as a PNG. Images stay in the tab.
+
+### 🔄 Subtitle Sync Shifter (`/subtitle-sync-shifter`)
+Line subtitle timings up with a video without leaving the tab.
+
+- **Formats**: SRT, VTT, ASS and SSA, detected from the file contents.
+- **Shift**: Move every cue by a positive or negative offset in seconds or a timecode.
+- **Align**: Set the time of the first cue and move the rest of the file by the same amount.
+- **Edge handling**: Optionally clamp cues at 0:00, or get an error when an offset would push cues before the start. Cues that end before 0:00 are removed and reported.
+- **Output**: Preview the shifted subtitles and download them in the same format.
 
 ---
 
@@ -102,19 +182,52 @@ These tools run in the tab. Files are not uploaded.
 - **Split PDF** (`/split-pdf`): One PDF per page, downloaded as a zip.
 - **Rotate PDF** (`/rotate-pdf`): Rotate every page 90, 180 or 270 degrees.
 - **Images to PDF** (`/images-to-pdf`): JPG and PNG images, one page each.
+- **PDF Page Dimensions** (`/pdf-page-dimensions`): Width and height of every page in points and millimetres, with paper size names, mixed-size detection and a CSV export.
+- **PDF Page Counter** (`/pdf-page-counter`): Drop one or more PDFs to see each file's page count and size, with combined totals for several files and a copyable result. Files stay in the tab.
 - **Word Counter** (`/word-counter`): Words, characters, lines, sentences, paragraphs and reading time.
+- **Email List Cleaner** (`/email-list-cleaner`): Extract and validate addresses from pasted text, remove duplicates and invalid entries, optionally drop role inboxes such as info@ or support@, lowercase, sort, then copy or download the cleaned list.
 - **Case Converter** (`/case-converter`): Upper, lower, title, sentence, camel, pascal, snake, kebab and constant case.
 - **Extract Emails** (`/extract-emails`): Pull email addresses out of pasted text, remove duplicates, lowercase or sort them, then copy or download the list.
+
+- **HTML To Markdown** (`/html-to-markdown`): Transform HTML into Markdown, running entirely in the browser.
 - **Base64** (`/base64`): Encode and decode UTF-8 text.
 - **Hash Generator** (`/hash-generator`): SHA-1, SHA-256, SHA-384 and SHA-512.
+- **HTML to JSX** (`/html-to-jsx`): Convert HTML markup to JSX, including `className` attributes and self-closing void elements.
 - **URL Encoder** (`/url-encoder`): Encode or decode URL components.
+- **Github URL Parser** (`/github-url-parser`): Split a GitHub URL into owner, repository and resource type — repository, issue, pull request, commit, release, tree or blob — with number, commit SHA, tag and path when present.
 - **Zip Maker** (`/zip-maker`) / **Zip Extractor** (`/zip-extractor`): Pack and unpack archives with fflate.
 - **CSV to Excel** (`/csv-to-xlsx`), **Excel to CSV** (`/xlsx-to-csv`), **Excel Viewer** (`/excel-viewer`), **Excel to PDF** (`/excel-to-pdf`): Spreadsheet files stay in the tab. Drawing stays on `/draw`.
+- **HTML Formatter** (`/html-formatter`): Paste markup and get it indented (2 spaces, 4 spaces or tabs); text-only and inline elements stay on one line, and the result can be copied or downloaded. Markup stays in the tab.
 - **Image Color Picker** (`/image-color-picker`): Preview an image, click any pixel to read its hex colour and copy it; centre-pixel, average and dominant colours are one click away. Images stay in the tab.
 - **Time Card Calculator** (`/time-card-calculator`): One shift per line (date, clock-in, clock-out, optional unpaid break minutes). Totals net hours by day, splits daily overtime (default after 8h) and weekly overtime (default after 40 regular hours), rounds shifts if asked, and prices the card at an hourly rate with an overtime multiplier. Overnight shifts clock out after midnight. Entries stay in the tab.
 - **Cursive Text Generator** (`/cursive-text-generator`): Convert plain text into Unicode Mathematical Script (`𝒜𝒷𝒸`), Bold Script (`𝓐𝓫𝓬`), Italic Serif, Bold Italic, and Gothic Fraktur styles with case transforms (`preserve`, `title`, `lower`, `upper`), optional bold digits, live all-style comparison, one-click copy, and `.txt` export. Text stays in the tab.
 - **Facebook Cover Image** (`/facebook-cover-image`): Crop, zoom, pan, or design Facebook Profile/Page (`851 × 315`), Page HD (`1640 × 624`), Group (`1640 × 856`), and Event (`1920 × 1005`) cover banners with preview-only mobile safe-zone and profile-avatar guides, custom gradient/solid themes, text overlays, and PNG/JPEG/WebP export (`1×` or `2×`). Images stay in the tab.
 - **TOTP Generator** (`/totp-generator`): Generate RFC 6238 time-based one-time passwords (6–10 digits, SHA-1/SHA-256/SHA-512, configurable period) with live countdown, previous/next window preview, random Base32 secret generation, and `otpauth://` URI + QR code generation. Secrets stay in the tab.
+- **Stereo Mono Converter** (`/stereo-mono-converter`): Mix a stereo or multi-channel WAV file down to mono while keeping its sample rate and 8/16/24/32-bit PCM depth. Audio stays in the tab.
+### 📝 PDF to Text (`/pdf-to-text`)
+Extract the embedded text from a PDF in this tab, then copy it or download it as a `.txt` file.
+- **Extract**: Choose one PDF; the text of every page is extracted in reading order and shown in a preview.
+- **Copy / download**: Copy the extracted text to the clipboard or save it as a `.txt` file named after the PDF.
+- **Scanned PDFs**: Image-only or scanned PDFs have no embedded text, so the tool says so instead of returning empty output.
+- **Privacy**: The file is processed locally in the browser and is never uploaded.
+- **IP Range To CIDR** (`/ip-range-to-cidr`): Enter an IPv4 start and end address to get the smallest set of CIDR blocks covering the range (for example `192.168.1.0`–`192.168.1.255` is `192.168.1.0/24`). Copy a block, copy all, or download them as text. Addresses stay in the tab.
+- **Classical Ciphers** (`/classical-ciphers`): Encrypt or decrypt text with a Caesar shift (ROT13 by default); case, punctuation and digits stay intact. Text stays in the tab.
+
+- **TIFF to PNG** (`/tiff-to-png`): Decode a TIFF in the tab (uncompressed or PackBits; grayscale, RGB, palette; 1/8/16-bit), preview the PNG, and download it with alpha preserved.
+
+- **Tap Tempo** (`/tap-tempo`): Tap a button, press Space, clap into the microphone, or tap along to a loaded audio/video file to measure BPM. A metronome can then click at the measured tempo, and the result can be copied or downloaded. Audio is analysed only in the browser.
+
+- **GIT Command Reference** (`/git-command-reference`): Paste a Git command to get its description, syntax and an example; search the reference or browse it by category (getting started, everyday work, branching & history, syncing, fixing mistakes) and copy entries. Input stays in the tab.
+
+- **IPV6 Calculator** (`/ipv6-calculator`): Enter an IPv6 address or subnet such as `2001:db8::1/64`. Shows the compressed and expanded address, network, first and last address, subnet mask, wildcard, host bits, total addresses and the address type. A missing prefix defaults to `/128`. Invalid addresses, out-of-range prefixes and IPv4 input are reported as errors. Everything runs in the tab.
+
+- **Stopwatch** (`/stopwatch`): Start, stop, reset and record lap times with millisecond precision, then copy the lap list. Timing stays in the tab.
+
+- **HTML Validator** (`/html-validator`): Paste HTML to check for a missing DOCTYPE, missing html/head/body tags, mismatched closing tags and unclosed tags, with line-and-column reports and copyable results. Markup stays in the tab.
+
+- **Time Calculator** (`/time-calculator`): Grow a value by a percentage rate over a number of years. Inputs stay in the tab.
+
+- **Bubble Text Generator** (`/bubble-text-generator`): Turn letters and digits into circled bubble text. Pick outline (default), filled or squared; punctuation, spaces, newlines and emoji pass through, and nothing leaves the tab.
 
 The homepage lists 800+ tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 
@@ -169,3 +282,25 @@ Generate mock files for upload limit testing and stress tests.
 
 - **Custom Sizes**: Generate files ranging from 1 KB up to multiple gigabytes directly in browser memory.
 - **Format Options**: Export as `.txt`, `.bin`, `.pdf`, `.jpg`, `.mp4`, or custom extensions.
+
+### 💼 Expense Report (`/expense-report`)
+
+Calculate simple interest expenses locally. All processing stays on this device — no uploads, no data leaves the browser.
+
+- **Value**: The expense principal amount
+- **Rate**: Interest rate percentage per year
+- **Years**: Time period in years
+- **Interest**: Calculated as `Value × Rate × Years ÷ 100`
+- **Total**: `Value + Interest`
+- **Privacy**: 100% client-side; inputs and results never leave the device
+
+---
+
+## 6. Developer Utilities
+
+### 🧾 HTTP Headers Reference (`/http-headers-reference`)
+Searchable HTTP header reference with an inspector for pasted header blocks.
+
+- **Reference**: Filter common request and response headers by name, description or direction, with an explanation and example for each.
+- **Inspect**: Paste raw headers. Request/status lines and HTTP/2 pseudo-headers are ignored, duplicate headers keep their order, folded continuation lines are joined, and invalid lines are reported with line numbers.
+- **Output**: Copy or download the normalized `Name: value` block. Everything runs in the tab.

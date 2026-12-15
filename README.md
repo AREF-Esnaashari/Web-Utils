@@ -54,8 +54,15 @@
 | Tool | Route | Description |
 | :--- | :--- | :--- |
 | **Image Editor** | [`/image-editor`](https://webutils.site/image-editor) | In-browser image editing with freeform crop, aspect-ratio lock, resize, 90° rotation, flip, color adjustments (brightness, contrast, saturation, blur), and PNG/JPEG export. |
+| **Image Combiner** | [`/image-combiner`](https://webutils.site/image-combiner) | Combine two images side-by-side into one PNG on a canvas in the browser. Nothing is uploaded. |
 | **Video Editor** | [`/video-editor`](https://webutils.site/video-editor) | Browser-based video trimmer with interactive playhead scrubbing, visual filters, rotations, flips, and client-side WebM export. |
+| **Stereo Mono Converter** | [`/stereo-mono-converter`](https://webutils.site/stereo-mono-converter) | Mix stereo or multi-channel WAV audio down to mono in the browser. Keeps the sample rate and bit depth; the file never leaves your device. |
+| **Screen Recorder** | [`/screen-recorder`](https://webutils.site/screen-recorder) | Record your screen in the browser (up to 60 seconds), preview the clip, and download it as WebM. Recordings stay on this device. |
+| **Video Converter** | [`/video-converter`](https://webutils.site/video-converter) | Convert video to WebM or MP4, or extract the audio track as WAV, with resolution, frame rate and quality controls. |
+
+| **Video To GIF** | [`/video-to-gif`](https://webutils.site/video-to-gif) | Turn a clip from a video into an animated GIF with a frame rate, output width, loop option and downloadable result. Runs entirely in the browser. |
 | **Quick Draw** | [`/draw`](https://webutils.site/draw) | Smooth freehand sketching canvas for rapid architectural diagrams, wireframes, and quick ideas. |
+| **Subtitle Sync Shifter** | [`/subtitle-sync-shifter`](https://webutils.site/subtitle-sync-shifter) | Shift SRT, VTT, ASS or SSA subtitle timings by an offset, or align the first cue to a target time. Runs in the browser. |
 
 ### 📄 Document Formats & Previewers
 
@@ -80,24 +87,42 @@
 | **Epoch Converter** | [`/time`](https://webutils.site/time) | Convert between Unix timestamps and human-readable dates with timezone calculations and live time display. |
 | **QR Code Generator** | [`/qr`](https://webutils.site/qr) | Generate customizable QR codes for URLs, text, email, phone numbers, and Wi-Fi; export as PNG or SVG locally. |
 | **API Client** | [`/api-client`](https://webutils.site/api-client) | Send GET, POST, PUT, PATCH and DELETE requests from the browser, edit params, headers and body, inspect the response, and copy the request as cURL. |
+| **HTTP Headers Reference** | [`/http-headers-reference`](https://webutils.site/http-headers-reference) | Search common request and response headers, and paste a header block to validate, normalize and copy it. Runs in the browser. |
+
+| **HTTP Status Codes** | [`/http-status-codes`](https://webutils.site/http-status-codes) | Look up HTTP status codes by number or name and browse 1xx to 5xx codes in the browser. |
 | **Digital Signature** | [`/signature`](https://webutils.site/signature) | Generate ECDSA, Ed25519 or RSA-PSS key pairs, sign text or files, and verify signatures with the browser's Web Crypto API. Keys never leave your device. |
 | **AI Image Checker** | [`/ai-image-checker`](https://webutils.site/ai-image-checker) | See whether an image carries AI-generation metadata: C2PA Content Credentials, IPTC digital source type, and Stable Diffusion / ComfyUI parameters. Runs in the browser. |
 | **System Design** | [`/system-design`](https://webutils.site/system-design) | Drag-and-drop architecture diagrams with 22 system components, labelled sync/async connections, templates, and SVG/JSON export. |
 | **Dummy File Generator** | [`/dummy`](https://webutils.site/dummy) | Generate mock placeholder files of any size (KB, MB, GB) or extension for testing file upload limits and pipelines. |
+| **Fetch Code Generator** | [`/fetch-code-generator`](https://webutils.site/fetch-code-generator) | Build a JavaScript `fetch()` snippet from a URL, method, headers and body; copy or download the code. Runs in the browser. |
 
 ### 📄 PDF, Text, Encoding & Files
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
 | **Merge PDF** | [`/merge-pdf`](https://webutils.site/merge-pdf) | Combine PDF files in the order you choose. Runs in the browser. |
-| **Split PDF** | [`/split-pdf`](https://webutils.site/split-pdf) | Save every page as its own PDF, packed in a zip. |
+| **Split PDF** | [`/split-pdf`](https://webutils.site/split-pdf) | Save every page as its own PDF, packed in a zip.
+
+### 💼 Business & Finance
+
+| Tool | Route | Description |
+| :--- | :--- | :--- |
+| **Expense Report** | [`/expense-report`](https://webutils.site/expense-report) | Calculate simple interest expenses locally. Value, rate, and years stay on this device. |
+| **Email Signature Generator** | [`/email-signature-generator`](https://webutils.site/email-signature-generator) | Generate an email signature in the browser. Files stay on this device. |
 | **Rotate PDF** | [`/rotate-pdf`](https://webutils.site/rotate-pdf) | Rotate every page 90, 180 or 270 degrees. |
 | **Images to PDF** | [`/images-to-pdf`](https://webutils.site/images-to-pdf) | Put JPG or PNG images on their own pages in one PDF. |
+| **PDF to Text** | [`/pdf-to-text`](https://webutils.site/pdf-to-text) | Extract embedded text from a PDF, then copy it or download a .txt file. Runs in the browser. |
+| **PDF Page Dimensions** | [`/pdf-page-dimensions`](https://webutils.site/pdf-page-dimensions) | Show each page's width and height in points and millimetres, with paper size names and a CSV export. |
+| **PDF Page Counter** | [`/pdf-page-counter`](https://webutils.site/pdf-page-counter) | Drop a PDF to see its page count and file size instantly — or several PDFs for combined totals. Runs in the browser, nothing is uploaded. |
 | **Word Counter** | [`/word-counter`](https://webutils.site/word-counter) | Count words, characters, lines and reading time. |
+| **Email List Cleaner** | [`/email-list-cleaner`](https://webutils.site/email-list-cleaner) | Extract and validate email addresses from pasted text, remove duplicates and invalid entries, drop role inboxes, sort and export the cleaned list. |
 | **Case Converter** | [`/case-converter`](https://webutils.site/case-converter) | Switch text between upper, lower, title, camel, snake and kebab case. |
 | **Extract Emails** | [`/extract-emails`](https://webutils.site/extract-emails) | Pull email addresses out of text, remove duplicates, and copy or download the list. |
+
+| **HTML To Markdown** | [`/html-to-markdown`](https://webutils.site/html-to-markdown) | Transform HTML into Markdown, running entirely in the browser. |
 | **Base64** | [`/base64`](https://webutils.site/base64) | Encode and decode UTF-8 text as base64. |
 | **Hash Generator** | [`/hash-generator`](https://webutils.site/hash-generator) | SHA-1, SHA-256, SHA-384 and SHA-512 hashes. |
+| **HTML to JSX** | [`/html-to-jsx`](https://webutils.site/html-to-jsx) | Convert HTML markup to JSX with className attributes and self-closing void elements. |
 | **URL Encoder** | [`/url-encoder`](https://webutils.site/url-encoder) | Encode or decode URL components. |
 | **Zip Maker** | [`/zip-maker`](https://webutils.site/zip-maker) | Pack files into a zip archive on this device. |
 | **Zip Extractor** | [`/zip-extractor`](https://webutils.site/zip-extractor) | Unpack a zip and save each file locally. |
@@ -105,11 +130,38 @@
 | **Excel to CSV** | [`/xlsx-to-csv`](https://webutils.site/xlsx-to-csv) | Export each workbook sheet as CSV. |
 | **Excel Viewer** | [`/excel-viewer`](https://webutils.site/excel-viewer) | Open .xlsx sheets as tables locally. |
 | **Excel to PDF** | [`/excel-to-pdf`](https://webutils.site/excel-to-pdf) | Print a CSV or Excel sheet as a PDF table. |
+| **HTML Formatter** | [`/html-formatter`](https://webutils.site/html-formatter) | Indent HTML markup so nested tags are readable, with inline text kept on one line. Runs in the browser. |
+
+| **Github URL Parser** | [`/github-url-parser`](https://webutils.site/github-url-parser) | Split a GitHub URL into owner, repository and resource type (issue, PR, commit, release, tree, blob). |
 | **Image Color Picker** | [`/image-color-picker`](https://webutils.site/image-color-picker) | Preview an image, click any pixel to pick its hex colour (or use the centre, average or dominant colour), and copy the hex value. Runs in the browser. |
 | **Time Card Calculator** | [`/time-card-calculator`](https://webutils.site/time-card-calculator) | Turn clock-in/clock-out shifts (with unpaid breaks) into daily and weekly hours, overtime, and gross pay at an hourly rate. Runs in the browser. |
 | **Cursive Text Generator** | [`/cursive-text-generator`](https://webutils.site/cursive-text-generator) | Convert plain text into Unicode cursive and calligraphic script styles (Script, Bold Script, Italic Serif, Gothic) for social bios and captions. Runs in the browser. |
 | **Facebook Cover Image** | [`/facebook-cover-image`](https://webutils.site/facebook-cover-image) | Create or resize Facebook profile, page, group and event cover images to exact dimensions with live mobile safe-zone guides. Runs in the browser. |
 | **TOTP Generator** | [`/totp-generator`](https://webutils.site/totp-generator) | Generate RFC 6238 2FA codes (SHA-1, SHA-256, SHA-512) and scannable `otpauth://` QR codes locally using Web Crypto. |
+| **IP Range To CIDR** | [`/ip-range-to-cidr`](https://webutils.site/ip-range-to-cidr) | Convert an IPv4 start–end range into the smallest set of CIDR blocks that covers it, then copy or download the blocks. Runs in the browser. |
+| **Classical Ciphers** | [`/classical-ciphers`](https://webutils.site/classical-ciphers) | Encrypt or decrypt text with a Caesar shift or ROT13; case, punctuation and digits stay intact. Runs in the browser. |
+
+| **Image Color Blindness Preview** | [`/image-color-blindness-preview`](https://webutils.site/image-color-blindness-preview) | Preview an image as it may appear with deuteranopia, protanopia or tritanopia. Runs in the browser. |
+
+| **TIFF to PNG** | [`/tiff-to-png`](https://webutils.site/tiff-to-png) | Convert a .tif/.tiff image to PNG locally — preview it, then download. Transparency is preserved and nothing is uploaded. |
+
+| **Sprite Sheet Generator** | [`/sprite-sheet-generator`](https://webutils.site/sprite-sheet-generator) | Combine multiple images into one PNG sprite sheet with automatic or fixed columns, padding, and margin. Runs in the browser. |
+
+| **Halftone Effect** | [`/halftone-effect`](https://webutils.site/halftone-effect) | Turn an image into a halftone dot screen with adjustable dot size and angle, then download the result. Runs in the browser. |
+
+| **Tap Tempo** | [`/tap-tempo`](https://webutils.site/tap-tempo) | Tap in time with a beat (button, Space key, microphone claps, or along to a loaded file) to measure BPM, then play a metronome at that tempo. |
+
+| **GIT Command Reference** | [`/git-command-reference`](https://webutils.site/git-command-reference) | Look up a Git command by pasting it, search the reference, browse by category, and copy syntax and examples. Runs in the browser. |
+
+| **IPV6 Calculator** | [`/ipv6-calculator`](https://webutils.site/ipv6-calculator) | Parse an IPv6 address or subnet and show the network, range, mask and address count. |
+
+| **Stopwatch** | [`/stopwatch`](https://webutils.site/stopwatch) | Start, stop, reset and record lap times with millisecond precision. Runs in the browser. |
+
+| **HTML Validator** | [`/html-validator`](https://webutils.site/html-validator) | Paste HTML to check for a missing DOCTYPE, missing html/head/body tags, mismatched closing tags and unclosed tags, with line numbers. Runs in the browser. |
+
+| **Time Calculator** | [`/time-calculator`](https://webutils.site/time-calculator) | Grow a value by a percentage rate over a number of years. Runs in the browser. |
+
+| **Bubble Text Generator** | [`/bubble-text-generator`](https://webutils.site/bubble-text-generator) | Turn letters and digits into circled bubble characters with outline, filled and squared styles. Runs in the browser. |
 
 The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 
@@ -117,7 +169,7 @@ The homepage lists 800+ tools across PDF, images, audio, developer, data, text, 
 
 ## 🤖 MCP Server for AI Agents
 
-Web Utils runs a stateless [Model Context Protocol](https://modelcontextprotocol.io) server at `https://webutils.site/mcp` (Streamable HTTP). AI agents can call the same utilities the site offers: base64, SHA hashes, UUIDs, JSON and XML formatting, JSON / YAML / CSV conversion, URL encoding, Unix timestamps, text case and counts, and JWT decoding. Inputs are processed and thrown away; nothing is stored.
+Web Utils runs a stateless [Model Context Protocol](https://modelcontextprotocol.io) server at `https://webutils.site/mcp` (Streamable HTTP). AI agents can call the same utilities the site offers: base64, SHA hashes, UUIDs, JSON and XML formatting, JSON / YAML / CSV conversion, URL encoding, Unix timestamps, text case and counts, email list cleaning, and JWT decoding. Inputs are processed and thrown away; nothing is stored.
 
 Add it to an MCP client as a remote server, for example:
 
