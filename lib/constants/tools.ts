@@ -193,6 +193,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "http-headers-reference",
 
     "html-to-markdown",
+    "docx-to-markdown",
     "merge-pdf",
     "split-pdf",
     "rotate-pdf",

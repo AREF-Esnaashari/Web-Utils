@@ -28,10 +28,6 @@ export function classicalCiphers(text: string, fields: Record<string, string> = 
     return runCatalogText("classical-ciphers", text, fields);
 }
 
-export function docxToMarkdown(text: string, fields: Record<string, string> = {}): string {
-    return runCatalogText("docx-to-markdown", text, fields);
-}
-
 export function duplicateWordFinder(text: string, fields: Record<string, string> = {}): string {
     return runCatalogText("duplicate-word-finder", text, fields);
 }

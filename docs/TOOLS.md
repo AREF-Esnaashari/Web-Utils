@@ -190,6 +190,7 @@ These tools run in the tab. Files are not uploaded.
 - **Extract Emails** (`/extract-emails`): Pull email addresses out of pasted text, remove duplicates, lowercase or sort them, then copy or download the list.
 
 - **HTML To Markdown** (`/html-to-markdown`): Transform HTML into Markdown, running entirely in the browser.
+- **DOCX To Markdown** (`/docx-to-markdown`): Choose a Word `.docx` file to get Markdown with title/heading styles, bold, italic, strikethrough, hyperlinks, bullet and numbered lists (nested), quotes and tables. Copy the result or download a `.md` file. Invalid or empty files get a clear error; older `.doc` files are not supported. The file never leaves the tab.
 - **Base64** (`/base64`): Encode and decode UTF-8 text.
 - **Hash Generator** (`/hash-generator`): SHA-1, SHA-256, SHA-384 and SHA-512.
 - **HTML to JSX** (`/html-to-jsx`): Convert HTML markup to JSX, including `className` attributes and self-closing void elements.

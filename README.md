@@ -120,6 +120,7 @@
 | **Extract Emails** | [`/extract-emails`](https://webutils.site/extract-emails) | Pull email addresses out of text, remove duplicates, and copy or download the list. |
 
 | **HTML To Markdown** | [`/html-to-markdown`](https://webutils.site/html-to-markdown) | Transform HTML into Markdown, running entirely in the browser. |
+| **DOCX To Markdown** | [`/docx-to-markdown`](https://webutils.site/docx-to-markdown) | Convert a Word .docx file to Markdown (headings, bold, italic, links, lists and tables), then copy it or download a .md file. Runs in the browser. |
 | **Base64** | [`/base64`](https://webutils.site/base64) | Encode and decode UTF-8 text as base64. |
 | **Hash Generator** | [`/hash-generator`](https://webutils.site/hash-generator) | SHA-1, SHA-256, SHA-384 and SHA-512 hashes. |
 | **HTML to JSX** | [`/html-to-jsx`](https://webutils.site/html-to-jsx) | Convert HTML markup to JSX with className attributes and self-closing void elements. |
