@@ -116,6 +116,7 @@
 | **PDF Page Counter** | [`/pdf-page-counter`](https://webutils.site/pdf-page-counter) | Drop a PDF to see its page count and file size instantly — or several PDFs for combined totals. Runs in the browser, nothing is uploaded. |
 | **Word Counter** | [`/word-counter`](https://webutils.site/word-counter) | Count words, characters, lines and reading time. |
 | **Email List Cleaner** | [`/email-list-cleaner`](https://webutils.site/email-list-cleaner) | Extract and validate email addresses from pasted text, remove duplicates and invalid entries, drop role inboxes, sort and export the cleaned list. |
+| **Find And Replace** | [`/find-and-replace`](https://webutils.site/find-and-replace) | Find and replace text with match case, whole-word and regular-expression options and a live replacement count. Runs in the browser. |
 | **Case Converter** | [`/case-converter`](https://webutils.site/case-converter) | Switch text between upper, lower, title, camel, snake and kebab case. |
 | **Extract Emails** | [`/extract-emails`](https://webutils.site/extract-emails) | Pull email addresses out of text, remove duplicates, and copy or download the list. |
 

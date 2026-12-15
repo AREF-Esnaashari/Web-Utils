@@ -56,12 +56,20 @@ export function epubToText(text: string, fields: Record<string, string> = {}): s
     return runCatalogText("epub-to-text", text, fields);
 }
 
+/**
+ * fields.a / fields.find: text to find; fields.b / fields.replace: replacement.
+ * Optional "true"/"false" flags: caseSensitive (default true), replaceAll
+ * (default true), wholeWord, regex.
+ */
 export function findAndReplace(text: string, fields: Record<string, string> = {}): string {
-    const find = fields.a ?? "";
-    const replace = fields.b ?? "";
-    if (!find) return text;
-    const result = localFindAndReplace(text, find, replace, { caseSensitive: true, replaceAll: true });
-    if (result.error) return text;
+    const flag = (value: string | undefined, fallback: boolean) => (value === undefined || value === "" ? fallback : /^(true|1|yes|on)$/i.test(value));
+    const result = localFindAndReplace(text, fields.a ?? fields.find ?? "", fields.b ?? fields.replace ?? "", {
+        caseSensitive: flag(fields.caseSensitive, true),
+        replaceAll: flag(fields.replaceAll, true),
+        wholeWord: flag(fields.wholeWord, false),
+        useRegex: flag(fields.regex, false),
+    });
+    if (result.error) throw new Error(result.error);
     return result.text;
 }
 
