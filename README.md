@@ -147,6 +147,8 @@
 
 | **GIT Command Reference** | [`/git-command-reference`](https://webutils.site/git-command-reference) | Look up a Git command by pasting it, search the reference, browse by category, and copy syntax and examples. Runs in the browser. |
 
+| **IPV6 Calculator** | [`/ipv6-calculator`](https://webutils.site/ipv6-calculator) | Parse an IPv6 address or subnet and show the network, range, mask and address count. |
+
 The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 
 ---

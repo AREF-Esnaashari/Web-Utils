@@ -40,6 +40,8 @@ import { runGitCommandReference } from "@/lib/git-command-reference";
 
 import { formatHeaderBlock } from "@/lib/http-headers";
 
+import { formatIpv6Report } from "@/lib/ipv6";
+
 export interface CatalogRunInput {
     files: File[];
     text: string;
@@ -693,6 +695,8 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
         code += `.catch(error => console.error('Error:', error))`;
         return code;
     }
+
+    if (has(slug, "ipv6")) return formatIpv6Report(text);
     if (has(slug, "uuid", "nanoid")) return crypto.randomUUID();
     if (has(slug, "url-encoder") || (has(slug, "url") && has(slug, "encode") && !has(slug, "decode"))) return encodeUrl(text, true);
     if (has(slug, "url-decoder") || (has(slug, "url") && has(slug, "decode"))) return decodeUrl(text);

@@ -240,6 +240,8 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "git-command-reference",
 
     "http-status-codes",
+
+    "ipv6-calculator",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;
