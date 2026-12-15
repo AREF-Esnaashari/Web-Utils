@@ -204,6 +204,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "excel-to-pdf",
     "image-color-picker",
     "time-card-calculator",
+    "facebook-cover-image",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

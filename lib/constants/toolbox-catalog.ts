@@ -4796,7 +4796,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "facebook-cover-image",
         name: "Facebook Cover Image",
-        description: "Facebook Cover Image runs in your browser. Files stay on this device.",
+        description: "Create or resize Facebook cover images (851 × 315, Group, Event) with safe-zone guides in your browser — files stay on this device.",
         category: "social"
     },
     {

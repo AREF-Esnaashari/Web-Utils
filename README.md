@@ -107,6 +107,7 @@
 | **Excel to PDF** | [`/excel-to-pdf`](https://webutils.site/excel-to-pdf) | Print a CSV or Excel sheet as a PDF table. |
 | **Image Color Picker** | [`/image-color-picker`](https://webutils.site/image-color-picker) | Preview an image, click any pixel to pick its hex colour (or use the centre, average or dominant colour), and copy the hex value. Runs in the browser. |
 | **Time Card Calculator** | [`/time-card-calculator`](https://webutils.site/time-card-calculator) | Turn clock-in/clock-out shifts (with unpaid breaks) into daily and weekly hours, overtime, and gross pay at an hourly rate. Runs in the browser. |
+| **Facebook Cover Image** | [`/facebook-cover-image`](https://webutils.site/facebook-cover-image) | Create or resize Facebook profile, page, group and event cover images to exact dimensions with live mobile safe-zone guides. Runs in the browser. |
 
 The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 

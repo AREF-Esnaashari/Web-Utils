@@ -21,6 +21,8 @@ import { csvToXlsx, sheetToCsv, xlsxToSheets } from "@/lib/xlsx-ops";
 import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
 import { catalogEntry } from "@/lib/catalog";
 import { pickHex, pickOptionsFromFields } from "@/lib/image-color-picker";
+import { renderFacebookCoverExport } from "@/lib/facebook-cover-canvas";
+import { parseFacebookCoverOptionsFromFields } from "@/lib/facebook-cover-image";
 
 export interface CatalogRunInput {
     files: File[];
@@ -128,6 +130,20 @@ async function runPdf(slug: string, input: CatalogRunInput): Promise<CatalogRunR
 }
 
 async function runImage(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
+    if (slug === "facebook-cover-image") {
+        const options = parseFacebookCoverOptionsFromFields(input.fields, input.text);
+        const file = input.files[0];
+        const hasTextOrTheme =
+            Boolean(options.title.trim()) ||
+            Boolean(options.subtitle.trim()) ||
+            Boolean(input.fields.backgroundColor) ||
+            Boolean(input.fields.preset);
+        if (!file && !hasTextOrTheme) {
+            throw new Error("Add an image or enter cover text first.");
+        }
+        const exported = await renderFacebookCoverExport(options, file);
+        return { files: [{ name: exported.name, bytes: exported.bytes, mime: exported.mime }] };
+    }
     if (has(slug, "placeholder", "text-favicon") || (!input.files.length && has(slug, "generator"))) {
         const width = Math.max(16, Number(input.fields.width || input.fields.a || 1200));
         const height = Math.max(16, Number(input.fields.height || input.fields.b || 630));
