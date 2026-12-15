@@ -4,14 +4,13 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/screen-recorder",
     title: "Screen Recorder",
-    description: "Screen Recorder runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Record your screen in the browser and download it as a WebM video. Free, private, runs 100% in your browser with no file uploads.",
     keywords: [
         "screen recorder",
-        "screen",
-        "recorder",
+        "record screen online",
+        "screen capture",
+        "video recorder",
         "audio video tool",
-        "online media converter",
-        "browser media editor",
         "free online tool",
         "client-side",
         "privacy first",
@@ -20,10 +19,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "MultimediaApplication",
     featureList: [
-        "Process audio or video with Screen Recorder",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Capture a screen, window or tab with the browser capture picker",
+        "Stop recording manually, or it stops automatically after 60 seconds",
+        "Preview the clip and download it as a WebM file",
+        "Runs entirely in your browser — recordings never leave your device",
         "Free, no signup",
     ],
 };

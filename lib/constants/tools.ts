@@ -208,6 +208,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "facebook-cover-image",
     "totp-generator",
     "stereo-mono-converter",
+    "screen-recorder",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;
