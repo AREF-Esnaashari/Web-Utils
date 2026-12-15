@@ -246,6 +246,8 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "stopwatch",
 
     "html-validator",
+
+    "find-and-replace",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

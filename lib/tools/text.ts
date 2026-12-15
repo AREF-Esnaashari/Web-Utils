@@ -1,6 +1,8 @@
 import { runCatalogText } from "@/lib/catalog-text";
 import { extractEmailsFromText, type ExtractEmailsSeparator, type ExtractEmailsSort } from "@/lib/extract-emails";
 
+import { findAndReplace as localFindAndReplace } from "@/lib/find-and-replace";
+
 
 export function lineNumbers(text: string, fields: Record<string, string> = {}): string {
     return runCatalogText("line-numbers", text, fields);
@@ -50,7 +52,12 @@ export function epubToText(text: string, fields: Record<string, string> = {}): s
 }
 
 export function findAndReplace(text: string, fields: Record<string, string> = {}): string {
-    return runCatalogText("find-and-replace", text, fields);
+    const find = fields.a ?? "";
+    const replace = fields.b ?? "";
+    if (!find) return text;
+    const result = localFindAndReplace(text, find, replace, { caseSensitive: true, replaceAll: true });
+    if (result.error) return text;
+    return result.text;
 }
 
 export function htmlToMarkdown(text: string, fields: Record<string, string> = {}): string {
