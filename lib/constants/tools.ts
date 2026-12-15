@@ -215,6 +215,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "screen-recorder",
     "video-converter",
     "ip-range-to-cidr",
+    "join-split-lines",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;
