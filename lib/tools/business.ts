@@ -1,4 +1,4 @@
-import { calculateExpenseReport } from "@/lib/tools/expense-report";
+import { expenseReportText } from "@/lib/tools/expense-report";
 import { runCatalogTool } from "@/lib/catalog-ops";
 
 function runCatalogBusiness(slug: string, fields: Record<string, string>): Promise<string> {
@@ -26,8 +26,7 @@ export function emailSignatureGenerator(fields: Record<string, string>): Promise
 }
 
 export function expenseReport(fields: Record<string, string>): Promise<string> {
-    const result = calculateExpenseReport(fields);
-    return Promise.resolve(result.breakdown);
+    return Promise.resolve().then(() => expenseReportText(fields));
 }
 
 export function ganttChartMaker(fields: Record<string, string>): Promise<string> {

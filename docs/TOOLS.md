@@ -287,13 +287,12 @@ Generate mock files for upload limit testing and stress tests.
 
 ### 💼 Expense Report (`/expense-report`)
 
-Calculate simple interest expenses locally. All processing stays on this device — no uploads, no data leaves the browser.
+Build an expense report from line items and get the amount to reimburse.
 
-- **Value**: The expense principal amount
-- **Rate**: Interest rate percentage per year
-- **Years**: Time period in years
-- **Interest**: Calculated as `Value × Rate × Years ÷ 100`
-- **Total**: `Value + Interest`
+- **Items**: Date, description, category (Travel, Lodging, Meals, Transport, Supplies, Software, Phone & internet, Training, Other), amount and a reimbursable checkbox. Add or remove rows; blank rows are ignored.
+- **Totals**: Per-category totals and counts, the date range, total spend, the non-reimbursable part, the reimbursable amount and, after any cash advance, the amount due to the employee (or owed back).
+- **Validation**: Each row needs a real `YYYY-MM-DD` date, a description and an amount above 0 with at most two decimals; errors name the row. Amounts are added in whole cents, so totals have no rounding drift.
+- **Export**: Download a CSV with the items and totals (text that looks like a spreadsheet formula is neutralised), or print the page.
 - **Privacy**: 100% client-side; inputs and results never leave the device
 
 ---

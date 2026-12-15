@@ -107,7 +107,7 @@
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
-| **Expense Report** | [`/expense-report`](https://webutils.site/expense-report) | Calculate simple interest expenses locally. Value, rate, and years stay on this device. |
+| **Expense Report** | [`/expense-report`](https://webutils.site/expense-report) | List expenses by date and category to get category totals, the reimbursable amount and what is due after an advance; export CSV or print. Nothing is uploaded. |
 | **Email Signature Generator** | [`/email-signature-generator`](https://webutils.site/email-signature-generator) | Generate an email signature in the browser. Files stay on this device. |
 | **Rotate PDF** | [`/rotate-pdf`](https://webutils.site/rotate-pdf) | Rotate every page 90, 180 or 270 degrees. |
 | **Images to PDF** | [`/images-to-pdf`](https://webutils.site/images-to-pdf) | Put JPG or PNG images on their own pages in one PDF. |
