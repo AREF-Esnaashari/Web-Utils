@@ -44,6 +44,7 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-time-card-calculator": "tests/unit/time-card-calculator.test.ts",
     "catalog-cursive-text-generator": "tests/unit/cursive-text.test.ts",
     "catalog-facebook-cover-image": "tests/unit/facebook-cover-image.test.ts",
+    "catalog-totp-generator": "tests/unit/totp.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

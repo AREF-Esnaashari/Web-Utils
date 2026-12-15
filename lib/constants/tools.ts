@@ -206,6 +206,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "time-card-calculator",
     "cursive-text-generator",
     "facebook-cover-image",
+    "totp-generator",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

@@ -109,6 +109,7 @@
 | **Time Card Calculator** | [`/time-card-calculator`](https://webutils.site/time-card-calculator) | Turn clock-in/clock-out shifts (with unpaid breaks) into daily and weekly hours, overtime, and gross pay at an hourly rate. Runs in the browser. |
 | **Cursive Text Generator** | [`/cursive-text-generator`](https://webutils.site/cursive-text-generator) | Convert plain text into Unicode cursive and calligraphic script styles (Script, Bold Script, Italic Serif, Gothic) for social bios and captions. Runs in the browser. |
 | **Facebook Cover Image** | [`/facebook-cover-image`](https://webutils.site/facebook-cover-image) | Create or resize Facebook profile, page, group and event cover images to exact dimensions with live mobile safe-zone guides. Runs in the browser. |
+| **TOTP Generator** | [`/totp-generator`](https://webutils.site/totp-generator) | Generate RFC 6238 2FA codes (SHA-1, SHA-256, SHA-512) and scannable `otpauth://` QR codes locally using Web Crypto. |
 
 The homepage lists 800+ tools across PDF, images, audio, developer, data, text, design, calculators, security, business, social and files. Tools that are not built yet show as Coming Soon.
 

@@ -4166,7 +4166,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "totp-generator",
         name: "TOTP Generator",
-        description: "TOTP Generator runs in your browser. Files stay on this device.",
+        description: "Generate RFC 6238 2FA codes and otpauth:// QR codes in your browser using Web Crypto. Secrets never leave this device.",
         category: "security"
     },
     {
