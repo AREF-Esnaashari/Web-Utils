@@ -1898,7 +1898,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "html-entity-encoder",
         name: "HTML Entity Encoder",
-        description: "HTML Entity Encoder runs in your browser. Files stay on this device.",
+        description: "Encode HTML special characters, quotes, and Unicode symbols to named, decimal, or hex entities in your browser — text stays on this device.",
         category: "developer"
     },
     {

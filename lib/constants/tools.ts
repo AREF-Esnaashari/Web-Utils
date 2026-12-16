@@ -260,6 +260,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
 
     "bubble-text-generator",
     "pdf-page-dimensions",
+    "html-entity-encoder",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

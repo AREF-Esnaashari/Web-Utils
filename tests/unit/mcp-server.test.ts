@@ -133,6 +133,21 @@ describe("tools", () => {
         expect((await tool("clean_email_list", { text: "a@example.com", sort: "yes" })).isError).toBe(true);
     });
 
+    it("encodes HTML entities", async () => {
+        expect((await tool("encode_html_entities", { text: "<p>& © 🚀</p>" })).text).toBe(
+            "&lt;p&gt;&amp; &copy; &#128640;&lt;/p&gt;",
+        );
+        expect(
+            (await tool("encode_html_entities", {
+                text: "&amp; <",
+                format: "hex",
+                preserveExistingEntities: true,
+            })).text,
+        ).toBe("&amp; &#x3C;");
+        expect((await tool("encode_html_entities", { text: "" })).isError).toBe(true);
+        expect((await tool("encode_html_entities", { text: "hi", format: "invalid" })).isError).toBe(true);
+    });
+
     it("decodes a JWT without claiming to verify it", async () => {
         const b64url = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
         const token = `${b64url({ alg: "HS256", typ: "JWT" })}.${b64url({ sub: "42", exp: 1 })}.sig`;

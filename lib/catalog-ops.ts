@@ -4,6 +4,7 @@ import { htmlToJsx } from "@/lib/tools/developer";
 import { lookupStatusCode, validateStatusCode } from "@/lib/http-status-codes";
 
 import { validateHtml } from "@/lib/html-validator";
+import { encodeHtmlEntities, parseHtmlEntityOptionsFromFields } from "@/lib/html-entities";
 import { runCatalogCalc } from "@/lib/catalog-calc";
 import { runCatalogText } from "@/lib/catalog-text";
 import {
@@ -759,6 +760,9 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
     if (has(slug, "hash") && !has(slug, "hashtag")) return hashText(text, "SHA-256");
     if (has(slug, "json-minifier")) return JSON.stringify(JSON.parse(text || "{}"));
     if (has(slug, "json")) return JSON.stringify(JSON.parse(text || "{}"), null, 2);
+    if (slug === "html-entity-encoder") {
+        return encodeHtmlEntities(text, parseHtmlEntityOptionsFromFields(fields)).text;
+    }
     if (has(slug, "html-entity-decoder")) {
         return text.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
     }

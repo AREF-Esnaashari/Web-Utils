@@ -4,15 +4,17 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/html-entity-encoder",
     title: "HTML Entity Encoder",
-    description: "HTML Entity Encoder runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description:
+        "Convert HTML syntax characters, quotes, and Unicode symbols into named (&amp;, &copy;), decimal (&#38;), or hexadecimal (&#x26;) HTML entities. Free, private, runs 100% in your browser with no file uploads.",
     keywords: [
         "html entity encoder",
-        "html",
-        "entity",
-        "encoder",
+        "html escape",
+        "html character entities",
+        "encode html special characters",
+        "unicode to html entities",
+        "named html entities",
+        "numeric character reference",
         "developer tool",
-        "online dev utility",
-        "browser code tool",
         "free online tool",
         "client-side",
         "privacy first",
@@ -21,11 +23,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Run HTML Entity Encoder on code and developer data",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Encode HTML special characters, quotes, and Unicode symbols to named, decimal, or hex entities",
+        "Choose character scope: HTML special & non-ASCII, HTML special only, or all characters",
+        "Optional quote encoding and preserve-existing-entities mode to avoid double-encoding",
+        "Copy encoded output or download as a .txt file with a quick entity reference table",
+        "Runs entirely in your browser — text never leaves your device",
     ],
 };
 

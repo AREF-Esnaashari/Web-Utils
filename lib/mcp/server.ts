@@ -15,6 +15,11 @@ import {
 } from "@/lib/cursive-text";
 import { extractEmailsFromText } from "@/lib/extract-emails";
 import { cleanEmailList } from "@/lib/email-list-cleaner";
+import {
+    HTML_ENTITY_FORMATS,
+    HTML_ENTITY_SCOPES,
+    encodeHtmlEntities,
+} from "@/lib/html-entities";
 import { parseMultipleJson } from "@/lib/json-parser";
 import { findXmlError, formatXml } from "@/lib/xml";
 
@@ -343,6 +348,29 @@ export const TOOLS: ToolDef[] = [
         },
     },
     {
+        name: "encode_html_entities",
+        title: "Encode HTML entities",
+        description: "Encode HTML special characters and Unicode symbols as named, decimal, or hex HTML entities.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                text: { type: "string" },
+                format: { type: "string", enum: [...HTML_ENTITY_FORMATS], default: "named" },
+                scope: { type: "string", enum: [...HTML_ENTITY_SCOPES], default: "non-ascii" },
+                encodeQuotes: { type: "boolean", default: true },
+                preserveExistingEntities: { type: "boolean", default: false },
+            },
+            required: ["text"],
+        },
+        run: (a) =>
+            encodeHtmlEntities(str(a, "text"), {
+                format: oneOf(a, "format", HTML_ENTITY_FORMATS, "named"),
+                scope: oneOf(a, "scope", HTML_ENTITY_SCOPES, "non-ascii"),
+                encodeQuotes: bool(a, "encodeQuotes", true),
+                preserveExistingEntities: bool(a, "preserveExistingEntities", false),
+            }).text,
+    },
+    {
         name: "decode_jwt",
         title: "Decode a JWT",
         description: "Decode a JSON Web Token's header and payload and report its expiry. Does NOT verify the signature.",
@@ -385,7 +413,7 @@ export type RpcResponse =
 const rpcError = (id: RpcRequest["id"], code: number, message: string): RpcResponse => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
 export const SERVER_INSTRUCTIONS =
-    "Web Utils developer utilities: base64, hashing, UUIDs, JSON/XML formatting, JSON/YAML/CSV conversion, URL encoding, Unix timestamps, text case and counts, cursive text conversion, email extraction, and JWT decoding. Inputs are processed and discarded; nothing is stored.";
+    "Web Utils developer utilities: base64, hashing, UUIDs, JSON/XML formatting, HTML entity encoding, JSON/YAML/CSV conversion, URL encoding, Unix timestamps, text case and counts, cursive text conversion, email extraction, and JWT decoding. Inputs are processed and discarded; nothing is stored.";
 
 /** Handles one JSON-RPC message. Returns null for notifications (no reply). */
 export async function handleMcpMessage(message: unknown): Promise<RpcResponse | null> {
