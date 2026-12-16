@@ -76,7 +76,11 @@ export default function FAQPage() {
                 </div>
                 
                 <div className="mt-8">
-                    <Accordion type="single" collapsible className="w-full space-y-4">
+                    <Accordion
+                        type="multiple"
+                        defaultValue={FAQS.map((_, i) => `item-${i}`)}
+                        className="w-full space-y-4"
+                    >
                         {FAQS.map((faq, i) => (
                             <AccordionItem key={i} value={`item-${i}`} className="border rounded-lg px-4 bg-card">
                                 <AccordionTrigger className="text-left font-medium text-foreground hover:no-underline hover:text-primary transition-colors">
