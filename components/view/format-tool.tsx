@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ViewerContainer } from "@/components/view/viewer-container";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
+import { ToolHelp } from "@/components/shared/tool-seo-section";
 import { DEFAULT_CONTENT } from "@/lib/default-content";
 import { labelForFormat, seoForFormat } from "@/lib/format-labels";
 import { routeForFormat } from "@/lib/formats";
@@ -65,6 +66,8 @@ export function FormatToolPage({ format, heading }: { format: Format; heading?: 
                     </main>
                 </div>
             }
-        />
+        >
+            <ToolHelp path={routeForFormat(format)} />
+        </ToolPageShell>
     );
 }

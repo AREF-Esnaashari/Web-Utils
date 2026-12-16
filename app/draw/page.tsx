@@ -1,5 +1,6 @@
 import { DrawPage } from "@/components/draw/draw-page";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
+import { ToolHelp } from "@/components/shared/tool-seo-section";
 
 export default function Page() {
     return (
@@ -10,6 +11,8 @@ export default function Page() {
                     <DrawPage />
                 </>
             }
-        />
+        >
+            <ToolHelp path="/draw" />
+        </ToolPageShell>
     );
 }

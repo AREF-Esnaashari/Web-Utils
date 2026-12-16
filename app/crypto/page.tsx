@@ -1,6 +1,7 @@
 import { UuidPage } from "@/components/crypto/uuid-page";
 import type { Metadata } from "next";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
+import { ToolHelp } from "@/components/shared/tool-seo-section";
 import { metadataAlternates } from "@/lib/locale-url";
 
 export const metadata: Metadata = {
@@ -11,5 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-    return <ToolPageShell toolSlot={<UuidPage />} />;
+    return <ToolPageShell toolSlot={<UuidPage />}>
+            <ToolHelp path="/crypto" />
+        </ToolPageShell>;
 }
