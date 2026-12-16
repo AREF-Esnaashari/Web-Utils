@@ -4,14 +4,16 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/gitignore-generator",
     title: "Gitignore Generator",
-    description: "Gitignore Generator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description:
+        "Generate clean .gitignore files from language, framework, editor, and OS templates (Node.js, Python, Next.js, Rust, Go, VS Code, macOS) plus custom rules. Free, private, runs 100% in your browser.",
     keywords: [
         "gitignore generator",
-        "gitignore",
-        "generator",
+        "create gitignore",
+        "gitignore templates",
+        "node gitignore",
+        "python gitignore",
+        "nextjs gitignore",
         "developer tool",
-        "online dev utility",
-        "browser code tool",
         "free online tool",
         "client-side",
         "privacy first",
@@ -20,11 +22,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Run Gitignore Generator on code and developer data",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "24 built-in .gitignore templates for languages, frameworks, secrets, editors, and operating systems",
+        "One-click stack presets, search filter, and custom ignore pattern support",
+        "Automatic duplicate-rule removal, section headers, and alphabetical sorting",
+        "Copy or download a ready-to-commit .gitignore file directly in your browser",
+        "Runs entirely in your browser — nothing is uploaded",
     ],
 };
 

@@ -133,6 +133,18 @@ describe("tools", () => {
         expect((await tool("clean_email_list", { text: "a@example.com", sort: "yes" })).isError).toBe(true);
     });
 
+    it("generates a .gitignore file from templates and custom patterns", async () => {
+        const out = await tool("generate_gitignore", {
+            templates: ["node", "nextjs"],
+            customPatterns: "*.local",
+        });
+        expect(out.text).toContain("node_modules/");
+        expect(out.text).toContain("/.next/");
+        expect(out.text).toContain("*.local");
+        expect((await tool("generate_gitignore", { templates: ["unknown-lang"] })).isError).toBe(true);
+        expect((await tool("generate_gitignore", { templates: [] })).isError).toBe(true);
+    });
+
     it("encodes HTML entities", async () => {
         expect((await tool("encode_html_entities", { text: "<p>& © 🚀</p>" })).text).toBe(
             "&lt;p&gt;&amp; &copy; &#128640;&lt;/p&gt;",

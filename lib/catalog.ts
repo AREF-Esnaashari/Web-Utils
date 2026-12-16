@@ -28,6 +28,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "cursive-text-generator",
     "facebook-cover-image",
     "pdf-page-counter",
+    "gitignore-generator",
     "html-entity-encoder",
 ]);
 

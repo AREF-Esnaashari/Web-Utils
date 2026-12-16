@@ -15,6 +15,7 @@ import {
 } from "@/lib/cursive-text";
 import { extractEmailsFromText } from "@/lib/extract-emails";
 import { cleanEmailList } from "@/lib/email-list-cleaner";
+import { generateGitignore } from "@/lib/gitignore";
 import {
     HTML_ENTITY_FORMATS,
     HTML_ENTITY_SCOPES,
@@ -348,6 +349,35 @@ export const TOOLS: ToolDef[] = [
         },
     },
     {
+        name: "generate_gitignore",
+        title: "Generate a .gitignore file",
+        description: "Build a .gitignore file from language, framework, editor, and OS templates plus optional custom rules.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                templates: { type: "array", items: { type: "string" } },
+                customPatterns: { type: "string" },
+                includeComments: { type: "boolean", default: true },
+                deduplicate: { type: "boolean", default: true },
+                sortPatterns: { type: "boolean", default: false },
+            },
+            required: ["templates"],
+        },
+        run: (a) => {
+            const raw = a.templates;
+            if (!Array.isArray(raw) || raw.some((item) => typeof item !== "string")) {
+                throw new ToolInputError('"templates" must be an array of template names.');
+            }
+            return generateGitignore({
+                templates: raw,
+                customPatterns: str(a, "customPatterns", { optional: true }),
+                includeComments: bool(a, "includeComments", true),
+                deduplicate: bool(a, "deduplicate", true),
+                sortPatterns: bool(a, "sortPatterns", false),
+            }).content;
+        },
+    },
+    {
         name: "encode_html_entities",
         title: "Encode HTML entities",
         description: "Encode HTML special characters and Unicode symbols as named, decimal, or hex HTML entities.",
@@ -413,7 +443,7 @@ export type RpcResponse =
 const rpcError = (id: RpcRequest["id"], code: number, message: string): RpcResponse => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
 export const SERVER_INSTRUCTIONS =
-    "Web Utils developer utilities: base64, hashing, UUIDs, JSON/XML formatting, HTML entity encoding, JSON/YAML/CSV conversion, URL encoding, Unix timestamps, text case and counts, cursive text conversion, email extraction, and JWT decoding. Inputs are processed and discarded; nothing is stored.";
+    "Web Utils developer utilities: base64, hashing, UUIDs, JSON/XML formatting, .gitignore generation, HTML entity encoding, JSON/YAML/CSV conversion, URL encoding, Unix timestamps, text case and counts, cursive text conversion, email extraction, and JWT decoding. Inputs are processed and discarded; nothing is stored.";
 
 /** Handles one JSON-RPC message. Returns null for notifications (no reply). */
 export async function handleMcpMessage(message: unknown): Promise<RpcResponse | null> {

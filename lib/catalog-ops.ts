@@ -45,6 +45,7 @@ import { computeSpriteSheetLayout, spriteSheetOptionsFromFields } from "@/lib/sp
 import { halftonePixels } from "@/lib/image/ops";
 
 import { runGitCommandReference } from "@/lib/git-command-reference";
+import { generateGitignore, parseGitignoreArgs } from "@/lib/gitignore";
 
 import { formatHeaderBlock } from "@/lib/http-headers";
 
@@ -909,7 +910,9 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
         if (!result) return `Unknown status code: ${code}.`;
         return `${code} ${result.description} (${result.category})`;
     }
-    if (has(slug, "gitignore")) return "node_modules/\n.next/\nout/\n.env*\n*.log\n.DS_Store";
+    if (has(slug, "gitignore")) {
+        return generateGitignore(parseGitignoreArgs(text, fields)).content;
+    }
     if (has(slug, "ascii-table")) {
         return Array.from({ length: 95 }, (_, i) => `${i + 32}\t${String.fromCharCode(i + 32)}`).join("\n");
     }

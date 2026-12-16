@@ -1760,7 +1760,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "gitignore-generator",
         name: "Gitignore Generator",
-        description: "Gitignore Generator runs in your browser. Files stay on this device.",
+        description: "Generate .gitignore files from language, framework, editor and OS templates plus custom rules in your browser — inputs stay on this device.",
         category: "developer"
     },
     {

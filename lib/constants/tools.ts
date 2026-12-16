@@ -260,6 +260,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
 
     "bubble-text-generator",
     "pdf-page-dimensions",
+    "gitignore-generator",
     "html-entity-encoder",
 ]);
 
