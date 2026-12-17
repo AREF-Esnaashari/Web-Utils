@@ -32,7 +32,7 @@ jobs:
       - name: Unit tests
         run: npm test
 
-      # Needed by the build (per-tool Open Graph images) and by the smoke tests.
+      # Needed by the smoke tests.
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
