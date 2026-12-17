@@ -7,6 +7,8 @@ import { brailleFromFields } from "@/lib/braille";
 import { cipherFromFields } from "@/lib/classical-ciphers";
 import { changeCase, countText, type CaseOption } from "@/lib/text-ops";
 import { generateCursiveText, parseCursiveOptionsFromFields } from "@/lib/cursive-text";
+import { generateBoldText } from "@/lib/bold-text";
+import { generateRobotsTxt } from "@/lib/robots-txt";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
 
@@ -296,7 +298,8 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "italic-text")) return mapChars(text, ITALIC);
 
     if (has(slug, "bubble")) return bubbleText(text, { style: fields.style });
-    if (has(slug, "bold-text") || has(slug, "fancy")) return mapChars(text, BOLD);
+    if (has(slug, "bold-text")) return generateBoldText(text, fields.style === "sans" ? "sans" : "serif");
+    if (has(slug, "fancy") && !has(slug, "fancy-to-plain")) return mapChars(text, BOLD);
     if (has(slug, "fancy-to-plain")) return text.normalize("NFKD").replace(/[^\n\t\x20-\x7E]/g, "");
     if (has(slug, "caption-formatter") || has(slug, "thread-splitter") || has(slug, "youtube-chapters")) {
         return text
@@ -305,10 +308,17 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
             .map((line, index) => `${String(index + 1).padStart(2, "0")}. ${line.trim()}`)
             .join("\n");
     }
-    if (has(slug, "meta-tag") || has(slug, "schema-markup") || has(slug, "robots-txt") || has(slug, "sitemap-xml") || has(slug, "serp-snippet") || has(slug, "open-graph-preview") || has(slug, "link-in-bio")) {
+    if (has(slug, "robots-txt")) {
+        return generateRobotsTxt({
+            userAgent: fields.userAgent ?? "*",
+            allow: fields.allow ?? "",
+            disallow: fields.disallow ?? text,
+            sitemap: fields.sitemap ?? "",
+        });
+    }
+    if (has(slug, "meta-tag") || has(slug, "schema-markup") || has(slug, "sitemap-xml") || has(slug, "serp-snippet") || has(slug, "open-graph-preview") || has(slug, "link-in-bio")) {
         const title = (fields.a || text.split(/\r?\n/)[0] || "Web Utils").slice(0, 70);
         const desc = (fields.b || text).slice(0, 160);
-        if (has(slug, "robots")) return `User-agent: *\nAllow: /\nSitemap: https://webutils.site/sitemap.xml`;
         if (has(slug, "sitemap")) return `<?xml version="1.0"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://webutils.site/</loc></url>\n</urlset>`;
         if (has(slug, "schema")) {
             return JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", name: title, description: desc }, null, 2);

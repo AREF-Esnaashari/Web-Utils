@@ -3,16 +3,16 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
 const SPEC: ToolSeoSpec = {
     path: "/robots-txt-generator",
-    title: "Robots Txt Generator",
-    description: "Robots Txt Generator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "Robots.txt Generator",
+    description: "Create and download robots.txt crawler rules and a sitemap declaration in your browser.",
     keywords: [
         "robots txt generator",
         "robots",
         "txt",
         "generator",
-        "social media tool",
-        "marketing utility",
-        "link generator",
+        "crawler rules",
+        "sitemap",
+        "seo",
         "free online tool",
         "client-side",
         "privacy first",
@@ -21,7 +21,8 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Build social and marketing assets with Robots Txt Generator",
+        "Create allow and disallow rules for a crawler",
+        "Add a sitemap URL and download robots.txt",
         "Runs entirely in your browser",
         "Files and inputs never leave your device",
         "Nothing is uploaded",

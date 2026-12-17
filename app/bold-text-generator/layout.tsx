@@ -4,15 +4,14 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/bold-text-generator",
     title: "Bold Text Generator",
-    description: "Bold Text Generator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Convert letters and numbers to bold serif or sans-serif Unicode text in your browser.",
     keywords: [
         "bold text generator",
         "bold",
         "text",
         "generator",
-        "social media tool",
-        "marketing utility",
-        "link generator",
+        "unicode bold text",
+        "bold font",
         "free online tool",
         "client-side",
         "privacy first",
@@ -21,7 +20,8 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Build social and marketing assets with Bold Text Generator",
+        "Convert ASCII letters and digits to bold Unicode text",
+        "Choose bold serif or sans-serif styles",
         "Runs entirely in your browser",
         "Files and inputs never leave your device",
         "Nothing is uploaded",
