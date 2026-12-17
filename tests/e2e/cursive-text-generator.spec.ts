@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("cursive text generator", () => {
     test("renders live cursive previews, updates options, and validates empty input", async ({ page }) => {
         await page.goto("/cursive-text-generator");
-        await expect(page.getByRole("heading", { name: "Cursive Text Generator" })).toBeVisible();
+        await expect(page.getByRole("heading", { name: "Cursive Text Generator", exact: true })).toBeVisible();
 
         const input = page.getByLabel("Text", { exact: true });
         const output = page.getByLabel("Cursive text output", { exact: true });

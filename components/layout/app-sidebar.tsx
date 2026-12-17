@@ -36,7 +36,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
 import { Input } from "@/components/ui/input";
-import { TOOLS, TOOL_CATEGORIES, type Tool, type Category, sortToolsByAccess } from "@/lib/constants/tools";
+import { LISTED_TOOLS, TOOLS, TOOL_CATEGORIES, type Tool, type Category, sortToolsByAccess } from "@/lib/constants/tools";
 import { useI18n } from "@/components/layout/locale-provider";
 import { stripLocalePrefix } from "@/lib/locale-url";
 import { toolByPath, useFavorites } from "@/lib/hooks/use-favorites";
@@ -89,7 +89,7 @@ export function AppSidebar() {
     const visibleCategories = TOOL_CATEGORIES.map((cat: Category) => ({
         ...cat,
         label: t(`category.${cat.id}`),
-        tools: TOOLS.filter((tool: Tool) => {
+        tools: LISTED_TOOLS.filter((tool: Tool) => {
             if (tool.category !== cat.id) return false;
             const matchesSearch =
                 !query ||

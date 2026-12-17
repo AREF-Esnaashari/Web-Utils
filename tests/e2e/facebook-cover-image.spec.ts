@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("facebook cover image", () => {
     test("renders live preview, updates preset and text, and downloads PNG", async ({ page }) => {
         await page.goto("/facebook-cover-image");
-        await expect(page.getByRole("heading", { name: "Facebook Cover Image" })).toBeVisible();
+        await expect(page.getByRole("heading", { name: "Facebook Cover Image", exact: true })).toBeVisible();
 
         const canvas = page.locator("canvas");
         await expect(canvas).toBeVisible();

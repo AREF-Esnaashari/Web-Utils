@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("html entity encoder", () => {
     test("encodes HTML and Unicode across formats and validates empty input", async ({ page }) => {
         await page.goto("/html-entity-encoder");
-        await expect(page.getByRole("heading", { name: "HTML Entity Encoder" })).toBeVisible();
+        await expect(page.getByRole("heading", { name: "HTML Entity Encoder", exact: true })).toBeVisible();
 
         const input = page.getByLabel("Text or HTML", { exact: true });
         const output = page.getByLabel("Encoded HTML output", { exact: true });
