@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { isThinCatalogPath, robotsForPath } from "@/lib/catalog";
 import { metadataAlternates } from "@/lib/locale-url";
+import { toolOgImages } from "@/lib/og-image";
 
 export type ToolSeoSpec = {
     path: `/${string}`;
@@ -14,6 +15,7 @@ export type ToolSeoSpec = {
 
 export function toolMetadata(spec: ToolSeoSpec): Metadata {
     const url = `https://webutils.site${spec.path}`;
+    const images = toolOgImages(spec.path, spec.title);
     return {
         title: spec.title,
         description: spec.description,
@@ -22,6 +24,13 @@ export function toolMetadata(spec: ToolSeoSpec): Metadata {
             title: `${spec.title} | Web Utils`,
             description: spec.description,
             url,
+            images,
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: `${spec.title} | Web Utils`,
+            description: spec.description,
+            images,
         },
         alternates: metadataAlternates(spec.path),
         robots: robotsForPath(spec.path),
