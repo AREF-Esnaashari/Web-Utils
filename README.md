@@ -18,7 +18,7 @@
 
 ## About
 
-Web Utils is a collection of 800+ small tools for PDFs, images, video, audio, text, code and data. Everything runs in your browser: files never leave your device, and there is no sign-up.
+Web Utils is a collection of small tools for PDFs, images, video, audio, text, code and data. Everything runs in your browser: files never leave your device, and there is no sign-up.
 
 - **Private** — processing happens locally; nothing is uploaded.
 - **Fast** — a static Next.js site that works offline once loaded.

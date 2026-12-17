@@ -1,1 +1,1 @@
-Web Utils — Developer tools that stay in your browser.
+Web Utils — Free tools for PDFs, images, video, audio, code and data that run in your browser. No uploads, no sign-up.
