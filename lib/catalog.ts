@@ -102,6 +102,11 @@ export function isShippedCatalogSlug(slug: string): boolean {
     return DEDICATED_CATALOG_PAGES.has(slug);
 }
 
+/** Implemented catalog tools: indexable, so they belong in the sitemap. */
+export function shippedCatalogSlugs(): string[] {
+    return [...DEDICATED_CATALOG_PAGES];
+}
+
 /** Unimplemented catalog routes: thin Coming Soon pages, not ad inventory. */
 export function isThinCatalogPath(path: string): boolean {
     if (!path.startsWith("/") || path === "/") return false;
