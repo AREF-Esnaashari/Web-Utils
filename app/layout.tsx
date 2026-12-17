@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { GoogleTagManager } from '@next/third-parties/google';
 import Script from "next/script";
+import { AdSenseLoader } from "@/components/ads/AdSenseLoader";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { ClientLayout } from "@/components/layout/client-layout";
@@ -112,20 +113,13 @@ export default function RootLayout({
                 __html: "(adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;",
               }}
             />
-            {/* A plain async tag, as AdSense documents it. next/script adds a data-nscript attribute,
-                which AdSense rejects ("AdSense head tag doesn't support data-nscript attribute"). */}
-            <script
-              id="google-adsense"
-              async
-              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2215957287486434"
-              crossOrigin="anonymous"
-            />
           </>
         )}
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased h-full overflow-hidden overscroll-none`}
       >
+        {!IS_PREVIEW && <AdSenseLoader />}
         <Script
           id="speculation-rules"
           type="speculationrules"
