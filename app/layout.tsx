@@ -9,6 +9,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { DeferOnPrerender } from "@/components/common/DeferOnPrerender";
 import { ConsentGate } from "@/components/common/ConsentGate";
 import { AdsScript } from "@/components/ads/AdsScript";
+import { IS_PREVIEW, withBasePath } from "@/lib/base-path";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -101,23 +102,30 @@ export default function RootLayout({
         {/* The critical rendering path only reaches these two third-party origins (GTM, AdSense) */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
-        <meta name="google-adsense-account" content="ca-pub-2215957287486434" />
-        <script
-          id="adsense-pause"
-          dangerouslySetInnerHTML={{
-            __html: "(adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;",
-          }}
-        />
+        {/* PR previews never show ads or load analytics. */}
+        {!IS_PREVIEW && (
+          <>
+            <meta name="google-adsense-account" content="ca-pub-2215957287486434" />
+            <script
+              id="adsense-pause"
+              dangerouslySetInnerHTML={{
+                __html: "(adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;",
+              }}
+            />
+          </>
+        )}
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased h-full overflow-hidden overscroll-none`}
       >
-        <Script
-          id="google-adsense"
-          strategy="afterInteractive"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2215957287486434"
-          crossOrigin="anonymous"
-        />
+        {!IS_PREVIEW && (
+          <Script
+            id="google-adsense"
+            strategy="afterInteractive"
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2215957287486434"
+            crossOrigin="anonymous"
+          />
+        )}
         <Script
           id="speculation-rules"
           type="speculationrules"
@@ -127,7 +135,7 @@ export default function RootLayout({
                 {
                   where: {
                     and: [
-                      { href_matches: "/*" },
+                      { href_matches: withBasePath("/*") },
                       {
                         not: {
                           href_matches: [
@@ -174,7 +182,7 @@ export default function RootLayout({
                             "/xlsx-to-csv",
                             "/excel-viewer",
                             "/excel-to-pdf"
-                          ]
+                          ].map(withBasePath)
                         }
                       }
                     ]
@@ -191,12 +199,14 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <DeferOnPrerender>
-          <ConsentGate>
-            <GoogleTagManager gtmId="GTM-WN2W26ZP" />
-          </ConsentGate>
-          <AdsScript />
-        </DeferOnPrerender>
+        {!IS_PREVIEW && (
+          <DeferOnPrerender>
+            <ConsentGate>
+              <GoogleTagManager gtmId="GTM-WN2W26ZP" />
+            </ConsentGate>
+            <AdsScript />
+          </DeferOnPrerender>
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

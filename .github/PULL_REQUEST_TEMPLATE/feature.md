@@ -14,7 +14,7 @@ Closes #
 
 ## Compatibility
 
-- [ ] No existing URL changes. If one does, both `vercel.json` `redirects` and `public/_redirects` send the old URL to the new one with a 301
+- [ ] No existing URL changes. If one does, `public/_redirects` sends the old URL to the new one (301 on Cloudflare, a redirect page on GitHub Pages)
 - [ ] No user data leaves the browser
 - [ ] Docs updated (`README.md`, `docs/`)
 

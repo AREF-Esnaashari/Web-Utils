@@ -18,9 +18,9 @@ The Rust crate in `wasm/` is not rebuilt in CI. If you change `wasm/src`, run `w
 npm run build
 ```
 
-Under the hood, `npm run build` runs two sequential tasks:
+Under the hood, `npm run build` runs `next build`, then prunes duplicate RSC files and writes the redirect pages. Around it:
 1. `next build`: Invokes Next.js with Turbopack, performing TypeScript verification, bundling, tree-shaking, CSS minification, and static route pre-rendering (`/`, `/json-formatter`, `/code-visualizer`, `/sql-visualization`, `/image-editor`, etc.) into `out/`.
-2. **IndexNow** (`.github/workflows/indexnow.yml`): after each successful **production** deployment, a GitHub Action submits every URL in the live `sitemap.xml` to IndexNow (Bing, Yandex, Seznam). The build itself makes no network calls. It can also be run by hand from the Actions tab.
+2. **IndexNow** (`.github/workflows/indexnow.yml`): after each successful run of the **Deploy** workflow, a GitHub Action submits every URL in the live `sitemap.xml` to IndexNow (Bing, Yandex, Seznam). The build itself makes no network calls. It can also be run by hand from the Actions tab.
 
 ### IndexNow key
 
@@ -28,52 +28,86 @@ Search engines verify submissions by fetching `https://webutils.site/<key>.txt`,
 
 ---
 
-## 🌐 Hosting on Vercel
+## 🌐 Hosting: GitHub Pages behind Cloudflare
 
-Web Utils is pre-configured for zero-configuration deployment on **Vercel**:
+Production is a static export (`output: 'export'`) published by GitHub Actions to **GitHub Pages**, which serves the main traffic. **Cloudflare** carries the traffic for `webutils.site` (DNS, proxy/CDN, TLS, security headers, redirects) and keeps a warm backup copy on Workers. Nothing is deployed to Vercel.
 
-1. **Connect Repository**: Import the `nishanth-kj/Web-Utils` repository in the Vercel dashboard.
-2. **Framework Preset**: Select **Next.js**.
-3. **Node.js Version**: Select Node.js **22.x** (Node 20 is end-of-life; CI runs on 22).
-4. **Build & Output Settings**:
-   - Build Command: `npm run build`
-   - Output Directory: `out` (the app uses `output: 'export'`)
-   - Install Command: `npm install`
-5. **Environment Variables**: none are required.
+`.github/workflows/deploy.yml` runs on every push to `main` (and by hand from the Actions tab): `npm ci`, `npm run build`, then deploys `out/` to Pages and, as a backup, to Cloudflare Workers. `npm run build` runs `next build`, prunes duplicate Next.js 16 RSC segment files (`scripts/prune-export-assets.mjs`), and writes static pages for old URLs (`scripts/write-redirect-pages.mjs`).
 
-### Security headers
+### One-time GitHub setup
 
-`vercel.json` adds `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN` / `frame-ancestors 'self'` (prevents clickjacking) and a `Permissions-Policy` that disables camera, microphone and geolocation. HTML and SVG previews are isolated in the browser (opaque-origin sandboxed iframes and `<img>` rendering), so they don't depend on these headers.
+1. **Settings → Pages → Build and deployment → Source:** GitHub Actions.
+2. **Settings → Pages → Custom domain:** `webutils.site`. With an Actions deploy a `CNAME` file is not needed; the setting is what counts.
+3. **Verify the domain** for your account (profile **Settings → Pages → Add a domain**) and add the TXT record it gives you in Cloudflare. This stops anyone else's Pages site from claiming `webutils.site`.
+4. After the certificate is issued, tick **Enforce HTTPS**.
+
+### One-time Cloudflare setup (traffic only)
+
+**DNS** for `webutils.site`:
+
+| Type | Name | Content |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| AAAA | `@` | `2606:50c0:8000::153` |
+| AAAA | `@` | `2606:50c0:8001::153` |
+| AAAA | `@` | `2606:50c0:8002::153` |
+| AAAA | `@` | `2606:50c0:8003::153` |
+| CNAME | `www` | `nishanth-kj.github.io` |
+
+Remove the old records that point at Vercel. Leave the records **DNS only** (grey cloud) until GitHub shows the certificate as issued, then switch them to **Proxied** (orange cloud).
+
+- **SSL/TLS → Overview:** Full (strict). Flexible causes a redirect loop with Enforce HTTPS.
+- **Rules → Transform Rules → Modify response header** (all incoming requests), set:
+  - `X-Content-Type-Options: nosniff`
+  - `X-Frame-Options: SAMEORIGIN`
+  - `Content-Security-Policy: frame-ancestors 'self'`
+  - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
+
+  GitHub Pages can't set these headers itself. HTML and SVG previews are isolated in the browser (opaque-origin sandboxed iframes and `<img>` rendering), so they don't depend on them.
+- **Rules → Redirect Rules** (optional): `www.webutils.site/*` → `https://webutils.site/${1}` (301), and the old `/view/<format>` URLs listed in `public/_redirects` as 301s. Without these rules, the static redirect pages still send visitors and crawlers to the new URL.
+
+### Cloudflare Workers backup (and /mcp)
+
+The same `out/` build is also deployed to Cloudflare Workers by the `backup-cloudflare` job in `deploy.yml`, so a current copy is always warm. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` (template **Edit Cloudflare Workers**, plus **Zone → Workers Routes → Edit** for webutils.site) and `CLOUDFLARE_ACCOUNT_ID`. Without them the job skips. A failed backup deploy never blocks Pages.
+
+- `wrangler.jsonc` uploads `out/` as static assets and runs `lib/mcp/http.ts` only for `/mcp`. Its route `webutils.site/mcp*` sends just the MCP endpoint to the Worker; every other path goes to GitHub Pages.
+- `public/_headers` and `public/_redirects` apply on the Worker copy only (Pages ignores them, Cloudflare rules cover the main site).
+- Cloudflare Workers **Free** allows 20,000 static files per version, so `npm run build` prunes duplicate Next.js 16 RSC segment files and fails if the export is still over the cap.
+- The backup also answers at `https://web-utils.<your-subdomain>.workers.dev`. Check it there any time.
+
+**Failover when GitHub Pages is down:** Cloudflare dashboard → Workers & Pages → `web-utils` → Settings → Domains & Routes → add route `webutils.site/*` (zone webutils.site). Traffic moves to the Worker within seconds. Delete that route to send traffic back to Pages. The DNS records stay as they are.
+
+```bash
+npx wrangler dev               # local preview of the Worker copy, including /mcp
+npx wrangler deploy            # manual backup deploy (needs npx wrangler login)
+```
+
+### PR previews (GitHub only)
+
+Every pull request gets its own preview at `https://preview.webutils.site/pr-<number>/`, built and hosted with GitHub Actions and GitHub Pages (`.github/workflows/preview.yml`). A comment on the PR links to it; it updates on every push and is deleted when the PR closes. Previews never load ads or analytics (`NEXT_PUBLIC_DEPLOY_ENV=preview`), and the previews site's `robots.txt` blocks all crawling.
+
+Previews are built with `NEXT_PUBLIC_BASE_PATH=/pr-<number>`. `next/link`, the router and `/_next` assets pick that up automatically; any other root-relative URL in code (a `fetch("/…")`, a wasm path) must go through `withBasePath()` from `lib/base-path.ts`.
+
+One-time setup:
+
+1. Create an empty public repository `nishanth-kj/Web-Utils-previews` (another name works: set it as the repository variable `PREVIEWS_REPO`).
+2. Make an SSH key pair (`ssh-keygen -t ed25519 -f previews -N ""`). Add `previews.pub` to the previews repository as a **deploy key with write access**, and `previews` (the private key) to this repository as the secret `PREVIEWS_DEPLOY_KEY`.
+3. Open any PR once, so the workflow creates the `gh-pages` branch. Then, in the previews repository, set **Settings → Pages → Source:** Deploy from a branch, `gh-pages`, `/ (root)`, and custom domain `preview.webutils.site` (the workflow also writes the `CNAME` file).
+4. In Cloudflare DNS add `CNAME preview → nishanth-kj.github.io`, **DNS only** until GitHub issues the certificate, then proxied if you like. Verify `preview.webutils.site` in your GitHub Pages domain settings too.
+
+Pull requests from forks get no preview, because GitHub doesn't give their workflows the deploy key. GitHub Pages sites are limited to 1 GB, so keep an eye on the previews repo if many PRs are open at once.
 
 ### Ads and consent
 
 - `public/ads.txt` is `google.com, pub-2215957287486434, DIRECT, f08c47fec0942fa0`.
 - Root `<head>` includes `<meta name="google-adsense-account" content="ca-pub-2215957287486434">` and the official `adsbygoogle.js?client=ca-pub-2215957287486434` snippet. Ad requests stay paused until cookie consent on a shipped page (`components/ads/AdsScript.tsx`).
 - Google Tag Manager loads only after a visitor accepts the cookie banner (`components/common/ConsentGate.tsx`). Visitors can change their choice from **Cookie settings** in the footer.
-- Coming Soon catalog routes are `noindex`, listed in `robots.txt` as `Disallow`, and never unpause ad requests.
+- Coming Soon catalog routes are `noindex` and never unpause ad requests. They are **not** blocked in `robots.txt`: Google has to crawl a page to see its `noindex`.
 - Explicit ad placements use `components/ads/AdSlot.tsx` (labelled, reserved height). It is currently placed below the tool list on the homepage, never next to tool controls. Pass a different `slot` to use a dedicated AdSense unit for a placement.
 - For visitors in the EEA, UK and Switzerland, Google requires a Google-certified consent management platform (CMP) for personalized ads. The simplest option is AdSense's own **Privacy & messaging → European regulations** message; if you enable it, review whether the custom banner should still show in those regions.
-
----
-
-## ☁️ Hosting on Cloudflare (with the MCP endpoint)
-
-The same static export also deploys to Cloudflare Workers, which additionally serves the MCP endpoint at `/mcp`.
-
-- **`wrangler.jsonc`** uploads `out/` as static assets and runs `lib/mcp/http.ts` **only** for `/mcp`. Every other path is served straight from the assets, and missing pages get `404.html`.
-- **`public/_headers`** mirrors the security headers in `vercel.json`.
-- **`public/_redirects`** mirrors the `redirects` in `vercel.json` (the old `/view/<format>` URLs).
-- Cloudflare Workers **Free** allows 20,000 static files per version. `npm run build` prunes Next.js 16 duplicate RSC segment files (`__next._full.txt`, `__next._head.txt`, `__next._index.txt`) after `next build` so an 800-tool export stays under that cap. HTML, per-route `.txt` payloads, and `_next/static` stay.
-
-```bash
-npm run build                  # next build, then prune duplicate RSC files
-npx wrangler dev               # local preview, including /mcp
-npx wrangler deploy            # needs a Cloudflare login (npx wrangler login)
-```
-
-Check the endpoint with `npx @modelcontextprotocol/inspector` pointed at `http://localhost:8787/mcp`.
-
-Vercel deployments keep working unchanged. The static export there has no `/mcp`, because Next.js static export can't host functions.
 
 ---
 

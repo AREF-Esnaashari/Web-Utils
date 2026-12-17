@@ -29,7 +29,7 @@ export const PREVIEWABLE_FORMATS: Format[] = ['html', 'json', 'yaml', 'react', '
 
 // Each previewable format is its own top-level tool, at the URL people search
 // for. These replaced the old /view/<format> pages, which now redirect here
-// (vercel.json and public/_redirects).
+// (public/_redirects, built into pages by scripts/write-redirect-pages.mjs).
 export const FORMAT_ROUTES: Record<string, string> = {
     html: '/html-preview',
     json: '/json-formatter',

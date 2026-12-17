@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { withBasePath } from "@/lib/base-path";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getWasmModule } from "@/lib/wasm-loader";
 import { GeneratorTab } from "@/components/password/generator-tab";
@@ -15,7 +16,7 @@ export function PasswordPage() {
       try {
         await getWasmModule();
         // Load db
-        const res = await fetch("/data/top-1m-passwords.txt");
+        const res = await fetch(withBasePath("/data/top-1m-passwords.txt"));
         const text = await res.text();
         setDbContent(text);
         setIsReady(true);

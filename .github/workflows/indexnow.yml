@@ -4,7 +4,9 @@ name: IndexNow
 # Seznam, …) about every URL in the live sitemap. Replaces the old
 # post-build script so builds stay free of network side effects.
 on:
-  deployment_status:
+  workflow_run:
+    workflows: [Deploy]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -14,8 +16,7 @@ jobs:
   submit:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.deployment_status.state == 'success' &&
-       github.event.deployment.environment == 'Production')
+      github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

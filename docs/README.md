@@ -14,7 +14,7 @@ Welcome to the **Web Utils** documentation. This directory provides comprehensiv
 | **[Performance](./PERFORMANCE.md)** | Benchmark matrix, bundle budgets, and profiling notes. |
 | **[Tools Guide](./TOOLS.md)** | In-depth feature breakdown for all developer utilities, visualizers, editors, and formatters. |
 | **[Contributing](./CONTRIBUTING.md)** | How to set up local development, follow commit conventions, and open pull requests. |
-| **[Deployment & Builds](./DEPLOYMENT.md)** | Production build, hosting on Vercel and Cloudflare (with the MCP endpoint), IndexNow, and SEO. |
+| **[Deployment & Builds](./DEPLOYMENT.md)** | Production build, GitHub Pages deploys behind Cloudflare, IndexNow, and SEO. |
 | **[Design System](./DESIGN.md)** | Visual language, colours, typography, layout and component rules for every page. |
 | **[MCP Server](../README.md#-mcp-server-for-ai-agents)** | The `/mcp` endpoint that exposes the tools to AI agents, and how to connect a client. |
 | **[Extensions](../extension/README.md)** | Claude Desktop, Chrome and VS Code extensions: building, installing and packaging. |
