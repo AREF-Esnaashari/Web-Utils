@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useMemo, useState } from "react";
 import { Download } from "lucide-react";
 import { FileDropZone } from "@/components/shared/file-drop-zone";
@@ -45,7 +46,8 @@ const META: Record<string, { title: string; description: string }> = {
     "excel-to-pdf": { title: "Excel to PDF", description: "Print a CSV or Excel sheet as a PDF table. Nothing is uploaded." },
 };
 
-export function OfflineToolPage({ slug }: { slug: string }) {
+/** `children` renders below the tool; pages pass server-rendered help content. */
+export function OfflineToolPage({ slug, children }: { slug: string; children?: ReactNode }) {
     const { toolName, toolDescription } = useI18n();
     const meta = META[slug] ?? { title: slug, description: "" };
     const title = toolName({ name: meta.title });
@@ -65,7 +67,9 @@ export function OfflineToolPage({ slug }: { slug: string }) {
                     </div>
                 </div>
             }
-        />
+        >
+            {children}
+        </ToolPageShell>
     );
 }
 

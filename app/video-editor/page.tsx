@@ -1,5 +1,6 @@
 import { VideoEditorPage } from "@/components/video-editor/video-editor-page";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
+import { ToolHelp } from "@/components/shared/tool-seo-section";
 
 export default function Page() {
     return (
@@ -10,6 +11,8 @@ export default function Page() {
                     <VideoEditorPage />
                 </>
             }
-        />
+        >
+            <ToolHelp path="/video-editor" />
+        </ToolPageShell>
     );
 }

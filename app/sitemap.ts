@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { LOCALES } from "@/lib/i18n";
+import { shippedCatalogSlugs } from "@/lib/catalog";
 import {
     INDEXABLE_PATHS,
     INFO_ROUTES,
@@ -23,7 +24,7 @@ function changeFrequencyFor(path: string): "weekly" | "monthly" {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    return INDEXABLE_PATHS.flatMap((path) =>
+    const localized = INDEXABLE_PATHS.flatMap((path) =>
         LOCALES.map((locale) => ({
             url: absoluteUrl(pathForLocale(locale.id, path)),
             changeFrequency: changeFrequencyFor(path),
@@ -31,4 +32,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             alternates: { languages: languageAlternatesAbsolute(path) },
         })),
     );
+    // Implemented catalog tools are English-only and indexable; Coming Soon
+    // catalog pages are noindex and stay out.
+    const catalog = shippedCatalogSlugs().map((slug) => ({
+        url: absoluteUrl(`/${slug}`),
+        changeFrequency: "weekly" as const,
+        priority: 0.7,
+    }));
+    return [...localized, ...catalog];
 }

@@ -92,8 +92,17 @@ export function languageAlternatesAbsolute(path: string): Record<string, string>
     );
 }
 
+/** True when a path has translated copies under /<locale>/. */
+export function hasLocaleVariants(path: string): boolean {
+    const canonical = stripLocalePrefix(path);
+    return pathForLocale("es", canonical) !== canonical;
+}
+
 export function metadataAlternates(path: string) {
     const canonical = stripLocalePrefix(path);
+    // English-only pages (catalog tools) get no hreflang map: every language
+    // would point back at the same English URL.
+    if (!hasLocaleVariants(canonical)) return { canonical: pathForLocale("en", canonical) };
     return {
         canonical: pathForLocale("en", canonical),
         languages: languageAlternates(canonical),
