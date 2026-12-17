@@ -30,6 +30,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "pdf-page-counter",
     "gitignore-generator",
     "html-entity-encoder",
+    "code-to-image",
 ]);
 
 const TAKEN_SLUGS = new Set([

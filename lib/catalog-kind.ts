@@ -179,6 +179,7 @@ function designSpec(slug: string): CatalogSpec {
 }
 
 function developerSpec(slug: string): CatalogSpec {
+    if (slug === "code-to-image") return { ui: "text", op: "developer" };
     if (has(slug, "image", "screenshot")) return { ui: "files", op: "image", accept: "image/*" };
     if (has(slug, "fetch-code-generator")) {
         return {

@@ -69,6 +69,7 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-pdf-page-counter": "tests/unit/pdf-page-counter.test.ts",
     "catalog-gitignore-generator": "tests/unit/gitignore.test.ts",
     "catalog-html-entity-encoder": "tests/unit/html-entities.test.ts",
+    "catalog-code-to-image": "tests/unit/code-to-image.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

@@ -4,12 +4,15 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/code-to-image",
     title: "Code To Image",
-    description: "Code To Image runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description:
+        "Convert source code into styled, syntax-highlighted PNG, SVG, WebP, or JPEG images with custom themes, backgrounds, line highlights, and 1x–3x scaling. Free, private, runs 100% in your browser with no file uploads.",
     keywords: [
         "code to image",
-        "code",
-        "to",
-        "image",
+        "code screenshot generator",
+        "syntax highlighted code image",
+        "code to png",
+        "code to svg",
+        "carbon alternative",
         "developer tool",
         "online dev utility",
         "browser code tool",
@@ -21,11 +24,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Run Code To Image on code and developer data",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Render syntax-highlighted source code into crisp PNG, SVG, WebP, or JPEG images",
+        "Auto-detect or choose from 20+ languages with 8 curated dark and light themes",
+        "Customize canvas backdrops, window styles, font families, padding, radius, and line highlights",
+        "Export at 1x, 2x, or 3x scale or copy PNG/SVG directly to clipboard",
+        "Runs entirely in your browser — code and files never leave your device",
     ],
 };
 

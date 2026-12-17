@@ -225,6 +225,7 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 
 - **GIT Command Reference** (`/git-command-reference`): Paste a Git command to get its description, syntax and an example; search the reference or browse it by category (getting started, everyday work, branching & history, syncing, fixing mistakes) and copy entries. Input stays in the tab.
 - **Gitignore Generator** (`/gitignore-generator`): Combine 24 built-in `.gitignore` templates (Node.js, Python, Java, Go, Rust, Next.js, Docker, VS Code, macOS, Windows, Linux, and more) with custom rules, automatic deduplication, section headers, and alphabetical sorting, then copy or download `.gitignore`. Inputs stay in the tab.
+- **Code To Image** (`/code-to-image`): Turn source code into syntax-highlighted PNG, SVG, WebP, or JPEG images with auto language detection, 8 themes, gradient or transparent backdrops, macOS/minimal/frameless window styles, line numbers, line highlights, and 1x–3x export scale. Everything stays in the tab.
 
 - **IPV6 Calculator** (`/ipv6-calculator`): Enter an IPv6 address or subnet such as `2001:db8::1/64`. Shows the compressed and expanded address, network, first and last address, subnet mask, wildcard, host bits, total addresses and the address type. A missing prefix defaults to `/128`. Invalid addresses, out-of-range prefixes and IPv4 input are reported as errors. Everything runs in the tab.
 

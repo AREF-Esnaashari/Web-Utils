@@ -1802,7 +1802,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "code-to-image",
         name: "Code To Image",
-        description: "Code To Image runs in your browser. Files stay on this device.",
+        description: "Turn source code into syntax-highlighted PNG, SVG, WebP, or JPEG images in your browser — files stay on this device.",
         category: "developer"
     },
     {
