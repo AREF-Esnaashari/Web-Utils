@@ -1,0 +1,98 @@
+name: Publish PR preview
+description: >-
+  Replace (or delete, when source is empty) one folder on the gh-pages branch
+  of the previews repository. The branch is kept as a single commit so it
+  doesn't grow with every push, and the push uses --force-with-lease with
+  retries so two PRs publishing at once never drop each other's folders.
+
+inputs:
+  deploy-key:
+    description: SSH deploy key with write access to the previews repository
+    required: true
+  repo:
+    description: owner/name of the previews repository
+    required: true
+  host:
+    description: Custom domain of the previews site
+    required: true
+  dir:
+    description: Folder to replace, e.g. pr-123
+    required: true
+  source:
+    description: Directory to publish; empty to delete the folder
+    required: false
+    default: ""
+  message:
+    description: Commit message
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        DEPLOY_KEY: ${{ inputs.deploy-key }}
+        REPO: ${{ inputs.repo }}
+        HOST: ${{ inputs.host }}
+        DIR: ${{ inputs.dir }}
+        SOURCE: ${{ inputs.source }}
+        MESSAGE: ${{ inputs.message }}
+      run: |
+        set -euo pipefail
+        case "$DIR" in pr-[0-9]*) ;; *) echo "Refusing unexpected folder '$DIR'"; exit 1 ;; esac
+
+        key="$RUNNER_TEMP/previews_key"
+        printf '%s\n' "$DEPLOY_KEY" > "$key"
+        chmod 600 "$key"
+        export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+        remote="git@github.com:$REPO.git"
+        src=""
+        if [ -n "$SOURCE" ]; then src="$(cd "$SOURCE" && pwd)"; fi
+        work="$RUNNER_TEMP/previews"
+
+        for attempt in 1 2 3 4 5; do
+          rm -rf "$work"
+          lease=""
+          if git ls-remote --exit-code --heads "$remote" gh-pages >/dev/null 2>&1; then
+            git clone --quiet --depth 1 --branch gh-pages "$remote" "$work"
+            lease="$(git -C "$work" rev-parse HEAD)"
+          else
+            git init --quiet "$work"
+          fi
+          cd "$work"
+
+          rm -rf "./$DIR"
+          if [ -n "$src" ]; then cp -R "$src" "./$DIR"; fi
+
+          # Site-wide files for the previews host.
+          echo "$HOST" > CNAME
+          touch .nojekyll
+          printf 'User-agent: *\nDisallow: /\n' > robots.txt
+          {
+            echo '<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Web Utils PR previews</title><h1>PR previews</h1><ul>'
+            for d in $(ls -d pr-*/ 2>/dev/null | sort -V); do echo "<li><a href=\"/${d}\">${d%/}</a></li>"; done
+            echo '</ul>'
+          } > index.html
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --quiet --orphan publish
+          git add -A
+          git commit --quiet -m "$MESSAGE"
+
+          if [ -n "$lease" ]; then
+            push=(git push --quiet --force-with-lease="gh-pages:$lease" origin publish:gh-pages)
+          else
+            git remote add origin "$remote" 2>/dev/null || true
+            push=(git push --quiet origin publish:gh-pages)
+          fi
+          if "${push[@]}"; then
+            echo "Published $DIR to $REPO (attempt $attempt)."
+            exit 0
+          fi
+          cd "$RUNNER_TEMP"
+          echo "gh-pages moved; retrying ($attempt)…"
+          sleep $((attempt * 5))
+        done
+        echo "Could not publish after 5 attempts."
+        exit 1

@@ -86,7 +86,7 @@ git switch -c WU-275-image-combiner
 These apply to every pull request. PRs that break them are sent back.
 
 1. **Client-side only.** User input and files never leave the browser. Don't add a backend for processing. The only server code is the stateless MCP endpoint in `lib/mcp/http.ts`.
-2. **Keep the existing routes and file layout.** Follow [DESIGN.md](./DESIGN.md). Do not nest tools under a parent route, and do not add a `/tools/[slug]` catch-all. If a URL ever moves, add a 301 in **both** `vercel.json` (`redirects`) and `public/_redirects`.
+2. **Keep the existing routes and file layout.** Follow [DESIGN.md](./DESIGN.md). Do not nest tools under a parent route, and do not add a `/tools/[slug]` catch-all. If a URL ever moves, add it to `public/_redirects`. The build turns it into a redirect page for GitHub Pages, and the Cloudflare backup serves it as a 301.
 3. **Pure logic in `lib/`, with tests.** Parsing, converting and computing go in a DOM-free module under `lib/`, unit-tested in `tests/unit/`. Page components render and wire up events.
 4. **Load heavy things on demand.** Large libraries (Monaco, Mermaid, Pyodide, sql.js, mp4-muxer) are loaded with dynamic `import()` when a tool needs them, never in a shared bundle or layout. `tests/check-bundle.mjs` enforces this after a production build.
 5. **Workers for CPU-heavy work.** Image pixels and password cracking use `lib/tool-worker.ts` (typed run/progress/cancel/error, transferable buffers, main-thread fallback). See [Workers](./WORKERS.md). Do not put File/Canvas/MediaRecorder work in a worker unless the API exists there.

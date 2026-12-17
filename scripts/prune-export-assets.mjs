@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /**
  * Next.js 16 static export writes several duplicate RSC segment files per
  * route. An 800-tool + locale export then exceeds the Cloudflare Workers

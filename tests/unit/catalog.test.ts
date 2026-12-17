@@ -115,8 +115,10 @@ describe("catalog tools", () => {
         const rule = Array.isArray(rules) ? rules[0] : rules;
         const disallow = rule.disallow;
         const disallowed = Array.isArray(disallow) ? disallow : [disallow];
-        expect(disallowed).toContain("/bmi-calculator");
-        expect(disallowed).toContain("/settings");
+        // noindex pages must stay crawlable so Google can read their meta tag.
+        expect(disallowed).not.toContain("/bmi-calculator");
+        expect(disallowed).not.toContain("/settings");
+        expect(disallowed).not.toContain("/documentation");
         expect(disallowed).not.toContain("/word-counter");
         expect(disallowed).not.toContain("/editor");
     });

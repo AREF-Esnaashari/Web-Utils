@@ -59,7 +59,7 @@ export default function PrivacyPolicyPage() {
 
                     <section>
                         <h2 className="text-xl font-semibold text-foreground mb-3">4. Hosting</h2>
-                        <p>The site is hosted on Vercel. Like any web host, Vercel processes request data such as your IP address, browser user agent and the pages requested in order to deliver the site and protect it from abuse.</p>
+                        <p>The site is hosted on GitHub Pages, and traffic to it passes through Cloudflare. Like any web host or network provider, GitHub and Cloudflare process request data such as your IP address, browser user agent and the pages requested in order to deliver the site and protect it from abuse.</p>
                     </section>
 
                     <section>

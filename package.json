@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbo",
-    "build": "next build && node scripts/prune-export-assets.mjs",
+    "build": "next build && node scripts/prune-export-assets.mjs && node scripts/write-redirect-pages.mjs",
     "catalog:pages": "node scripts/generate-catalog-pages.mjs",
     "contributors": "node scripts/fetch-contributors.mjs",
     "start": "serve out",

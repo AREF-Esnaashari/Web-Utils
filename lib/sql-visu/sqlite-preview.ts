@@ -1,3 +1,4 @@
+import { withBasePath } from "@/lib/base-path";
 import type { SqlValue } from "sql.js";
 import { serializeTablesToDdl } from "./ddl-serializer";
 import { generateSampleInserts } from "./sample-data";
@@ -17,7 +18,7 @@ let sqlJsPromise: ReturnType<typeof import("sql.js").default> | null = null;
 async function getSqlJs() {
     if (!sqlJsPromise) {
         const initSqlJs = (await import("sql.js")).default;
-        sqlJsPromise = initSqlJs({ locateFile: () => "/sql-wasm.wasm" });
+        sqlJsPromise = initSqlJs({ locateFile: () => withBasePath("/sql-wasm.wasm") });
     }
     return sqlJsPromise;
 }
