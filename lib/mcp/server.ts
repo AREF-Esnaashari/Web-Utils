@@ -7,6 +7,7 @@
 // lib/mcp/http.ts wires it to HTTP.
 
 import { csvToJson, jsonToCsv, jsonToYaml, yamlToJson } from "@/lib/convert";
+import { ASCII_CATEGORIES, runAsciiTableTool } from "@/lib/ascii-table";
 import {
     CURSIVE_CASE_MODES,
     CURSIVE_DIGIT_MODES,
@@ -401,6 +402,22 @@ export const TOOLS: ToolDef[] = [
             }).text,
     },
     {
+        name: "lookup_ascii",
+        title: "Look up ASCII characters",
+        description: "Look up an ASCII character, code (decimal, hex, binary, octal), or mnemonic (LF, NUL, ESC), or list ASCII entries by category.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                query: { type: "string" },
+                category: { type: "string", enum: [...ASCII_CATEGORIES], default: "all" },
+            },
+        },
+        run: (a) =>
+            runAsciiTableTool(str(a, "query", { optional: true }), {
+                category: oneOf(a, "category", ASCII_CATEGORIES, "all"),
+            }),
+    },
+    {
         name: "decode_jwt",
         title: "Decode a JWT",
         description: "Decode a JSON Web Token's header and payload and report its expiry. Does NOT verify the signature.",
@@ -443,7 +460,7 @@ export type RpcResponse =
 const rpcError = (id: RpcRequest["id"], code: number, message: string): RpcResponse => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
 export const SERVER_INSTRUCTIONS =
-    "Web Utils developer utilities: base64, hashing, UUIDs, JSON/XML formatting, .gitignore generation, HTML entity encoding, JSON/YAML/CSV conversion, URL encoding, Unix timestamps, text case and counts, cursive text conversion, email extraction, and JWT decoding. Inputs are processed and discarded; nothing is stored.";
+    "Web Utils developer utilities: base64, hashing, UUIDs, JSON/XML formatting, ASCII table lookup, .gitignore generation, HTML entity encoding, JSON/YAML/CSV conversion, URL encoding, Unix timestamps, text case and counts, cursive text conversion, email extraction, and JWT decoding. Inputs are processed and discarded; nothing is stored.";
 
 /** Handles one JSON-RPC message. Returns null for notifications (no reply). */
 export async function handleMcpMessage(message: unknown): Promise<RpcResponse | null> {

@@ -1766,7 +1766,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "ascii-table",
         name: "ASCII Table",
-        description: "ASCII Table runs in your browser. Files stay on this device.",
+        description: "Browse and search all 128 ASCII characters (0–127) with decimal, hex, octal, binary, escapes and HTML entities in your browser — stays on this device.",
         category: "developer"
     },
     {

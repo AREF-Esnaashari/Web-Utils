@@ -45,6 +45,7 @@ import { computeSpriteSheetLayout, spriteSheetOptionsFromFields } from "@/lib/sp
 import { halftonePixels } from "@/lib/image/ops";
 
 import { runGitCommandReference } from "@/lib/git-command-reference";
+import { runAsciiTableTool } from "@/lib/ascii-table";
 import { generateGitignore, parseGitignoreArgs } from "@/lib/gitignore";
 
 import { formatHeaderBlock } from "@/lib/http-headers";
@@ -922,7 +923,7 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
         return renderSyntaxHighlightedSvg(text, options).svg;
     }
     if (has(slug, "ascii-table")) {
-        return Array.from({ length: 95 }, (_, i) => `${i + 32}\t${String.fromCharCode(i + 32)}`).join("\n");
+        return runAsciiTableTool(text, fields);
     }
     if (has(slug, "user-agent")) return text || "Mozilla/5.0";
     if (has(slug, "diff")) {

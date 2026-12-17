@@ -160,6 +160,15 @@ describe("tools", () => {
         expect((await tool("encode_html_entities", { text: "hi", format: "invalid" })).isError).toBe(true);
     });
 
+    it("looks up ASCII characters and categories", async () => {
+        const lookup = await tool("lookup_ascii", { query: "0x41" });
+        expect(lookup.text).toContain("Decimal: 65");
+        expect(lookup.text).toContain("Uppercase A");
+        expect((await tool("lookup_ascii", { category: "digits" })).text).toContain("Digit 0");
+        expect((await tool("lookup_ascii", { query: "200" })).isError).toBe(true);
+        expect((await tool("lookup_ascii", { category: "extended" })).isError).toBe(true);
+    });
+
     it("decodes a JWT without claiming to verify it", async () => {
         const b64url = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
         const token = `${b64url({ alg: "HS256", typ: "JWT" })}.${b64url({ sub: "42", exp: 1 })}.sig`;
