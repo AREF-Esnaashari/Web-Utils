@@ -112,20 +112,20 @@ export default function RootLayout({
                 __html: "(adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;",
               }}
             />
+            {/* A plain async tag, as AdSense documents it. next/script adds a data-nscript attribute,
+                which AdSense rejects ("AdSense head tag doesn't support data-nscript attribute"). */}
+            <script
+              id="google-adsense"
+              async
+              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2215957287486434"
+              crossOrigin="anonymous"
+            />
           </>
         )}
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased h-full overflow-hidden overscroll-none`}
       >
-        {!IS_PREVIEW && (
-          <Script
-            id="google-adsense"
-            strategy="afterInteractive"
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2215957287486434"
-            crossOrigin="anonymous"
-          />
-        )}
         <Script
           id="speculation-rules"
           type="speculationrules"
