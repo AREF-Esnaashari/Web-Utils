@@ -4705,8 +4705,8 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     },
     {
         slug: "robots-txt-generator",
-        name: "Robots Txt Generator",
-        description: "Robots Txt Generator runs in your browser. Files stay on this device.",
+        name: "Robots.txt Generator",
+        description: "Create robots.txt allow and disallow rules with an optional sitemap URL, then copy or download the file — stays on this device.",
         category: "social"
     },
     {
@@ -4778,7 +4778,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "bold-text-generator",
         name: "Bold Text Generator",
-        description: "Bold Text Generator runs in your browser. Files stay on this device.",
+        description: "Convert letters and numbers to bold serif or sans-serif Unicode text for posts and bios — stays on this device.",
         category: "social"
     },
     {
