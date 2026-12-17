@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("gitignore generator", () => {
     test("builds gitignore output from templates and custom patterns, validates empty state, and downloads", async ({ page }) => {
         await page.goto("/gitignore-generator");
-        await expect(page.getByRole("heading", { name: "Gitignore Generator" })).toBeVisible();
+        await expect(page.getByRole("heading", { name: "Gitignore Generator", exact: true })).toBeVisible();
 
         const output = page.getByLabel("Generated .gitignore content", { exact: true });
         await expect(output).toHaveValue(/node_modules\//);

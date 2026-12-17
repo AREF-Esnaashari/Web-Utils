@@ -863,4 +863,399 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         ],
         relatedHrefs: ["/zip-maker", "/split-pdf", "/merge-pdf"],
     },
+
+    "/bold-text-generator": {
+        toolName: "Bold Text Generator",
+        pagePath: "/bold-text-generator",
+        what: "The Bold Text Generator turns ordinary letters and numbers into Unicode Mathematical Bold characters, in a serif (𝐀𝐛𝐜) or sans-serif (𝗔𝗯𝗰) style. Because the result is made of real Unicode characters rather than formatting, it stays bold when you paste it into places that don't support styling, such as social media bios, posts, comments and usernames. Letters A–Z, a–z and digits 0–9 are converted; punctuation, spaces, emoji and accented letters are kept exactly as typed.",
+        steps: [
+            "Type or paste your text into the Text box.",
+            "Choose Bold serif or Bold sans serif in the Style menu.",
+            "Read the converted result in the Bold text box as you type.",
+            "Press Copy and paste the bold text wherever you need it.",
+            "Press Clear to start again with new text.",
+        ],
+        errors: [
+            { title: "Some characters are not bold", description: "Only the 26 basic Latin letters and the digits 0–9 have bold Unicode equivalents. Accented letters (é, ñ), other alphabets, punctuation and emoji are left unchanged on purpose." },
+            { title: "Could not copy", description: "Some browsers block clipboard access in private windows or on insecure pages. Select the text in the Bold text box and copy it with Ctrl+C or Cmd+C instead." },
+        ],
+        faqs: [
+            { question: "Will the bold text work on Instagram, X or LinkedIn?", answer: "Usually, yes. The characters are standard Unicode, so any app that displays Unicode shows them. A few fonts lack these symbols and show empty boxes instead." },
+            { question: "Is Unicode bold text accessible?", answer: "Not always. Screen readers may read each character by its Unicode name or skip it, so avoid using it for important information or whole paragraphs." },
+            { question: "Can search engines read the bold text?", answer: "Search engines treat these as different characters from normal letters, so a word written in Unicode bold may not match searches for that word. Keep key words in plain text." },
+            { question: "Is my text sent anywhere?", answer: "No. The conversion is a simple character mapping that runs in your browser; nothing is uploaded." },
+        ],
+        relatedHrefs: ["/cursive-text-generator", "/bubble-text-generator", "/case-converter", "/word-counter"],
+    },
+
+    "/cursive-text-generator": {
+        toolName: "Cursive Text Generator",
+        pagePath: "/cursive-text-generator",
+        what: "The Cursive Text Generator converts plain text into Unicode script and calligraphy-style characters: Mathematical Script (𝒜𝒷𝒸), Bold Script (𝓐𝓫𝓬), Italic Serif, Bold Italic and Gothic Fraktur. Each style is a set of real Unicode characters, so the result keeps its look when pasted into bios, captions, messages and usernames that don't allow formatting. You can compare every style at once, change the letter case and turn digits bold.",
+        steps: [
+            "Type or paste your text into the input box.",
+            "Pick a style, or scan the live comparison to see your text in every style at once.",
+            "Optionally change the case (keep as typed, Title Case, lower case or UPPER CASE) and choose whether digits turn bold.",
+            "Copy the style you like with one click.",
+            "Download the result as a .txt file if you want to keep it.",
+        ],
+        errors: [
+            { title: "Some letters look plain", description: "Not every character has a script version. Punctuation, emoji, accented letters and other alphabets are kept unchanged." },
+            { title: "Boxes or question marks after pasting", description: "The app or font you pasted into doesn't include these Unicode symbols. Try a different style; Bold Script and Bold Italic are the most widely supported." },
+        ],
+        faqs: [
+            { question: "Is this a real cursive font?", answer: "No. It swaps each letter for a look-alike Unicode character, which is why it works in places where you can't choose a font." },
+            { question: "Can screen readers read cursive Unicode text?", answer: "Often not well. Some read the characters one by one by their Unicode names, so keep important text in plain letters." },
+            { question: "Which style works on the most platforms?", answer: "Bold Script and Bold Italic display on most modern phones and browsers. Gothic Fraktur is the most likely to show as boxes on older devices." },
+            { question: "Does my text leave my device?", answer: "No. All conversion happens in your browser tab." },
+        ],
+        relatedHrefs: ["/bold-text-generator", "/bubble-text-generator", "/case-converter"],
+    },
+
+    "/robots-txt-generator": {
+        toolName: "Robots.txt Generator",
+        pagePath: "/robots-txt-generator",
+        what: "The Robots.txt Generator builds a valid robots.txt file that tells search engine crawlers which parts of your site they may visit. You set a user agent (* for all crawlers, or a name such as Googlebot), list the paths to allow and disallow, and optionally add your sitemap URL. The tool checks every line as you type, so the file you copy or download follows the robots.txt standard (RFC 9309).",
+        steps: [
+            "Enter the crawler in User agent: * for every crawler, or a name like Googlebot.",
+            "Add the paths to allow and to disallow, one per line, each starting with /.",
+            "Optionally enter the full URL of your XML sitemap.",
+            "Check the generated file in the robots.txt box.",
+            "Copy it, or download robots.txt and upload it to the root of your site (https://example.com/robots.txt).",
+        ],
+        errors: [
+            { title: "Paths must start with / and contain no spaces or #", description: "Each Allow or Disallow line must be a path on your site, such as /private or /*.pdf$. Remove the domain, spaces and anything after #." },
+            { title: "Enter an absolute HTTP or HTTPS sitemap URL", description: "The sitemap line needs a complete address such as https://example.com/sitemap.xml, without a username, password or #fragment." },
+            { title: "Enter * or a crawler name", description: "The user agent may only contain letters, numbers, hyphens and underscores, or be a single *." },
+        ],
+        faqs: [
+            { question: "What happens if I leave every path empty?", answer: "The file contains an empty Disallow: line, which allows crawlers to visit the whole site." },
+            { question: "Does robots.txt keep a page out of Google?", answer: "No. It stops crawling, not indexing; a blocked page can still be listed if other sites link to it. Use a noindex meta tag on a crawlable page to keep it out of search results." },
+            { question: "Can I use wildcards?", answer: "Yes. * matches any sequence of characters and $ marks the end of a URL, for example Disallow: /*.pdf$. Major search engines support both." },
+            { question: "Where do I put the file?", answer: "At the root of your domain, so it loads at https://your-site.com/robots.txt. Crawlers don't look for it in subfolders." },
+        ],
+        relatedHrefs: ["/gitignore-generator", "/html-validator", "/url-encoder"],
+    },
+
+    "/ascii-table": {
+        toolName: "ASCII Table",
+        pagePath: "/ascii-table",
+        what: "The ASCII Table lists all 128 standard 7-bit ASCII characters (codes 0–127) with their decimal, hexadecimal, octal and binary values, C and JavaScript escape sequences and HTML entities. You can filter by category (control characters, digits, letters, punctuation) and look up any entry by the character itself, by its code in any base (65, 0x41, 0b01000001, 0o101) or by a control mnemonic such as LF, NUL or ESC.",
+        steps: [
+            "Browse the full table, or pick a category to narrow it down.",
+            "Type a character, a code (65, 0x41, 0b01000001 or 0o101) or a mnemonic (LF, ESC) to look it up.",
+            "Read every representation of the character in its row.",
+            "Copy the table as TSV for a spreadsheet, or download it as CSV.",
+        ],
+        errors: [
+            { title: "Code out of range", description: "ASCII only covers codes 0–127. Values above 127 belong to extended or Unicode character sets, which this table doesn't include." },
+            { title: "Nothing matches", description: "Check the prefix of the number: 0x for hexadecimal, 0b for binary and 0o for octal. A plain number is read as decimal." },
+        ],
+        faqs: [
+            { question: "What is the difference between ASCII and Unicode?", answer: "ASCII defines 128 characters. Unicode includes all of them with the same codes and adds over a hundred thousand more, so every ASCII character is also a Unicode character." },
+            { question: "What are control characters?", answer: "Codes 0–31 and 127 are non-printing control codes, such as LF (line feed, 10), CR (carriage return, 13) and ESC (escape, 27). They are shown with their mnemonics." },
+            { question: "Is extended ASCII (128–255) included?", answer: "No. Codes 128–255 differ between code pages, so the table sticks to the 7-bit standard." },
+            { question: "Does the lookup work offline?", answer: "Yes. The table is built into the page, so nothing is fetched or uploaded." },
+        ],
+        relatedHrefs: ["/html-entity-encoder", "/url-encoder", "/base64", "/hash-generator"],
+    },
+
+    "/gitignore-generator": {
+        toolName: "Gitignore Generator",
+        pagePath: "/gitignore-generator",
+        what: "The Gitignore Generator builds a .gitignore file for your project by combining 24 built-in templates, including Node.js, Python, Java, Go, Rust, Next.js, Docker, VS Code, macOS, Windows and Linux, with your own rules. Duplicate patterns are removed automatically, each template gets its own section header, and you can sort the rules alphabetically before copying or downloading the file.",
+        steps: [
+            "Select the templates for your languages, frameworks, editors and operating systems.",
+            "Add any custom patterns, one per line.",
+            "Choose whether to keep section headers and sort the rules.",
+            "Review the combined .gitignore in the preview.",
+            "Copy it, or download .gitignore and save it in the root of your repository.",
+        ],
+        errors: [
+            { title: "Files are still tracked after adding them to .gitignore", description: ".gitignore only affects untracked files. Stop tracking a committed file with git rm --cached <file>, then commit." },
+            { title: "The downloaded file is named gitignore", description: "Some browsers strip the leading dot. Rename the file to .gitignore before committing it." },
+        ],
+        faqs: [
+            { question: "Can I combine several templates?", answer: "Yes. Pick as many as you need; patterns that appear in more than one template are kept only once." },
+            { question: "Does a pattern ending in / match files?", answer: "No. A trailing slash matches only directories, so build/ ignores the build folder but not a file named build." },
+            { question: "How do I make an exception to a rule?", answer: "Add a line starting with !, for example !.env.example after .env*, to keep that file tracked." },
+            { question: "Is my project information uploaded?", answer: "No. The templates are bundled with the page and the file is assembled in your browser." },
+        ],
+        relatedHrefs: ["/git-command-reference", "/robots-txt-generator", "/json-formatter"],
+    },
+
+    "/html-entity-encoder": {
+        toolName: "HTML Entity Encoder",
+        pagePath: "/html-entity-encoder",
+        what: "The HTML Entity Encoder converts special characters into HTML entities so text displays correctly and safely inside HTML. It can output named entities (&amp;, &copy;), decimal (&#38;) or hexadecimal (&#x26;) references, and handles quotes and Unicode symbols, including emoji made of surrogate pairs. Scope options let you encode only the HTML special characters, only non-ASCII characters or everything, and existing entities can be left untouched.",
+        steps: [
+            "Paste the text or HTML snippet you want to encode.",
+            "Choose the entity format: named, decimal or hexadecimal.",
+            "Choose the scope: HTML special characters, non-ASCII characters, or all characters.",
+            "Decide whether quotes are encoded and whether existing entities are preserved.",
+            "Copy the encoded result.",
+        ],
+        errors: [
+            { title: "Entities are encoded twice (&amp;amp;)", description: "The input already contained entities. Turn on preserving existing entities so &amp; and &#169; are kept as they are." },
+            { title: "No named entity for a character", description: "Many Unicode symbols have no named entity. The encoder falls back to a numeric reference, which every browser understands." },
+        ],
+        faqs: [
+            { question: "Which characters must be encoded in HTML?", answer: "& and < always in text; > is recommended; and \" or ' inside attribute values that use the same quote. Encoding them prevents the browser from reading text as markup." },
+            { question: "Does encoding entities prevent XSS?", answer: "Encoding output for the right context is one important defence, but secure apps also need context-aware escaping in attributes, URLs and scripts, plus a Content Security Policy." },
+            { question: "Named, decimal or hexadecimal: which should I use?", answer: "All three display the same. Named entities are easiest to read; numeric references work for every character." },
+            { question: "Is my text uploaded?", answer: "No. Encoding happens in your browser tab." },
+        ],
+        relatedHrefs: ["/url-encoder", "/base64", "/html-formatter", "/ascii-table"],
+    },
+
+    "/code-to-image": {
+        toolName: "Code To Image",
+        pagePath: "/code-to-image",
+        what: "Code To Image turns source code into a polished, syntax-highlighted image for slides, documentation and social posts. It detects the language automatically, offers 8 colour themes, gradient or transparent backdrops, macOS, minimal or frameless window styles, line numbers and highlighted lines, and exports PNG, SVG, WebP or JPEG at 1×, 2× or 3× scale.",
+        steps: [
+            "Paste your code into the editor; the language is detected automatically, or choose it yourself.",
+            "Pick a theme, backdrop and window style.",
+            "Turn on line numbers and list any lines to highlight, such as 3-5,8.",
+            "Choose the export format and scale.",
+            "Download the image, or copy it straight to the clipboard.",
+        ],
+        errors: [
+            { title: "Code exceeds the character limit", description: "Very long snippets make large, slow images. Trim the code to the part you want to show." },
+            { title: "Copy image is not available", description: "Copying images needs clipboard support that some browsers lack. Download the PNG instead." },
+        ],
+        faqs: [
+            { question: "Which format should I choose?", answer: "PNG for crisp sharing, SVG for documents that need to scale, WebP for smaller files on the web, and JPEG when a tool doesn't accept the others." },
+            { question: "Why use 2× or 3× scale?", answer: "Higher scales render more pixels, so text stays sharp on high-resolution screens and in slides." },
+            { question: "Can I make the background transparent?", answer: "Yes. Choose the transparent backdrop and export as PNG, SVG or WebP. JPEG doesn't support transparency." },
+            { question: "Is my code uploaded?", answer: "No. Highlighting and rendering happen in your browser." },
+        ],
+        relatedHrefs: ["/html-formatter", "/json-formatter", "/editor"],
+    },
+
+    "/extract-emails": {
+        toolName: "Extract Emails",
+        pagePath: "/extract-emails",
+        what: "Extract Emails pulls every email address out of a block of text, such as a pasted document, an email thread, a web page or a spreadsheet export. It removes duplicates, can lowercase and sort the addresses, and lets you choose how they are separated, so you get a clean list ready to copy or download.",
+        steps: [
+            "Paste the text that contains email addresses into the Text box.",
+            "Keep Remove duplicates on, and turn on Lowercase addresses if case doesn't matter to you.",
+            "Choose the order and the separator for the list.",
+            "Review the extracted email addresses.",
+            "Copy the list or download it as a file.",
+        ],
+        errors: [
+            { title: "No email addresses found in that text", description: "The text contains nothing shaped like name@domain.tld. Obfuscated addresses such as name [at] domain [dot] com aren't detected." },
+            { title: "An address is cut short", description: "Addresses split across lines or with spaces inside can't be matched. Rejoin them in the input and extract again." },
+        ],
+        faqs: [
+            { question: "Does it check that the addresses exist?", answer: "No. It only finds text in email format; it never contacts a mail server." },
+            { question: "Can I use the list for marketing emails?", answer: "Only with the recipients' consent. Laws such as GDPR and CAN-SPAM restrict emailing people who haven't opted in." },
+            { question: "Are duplicates detected regardless of case?", answer: "Turn on Lowercase addresses so Name@Example.com and name@example.com count as the same address." },
+            { question: "Is the pasted text uploaded?", answer: "No. Extraction happens in your browser tab." },
+        ],
+        relatedHrefs: ["/email-list-cleaner", "/find-and-replace", "/word-counter"],
+    },
+
+    "/facebook-cover-image": {
+        toolName: "Facebook Cover Image",
+        pagePath: "/facebook-cover-image",
+        what: "The Facebook Cover Image maker crops, zooms and pans a photo, or designs a banner from scratch, at the exact sizes Facebook uses: Profile and Page (851 × 315), Page HD (1640 × 624), Group (1640 × 856) and Event (1920 × 1005). Preview-only guides show the mobile safe zone and where the profile picture covers the banner, and you can add solid or gradient themes and text overlays before exporting PNG, JPEG or WebP at 1× or 2×.",
+        steps: [
+            "Choose the cover type: Profile/Page, Page HD, Group or Event.",
+            "Upload a photo and zoom and drag it into place, or start from a solid or gradient theme.",
+            "Add text and keep it inside the mobile safe-zone guide.",
+            "Check that the profile picture area doesn't hide anything important.",
+            "Export as PNG, JPEG or WebP at 1× or 2× and upload it to Facebook.",
+        ],
+        errors: [
+            { title: "The file is empty or not an image", description: "Choose a JPEG, PNG or WebP photo. An empty or damaged file can't be opened." },
+            { title: "Text is cut off on phones", description: "Facebook crops the sides of covers on mobile. Keep text and faces inside the safe-zone guide." },
+        ],
+        faqs: [
+            { question: "What size is a Facebook cover photo?", answer: "Profile and Page covers display at 851 × 315 on desktop. Page HD at 1640 × 624 stays sharper on high-resolution screens." },
+            { question: "Do the guides appear in the exported image?", answer: "No. The safe-zone and profile-picture guides are only shown in the preview." },
+            { question: "PNG or JPEG?", answer: "PNG keeps text and logos crisp; JPEG gives smaller files for photos." },
+            { question: "Are my photos uploaded?", answer: "No. Cropping and rendering happen in your browser." },
+        ],
+        relatedHrefs: ["/image-editor", "/image-color-picker", "/images-to-pdf"],
+    },
+
+    "/pdf-page-counter": {
+        toolName: "PDF Page Counter",
+        pagePath: "/pdf-page-counter",
+        what: "The PDF Page Counter shows how many pages a PDF has and how large the file is, without opening it in a reader. Drop one file or several at once to get the page count and size of each, with combined totals across all of them, which is handy for print quotes, submission limits and invoices.",
+        steps: [
+            "Drop one or more PDF files onto the page, or choose them from your device.",
+            "Read the page count and file size for each PDF.",
+            "Check the combined total when you added several files.",
+            "Copy the result for an email, quote or spreadsheet.",
+        ],
+        errors: [
+            { title: "This PDF is empty", description: "The file has no content. Check that it downloaded completely and choose it again." },
+            { title: "The PDF can't be read", description: "The file is damaged, isn't really a PDF, or is password-protected in a way that hides its page tree. Re-save it from the original app and try again." },
+        ],
+        faqs: [
+            { question: "Can I count pages in many PDFs at once?", answer: "Yes. Add several files and you get each count plus the totals." },
+            { question: "Does it count blank pages?", answer: "Yes. Every page in the document counts, whether or not it has content." },
+            { question: "Are my PDFs uploaded?", answer: "No. Counting happens in your browser tab, so private documents stay on your device." },
+        ],
+        relatedHrefs: ["/pdf-page-dimensions", "/merge-pdf", "/split-pdf", "/pdf-to-text"],
+    },
+
+    "/pdf-to-text": {
+        toolName: "PDF to Text",
+        pagePath: "/pdf-to-text",
+        what: "PDF to Text extracts the text embedded in a PDF, page by page in reading order, so you can search it, quote it or reuse it elsewhere. The extracted text appears in a preview that you can copy or download as a .txt file. It works with PDFs created from documents, such as exports from Word or Google Docs; scanned pages are images and contain no text to extract.",
+        steps: [
+            "Choose the PDF you want to extract text from.",
+            "Wait while the text of every page is read in your browser.",
+            "Review the extracted text in the preview.",
+            "Copy the text, or download it as a .txt file.",
+        ],
+        errors: [
+            { title: "No text found", description: "The PDF is probably a scan or contains only images. Run OCR (optical character recognition) on it first, then extract the text." },
+            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the extracted text and copy it manually." },
+        ],
+        faqs: [
+            { question: "Will the formatting be kept?", answer: "No. The output is plain text: fonts, tables and images are dropped, and columns may be read line by line." },
+            { question: "Can it read password-protected PDFs?", answer: "Only PDFs that open without a password. Remove the protection in a PDF reader first." },
+            { question: "Is my PDF uploaded?", answer: "No. The text is extracted in your browser tab." },
+        ],
+        relatedHrefs: ["/pdf-page-counter", "/merge-pdf", "/word-counter"],
+    },
+
+    "/time-card-calculator": {
+        toolName: "Time Card Calculator",
+        pagePath: "/time-card-calculator",
+        what: "The Time Card Calculator adds up shifts from a simple list, one per line with the date, clock-in, clock-out and optional unpaid break minutes. It totals net hours per day, splits daily overtime (after 8 hours by default) and weekly overtime (after 40 regular hours by default), can round each shift, and prices the card at your hourly rate with an overtime multiplier. Overnight shifts that end after midnight are handled automatically.",
+        steps: [
+            "Enter one shift per line: date, clock-in time, clock-out time and optional break minutes.",
+            "Set the daily and weekly overtime thresholds if they differ from 8 and 40 hours.",
+            "Choose a rounding rule if your employer rounds punches.",
+            "Enter the hourly rate and overtime multiplier.",
+            "Read the hours per day, regular and overtime totals and the pay, then copy the result.",
+        ],
+        errors: [
+            { title: "A line can't be read", description: "Each line needs a date followed by two times. Use 24-hour times like 17:30 or include am/pm, and separate the parts with spaces or commas." },
+            { title: "Negative or very long hours", description: "Check for a typo in a time. A clock-out earlier than the clock-in is treated as an overnight shift ending the next day." },
+        ],
+        faqs: [
+            { question: "How is weekly overtime calculated?", answer: "Hours already counted as daily overtime don't count toward the weekly limit, so the same hour is never paid as overtime twice." },
+            { question: "Are breaks paid?", answer: "Break minutes you enter are treated as unpaid and subtracted from that shift." },
+            { question: "Does it follow my state's overtime law?", answer: "The thresholds are adjustable, but labour rules vary. Check local law or your employment contract for the exact rules." },
+            { question: "Is my time data stored?", answer: "No. Everything is calculated in your browser tab." },
+        ],
+        relatedHrefs: ["/time-calculator", "/epoch-converter", "/word-counter"],
+    },
+
+    "/csv-to-xlsx": {
+        toolName: "CSV to Excel",
+        pagePath: "/csv-to-xlsx",
+        what: "CSV to Excel converts comma-separated text into a real Excel workbook (.xlsx) that opens in Excel, Google Sheets, Numbers and LibreOffice. Paste the CSV and download the workbook; quoted fields that contain commas or line breaks are kept intact.",
+        steps: [
+            "Paste your CSV into the input box; the first row is usually the column headings.",
+            "Check that each row has the same number of fields.",
+            "Press the convert button to download table.xlsx.",
+            "Open the workbook in Excel or upload it to Google Sheets.",
+        ],
+        errors: [
+            { title: "Everything lands in one column", description: "The data is separated by semicolons or tabs, not commas. Convert the delimiter first, then paste it again." },
+            { title: "Rows are misaligned", description: "A field contains a comma or line break without quotes around it. Wrap such fields in double quotes." },
+        ],
+        faqs: [
+            { question: "Are leading zeros kept?", answer: "Values are written as they appear in the CSV; check columns like ZIP codes or IDs after opening, since spreadsheet apps may reformat numbers." },
+            { question: "Can I convert Excel back to CSV?", answer: "Yes, with the Excel to CSV tool." },
+            { question: "Is my data uploaded?", answer: "No. The workbook is built in your browser tab." },
+        ],
+        relatedHrefs: ["/xlsx-to-csv", "/excel-viewer", "/csv-viewer", "/json-formatter"],
+    },
+
+    "/xlsx-to-csv": {
+        toolName: "Excel to CSV",
+        pagePath: "/xlsx-to-csv",
+        what: "Excel to CSV exports the sheets of an .xlsx workbook as CSV files. A workbook with one sheet downloads as a single CSV named after the sheet; a workbook with several sheets downloads as a zip containing one CSV per sheet, so no data is left behind.",
+        steps: [
+            "Choose the .xlsx workbook you want to convert.",
+            "Press the convert button.",
+            "Get the CSV for a single-sheet workbook, or sheets.zip with one CSV per sheet.",
+            "Open the CSV in any spreadsheet app or import it into a database.",
+        ],
+        errors: [
+            { title: "The file can't be read", description: "Only modern .xlsx workbooks are supported. Re-save older .xls files as .xlsx in Excel or LibreOffice first." },
+            { title: "Formulas show values, not formulas", description: "CSV stores plain values, so each cell holds the last calculated result of its formula." },
+        ],
+        faqs: [
+            { question: "What happens to formatting?", answer: "CSV has no formatting, colours, merged cells or charts; only cell values are exported." },
+            { question: "Why did I get a zip file?", answer: "Your workbook has more than one sheet, and CSV can only hold one table, so each sheet becomes its own CSV." },
+            { question: "Is my workbook uploaded?", answer: "No. It is read and converted in your browser tab." },
+        ],
+        relatedHrefs: ["/csv-to-xlsx", "/excel-viewer", "/excel-to-pdf", "/csv-viewer"],
+    },
+
+    "/excel-viewer": {
+        toolName: "Excel Viewer",
+        pagePath: "/excel-viewer",
+        what: "The Excel Viewer opens an .xlsx workbook in your browser and shows each sheet as a table, without Excel or an account. Switch between sheets to read their contents, which is useful on a computer without Office or for a quick look at a file someone sent you.",
+        steps: [
+            "Choose the .xlsx workbook you want to open.",
+            "Wait a moment while the workbook is read.",
+            "Switch between sheets with the buttons above the table.",
+            "Scroll the table to read the rows.",
+        ],
+        errors: [
+            { title: "The workbook can't be opened", description: "The file may be an older .xls file, password-protected or damaged. Save it as .xlsx without a password and try again." },
+            { title: "Formulas show results only", description: "The viewer displays the stored value of each cell, not the formula behind it." },
+        ],
+        faqs: [
+            { question: "Can I edit the workbook?", answer: "No, the viewer is read-only. Use Excel to CSV to get editable data." },
+            { question: "Are charts and images shown?", answer: "No. Only cell values are displayed." },
+            { question: "Is the file uploaded?", answer: "No. The workbook is opened in your browser tab and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/xlsx-to-csv", "/excel-to-pdf", "/csv-to-xlsx", "/csv-viewer"],
+    },
+
+    "/excel-to-pdf": {
+        toolName: "Excel to PDF",
+        pagePath: "/excel-to-pdf",
+        what: "Excel to PDF prints a CSV file or an Excel sheet as a PDF table, ready to share, email or archive. The table is laid out across pages automatically so anyone can read it without a spreadsheet app.",
+        steps: [
+            "Choose the .xlsx workbook or .csv file.",
+            "Press the convert button.",
+            "Download the PDF and check the table.",
+            "Share or print the PDF.",
+        ],
+        errors: [
+            { title: "The file can't be read", description: "Use a .csv file or a modern .xlsx workbook. Re-save older .xls files as .xlsx first." },
+            { title: "Columns are very narrow", description: "Wide sheets with many columns are squeezed to fit the page. Remove columns you don't need and convert again." },
+        ],
+        faqs: [
+            { question: "Is cell formatting kept?", answer: "No. The PDF shows cell values in a plain table; colours, fonts and charts aren't carried over." },
+            { question: "Can I convert CSV files too?", answer: "Yes. Both .csv and .xlsx files are accepted." },
+            { question: "Is my spreadsheet uploaded?", answer: "No. The PDF is created in your browser tab." },
+        ],
+        relatedHrefs: ["/excel-viewer", "/xlsx-to-csv", "/merge-pdf", "/images-to-pdf"],
+    },
+
+    "/zip-maker": {
+        toolName: "Zip Maker",
+        pagePath: "/zip-maker",
+        what: "Zip Maker packs files into a single .zip archive in your browser. Add as many files as you like and download archive.zip, which every operating system can open without extra software. It is a quick way to bundle files for email or upload without installing an archiver.",
+        steps: [
+            "Add the files you want to include.",
+            "Check the list of files to be archived.",
+            "Press the button to create and download archive.zip.",
+            "Send or upload the zip; the recipient can open it with the built-in tools on Windows, macOS or Linux.",
+        ],
+        errors: [
+            { title: "Add a file first", description: "The archive needs at least one file. Choose or drop files, then create the zip again." },
+            { title: "The browser runs out of memory", description: "Very large files are held in memory while zipping. Split the job into several smaller archives." },
+        ],
+        faqs: [
+            { question: "Can I password-protect the zip?", answer: "Not with this tool. Archives are created without encryption." },
+            { question: "Can I add folders?", answer: "Add the files themselves; they are stored at the top level of the archive." },
+            { question: "Are my files uploaded?", answer: "No. The archive is built in your browser tab and downloaded straight to your device." },
+            { question: "How do I open a zip?", answer: "Double-click it on most systems, or use the Zip Extractor tool." },
+        ],
+        relatedHrefs: ["/zip-extractor", "/merge-pdf", "/images-to-pdf"],
+    },
 };

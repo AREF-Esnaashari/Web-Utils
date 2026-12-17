@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AdsCard } from "@/components/shared/ads-card";
 import { AdSlot } from "@/components/ads/AdSlot";
-import { type Category, type Tool, TOOL_CATEGORIES, TOOLS, sortToolsByAccess } from "@/lib/constants/tools";
+import { type Category, type Tool, TOOL_CATEGORIES, LISTED_TOOLS, sortToolsByAccess } from "@/lib/constants/tools";
 import { cn } from "@/lib/utils";
 import { FavoriteToggle } from "@/components/layout/favorite-toggle";
 import { useI18n } from "@/components/layout/locale-provider";
@@ -28,7 +28,7 @@ export default function ToolsListingPage() {
 
     const filteredTools = useMemo(() => {
         const query = deferredQuery.trim().toLowerCase();
-        return TOOLS.filter((tool: Tool) => {
+        return LISTED_TOOLS.filter((tool: Tool) => {
             const matchesSearch =
                 !query ||
                 toolName(tool).toLowerCase().includes(query) ||
@@ -120,7 +120,7 @@ export default function ToolsListingPage() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-                        <span>{t("home.toolCount", { count: String(TOOLS.length) })}</span>
+                        <span>{t("home.toolCount", { count: String(LISTED_TOOLS.length) })}</span>
                         <span className="hidden h-1 w-1 rounded-full bg-border sm:inline-block" />
                         <LiveEpochBadge />
                     </div>
@@ -142,7 +142,7 @@ export default function ToolsListingPage() {
                             onClick={() => selectCategory("favorites")}
                         />
                         {TOOL_CATEGORIES.filter((cat: Category) =>
-                            TOOLS.some((tool) => tool.category === cat.id)
+                            LISTED_TOOLS.some((tool) => tool.category === cat.id)
                         ).map((cat: Category) => (
                             <FilterChip
                                 key={cat.id}

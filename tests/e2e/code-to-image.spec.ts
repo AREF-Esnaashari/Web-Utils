@@ -5,7 +5,7 @@ test.describe("code to image", () => {
         page,
     }) => {
         await page.goto("/code-to-image");
-        await expect(page.getByRole("heading", { name: "Code To Image" })).toBeAttached();
+        await expect(page.getByRole("heading", { name: "Code To Image", exact: true })).toBeAttached();
         await expect(page.getByText("Source", { exact: true })).toBeVisible();
         await expect(page.getByText("Preview", { exact: true })).toBeVisible();
 

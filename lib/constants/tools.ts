@@ -486,6 +486,13 @@ const CATALOG_TOOLS: Tool[] = TOOLBOX_CATALOG.filter((entry) => !existingHrefs.h
 
 export const TOOLS: Tool[] = [...CORE_TOOLS, ...CATALOG_TOOLS];
 
+/**
+ * Tools that work today: the only ones navigation (sidebar, command menu, homepage) lists.
+ * Coming Soon placeholders stay reachable by URL but noindex and ad-free; listing hundreds of them
+ * made the site read as "under construction", which AdSense treats as low-value inventory.
+ */
+export const LISTED_TOOLS: Tool[] = TOOLS.filter((tool) => tool.status === "Available");
+
 /** Ready tools first, original order otherwise — keeps the catalog easy to scan. */
 export function sortToolsByAccess(tools: Tool[]): Tool[] {
     return [...tools].sort((a, b) => Number(b.status === "Available") - Number(a.status === "Available"));

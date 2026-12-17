@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("ascii table", () => {
     test("browses ASCII categories, looks up codes, reports out-of-range errors, and downloads CSV", async ({ page }) => {
         await page.goto("/ascii-table");
-        await expect(page.getByRole("heading", { name: "ASCII Table" })).toBeVisible();
+        await expect(page.getByRole("heading", { name: "ASCII Table", exact: true })).toBeVisible();
         await expect(page.getByText("Showing 128 of 128 characters")).toBeVisible();
 
         const search = page.getByLabel("Character, code, or name", { exact: true });

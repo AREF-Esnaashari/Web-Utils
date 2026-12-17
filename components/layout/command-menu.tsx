@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/command";
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
-import { TOOLS, TOOL_CATEGORIES, type Tool, sortToolsByAccess } from "@/lib/constants/tools";
+import { LISTED_TOOLS, TOOL_CATEGORIES, type Tool, sortToolsByAccess } from "@/lib/constants/tools";
 import { useI18n } from "@/components/layout/locale-provider";
 import { useFavorites } from "@/lib/hooks/use-favorites";
 import { toast } from "sonner";
@@ -97,7 +97,7 @@ export function CommandMenu() {
                     ) : null}
                     {open
                         ? TOOL_CATEGORIES.map((category) => {
-                        const tools = sortToolsByAccess(TOOLS.filter((tool: Tool) => tool.category === category.id));
+                        const tools = sortToolsByAccess(LISTED_TOOLS.filter((tool: Tool) => tool.category === category.id));
                         if (tools.length === 0) return null;
                         return (
                             <CommandGroup key={category.id} heading={categoryLabel(category.id)}>

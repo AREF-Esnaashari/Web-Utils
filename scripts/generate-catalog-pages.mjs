@@ -6,6 +6,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const catalogSource = readFileSync(join(root, "lib/constants/toolbox-catalog.ts"), "utf8");
 const catalogLib = readFileSync(join(root, "lib/catalog.ts"), "utf8");
 const i18nSource = readFileSync(join(root, "lib/i18n.ts"), "utf8");
+const toolsSource = readFileSync(join(root, "lib/constants/tools.ts"), "utf8");
 
 const entries = [...catalogSource.matchAll(
     /\{\s*slug: "([^"]+)",\s*name: "([^"]+)",\s*description: "([^"]*)",\s*category: "([^"]+)"\s*\}/g,
@@ -24,7 +25,15 @@ const quoted = (from, until) => {
         (match) => match[1],
     );
 };
+// Implemented tools have hand-written pages. Some are not in DEDICATED_CATALOG_PAGES yet (they stay
+// noindex until they get help content), so skip them explicitly or this script would overwrite them.
+const implementedStart = toolsSource.indexOf("export const IMPLEMENTED_CATALOG_SLUGS");
+const implementedSlugs = [
+    ...toolsSource.slice(implementedStart, toolsSource.indexOf("]);", implementedStart)).matchAll(/"([a-z0-9-]+)"/g),
+].map((match) => match[1]);
+
 const skipSlugs = new Set([
+    ...implementedSlugs,
     ...quoted("const DEDICATED_CATALOG_PAGES", "const TAKEN_SLUGS"),
     ...quoted("const TAKEN_SLUGS", "export function catalogEntry"),
     ...localeIds,
