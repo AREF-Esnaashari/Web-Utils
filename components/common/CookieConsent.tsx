@@ -31,9 +31,11 @@ export function CookieConsent() {
 
   const handleChoice = (accepted: boolean) => {
     setStoredConsent(accepted ? "accepted" : "declined");
-    // Declining after an earlier "Accept" (via Cookie settings): ad and
-    // analytics scripts already running can't be unloaded, so start fresh.
-    if (!accepted && (window.adsbygoogle || "dataLayer" in window)) {
+    // Declining after an earlier "Accept" (via Cookie settings): Tag Manager,
+    // which loads only after Accept, can't be unloaded, so start fresh.
+    // (window.adsbygoogle and window.dataLayer exist on every page now, for the
+    // paused ad queue and the Consent Mode defaults, so they can't be the test.)
+    if (!accepted && "google_tag_manager" in window) {
       window.location.reload();
     }
   };
