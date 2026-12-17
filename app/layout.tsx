@@ -24,10 +24,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://webutils.site'),
   title: {
-    default: "Web Utils | 800+ Free Offline Browser Tools",
+    default: "Web Utils | Free Offline Browser Tools",
     template: "%s | Web Utils"
   },
-  description: "800+ free tools for PDFs, images, video, audio, code and data that run offline in your browser. No uploads, no sign-up — your files never leave this device.",
+  description: "Free tools for PDFs, images, video, audio, code and data that run offline in your browser. No uploads, no sign-up — your files never leave this device.",
   applicationName: "Web Utils",
   authors: [{ name: "Web Utils Team", url: "https://webutils.site/about" }],
   generator: "Next.js",

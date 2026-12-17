@@ -1,7 +1,7 @@
 import { applyUiChromeFills, UI_CHROME_FILLS } from "./i18n-ui-fill";
 
 export const homeEn = {
-    title: "800+ free browser tools.",
+    title: "Free browser tools.",
     subtitle:
         "PDF, images, code and data. Offline, no uploads.",
     all: "All",
@@ -147,7 +147,7 @@ function pack(
 
 const es = pack(
     {
-        title: "Más de 800 herramientas gratis en el navegador.",
+        title: "Herramientas gratis en el navegador.",
         subtitle:
             "PDF, imágenes, código y datos. Sin conexión, sin subidas.",
         all: "Todas",
@@ -258,7 +258,7 @@ const es = pack(
 
 const de = pack(
     {
-        title: "800+ kostenlose Browser-Tools.",
+        title: "Kostenlose Browser-Tools.",
         subtitle:
             "PDF, Bilder, Code und Daten. Offline, keine Uploads.",
         all: "Alle",
@@ -369,7 +369,7 @@ const de = pack(
 
 const fr = pack(
     {
-        title: "Plus de 800 outils gratuits dans le navigateur.",
+        title: "Outils gratuits dans le navigateur.",
         subtitle:
             "PDF, images, code et données. Hors ligne, sans envoi.",
         all: "Tous",
@@ -480,7 +480,7 @@ const fr = pack(
 
 const ja = pack(
     {
-        title: "800以上の無料ブラウザツール。",
+        title: "無料のブラウザツール。",
         subtitle:
             "PDF、画像、コード、データ。オフライン、アップロードなし。",
         all: "すべて",
@@ -590,7 +590,7 @@ const ja = pack(
 
 const zh = pack(
     {
-        title: "800 多款免费浏览器工具。",
+        title: "免费浏览器工具。",
         subtitle:
             "PDF、图片、代码和数据。离线运行，无需上传。",
         all: "全部",
@@ -700,7 +700,7 @@ const zh = pack(
 
 const hi = pack(
     {
-        title: "800+ मुफ्त ब्राउज़र टूल।",
+        title: "मुफ्त ब्राउज़र टूल।",
         subtitle:
             "PDF, इमेज, कोड और डेटा। ऑफ़लाइन, बिना अपलोड।",
         all: "सभी",
@@ -810,7 +810,7 @@ const hi = pack(
 
 const ar = pack(
     {
-        title: "أكثر من 800 أداة مجانية في المتصفح.",
+        title: "أدوات مجانية في المتصفح.",
         subtitle:
             "PDF وصور ورمز وبيانات. دون اتصال، دون رفع.",
         all: "الكل",
@@ -954,7 +954,7 @@ const uiPacks = {
     hi,
     ar,
     pt: from(enPack, {
-        title: "Mais de 800 ferramentas grátis no navegador.",
+        title: "Ferramentas grátis no navegador.",
         subtitle:
             "PDF, imagens, código e dados. Offline, sem envios.",
         all: "Todas",
@@ -1037,7 +1037,7 @@ const uiPacks = {
         },
     }),
     it: from(enPack, {
-        title: "Oltre 800 strumenti gratis nel browser.",
+        title: "Strumenti gratis nel browser.",
         subtitle:
             "PDF, immagini, codice e dati. Offline, niente caricamenti.",
         all: "Tutti",
@@ -1085,7 +1085,7 @@ const uiPacks = {
         },
     }),
     nl: from(enPack, {
-        title: "800+ gratis browsertools.",
+        title: "Gratis browsertools.",
         subtitle:
             "PDF, afbeeldingen, code en data. Offline, geen uploads.",
         all: "Alles",
@@ -1133,7 +1133,7 @@ const uiPacks = {
         },
     }),
     pl: from(enPack, {
-        title: "800+ darmowych narzędzi w przeglądarce.",
+        title: "Darmowe narzędzia w przeglądarce.",
         subtitle:
             "PDF, obrazy, kod i dane. Offline, bez wysyłania.",
         all: "Wszystkie",
@@ -1181,7 +1181,7 @@ const uiPacks = {
         },
     }),
     cs: from(enPack, {
-        title: "800+ bezplatných nástrojů v prohlížeči.",
+        title: "Bezplatné nástroje v prohlížeči.",
         subtitle:
             "PDF, obrázky, kód a data. Offline, bez nahrávání.",
         all: "Vše",
@@ -1223,7 +1223,7 @@ const uiPacks = {
         },
     }),
     sv: from(enPack, {
-        title: "800+ gratis webbläsarverktyg.",
+        title: "Gratis webbläsarverktyg.",
         subtitle:
             "PDF, bilder, kod och data. Offline, inga uppladdningar.",
         all: "Alla",
@@ -1265,7 +1265,7 @@ const uiPacks = {
         },
     }),
     tr: from(enPack, {
-        title: "800+ ücretsiz tarayıcı aracı.",
+        title: "Ücretsiz tarayıcı araçları.",
         subtitle:
             "PDF, görseller, kod ve veri. Çevrimdışı, yükleme yok.",
         all: "Tümü",
@@ -1307,7 +1307,7 @@ const uiPacks = {
         },
     }),
     ru: from(enPack, {
-        title: "800+ бесплатных инструментов в браузере.",
+        title: "Бесплатные инструменты в браузере.",
         subtitle:
             "PDF, изображения, код и данные. Офлайн, без загрузок.",
         all: "Все",
@@ -1349,7 +1349,7 @@ const uiPacks = {
         },
     }),
     uk: from(enPack, {
-        title: "800+ безкоштовних інструментів у браузері.",
+        title: "Безкоштовні інструменти у браузері.",
         subtitle:
             "PDF, зображення, код і дані. Офлайн, без завантажень.",
         all: "Усі",
@@ -1391,7 +1391,7 @@ const uiPacks = {
         },
     }),
     ko: from(enPack, {
-        title: "브라우저에서 쓰는 800개 이상의 무료 도구.",
+        title: "브라우저에서 쓰는 무료 도구.",
         subtitle:
             "PDF, 이미지, 코드, 데이터. 오프라인, 업로드 없음.",
         all: "전체",
@@ -1434,7 +1434,7 @@ const uiPacks = {
         },
     }),
     vi: from(enPack, {
-        title: "Hơn 800 công cụ miễn phí trên trình duyệt.",
+        title: "Công cụ miễn phí trên trình duyệt.",
         subtitle:
             "PDF, ảnh, mã và dữ liệu. Offline, không tải lên.",
         all: "Tất cả",
@@ -1476,7 +1476,7 @@ const uiPacks = {
         },
     }),
     th: from(enPack, {
-        title: "เครื่องมือฟรี 800+ ในเบราว์เซอร์",
+        title: "เครื่องมือฟรีในเบราว์เซอร์",
         subtitle:
             "PDF รูปภาพ โค้ด และข้อมูล ออฟไลน์ ไม่ต้องอัปโหลด",
         all: "ทั้งหมด",
@@ -1518,7 +1518,7 @@ const uiPacks = {
         },
     }),
     id: from(enPack, {
-        title: "800+ alat gratis di browser.",
+        title: "Alat gratis di browser.",
         subtitle:
             "PDF, gambar, kode, dan data. Offline, tanpa unggah.",
         all: "Semua",
@@ -1667,7 +1667,7 @@ const uiPacks = {
         },
     }),
     ta: from(enPack, {
-        title: "உலாவியில் 800+ இலவச கருவிகள்.",
+        title: "உலாவியில் இலவச கருவிகள்.",
         subtitle:
             "PDF, படங்கள், குறியீடு மற்றும் தரவு. ஆஃப்லைன், பதிவேற்றம் இல்லை.",
         all: "அனைத்தும்",
@@ -1774,7 +1774,7 @@ const uiPacks = {
         },
     }),
     te: from(enPack, {
-        title: "బ్రౌజర్‌లోనే 800+ ఉచిత టూల్స్.",
+        title: "బ్రౌజర్‌లోనే ఉచిత టూల్స్.",
         subtitle:
             "PDF, చిత్రాలు, కోడ్ మరియు డేటా. ఆఫ్‌లైన్, అప్‌లోడ్ లేదు.",
         all: "అన్నీ",
@@ -1881,7 +1881,7 @@ const uiPacks = {
         },
     }),
     mr: from(enPack, {
-        title: "ब्राउझरमधील 800+ मोफत साधने.",
+        title: "ब्राउझरमधील मोफत साधने.",
         subtitle:
             "PDF, प्रतिमा, कोड आणि डेटा. ऑफलाइन, अपलोड नाही.",
         all: "सर्व",
@@ -1988,7 +1988,7 @@ const uiPacks = {
         },
     }),
     gu: from(enPack, {
-        title: "બ્રાઉઝરમાં 800+ મફત સાધનો.",
+        title: "બ્રાઉઝરમાં મફત સાધનો.",
         subtitle:
             "PDF, છબીઓ, કોડ અને ડેટા. ઑફલાઇન, અપલોડ વગર.",
         all: "બધાં",
@@ -2095,7 +2095,7 @@ const uiPacks = {
         },
     }),
     kn: from(enPack, {
-        title: "ಬ್ರೌಸರ್‌ನಲ್ಲಿ 800+ ಉಚಿತ ಉಪಕರಣಗಳು.",
+        title: "ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಉಚಿತ ಉಪಕರಣಗಳು.",
         subtitle:
             "PDF, ಚಿತ್ರಗಳು, ವೀಡಿಯೊ, ಆಡಿಯೋ, ಕೋಡ್ ಮತ್ತು ಡೇಟಾ — ಈ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಆಫ್‌ಲೈನ್. ಅಪ್‌ಲೋಡ್ ಇಲ್ಲ, ಸೈನ್-ಅಪ್ ಇಲ್ಲ. ನಿಮ್ಮ ಫೈಲ್‌ಗಳು ಈ ಸಾಧನವನ್ನು ಬಿಡುವುದಿಲ್ಲ.",
         all: "ಎಲ್ಲಾ",
@@ -2203,7 +2203,7 @@ const uiPacks = {
         },
     }),
     ml: from(enPack, {
-        title: "ബ്രൗസറിലെ 800+ സൗജന്യ ടൂളുകൾ.",
+        title: "ബ്രൗസറിലെ സൗജന്യ ടൂളുകൾ.",
         subtitle:
             "PDF, ചിത്രങ്ങൾ, കോഡ്, ഡാറ്റ. ഓഫ്‌ലൈൻ, അപ്‌ലോഡ് ഇല്ല.",
         all: "എല്ലാം",
@@ -2310,7 +2310,7 @@ const uiPacks = {
         },
     }),
     pa: from(enPack, {
-        title: "ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ 800+ ਮੁਫ਼ਤ ਟੂਲ.",
+        title: "ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਮੁਫ਼ਤ ਟੂਲ.",
         subtitle:
             "PDF, ਚਿੱਤਰ, ਕੋਡ ਅਤੇ ਡਾਟਾ. ਆਫਲਾਈਨ, ਅੱਪਲੋਡ ਨਹੀਂ.",
         all: "ਸਾਰੇ",
@@ -2417,7 +2417,7 @@ const uiPacks = {
         },
     }),
     ur: from(enPack, {
-        title: "براؤزر میں 800+ مفت ٹولز۔",
+        title: "براؤزر میں مفت ٹولز۔",
         subtitle:
             "PDF، تصاویر، کوڈ اور ڈیٹا۔ آف لائن، بغیر اپ لوڈ۔",
         all: "سب",
@@ -2501,7 +2501,7 @@ const uiPacks = {
         },
     }),
     he: from(enPack, {
-        title: "יותר מ-800 כלים חינמיים בדפדפן.",
+        title: "כלים חינמיים בדפדפן.",
         subtitle:
             "PDF, תמונות, קוד ונתונים. אופליין, בלי העלאות.",
         all: "הכול",
@@ -2543,7 +2543,7 @@ const uiPacks = {
         },
     }),
     da: from(enPack, {
-        title: "800+ gratis browserværktøjer.",
+        title: "Gratis browserværktøjer.",
         subtitle:
             "PDF, billeder, kode og data. Offline, ingen uploads.",
         all: "Alle",
@@ -2591,7 +2591,7 @@ const uiPacks = {
         },
     }),
     no: from(enPack, {
-        title: "800+ gratis nettleserverktøy.",
+        title: "Gratis nettleserverktøy.",
         subtitle:
             "PDF, bilder, kode og data. Frakoblet, ingen opplastinger.",
         all: "Alle",
@@ -2639,7 +2639,7 @@ const uiPacks = {
         },
     }),
     fi: from(enPack, {
-        title: "800+ ilmaista selaintyökalua.",
+        title: "Ilmaisia selaintyökaluja.",
         subtitle:
             "PDF, kuvat, koodi ja data. Offline, ei latauksia.",
         all: "Kaikki",
@@ -2687,7 +2687,7 @@ const uiPacks = {
         },
     }),
     ro: from(enPack, {
-        title: "800+ instrumente gratuite în browser.",
+        title: "Instrumente gratuite în browser.",
         subtitle:
             "PDF, imagini, cod și date. Offline, fără încărcări.",
         all: "Toate",
@@ -2735,7 +2735,7 @@ const uiPacks = {
         },
     }),
     hu: from(enPack, {
-        title: "800+ ingyenes böngészős eszköz.",
+        title: "Ingyenes böngészős eszközök.",
         subtitle:
             "PDF, képek, kód és adatok. Offline, feltöltés nélkül.",
         all: "Összes",
@@ -2783,7 +2783,7 @@ const uiPacks = {
         },
     }),
     el: from(enPack, {
-        title: "800+ δωρεάν εργαλεία στον περιηγητή.",
+        title: "Δωρεάν εργαλεία στον περιηγητή.",
         subtitle:
             "PDF, εικόνες, κώδικας και δεδομένα. Εκτός σύνδεσης, χωρίς μεταφορτώσεις.",
         all: "Όλα",
@@ -2831,7 +2831,7 @@ const uiPacks = {
         },
     }),
     ms: from(enPack, {
-        title: "800+ alat percuma dalam pelayar.",
+        title: "Alat percuma dalam pelayar.",
         subtitle:
             "PDF, imej, kod dan data. Luar talian, tiada muat naik.",
         all: "Semua",
@@ -2879,7 +2879,7 @@ const uiPacks = {
         },
     }),
     tl: from(enPack, {
-        title: "800+ libreng tool sa browser.",
+        title: "Libreng tool sa browser.",
         subtitle:
             "PDF, mga imahe, code at data. Offline, walang upload.",
         all: "Lahat",
@@ -2927,7 +2927,7 @@ const uiPacks = {
         },
     }),
     sw: from(enPack, {
-        title: "Zana 800+ za bure kwenye kivinjari.",
+        title: "Zana za bure kwenye kivinjari.",
         subtitle:
             "PDF, picha, msimbo na data. Nje ya mtandao, bila kupakia.",
         all: "Zote",

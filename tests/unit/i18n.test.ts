@@ -37,10 +37,10 @@ describe("i18n", () => {
     });
 
     it("translates homepage copy when the locale changes", () => {
-        expect(translate("en", "home.title")).toBe("800+ free browser tools.");
+        expect(translate("en", "home.title")).toBe("Free browser tools.");
         expect(translate("en", "home.subtitle")).toBe("PDF, images, code and data. Offline, no uploads.");
         expect(translate("en", "home.kicker")).toBe("home.kicker");
-        expect(translate("es", "home.title")).toMatch(/800/);
+        expect(translate("es", "home.title")).toBe("Herramientas gratis en el navegador.");
         expect(translate("es", "home.title")).not.toBe(translate("en", "home.title"));
         expect(translate("es", "home.subtitle")).not.toBe(translate("en", "home.subtitle"));
         expect(translate("ja", "home.all")).toBe("すべて");
