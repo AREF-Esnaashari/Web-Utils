@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { toolOgImages } from "@/lib/og-image";
 import { LOCALES } from "@/lib/i18n";
 import { TOOLBOX_CATALOG, type CatalogEntry } from "@/lib/constants/toolbox-catalog";
 import { metadataAlternates, stripLocalePrefix } from "@/lib/locale-url";
@@ -204,6 +205,7 @@ export function catalogLayoutMetadata(slug: string): Metadata {
         ]),
     );
     const url = `https://webutils.site/${slug}`;
+    const images = toolOgImages(`/${slug}`, title);
 
     return {
         title,
@@ -217,11 +219,13 @@ export function catalogLayoutMetadata(slug: string): Metadata {
             title: `${title} | Web Utils`,
             description,
             url,
+            images,
         },
         twitter: {
             card: "summary_large_image",
             title: `${title} | Web Utils`,
             description,
+            images,
         },
         robots: catalogRobots(slug),
     };

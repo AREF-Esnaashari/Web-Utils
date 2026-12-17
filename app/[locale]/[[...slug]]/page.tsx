@@ -8,6 +8,8 @@ import {
     pathFromSlug,
 } from "@/lib/locale-url";
 import { isIndexablePath, pageSeo } from "@/lib/page-seo";
+import { TOOLS } from "@/lib/constants/tools";
+import { toolOgImages } from "@/lib/og-image";
 import { LocalizedJsonLd, renderLocalizedPage } from "@/lib/localized-page";
 
 export const dynamic = "force-static";
@@ -29,6 +31,8 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
     if (!indexed && !noindex) notFound();
     const seo = indexed ? pageSeo(path, locale) : { title: fallbackTitle, description: "" };
     const canonical = pathForLocale(locale, path);
+    // Translated tool pages share the English tool's image; other pages keep the site-wide image.
+    const images = TOOLS.some((tool) => tool.href === path) ? toolOgImages(path, seo.title) : undefined;
     return {
         title: seo.title,
         description: seo.description || undefined,
@@ -42,6 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
                   title: `${seo.title} | Web Utils`,
                   description: seo.description,
                   url: `https://webutils.site${canonical}`,
+                  images,
               }
             : undefined,
     };

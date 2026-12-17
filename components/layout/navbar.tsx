@@ -43,11 +43,11 @@ export function Navbar() {
                     <Link
                         href={hrefFor("/")}
                         className={cn(
-                            "flex min-w-0 shrink-0 items-center gap-2.5 rounded-md outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring",
+                            "flex min-w-0 shrink items-center gap-2.5 rounded-md outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring",
                             open && "md:hidden",
                         )}
                     >
-                        <Logo className="size-8" />
+                        <Logo className="size-8 shrink-0" />
                         <span className="truncate text-[15px] font-semibold tracking-tight">
                             Web Utils
                         </span>
@@ -106,7 +106,8 @@ export function Navbar() {
                                 onToggle={() => setFavorite(currentTool.id, !isFavorite(currentTool.id))}
                             />
                         ) : null}
-                        <GithubLinks />
+                        {/* Hidden on phones, where the icons would push into the title; the footer lists the same links. */}
+                        <GithubLinks className="hidden sm:flex" />
                         <LanguageSwitcher />
                     </div>
                     <CommandMenu />
