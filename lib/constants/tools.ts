@@ -262,6 +262,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "pdf-page-dimensions",
     "gitignore-generator",
     "html-entity-encoder",
+    "ascii-table",
     "code-to-image",
 ]);
 

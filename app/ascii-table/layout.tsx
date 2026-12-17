@@ -4,14 +4,16 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/ascii-table",
     title: "ASCII Table",
-    description: "ASCII Table runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description:
+        "Browse all 128 standard 7-bit ASCII characters (0–127) with decimal, hex, octal, binary, C/JS escape sequences, and HTML entities, or look up any character or code. Free, private, runs 100% in your browser.",
     keywords: [
         "ascii table",
-        "ascii",
-        "table",
+        "ascii chart",
+        "ascii codes",
+        "ascii hex binary",
+        "control characters",
+        "character code lookup",
         "developer tool",
-        "online dev utility",
-        "browser code tool",
         "free online tool",
         "client-side",
         "privacy first",
@@ -20,11 +22,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Run ASCII Table on code and developer data",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Complete 0–127 7-bit ASCII reference with decimal, hex, octal, binary, C/JS escapes, and HTML entities",
+        "Instant lookup by character, decimal, hex (0x41), binary (0b01000001), octal (0o101), or mnemonic (LF, NUL, ESC)",
+        "Filter by Printable, Control, Letters, Digits, or Symbols",
+        "Copy individual characters, copy TSV table, or download CSV locally",
+        "Runs entirely in your browser — nothing is uploaded",
     ],
 };
 
