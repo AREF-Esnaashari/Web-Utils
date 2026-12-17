@@ -1,9 +1,8 @@
-// Shared helpers for the Open Graph image generators:
-//   scripts/generate-og-image.mjs        — the site-wide image (app/opengraph-image.png, committed)
-//   scripts/generate-tool-og-images.mjs  — one image per tool page (out/og/<slug>.png, built)
-//
-// Both render HTML with Playwright's Chromium, so the cards use the real Geist font that
+// Helpers for scripts/generate-og-image.mjs, which renders the site-wide Open Graph image
+// (app/opengraph-image.png, committed) with Playwright's Chromium, using the real Geist font that
 // `next/font` ships in the static export, the real logo and Lucide icons.
+//
+// Per-tool images are not made here: app/og/[image]/route.tsx renders them during `next build`.
 
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";

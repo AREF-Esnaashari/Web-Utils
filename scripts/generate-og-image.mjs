@@ -4,8 +4,8 @@
 //   npm run og:image
 //
 // The card is laid out at the 1200×630 Open Graph size and rendered at 2× (2400×1260) so it stays
-// sharp on high-density screens and when platforms downscale it. Per-tool images are built by
-// scripts/generate-tool-og-images.mjs with the same look (see scripts/og-shared.mjs).
+// sharp on high-density screens and when platforms downscale it. Per-tool images are rendered by
+// app/og/[image]/route.tsx during `next build`, with the same look.
 
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
