@@ -28,34 +28,62 @@ Search engines verify submissions by fetching `https://webutils.site/<key>.txt`,
 
 ---
 
-## 🌐 Hosting: Cloudflare Workers
+## 🌐 Hosting: GitHub Pages behind Cloudflare
 
-Production is a static export (`output: 'export'`) served by **Cloudflare Workers** (static assets) at `webutils.site`. Cloudflare also handles DNS, TLS, the CDN, security headers and redirects. A copy is published to **GitHub Pages** as a warm backup. Vercel is not used: the old Vercel project should be deleted and must not hold the domain.
+Production is a static export (`output: 'export'`) published by GitHub Actions to **GitHub Pages**, which serves the main traffic. **Cloudflare** carries the traffic for `webutils.site` (DNS, proxy/CDN, TLS, security headers, redirects) and keeps a warm backup copy on Workers. Nothing is deployed to Vercel.
 
-`.github/workflows/deploy.yml` runs on every push to `main` (and by hand from the Actions tab): `npm ci`, `npm run build`, then deploys `out/` to Cloudflare Workers (production) and GitHub Pages (backup). `npm run build` runs `next build` (which also renders the per-tool Open Graph images through `app/og/[image]/route.tsx`), prunes duplicate Next.js 16 RSC segment files (`scripts/prune-export-assets.mjs`), and writes static pages for old URLs (`scripts/write-redirect-pages.mjs`).
+`.github/workflows/deploy.yml` runs on every push to `main` (and by hand from the Actions tab): `npm ci`, `npm run build`, then deploys `out/` to Pages and, as a backup, to Cloudflare Workers. `npm run build` runs `next build`, prunes duplicate Next.js 16 RSC segment files (`scripts/prune-export-assets.mjs`), and writes static pages for old URLs (`scripts/write-redirect-pages.mjs`).
 
-### One-time Cloudflare setup
+### One-time GitHub setup
 
-1. **API token for GitHub Actions.** Cloudflare dashboard → My Profile → API Tokens → Create Token → template **Edit Cloudflare Workers**, then add **Zone → Workers Routes → Edit** for `webutils.site`. In GitHub, add repository secrets `CLOUDFLARE_API_TOKEN` (the token) and `CLOUDFLARE_ACCOUNT_ID` (from the Workers & Pages overview). Without them the deploy job skips with a warning.
-2. **DNS.** The `webutils.site` record must be **Proxied** (orange cloud) so the Worker route `webutils.site/*` in `wrangler.jsonc` applies. The Worker answers every request, so the record's target is never contacted. Once Vercel is gone, point it at a placeholder instead of Vercel: `AAAA @ 100::` (Proxied). Add `www` the same way (`AAAA www 100::`, Proxied) for the redirect rule below.
-3. **SSL/TLS → Overview:** Full (strict).
-4. **Rules → Redirect Rules:** `www.webutils.site/*` → `https://webutils.site/${1}` (301).
+1. **Settings → Pages → Build and deployment → Source:** GitHub Actions.
+2. **Settings → Pages → Custom domain:** `webutils.site`. With an Actions deploy a `CNAME` file is not needed; the setting is what counts.
+3. **Verify the domain** for your account (profile **Settings → Pages → Add a domain**) and add the TXT record it gives you in Cloudflare. This stops anyone else's Pages site from claiming `webutils.site`.
+4. After the certificate is issued, tick **Enforce HTTPS**.
 
-`public/_headers` (security headers) and `public/_redirects` (old `/view/<format>` URLs) are applied by the Worker.
+### One-time Cloudflare setup (traffic only)
 
-Notes:
-- `wrangler.jsonc` uploads `out/` as static assets and runs `lib/mcp/http.ts` only for `/mcp` (`run_worker_first`); every other path is served from the assets.
+**DNS** for `webutils.site`:
+
+| Type | Name | Content |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| AAAA | `@` | `2606:50c0:8000::153` |
+| AAAA | `@` | `2606:50c0:8001::153` |
+| AAAA | `@` | `2606:50c0:8002::153` |
+| AAAA | `@` | `2606:50c0:8003::153` |
+| CNAME | `www` | `nishanth-kj.github.io` |
+
+Remove the old records that point at Vercel. Leave the records **DNS only** (grey cloud) until GitHub shows the certificate as issued, then switch them to **Proxied** (orange cloud).
+
+- **SSL/TLS → Overview:** Full (strict). Flexible causes a redirect loop with Enforce HTTPS.
+- **Rules → Transform Rules → Modify response header** (all incoming requests), set:
+  - `X-Content-Type-Options: nosniff`
+  - `X-Frame-Options: SAMEORIGIN`
+  - `Content-Security-Policy: frame-ancestors 'self'`
+  - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
+
+  GitHub Pages can't set these headers itself. HTML and SVG previews are isolated in the browser (opaque-origin sandboxed iframes and `<img>` rendering), so they don't depend on them.
+- **Rules → Redirect Rules** (optional): `www.webutils.site/*` → `https://webutils.site/${1}` (301), and the old `/view/<format>` URLs listed in `public/_redirects` as 301s. Without these rules, the static redirect pages still send visitors and crawlers to the new URL.
+
+### Cloudflare Workers backup (and /mcp)
+
+The same `out/` build is also deployed to Cloudflare Workers by the `backup-cloudflare` job in `deploy.yml`, so a current copy is always warm. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` (template **Edit Cloudflare Workers**, plus **Zone → Workers Routes → Edit** for webutils.site) and `CLOUDFLARE_ACCOUNT_ID`. Without them the job skips. A failed backup deploy never blocks Pages.
+
+- `wrangler.jsonc` uploads `out/` as static assets and runs `lib/mcp/http.ts` only for `/mcp`. Its route `webutils.site/mcp*` sends just the MCP endpoint to the Worker; every other path goes to GitHub Pages.
+- `public/_headers` and `public/_redirects` apply on the Worker copy only (Pages ignores them, Cloudflare rules cover the main site).
 - Cloudflare Workers **Free** allows 20,000 static files per version, so `npm run build` prunes duplicate Next.js 16 RSC segment files and fails if the export is still over the cap.
-- Every deploy is also reachable at `https://web-utils.<your-subdomain>.workers.dev`.
+- The backup also answers at `https://web-utils.<your-subdomain>.workers.dev`. Check it there any time.
+
+**Failover when GitHub Pages is down:** Cloudflare dashboard → Workers & Pages → `web-utils` → Settings → Domains & Routes → add route `webutils.site/*` (zone webutils.site). Traffic moves to the Worker within seconds. Delete that route to send traffic back to Pages. The DNS records stay as they are.
 
 ```bash
-npx wrangler dev               # local preview of the production Worker, including /mcp
-npx wrangler deploy            # manual production deploy (needs npx wrangler login)
+npx wrangler dev               # local preview of the Worker copy, including /mcp
+npx wrangler deploy            # manual backup deploy (needs npx wrangler login)
 ```
-
-### GitHub Pages backup
-
-The same build is deployed to GitHub Pages (**Settings → Pages → Source:** GitHub Actions) at `https://nishanth-kj.github.io/Web-Utils/`. It has no custom domain. If Workers is ever down, point `webutils.site` at Pages: set the Pages custom domain to `webutils.site`, replace the `100::` record with GitHub's A/AAAA records (`185.199.108.153`–`185.199.111.153`, `2606:50c0:8000::153`–`2606:50c0:8003::153`), and remove the Worker route.
 
 ### PR previews (GitHub only)
 

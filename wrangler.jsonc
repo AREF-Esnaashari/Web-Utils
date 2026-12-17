@@ -1,15 +1,15 @@
-// Cloudflare Workers: the PRODUCTION host for webutils.site.
-// .github/workflows/deploy.yml runs `npm run build` (static export in out/) and
-// `npx wrangler deploy`, which uploads out/ as static assets and deploys
-// lib/mcp/http.ts. The Worker script only handles /mcp (the MCP endpoint);
-// every other path is served straight from the static assets.
+// Cloudflare Workers BACKUP deployment for webutils.site. GitHub Pages serves
+// the main traffic; .github/workflows/deploy.yml keeps this copy up to date.
+// `npm run build` writes the static site to out/; `npx wrangler deploy`
+// uploads it as static assets and deploys lib/mcp/http.ts, which only
+// handles /mcp (the MCP endpoint).
 {
   "name": "web-utils",
   "main": "lib/mcp/http.ts",
   "compatibility_date": "2026-12-01",
-  // The whole domain is routed to this Worker. The webutils.site DNS record must
-  // stay proxied (orange cloud) for the route to apply.
-  "routes": [{ "pattern": "webutils.site/*", "zone_name": "webutils.site" }],
+  // Only /mcp on the main domain reaches this Worker; GitHub Pages serves the
+  // rest. Failover: add a webutils.site/* route (see docs/DEPLOYMENT.md).
+  "routes": [{ "pattern": "webutils.site/mcp*", "zone_name": "webutils.site" }],
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
