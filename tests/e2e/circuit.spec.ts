@@ -10,7 +10,7 @@ const example = (id: string) => ANALOG_EXAMPLES.find((e) => e.id === id)!.circui
 
 test("solves the default LED circuit", async ({ page }) => {
     await page.goto("/circuit");
-    await expect(page.getByRole("heading", { name: "Circuit Simulator" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Circuit Simulator", exact: true })).toBeVisible();
     await expect(page.locator(".react-flow__node").filter({ hasText: "red LED" })).toContainText("21.2 mA");
     await expect(page.getByRole("alert").filter({ hasText: /short circuit|LED/i })).toHaveCount(0);
 });

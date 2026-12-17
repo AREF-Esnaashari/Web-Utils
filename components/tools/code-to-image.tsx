@@ -138,6 +138,9 @@ export function CodeToImagePage() {
     const [options, setOptions] = useState<CodeToImageOptions>(DEFAULT_CODE_TO_IMAGE_OPTIONS);
     const [prismModule, setPrismModule] = useState<PrismModule | null>(null);
     const [fontLoadedTick, setFontLoadedTick] = useState(0);
+    // Canvas text metrics only exist in the browser. Measure after mount so the first client render
+    // matches the static HTML (otherwise the size label differs and React throws hydration error #418).
+    const [hydrated, setHydrated] = useState(false);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [status, setStatus] = useState<string | null>(null);
@@ -149,6 +152,7 @@ export function CodeToImagePage() {
 
     useEffect(() => {
         let active = true;
+        setHydrated(true);
         void import("@/lib/code-to-image-prism")
             .then((mod) => {
                 if (active) setPrismModule(mod);
@@ -209,10 +213,9 @@ export function CodeToImagePage() {
     const previewDimensions = useMemo(() => {
         if (!validationState.ok) return null;
         void fontLoadedTick;
-        const measured = measureCanvasCharWidth(
-            getCodeFont(validationState.validOptions.fontFamilyId).family,
-            validationState.validOptions.fontSize,
-        );
+        const measured = hydrated
+            ? measureCanvasCharWidth(getCodeFont(validationState.validOptions.fontFamilyId).family, validationState.validOptions.fontSize)
+            : undefined;
         const layout = computeCodeImageLayout(
             validationState.normalizedCode,
             validationState.validOptions,
@@ -225,7 +228,7 @@ export function CodeToImagePage() {
             lines: layout.lines.length,
             language: layout.resolvedLanguage,
         };
-    }, [fontLoadedTick, tokenizedLines, validationState]);
+    }, [fontLoadedTick, hydrated, tokenizedLines, validationState]);
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -682,7 +685,7 @@ export function CodeToImagePage() {
                         Source
                     </span>
                     <span className="text-[10px] font-medium tabular-nums text-muted-foreground">
-                        {code.length.toLocaleString()} chars
+                        {code.length.toLocaleString("en-US")} chars
                     </span>
                 </div>
                 <div className="flex items-center gap-1">
