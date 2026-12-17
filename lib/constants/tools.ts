@@ -263,6 +263,8 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "gitignore-generator",
     "html-entity-encoder",
     "ascii-table",
+    "bold-text-generator",
+    "robots-txt-generator",
     "code-to-image",
 ]);
 

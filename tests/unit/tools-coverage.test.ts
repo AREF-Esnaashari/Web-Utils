@@ -70,6 +70,8 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-gitignore-generator": "tests/unit/gitignore.test.ts",
     "catalog-html-entity-encoder": "tests/unit/html-entities.test.ts",
     "catalog-ascii-table": "tests/unit/ascii-table.test.ts",
+    "catalog-bold-text-generator": "tests/unit/bold-text.test.ts",
+    "catalog-robots-txt-generator": "tests/unit/robots-txt.test.ts",
     "catalog-code-to-image": "tests/unit/code-to-image.test.ts",
 };
 
