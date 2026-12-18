@@ -97,6 +97,8 @@ jobs:
           name: site
           path: out
 
+      # wrangler.jsonc's build command prunes out/ to fit the Workers Free
+      # 20,000-file cap before upload. The Pages artifact above stays complete.
       - if: steps.gate.outputs.run == 'true'
         name: Deploy backup to Cloudflare Workers
         run: npx wrangler deploy
