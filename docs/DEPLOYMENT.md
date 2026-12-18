@@ -18,7 +18,7 @@ The Rust crate in `wasm/` is not rebuilt in CI. If you change `wasm/src`, run `w
 npm run build
 ```
 
-Under the hood, `npm run build` runs `next build`, then prunes duplicate RSC files and writes the redirect pages. Around it:
+Under the hood, `npm run build` runs `next build`, then writes the redirect pages. Around it:
 1. `next build`: Invokes Next.js with Turbopack, performing TypeScript verification, bundling, tree-shaking, CSS minification, and static route pre-rendering (`/`, `/json-formatter`, `/code-visualizer`, `/sql-visualization`, `/image-editor`, etc.) into `out/`.
 2. **IndexNow** (`.github/workflows/indexnow.yml`): after each successful run of the **Deploy** workflow, a GitHub Action submits every URL in the live `sitemap.xml` to IndexNow (Bing, Yandex, Seznam). The build itself makes no network calls. It can also be run by hand from the Actions tab.
 
@@ -32,7 +32,7 @@ Search engines verify submissions by fetching `https://webutils.site/<key>.txt`,
 
 Production is a static export (`output: 'export'`) published by GitHub Actions to **GitHub Pages**, which serves the main traffic. **Cloudflare** carries the traffic for `webutils.site` (DNS, proxy/CDN, TLS, security headers, redirects) and keeps a warm backup copy on Workers. Nothing is deployed to Vercel.
 
-`.github/workflows/deploy.yml` runs on every push to `main` (and by hand from the Actions tab): `npm ci`, `npm run build`, then deploys `out/` to Pages and, as a backup, to Cloudflare Workers. `npm run build` runs `next build`, prunes duplicate Next.js 16 RSC segment files (`scripts/prune-export-assets.mjs`), and writes static pages for old URLs (`scripts/write-redirect-pages.mjs`).
+`.github/workflows/deploy.yml` runs on every push to `main` (and by hand from the Actions tab): `npm ci`, `npm run build`, then deploys `out/` to Pages and, as a backup, to Cloudflare Workers. `npm run build` runs `next build` and writes static pages for old URLs (`scripts/write-redirect-pages.mjs`).
 
 ### One-time GitHub setup
 
@@ -75,7 +75,7 @@ The same `out/` build is also deployed to Cloudflare Workers by the `backup-clou
 
 - `wrangler.jsonc` uploads `out/` as static assets and runs `lib/mcp/http.ts` only for `/mcp`. Its route `webutils.site/mcp*` sends just the MCP endpoint to the Worker; every other path goes to GitHub Pages.
 - `public/_headers` and `public/_redirects` apply on the Worker copy only (Pages ignores them, Cloudflare rules cover the main site).
-- Cloudflare Workers **Free** allows 20,000 static files per version, so `npm run build` prunes duplicate Next.js 16 RSC segment files and fails if the export is still over the cap.
+- Cloudflare Workers **Free** allows 20,000 static files per version, so the backup job runs `npm run prune:cloudflare` (`scripts/prune-export-assets.mjs`) before `wrangler deploy`. It deletes the duplicate Next.js 16 RSC segment files (`__next._full.txt`, `__next._head.txt`, `__next._index.txt`) and fails if the export is still over the cap. Pages keeps those files: the client router prefetches them, and removing them makes every prefetched link log a 404.
 - The backup also answers at `https://web-utils.<your-subdomain>.workers.dev`. Check it there any time.
 
 **Failover when GitHub Pages is down:** Cloudflare dashboard → Workers & Pages → `web-utils` → Settings → Domains & Routes → add route `webutils.site/*` (zone webutils.site). Traffic moves to the Worker within seconds. Delete that route to send traffic back to Pages. The DNS records stay as they are.
