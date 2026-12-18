@@ -1032,6 +1032,29 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/html-formatter", "/json-formatter", "/editor"],
     },
 
+    "/youtube-chapters-formatter": {
+        toolName: "Youtube Chapters Formatter",
+        pagePath: "/youtube-chapters-formatter",
+        what: "Youtube Chapters Formatter cleans messy editing timestamps into properly formatted YouTube video chapters right in your browser. It parses bracketed or dashed timestamps, trailing timestamps, and hour-long timestamps, lets you shift all markers forward or backward by a fixed offset, sorts chapters chronologically, and checks YouTube's requirements (starting at 0:00, at least 3 chapters, and at least 10 seconds per chapter).",
+        steps: [
+            "Paste your raw timestamps and chapter titles into the input editor, or load one of the built-in samples.",
+            "Choose your preferred separator (space, dash, pipe, or em dash) and timestamp format (auto, zero-padded MM:SS, or H:MM:SS).",
+            "Optionally enter a positive or negative second offset after trimming an intro, or supply total video duration to check the final chapter length.",
+            "Review the validation checklist and chapter timeline table, then copy the formatted chapters or download youtube-chapters.txt.",
+        ],
+        errors: [
+            { title: "YouTube requires the first chapter to start at 0:00", description: "YouTube ignores video chapters unless the very first timestamp is 0:00. Enable 'Auto-insert 0:00 Intro if missing' or adjust your first row to 0:00." },
+            { title: "Chapter shorter than 10 seconds", description: "YouTube requires every chapter interval to last at least 10 seconds. Merge short intervals or adjust adjacent timestamps." },
+            { title: "Applying offset puts timestamp before 0:00", description: "Raised when a negative second shift pushes a timestamp below 0:00. Reduce the negative shift or remove pre-roll entries before formatting." },
+        ],
+        faqs: [
+            { question: "What rules does YouTube require for video chapters to appear?", answer: "Your description must include a timestamp starting at 0:00, contain at least three timestamps in ascending chronological order, and each chapter must be at least 10 seconds long." },
+            { question: "Can I shift all timestamps if I trimmed the start of my video?", answer: "Yes. Enter a negative or positive integer in 'Shift offset (seconds)' to adjust every timestamp in one step." },
+            { question: "Are my video notes or timestamps uploaded anywhere?", answer: "No. Everything is parsed, formatted, and validated locally inside your browser." },
+        ],
+        relatedHrefs: ["/word-counter", "/find-and-replace", "/time-calculator"],
+    },
+
     "/graphql-formatter": {
         toolName: "Graphql Formatter",
         pagePath: "/graphql-formatter",

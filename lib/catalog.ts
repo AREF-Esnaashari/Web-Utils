@@ -37,6 +37,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "code-to-image",
     "graphql-formatter",
     "video-to-mp3",
+    "youtube-chapters-formatter",
 ]);
 
 const TAKEN_SLUGS = new Set([
