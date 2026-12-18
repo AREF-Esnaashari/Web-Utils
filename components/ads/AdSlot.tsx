@@ -21,6 +21,11 @@ interface AdSlotProps {
     /** Space reserved before the ad fills, so the page doesn't shift when it does. */
     minHeight?: number;
     className?: string;
+    /**
+     * Fill with an Adsterra banner when AdSense stays empty (default). Off where
+     * Adsterra already shows elsewhere on the page, e.g. the tool slide-in.
+     */
+    adsterraFallback?: boolean;
 }
 
 // Ads only render after the visitor accepts cookies (the AdSense script
@@ -32,6 +37,7 @@ export function AdSlot({
     layoutKey = slot === IN_FEED_AD.slot ? IN_FEED_AD.layoutKey : undefined,
     minHeight = 120,
     className,
+    adsterraFallback = true,
 }: AdSlotProps) {
     // AdSense first. If it stays empty (unfilled, e.g. while the site is under
     // review, or blocked) an Adsterra banner takes the slot; if that is empty
@@ -50,7 +56,7 @@ export function AdSlot({
                             dataAdSlot={slot}
                             dataAdFormat={format}
                             dataAdLayoutKey={layoutKey}
-                            onEmpty={() => setSource("adsterra")}
+                            onEmpty={() => setSource(adsterraFallback ? "adsterra" : "none")}
                         />
                     ) : (
                         <AdsterraBanner onEmpty={() => setSource("none")} />

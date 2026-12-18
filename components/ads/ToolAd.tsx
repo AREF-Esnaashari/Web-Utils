@@ -14,8 +14,12 @@ function subscribe(onChange: () => void) {
 }
 
 /**
- * The one ad on a tool page: a slide-in card at the right on wide screens,
- * otherwise the in-page slot below the tool and its instructions.
+ * Ads on a tool page.
+ * - Narrow screens: one in-page slot below the tool and its instructions
+ *   (AdSense, falling back to Adsterra).
+ * - Wide screens: the Adsterra slide-in card at the right, plus an AdSense-only
+ *   in-page slot. AdSense never goes in the floating card; while AdSense has
+ *   nothing to show (e.g. during site review) that slot collapses to nothing.
  */
 export function ToolAd() {
     const wide = useSyncExternalStore(
@@ -24,5 +28,11 @@ export function ToolAd() {
         () => null,
     );
     if (wide === null) return null;
-    return wide ? <ToolSideAd /> : <AdSlot />;
+    if (!wide) return <AdSlot />;
+    return (
+        <>
+            <AdSlot adsterraFallback={false} />
+            <ToolSideAd />
+        </>
+    );
 }

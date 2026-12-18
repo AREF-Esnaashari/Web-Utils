@@ -41,7 +41,8 @@ async function openWithAds(page: Page, { hideAds = false } = {}) {
             });
         }
     }, hideAds);
-    await page.goto("/");
+    // The homepage has no ad; tool pages carry the in-page AdSense slot.
+    await page.goto("/json-formatter");
     return problems;
 }
 
