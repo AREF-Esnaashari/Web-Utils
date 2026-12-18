@@ -75,6 +75,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "video-to-mp3",
     "youtube-chapters-formatter",
     "social-character-counter",
+    "thread-splitter",
 ]);
 
 const TAKEN_SLUGS = new Set([

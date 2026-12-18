@@ -270,6 +270,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "video-to-mp3",
     "youtube-chapters-formatter",
     "social-character-counter",
+    "thread-splitter",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

@@ -1079,6 +1079,28 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/youtube-chapters-formatter", "/word-counter", "/bold-text-generator"],
     },
 
+    "/thread-splitter": {
+        toolName: "Thread Splitter",
+        pagePath: "/thread-splitter",
+        what: "Thread Splitter turns long essays, release notes, or scripts into numbered posts formatted for X/Twitter (280 chars), Bluesky (300 chars), Meta Threads (500 chars), Mastodon (500 chars), or any custom character limit directly in your browser. It reserves exact space for 1/N thread counters before splitting on sentence boundaries, supports manual `---` breakpoints, and accounts for X/Twitter's 23-character t.co URL shortening.",
+        steps: [
+            "Paste your long-form draft into the editor, or load one of the built-in samples.",
+            "Choose a target platform preset (X/Twitter, Bluesky, Threads, Mastodon) or set a custom character limit.",
+            "Select post numbering placement (end, start, or none) and split mode (Smart, per-paragraph, or manual `---` dividers).",
+            "Copy individual posts one by one as you publish, copy the full thread, or download thread-posts.txt.",
+        ],
+        errors: [
+            { title: "Manual post exceeds character limit", description: "Shown in Manual split mode when a section between `---` markers is longer than the selected platform cap. Split the section with another `---` line or switch back to Smart mode." },
+            { title: "Custom character limit must be between 40 and 10,000", description: "Raised when Custom limit is below 40 characters or above 10,000 characters." },
+        ],
+        faqs: [
+            { question: "Does post numbering push a chunk over the 280-character limit?", answer: "No. In Smart and Paragraph modes, Thread Splitter reserves room for the longest index marker (for example `12/12`) before packing sentences so every generated post fits inside the chosen limit." },
+            { question: "Can I choose exact split points myself?", answer: "Yes. Put `---` on its own line wherever you want a forced break — Smart mode respects manual dividers first, and Manual mode splits exclusively on `---`." },
+            { question: "How does X/Twitter handle links in a thread?", answer: "X wraps every http/https link to 23 characters via t.co regardless of actual URL length. Keep 'Count URLs as 23 chars' enabled for X threads." },
+        ],
+        relatedHrefs: ["/youtube-chapters-formatter", "/word-counter", "/find-and-replace"],
+    },
+
     "/youtube-chapters-formatter": {
         toolName: "Youtube Chapters Formatter",
         pagePath: "/youtube-chapters-formatter",

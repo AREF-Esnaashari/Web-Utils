@@ -4,14 +4,14 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/thread-splitter",
     title: "Thread Splitter",
-    description: "Thread Splitter runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Split long drafts into numbered social threads formatted for X/Twitter (280), Bluesky (300), Threads (500), Mastodon (500), or custom limits directly in your browser.",
     keywords: [
         "thread splitter",
-        "thread",
-        "splitter",
-        "social media tool",
-        "marketing utility",
-        "link generator",
+        "twitter thread maker",
+        "x thread splitter",
+        "bluesky thread formatter",
+        "threads post splitter",
+        "social post splitter",
         "free online tool",
         "client-side",
         "privacy first",
@@ -20,11 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Build social and marketing assets with Thread Splitter",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Presets for X/Twitter (280), Bluesky (300), Threads (500), Mastodon (500), and custom limits",
+        "Smart sentence/paragraph splitting plus manual --- split dividers",
+        "Automatic 1/N numbering reservation so posts stay within character limits",
+        "Accurate X/Twitter 23-character t.co URL length counting",
+        "One-click per-post copy, full-thread copy, and .txt download in your browser",
     ],
 };
 

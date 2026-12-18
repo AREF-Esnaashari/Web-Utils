@@ -11,6 +11,7 @@ import { generateBoldText } from "@/lib/bold-text";
 import { generateRobotsTxt } from "@/lib/robots-txt";
 import { youtubeChaptersToText } from "@/lib/youtube-chapters-formatter";
 import { socialCharacterSummaryToText } from "@/lib/social-character-counter";
+import { threadSplitterToText } from "@/lib/thread-splitter";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
 
@@ -310,7 +311,10 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "youtube-chapters")) {
         return youtubeChaptersToText(text, fields);
     }
-    if (has(slug, "caption-formatter") || has(slug, "thread-splitter")) {
+    if (has(slug, "thread-splitter")) {
+        return threadSplitterToText(text, fields);
+    }
+    if (has(slug, "caption-formatter")) {
         return text
             .split(/\r?\n/)
             .filter((line) => line.trim())
