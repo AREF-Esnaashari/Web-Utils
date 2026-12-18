@@ -15,23 +15,21 @@ import {
     Type as TypeIcon,
     Code2,
     Maximize2,
-    ChevronDown,
     AlignLeft,
     Download,
     FileCode2
 } from "lucide-react";
-import { ContainerProps, Format } from '@/lib/formats';
+import { ContainerProps } from '@/lib/formats';
 import yaml from 'js-yaml';
 import {
     DropdownMenu,
     DropdownMenuContent,
-    DropdownMenuItem,
     DropdownMenuTrigger,
     DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { useEditor } from '@/lib/hooks/use-editor';
 import { useLocalStorage } from '@/lib/hooks/use-local-storage';
-import { ALL_FORMATS, getLanguage } from '@/lib/formats';
+import { formatFromFileName, getLanguage } from '@/lib/formats';
 import { Separator } from '@/components/ui/separator';
 import { copyAsCode } from '@/lib/copy-as-code';
 import { toast } from "sonner";
@@ -91,13 +89,11 @@ export function EditorContainer({ initialContent, initialFormat }: ContainerProp
         );
     };
 
-    const handleFormatChange = (newFormat: Format) => {
-        setFormat(newFormat);
-        setFileName(prev => {
-            const parts = prev.split('.');
-            if (parts.length > 1) parts.pop();
-            return [...parts, getLanguage(newFormat)].join('.');
-        });
+    // No language dropdown: the file name's extension picks the language.
+    const handleFileNameChange = (name: string) => {
+        setFileName(name);
+        const fromName = formatFromFileName(name);
+        if (fromName && fromName !== format) setFormat(fromName);
     };
 
     const handleAutoFormat = async () => {
@@ -133,32 +129,16 @@ export function EditorContainer({ initialContent, initialFormat }: ContainerProp
             {/* Header / Standard Toolbar */}
             <div className="flex h-11 items-center justify-between px-3 border-b bg-muted/30">
                 <div className="flex items-center gap-3">
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="sm" className="h-8 px-3 text-xs font-bold uppercase tracking-widest text-muted-foreground gap-2">
-                                <span className="text-foreground">{format}</span>
-                                <ChevronDown className="size-3" />
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="start" className="min-w-[150px]">
-                            {ALL_FORMATS.slice(0, 10).map((fmt) => (
-                                <DropdownMenuItem key={fmt} onClick={() => handleFormatChange(fmt as Format)} className="text-[10px] font-bold uppercase">
-                                    {fmt}
-                                </DropdownMenuItem>
-                            ))}
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-
-                    <Separator orientation="vertical" className="h-4" />
-
                     <div className="flex items-center gap-2">
                         <div className="p-1 bg-primary/10 rounded-md">
                             <FileEdit className="size-3.5 text-primary" />
                         </div>
                         <input
                             type="text"
+                            aria-label="File name (its extension sets the language)"
+                            title="The file extension sets the language, e.g. query.sql or script.py"
                             value={fileName}
-                            onChange={(e) => setFileName(e.target.value)}
+                            onChange={(e) => handleFileNameChange(e.target.value)}
                             className="bg-transparent border-none outline-none text-[11px] font-bold text-foreground min-w-[120px] placeholder:text-muted-foreground/50"
                             spellCheck={false}
                         />
