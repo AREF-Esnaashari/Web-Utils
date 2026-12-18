@@ -9,6 +9,7 @@ import { changeCase, countText, type CaseOption } from "@/lib/text-ops";
 import { generateCursiveText, parseCursiveOptionsFromFields } from "@/lib/cursive-text";
 import { generateBoldText } from "@/lib/bold-text";
 import { generateRobotsTxt } from "@/lib/robots-txt";
+import { youtubeChaptersToText } from "@/lib/youtube-chapters-formatter";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
 
@@ -301,7 +302,10 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "bold-text")) return generateBoldText(text, fields.style === "sans" ? "sans" : "serif");
     if (has(slug, "fancy") && !has(slug, "fancy-to-plain")) return mapChars(text, BOLD);
     if (has(slug, "fancy-to-plain")) return text.normalize("NFKD").replace(/[^\n\t\x20-\x7E]/g, "");
-    if (has(slug, "caption-formatter") || has(slug, "thread-splitter") || has(slug, "youtube-chapters")) {
+    if (has(slug, "youtube-chapters")) {
+        return youtubeChaptersToText(text, fields);
+    }
+    if (has(slug, "caption-formatter") || has(slug, "thread-splitter")) {
         return text
             .split(/\r?\n/)
             .filter((line) => line.trim())

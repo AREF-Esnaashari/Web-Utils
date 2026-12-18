@@ -6,6 +6,7 @@ import { cleanEmailList } from "@/lib/email-list-cleaner";
 import { findAndReplace as localFindAndReplace } from "@/lib/find-and-replace";
 
 import { htmlToMarkdown as convertHtmlToMarkdown } from "@/lib/html-to-markdown";
+import { youtubeChaptersToText } from "@/lib/youtube-chapters-formatter";
 
 
 export function lineNumbers(text: string, fields: Record<string, string> = {}): string {
@@ -407,7 +408,7 @@ export function threadSplitter(text: string, fields: Record<string, string> = {}
 }
 
 export function youtubeChaptersFormatter(text: string, fields: Record<string, string> = {}): string {
-    return runCatalogText("youtube-chapters-formatter", text, fields);
+    return youtubeChaptersToText(text, fields);
 }
 
 export function boldTextGenerator(text: string, fields: Record<string, string> = {}): string {
