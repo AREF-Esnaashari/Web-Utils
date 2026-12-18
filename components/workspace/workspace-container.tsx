@@ -4,10 +4,9 @@ import React, { useState, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { MonacoEditor as Editor, type OnMount } from '@/components/shared/lazy-monaco';
 import { useTheme } from 'next-themes';
-import { Braces, Copy as CopyIcon, Download, FileEdit, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Copy as CopyIcon, Download, FileEdit, Maximize2, Minimize2, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { PreviewPane } from '@/components/view/preview-pane';
 import { ContainerProps } from '@/lib/formats';
-import yaml from 'js-yaml';
 import {
     ResizableHandle,
     ResizablePanel,
@@ -17,8 +16,6 @@ import { readEditorFormat, readSessionContent, useEditor, writeEditorFormat } fr
 import { useLocalStorage } from '@/lib/hooks/use-local-storage';
 import { useIsMobile } from '@/lib/hooks/use-mobile';
 import { formatFromFileName, getLanguage } from '@/lib/formats';
-import { formatSql, formatWithPrettier } from '@/lib/format-code';
-import { formatXml, findXmlError } from '@/lib/xml';
 import { toast } from 'sonner';
 
 export function WorkspaceContainer({ initialContent, initialFormat, showPreview = true }: ContainerProps) {
@@ -31,10 +28,6 @@ export function WorkspaceContainer({ initialContent, initialFormat, showPreview 
     });
 
     // Shell State
-    const [, setTerminalOutput] = useState<string[]>([
-        'system: workspace activated',
-        'system: terminal ready'
-    ]);
 
     // UI State
     const [fileName, setFileName] = useState(`index.${getLanguage(initialFormat)}`);
@@ -62,6 +55,17 @@ export function WorkspaceContainer({ initialContent, initialFormat, showPreview 
     const wordWrap: "on" | "off" = prefWordWrap === 'off' ? 'off' : 'on';
 
     const [showEditor, setShowEditor] = useState(true);
+
+    // Full screen: the editor covers the whole window; Esc leaves it.
+    const [isFullscreen, setIsFullscreen] = useState(false);
+    React.useEffect(() => {
+        if (!isFullscreen) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setIsFullscreen(false);
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [isFullscreen]);
     const [cursorPos, setCursorPos] = useState({ line: 1, col: 1 });
     const editorRef = useRef<Parameters<OnMount>[0] | null>(null);
 
@@ -109,45 +113,8 @@ export function WorkspaceContainer({ initialContent, initialFormat, showPreview 
         );
     };
 
-    const handleAutoFormat = async () => {
-        try {
-            if (format === 'json') {
-                const parsed = JSON.parse(content);
-                setContent(JSON.stringify(parsed, null, 2));
-            } else if (format === 'yaml') {
-                const parsed = yaml.load(content);
-                setContent(yaml.dump(parsed));
-            } else if (format === 'xml' || format === 'svg' || format === 'android-xml') {
-                const xmlError = findXmlError(content);
-                if (xmlError) throw new Error(xmlError);
-                setContent(formatXml(content));
-            } else if (format === 'sql') {
-                setContent(await formatSql(content));
-            } else {
-                const parserMap: Record<string, string> = {
-                    'html': 'html',
-                    'css': 'css',
-                    'javascript': 'babel',
-                    'typescript': 'babel-ts',
-                    'react': 'babel-ts',
-                    'markdown': 'markdown',
-                };
-                const parser = parserMap[format];
-                if (parser) {
-                    setContent(await formatWithPrettier(content, parser));
-                }
-            }
-            setIsSaved(true);
-            setTerminalOutput(prev => [...prev, 'system: code formatted successfully']);
-        } catch (e) {
-            const message = e instanceof Error ? e.message : 'unknown';
-            toast.error("Couldn't format this file", { description: message });
-            setTerminalOutput(prev => [...prev, `error: format failed - ${message}`]);
-        }
-    };
-
     return (
-        <div className="flex flex-col w-full h-full bg-background">
+        <div className={`flex flex-col w-full bg-background ${isFullscreen ? "fixed inset-0 z-[200] h-dvh" : "h-full"}`}>
             <div className="flex items-center justify-between gap-3 px-3 h-11 border-b">
                 <label className="flex min-w-0 flex-1 items-center gap-2">
                     <FileEdit className="size-4 shrink-0 text-muted-foreground" />
@@ -163,7 +130,7 @@ export function WorkspaceContainer({ initialContent, initialFormat, showPreview 
                     {!isSaved && <span className="size-1.5 shrink-0 rounded-full bg-amber-500" title="Unsaved changes" />}
                 </label>
 
-                {/* Minimal bar: Format, Copy, Download (and the editor toggle when there is a preview). */}
+                {/* Minimal bar: Copy, Download, Full screen (and the editor toggle when there is a preview). */}
                 <div className="flex items-center gap-0.5">
                     {showPreview && (
                         <Button
@@ -177,14 +144,22 @@ export function WorkspaceContainer({ initialContent, initialFormat, showPreview 
                             {showEditor ? <PanelLeftClose className="size-4" /> : <PanelLeftOpen className="size-4" />}
                         </Button>
                     )}
-                    <Button variant="ghost" size="icon" onClick={handleAutoFormat} className="size-8 rounded-md text-muted-foreground hover:text-foreground" title="Format" aria-label="Format">
-                        <Braces className="size-4" />
-                    </Button>
                     <Button variant="ghost" size="icon" onClick={handleCopy} className="size-8 rounded-md text-muted-foreground hover:text-foreground" title="Copy" aria-label="Copy">
                         <CopyIcon className="size-4" />
                     </Button>
                     <Button variant="ghost" size="icon" onClick={handleSave} className="size-8 rounded-md text-muted-foreground hover:text-foreground" title="Download" aria-label="Download">
                         <Download className="size-4" />
+                    </Button>
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => setIsFullscreen(!isFullscreen)}
+                        className="size-8 rounded-md text-muted-foreground hover:text-foreground"
+                        title={isFullscreen ? "Exit full screen (Esc)" : "Full screen"}
+                        aria-label={isFullscreen ? "Exit full screen" : "Full screen"}
+                        aria-pressed={isFullscreen}
+                    >
+                        {isFullscreen ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
                     </Button>
                 </div>
             </div>

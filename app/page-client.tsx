@@ -7,7 +7,6 @@ import { Search, Copy, Check, ArrowUpRight, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AdsCard } from "@/components/shared/ads-card";
-import { AdSlot } from "@/components/ads/AdSlot";
 import { type Category, type Tool, TOOL_CATEGORIES, LISTED_TOOLS, sortToolsByAccess } from "@/lib/constants/tools";
 import { cn } from "@/lib/utils";
 import { FavoriteToggle } from "@/components/layout/favorite-toggle";
@@ -213,7 +212,7 @@ export default function ToolsListingPage() {
                                         </div>
                                     </section>
                                 ) : null}
-                                {windowed.groups.map((category, index) => (
+                                {windowed.groups.map((category) => (
                                 <Fragment key={category.id}>
                                 <section aria-labelledby={`category-${category.id}`}>
                                     <div className="mb-4 flex items-end justify-between gap-4">
@@ -244,9 +243,6 @@ export default function ToolsListingPage() {
                                         ))}
                                     </div>
                                 </section>
-                                {/* One ad per page, between the first and second category: seen after a
-                                    short scroll, and below the fold so it never shifts search or the first tools. */}
-                                {index === 0 && windowed.groups.length > 1 ? <AdSlot /> : null}
                                 </Fragment>
                                 ))}
                                 <LoadMoreSentinel

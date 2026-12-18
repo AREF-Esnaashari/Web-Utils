@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/accordion";
 import { JsonLdSchema } from "@/components/seo/Schema";
 import { TOOLS } from "@/lib/constants/tools";
-import { AdSlot } from "@/components/ads/AdSlot";
+import { ToolAd } from "@/components/ads/ToolAd";
 import { TOOL_SEO_CONTENT } from "@/data/tool-seo-content";
 
 export interface ToolFaqEntry {
@@ -88,8 +88,8 @@ export function ToolSeoSection({ toolName, pagePath, what, steps, errors, faqs, 
                 </ol>
             </div>
 
-            {/* Below the tool and its instructions, so it never sits next to the tool's controls. */}
-            <AdSlot />
+            {/* Wide screens: slide-in card at the right. Narrow: here, below the tool and its instructions. */}
+            <ToolAd />
 
             {errors.length > 0 && (
                 <div className="space-y-3">
