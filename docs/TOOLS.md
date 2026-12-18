@@ -135,6 +135,13 @@ Turn a clip from a video into an animated GIF without leaving the tab.
 - **Output**: A GIF89a preview with the frame count, palette size and file size, plus a download named after the source video.
 - **Limits**: Clips up to 60 seconds and 300 frames. Long or wide selections automatically reduce the output width to keep memory in check. GIF has a 256 colour palette per file, so gradients may show slight banding.
 
+### 🎵 Video To MP3 (`/video-to-mp3`)
+Extract the audio track from a video or audio file and encode a real `.mp3` file locally in your browser.
+- **Inputs**: MP4, WebM, MOV, MKV, M4V, OGV, WAV, M4A, OGG, FLAC, and MP3 files up to 2 GB that your browser can decode. Nothing is uploaded.
+- **Encoding options**: Constant bitrates of `64`, `96`, `128`, `192` (default), `256`, or `320` kbps; Auto, Stereo (2 ch), or Mono (1 ch) mixdown; optional start/end trim timestamps in seconds; and optional `-1 dBFS` peak normalization.
+- **Worker pipeline**: Decodes audio locally with Web Audio and encodes MP3 frames in a Web Worker (`@breezystack/lamejs`) with live progress and cancellation support.
+- **Output**: In-page `<audio>` preview with bitrate, channels, sample rate, duration, and file size before downloading `<name>.mp3`.
+
 ### 🔍 AI Image Checker (`/ai-image-checker`)
 Shows whether an image carries AI-generation or provenance metadata.
 

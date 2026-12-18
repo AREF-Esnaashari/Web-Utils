@@ -1258,4 +1258,28 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         ],
         relatedHrefs: ["/zip-extractor", "/merge-pdf", "/images-to-pdf"],
     },
+
+    "/video-to-mp3": {
+        toolName: "Video To MP3",
+        pagePath: "/video-to-mp3",
+        what: "Video To MP3 extracts audio from video or audio files and encodes a real MP3 track directly in your browser. Choose a constant bitrate from 64 to 320 kbps, keep stereo or downmix to mono, trim a start and end range, optionally peak-normalize quiet audio to -1 dBFS, and preview the encoded MP3 player before downloading.",
+        steps: [
+            "Drop a video or audio file (MP4, WebM, MOV, MKV, WAV, M4A, OGG, FLAC, MP3) onto the page or click to choose one.",
+            "Pick an MP3 bitrate (192 kbps default) and audio channel mode (Auto, Stereo, or Mono).",
+            "Optionally enter start and end trim times in seconds or turn on peak normalization.",
+            "Click Convert to MP3 to decode and encode the audio track inside a Web Worker with live progress.",
+            "Listen to the encoded MP3 preview player and click Download to save the .mp3 file.",
+        ],
+        errors: [
+            { title: "Could not extract an audio track from this file", description: "Either the video has no audio stream, or the file uses an audio codec your browser cannot decode. Try converting to WebM or MP4 (H.264/AAC) first." },
+            { title: "End time must be strictly after the start time", description: "Check the Start time and End time inputs in seconds so the start timestamp comes before the end timestamp and stays within the media duration." },
+        ],
+        faqs: [
+            { question: "Does Video To MP3 upload my video to a server?", answer: "No. Decoding runs via the Web Audio API and MP3 frame encoding runs in a local Web Worker inside your browser tab." },
+            { question: "Which MP3 bitrates are supported?", answer: "You can choose 64, 96, 128, 192, 256, or 320 kbps constant bitrate MP3 output." },
+            { question: "Can I extract just part of a video as MP3?", answer: "Yes. Enter Start time and End time in seconds before clicking Convert to MP3." },
+            { question: "Why does conversion fail on some MOV or MKV files?", answer: "Browsers only decode codecs they natively support. If your browser cannot decode an exotic codec like AC-3 or DTS, convert the track with a desktop tool first." },
+        ],
+        relatedHrefs: ["/video-converter", "/stereo-mono-converter", "/video-to-gif"],
+    },
 };
