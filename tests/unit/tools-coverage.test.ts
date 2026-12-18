@@ -75,6 +75,7 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-code-to-image": "tests/unit/code-to-image.test.ts",
     "catalog-graphql-formatter": "tests/unit/graphql-formatter.test.ts",
     "catalog-video-to-mp3": "tests/unit/video-to-mp3.test.ts",
+    "catalog-youtube-chapters-formatter": "tests/unit/youtube-chapters-formatter.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

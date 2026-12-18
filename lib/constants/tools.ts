@@ -268,6 +268,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "code-to-image",
     "graphql-formatter",
     "video-to-mp3",
+    "youtube-chapters-formatter",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

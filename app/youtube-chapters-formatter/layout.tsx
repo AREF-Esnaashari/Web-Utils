@@ -4,15 +4,14 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/youtube-chapters-formatter",
     title: "Youtube Chapters Formatter",
-    description: "Youtube Chapters Formatter runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Normalize, shift, sort, and validate YouTube video chapter timestamps against YouTube's 0:00 start, 3-chapter, and 10-second duration rules directly in your browser.",
     keywords: [
         "youtube chapters formatter",
-        "youtube",
-        "chapters",
-        "formatter",
-        "social media tool",
-        "marketing utility",
-        "link generator",
+        "youtube timestamp generator",
+        "youtube chapter validator",
+        "video chapters formatter",
+        "youtube description timestamps",
+        "youtube creator tool",
         "free online tool",
         "client-side",
         "privacy first",
@@ -21,11 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Build social and marketing assets with Youtube Chapters Formatter",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Parse brackets, dashes, trailing timestamps, and hour-long timestamps",
+        "Validate official YouTube chapter rules (0:00 start, 3+ chapters, 10s minimum)",
+        "Shift all timestamps by a positive or negative second offset",
+        "Sort chronologically, remove duplicates, and inspect chapter lengths",
+        "Copy or download youtube-chapters.txt 100% locally in your browser",
     ],
 };
 

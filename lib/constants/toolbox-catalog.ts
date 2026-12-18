@@ -4772,7 +4772,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "youtube-chapters-formatter",
         name: "Youtube Chapters Formatter",
-        description: "Youtube Chapters Formatter runs in your browser. Files stay on this device.",
+        description: "Format, shift, sort, and validate YouTube video chapter timestamps against YouTube rules in your browser — text stays on this device.",
         category: "social"
     },
     {

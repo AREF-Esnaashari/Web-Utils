@@ -248,6 +248,7 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 - **Time Calculator** (`/time-calculator`): Three modes. **Add up durations**: one per line (`1h 30m`, `90m`, `1.5h`, `1:30:00`; start a line with `-` to subtract) for a total as H:MM:SS, in words, decimal hours and minutes. **Time between**: start and end clock times (24-hour or am/pm); an earlier end time counts as the next day. **Clock ± duration**: move a time forward or back and see whether it lands on another day. Invalid lines and times are reported by line. Inputs stay in the tab.
 
 - **Bubble Text Generator** (`/bubble-text-generator`): Turn letters and digits into circled bubble text. Pick outline (default), filled or squared; punctuation, spaces, newlines and emoji pass through, and nothing leaves the tab.
+- **Youtube Chapters Formatter** (`/youtube-chapters-formatter`): Normalize messy video timestamps (leading, bracketed, trailing, or hour-long) into clean YouTube chapters, shift timestamps by a second offset, sort chronologically, check official rules (`0:00` start, 3+ chapters, 10s minimum), inspect chapter durations, and copy or download `youtube-chapters.txt` locally in the browser.
 
 The homepage lists the tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 
