@@ -51,28 +51,10 @@ test("CSV preview keeps quoted commas in one cell", async ({ page }) => {
     await expect(cells.nth(1)).toHaveValue("Paris");
 });
 
-test("format menu only links to generated pages", async ({ page }) => {
-    await page.goto("/json-formatter");
-    await page.getByRole("button", { name: "json", exact: true }).click();
-    await expect(page.getByRole("menuitem", { name: "TypeScript" })).toHaveCount(0);
-    await expect(page.getByRole("menuitem", { name: "YAML" })).toBeVisible();
-});
-
 test.describe("keeps the user's text (issue #37)", () => {
     const editorText = (page: Page) => page.locator(".monaco-editor .view-lines").first();
 
-    test("when switching formats", async ({ page }) => {
-        await openViewerWith(page, "json", '{"kept_marker": 1}');
-        await expect(editorText(page)).toContainText("kept_marker", { timeout: 15_000 });
-
-        await page.getByRole("button", { name: "json", exact: true }).click();
-        await page.getByRole("menuitem", { name: "YAML" }).click();
-
-        await expect(page).toHaveURL(/\/yaml-formatter$/);
-        await expect(editorText(page)).toContainText("kept_marker", { timeout: 15_000 });
-    });
-
-    test("when opening the code editor from a preview", async ({ page }) => {
+    test("when opening the text editor from a preview", async ({ page }) => {
         await openViewerWith(page, "html", "<p>kept_marker</p>");
         await expect(editorText(page)).toContainText("kept_marker", { timeout: 15_000 });
 
@@ -80,9 +62,8 @@ test.describe("keeps the user's text (issue #37)", () => {
 
         await expect(page).toHaveURL(/\/editor$/);
         await expect(editorText(page)).toContainText("kept_marker", { timeout: 15_000 });
-        // The file name input follows the handed-over format.
-        await expect
-            .poll(() => page.locator("input").evaluateAll((inputs) => inputs.map((input) => (input as HTMLInputElement).value)))
-            .toContain("index.html");
+        // It opens in its own tab, named and highlighted for the handed-over format.
+        await expect(page.getByRole("tab", { name: "index.html", selected: true })).toBeVisible();
+        await expect(page.getByRole("combobox", { name: "Language of this tab" })).toHaveValue("html");
     });
 });

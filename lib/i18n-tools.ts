@@ -8,7 +8,7 @@ const ACRONYMS = new Set([
 
 const CORE: Record<string, Partial<Record<Locale, string>>> = {
     "Quick Draw": { es: "Dibujo rápido", de: "Schnellzeichnen", fr: "Dessin rapide", ja: "クイック描画", zh: "快速绘图", hi: "क्विक ड्रॉ", ar: "رسم سريع", pt: "Desenho rápido", ru: "Быстрый рисунок", kn: "ತ್ವರಿತ ಚಿತ್ರ" },
-    "Code Editor": { es: "Editor de código", de: "Code-Editor", fr: "Éditeur de code", ja: "コードエディター", zh: "代码编辑器", hi: "कोड एडिटर", ar: "محرر الشيفرة", pt: "Editor de código", ru: "Редактор кода", kn: "ಕೋಡ್ ಸಂಪಾದಕ" },
+    "Text Editor": { es: "Editor de texto", de: "Texteditor", fr: "Éditeur de texte", ja: "テキストエディター", zh: "文本编辑器", hi: "टेक्स्ट एडिटर", ar: "محرر النصوص", pt: "Editor de texto", ru: "Текстовый редактор", kn: "ಪಠ್ಯ ಸಂಪಾದಕ" },
     "Epoch Converter": { es: "Conversor de epoch", de: "Epoch-Umrechner", fr: "Convertisseur d’epoch", ja: "エポック変換", zh: "Epoch 转换", hi: "एपॉक कनवर्टर", ar: "محوّل العصر", pt: "Conversor de epoch", ru: "Конвертер epoch", kn: "ಎಪಾಕ್ ಪರಿವರ್ತಕ" },
     "Password Generator & Checker": { es: "Generador y comprobador de contraseñas", de: "Passwortgenerator und -prüfer", fr: "Générateur et vérificateur de mots de passe", ja: "パスワード生成と判定", zh: "密码生成与检测", hi: "पासवर्ड जनरेटर और चेकर", ar: "مولّد ومدقّق كلمات المرور", pt: "Gerador e verificador de senhas", ru: "Генератор и проверка паролей", kn: "ಪಾಸ್‌ವರ್ಡ್ ಜನರೇಟರ್ ಮತ್ತು ಪರೀಕ್ಷಕ" },
     "UUID Generator": { es: "Generador de UUID", de: "UUID-Generator", fr: "Générateur d’UUID", ja: "UUID ジェネレーター", zh: "UUID 生成器", hi: "UUID जनरेटर", ar: "مولّد UUID", pt: "Gerador de UUID", ru: "Генератор UUID", kn: "UUID ಜನರೇಟರ್" },

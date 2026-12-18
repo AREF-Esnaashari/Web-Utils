@@ -34,6 +34,11 @@ export function writeEditorFormat(format: Format) {
     sessionStorage.setItem(EDITOR_FORMAT_KEY, format);
 }
 
+/** Forgets a pending "Open in Editor" handoff once the editor has opened it. */
+export function clearEditorFormat() {
+    sessionStorage.removeItem(EDITOR_FORMAT_KEY);
+}
+
 export function readEditorFormat(): Format | null {
     if (typeof window === 'undefined') return null;
     const value = sessionStorage.getItem(EDITOR_FORMAT_KEY);

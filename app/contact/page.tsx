@@ -44,7 +44,7 @@ export default function ContactPage() {
 
                     <section>
                         <h2 className="text-xl font-semibold text-foreground mb-3">Response Time</h2>
-                        <p>We aim to respond to all inquiries within 24-48 business hours. For complex technical issues regarding specific tools (like the Code Editor or Formatters), please include as much detail as possible so we can assist you quickly.</p>
+                        <p>We aim to respond to all inquiries within 24-48 business hours. For complex technical issues regarding specific tools (like the Text Editor or Formatters), please include as much detail as possible so we can assist you quickly.</p>
                     </section>
                 </div>
             </div>

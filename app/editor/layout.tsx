@@ -3,9 +3,9 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 
 const SPEC: ToolSeoSpec = {
     path: "/editor",
-    title: "Code Editor & Formatter",
-    description: "Browser-based code editor with syntax highlighting and formatting for JSON, YAML, HTML, JavaScript, TypeScript, SQL, Markdown and more. Runs entirely in your browser.",
-    keywords: ["code editor", "online editor", "JSON formatter", "syntax highlighter", "Monaco editor", "browser IDE", "code formatter"],
+    title: "Online Text Editor with Tabs",
+    description: "Notepad++-style text editor in the browser: tabs, syntax highlighting for Markdown, JSON, HTML, JavaScript, SQL, Python and more, and auto-save. Runs entirely in your browser.",
+    keywords: ["text editor", "online text editor", "notepad online", "notepad++ online", "code editor", "Monaco editor", "editor with tabs"],
     applicationCategory: "DeveloperApplication",
     featureList: [
         "Edit JSON, YAML, HTML, JavaScript, TypeScript, SQL and Markdown",

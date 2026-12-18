@@ -286,8 +286,8 @@ const CORE_TOOLS: Tool[] = [
     },
     {
         id: "editor",
-        name: "Code Editor",
-        description: "Professional Monaco-based editor with syntax highlighting, auto-save, and formatting",
+        name: "Text Editor",
+        description: "Notepad++-style text editor with tabs, syntax highlighting for many languages, and auto-save",
         href: "/editor",
         category: "core",
         status: "Available",
