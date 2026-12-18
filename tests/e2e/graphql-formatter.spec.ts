@@ -22,7 +22,7 @@ test.describe("graphql formatter", () => {
 
         await page.getByLabel("Mode", { exact: true }).click();
         await page.getByRole("option", { name: /Format/i }).click();
-        await expect(outputEditor.locator(".monaco-editor .view-lines")).toContainText(/type\s+Query\s+\{/);
+        await expect(outputEditor.locator(".monaco-editor .view-lines")).toContainText(/enum\s+Role\s+\{/);
 
         const fileInput = page.locator('input[type="file"]');
         await fileInput.setInputFiles({
