@@ -511,7 +511,68 @@ async function runAudio(slug: string, input: CatalogRunInput): Promise<CatalogRu
     if (has(slug, "inspector", "metadata", "tag")) {
         return { text: [`Name: ${file.name}`, `Type: ${file.type || "unknown"}`, `Size: ${file.size} bytes`].join("\n") };
     }
-    if (has(slug, "extract-audio", "video-to-mp3", "to-wav", "to-mp3")) {
+    if (slug === "video-to-mp3") {
+        const [
+            {
+                buildMp3OutputFilename,
+                decodePcmWavToFloats,
+                parseVideoToMp3OptionsFromFields,
+                preparePcmForMp3,
+                validateVideoToMp3File,
+            },
+            { encodePcmToMp3 },
+        ] = await Promise.all([
+            import("@/lib/video-to-mp3"),
+            import("@/lib/video-to-mp3/process"),
+        ]);
+        const fileError = validateVideoToMp3File(file);
+        if (fileError) throw new Error(fileError);
+        const options = parseVideoToMp3OptionsFromFields(input.fields);
+        const rawBytes = new Uint8Array(await file.arrayBuffer());
+
+        let channels: Float32Array[];
+        let sampleRate: number;
+        const wavDecoded = decodePcmWavToFloats(rawBytes);
+        if (wavDecoded) {
+            channels = wavDecoded.channels;
+            sampleRate = wavDecoded.sampleRate;
+        } else if (typeof AudioContext !== "undefined") {
+            const context = new AudioContext();
+            try {
+                const audioBuffer = await context.decodeAudioData(rawBytes.slice().buffer);
+                sampleRate = audioBuffer.sampleRate;
+                channels = Array.from({ length: audioBuffer.numberOfChannels }, (_, i) =>
+                    audioBuffer.getChannelData(i),
+                );
+            } catch {
+                throw new Error("Could not decode an audio track from this file.");
+            } finally {
+                void context.close();
+            }
+        } else {
+            throw new Error("Audio decoding requires a browser AudioContext or PCM WAV input.");
+        }
+
+        const pcm = preparePcmForMp3(channels, sampleRate, options);
+        const encoded = await encodePcmToMp3({
+            channels: pcm.channels,
+            sampleRate: pcm.sampleRate,
+            bitrateKbps: options.bitrateKbps,
+            frameCount: pcm.frameCount,
+            leftBuffer: pcm.leftBuffer,
+            rightBuffer: pcm.rightBuffer,
+        });
+        return {
+            files: [
+                {
+                    name: buildMp3OutputFilename(file.name, options.bitrateKbps),
+                    bytes: new Uint8Array(encoded.mp3Buffer),
+                    mime: "audio/mpeg",
+                },
+            ],
+        };
+    }
+    if (has(slug, "extract-audio", "to-wav", "to-mp3")) {
         return { files: [{ name: file.name.replace(/\.[^.]+$/, ".bin"), bytes: await bytesOf(file), mime: file.type || "application/octet-stream" }] };
     }
     if (has(slug, "stereo-mono-converter")) {
