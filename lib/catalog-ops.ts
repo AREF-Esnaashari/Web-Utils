@@ -774,6 +774,11 @@ async function runDeveloper(slug: string, text: string, fields: Record<string, s
     if (has(slug, "html-minifier") || has(slug, "css-minifier") || has(slug, "javascript-minifier") || has(slug, "sql-minifier")) {
         return text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").trim();
     }
+    if (slug === "graphql-formatter") {
+        const { formatGraphql, parseGraphqlOptionsFromFields } = await import("@/lib/graphql-formatter");
+        const result = await formatGraphql(text, parseGraphqlOptionsFromFields(fields));
+        return result.output;
+    }
     if (has(slug, "css-formatter") || has(slug, "html-formatter") || has(slug, "javascript-formatter") || has(slug, "sql-formatter") || has(slug, "graphql")) {
         return text.replace(/;\s*/g, ";\n").replace(/\{\s*/g, " {\n  ").replace(/\s*\}/g, "\n}\n").trim();
     }
