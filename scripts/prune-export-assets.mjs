@@ -3,6 +3,11 @@
  * route. An 800-tool + locale export then exceeds the Cloudflare Workers
  * Free limit of 20,000 static files per version.
  *
+ * Run only for the Cloudflare Workers backup (`npm run prune:cloudflare` in
+ * deploy.yml), never in `npm run build`: the client router prefetches
+ * `__next._head.txt` and `__next._index.txt`, so GitHub Pages must keep them
+ * or every sidebar link logs a 404.
+ *
  * HTML, the per-route `.txt` RSC payload, `__next._tree.txt`, `__PAGE__.txt`,
  * and `_next/static` stay so full page loads and client navigation keep working.
  */
