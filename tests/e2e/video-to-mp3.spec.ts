@@ -40,6 +40,7 @@ test.describe("video to mp3", () => {
         });
         await expect(page.locator('p[role="alert"]')).toContainText(/empty/i);
 
+        await page.getByRole("button", { name: "Start over", exact: true }).click();
         await fileInput.setInputFiles({
             name: "tone.wav",
             mimeType: "audio/wav",
