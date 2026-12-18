@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AdBanner } from "@/components/ads/AdBanner";
+import { AdsterraBanner } from "@/components/ads/AdsterraBanner";
 import { ConsentGate } from "@/components/common/ConsentGate";
 import { cn } from "@/lib/utils";
 
@@ -32,10 +33,11 @@ export function AdSlot({
     minHeight = 120,
     className,
 }: AdSlotProps) {
-    // An unfilled or blocked slot is removed entirely, so visitors never see an
-    // "Advertisement" label over a blank box.
-    const [empty, setEmpty] = useState(false);
-    if (empty) return null;
+    // AdSense first. If it stays empty (unfilled, e.g. while the site is under
+    // review, or blocked) an Adsterra banner takes the slot; if that is empty
+    // too, the whole slot is removed so visitors never see a labelled blank box.
+    const [source, setSource] = useState<"adsense" | "adsterra" | "none">("adsense");
+    if (source === "none") return null;
     return (
         <ConsentGate>
             <aside aria-label="Advertisement" className={cn("w-full", className)}>
@@ -43,12 +45,16 @@ export function AdSlot({
                     Advertisement
                 </p>
                 <div style={{ minHeight }}>
-                    <AdBanner
-                        dataAdSlot={slot}
-                        dataAdFormat={format}
-                        dataAdLayoutKey={layoutKey}
-                        onEmpty={() => setEmpty(true)}
-                    />
+                    {source === "adsense" ? (
+                        <AdBanner
+                            dataAdSlot={slot}
+                            dataAdFormat={format}
+                            dataAdLayoutKey={layoutKey}
+                            onEmpty={() => setSource("adsterra")}
+                        />
+                    ) : (
+                        <AdsterraBanner onEmpty={() => setSource("none")} />
+                    )}
                 </div>
             </aside>
         </ConsentGate>
