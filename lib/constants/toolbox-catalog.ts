@@ -4766,7 +4766,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "thread-splitter",
         name: "Thread Splitter",
-        description: "Thread Splitter runs in your browser. Files stay on this device.",
+        description: "Split long-form text into numbered social media threads sized for X/Twitter, Bluesky, Threads, Mastodon, or custom character limits — stays on this device.",
         category: "social"
     },
     {

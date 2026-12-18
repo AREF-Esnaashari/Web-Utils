@@ -249,6 +249,7 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 
 - **Bubble Text Generator** (`/bubble-text-generator`): Turn letters and digits into circled bubble text. Pick outline (default), filled or squared; punctuation, spaces, newlines and emoji pass through, and nothing leaves the tab.
 - **Youtube Chapters Formatter** (`/youtube-chapters-formatter`): Normalize messy video timestamps (leading, bracketed, trailing, or hour-long) into clean YouTube chapters, shift timestamps by a second offset, sort chronologically, check official rules (`0:00` start, 3+ chapters, 10s minimum), inspect chapter durations, and copy or download `youtube-chapters.txt` locally in the browser.
+- **Thread Splitter** (`/thread-splitter`): Split long-form drafts into numbered thread posts for X/Twitter (`280`), Bluesky (`300`), Threads (`500`), Mastodon (`500`), or custom character limits (`40`–`10,000`), with smart sentence/paragraph packing, manual `---` breakpoints, X `23`-char URL length accounting, per-post copy buttons, and `.txt` export locally in the browser.
 
 The homepage lists the tools in these categories. Entries that are not built yet are marked Coming Soon and are not linked.
 
