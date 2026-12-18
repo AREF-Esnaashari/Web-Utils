@@ -25,15 +25,10 @@ import { useTheme } from 'next-themes';
 import {
     Code2,
     Eye,
-    Maximize2,
     ExternalLink,
-    PanelLeftClose,
-    PanelLeftOpen,
-    Settings,
     AlignLeft,
     Copy,
     FileEdit,
-    ChevronDown,
     Download,
     Trash2,
     Type,
@@ -62,7 +57,7 @@ import { useEditor, writeEditorFormat, writeSessionContent } from '@/lib/hooks/u
 import { CONVERSIONS, type Conversion } from '@/lib/convert';
 import { useLocalStorage } from '@/lib/hooks/use-local-storage';
 import { useIsMobile } from '@/lib/hooks/use-mobile';
-import { getLanguage, PREVIEWABLE_FORMATS, routeForFormat } from '@/lib/formats';
+import { getLanguage, routeForFormat } from '@/lib/formats';
 import { buildPreviewDocument, openSandboxedPreview, svgToDataUrl } from '@/lib/preview-document';
 import { Separator } from '@/components/ui/separator';
 
@@ -82,15 +77,14 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
     const { resolvedTheme } = useTheme();
     // Side-by-side panes leave each about 180px wide on a phone; stack them instead.
     const isMobile = useIsMobile();
-    const { content, setContent, format, setFormat } = useEditor({
+    const { content, setContent, format } = useEditor({
         initialContent,
         initialFormat,
     });
 
-    const [isFullscreen, setIsFullscreen] = useState(false);
-    const [useBootstrap, setUseBootstrap] = useState(true);
+        const [useBootstrap, setUseBootstrap] = useState(true);
     const [useTailwind, setUseTailwind] = useState(true);
-    const [showEditor, setShowEditor] = useState(true);
+    const showEditor = true;
     const [jsonIndent, setJsonIndent] = useState<JsonIndent>(2);
     const [jsonViewMode, setJsonViewMode] = useState<'auto' | 'tree' | 'table'>('auto');
 
@@ -100,11 +94,11 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
     );
 
     // Editor Settings from LocalStorage
-    const [prefFontSize, setPrefFontSize] = useLocalStorage('editorFontSize', 14);
-    const [prefTabSize, setPrefTabSize] = useLocalStorage('editorTabSize', 4);
+    const [prefFontSize] = useLocalStorage('editorFontSize', 14);
+    const [prefTabSize] = useLocalStorage('editorTabSize', 4);
     const [prefWordWrap, setPrefWordWrap] = useLocalStorage('editorWordWrap', 'off');
 
-    const [fileName, setFileName] = useState(`view.${getLanguage(initialFormat)}`);
+    const fileName = `view.${getLanguage(initialFormat)}`;
 
     const handleWordWrapToggle = () => {
         const newVal = prefWordWrap === "on" ? "off" : "on";
@@ -155,19 +149,6 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
                 description: error instanceof Error ? error.message : String(error),
             });
         }
-    };
-
-    // Switching format keeps the user's text (issue #37). It is saved as the
-    // target format's draft synchronously, before navigating, because the
-    // debounced autosave would otherwise lose the race against the new page
-    // loading its own sample. An untouched sample is simply replaced.
-    const handleFormatSwitch = (fmt: Format) => {
-        if (fmt === format) return;
-        if (content.trim() && content !== initialContent) {
-            writeSessionContent(fmt, content);
-        }
-        setFormat(fmt);
-        router.push(routeForFormat(fmt));
     };
 
     // The code editor opens with this text and format instead of its own
@@ -268,119 +249,7 @@ export function ViewerContainer({ initialContent, initialFormat }: ContainerProp
     };
 
     return (
-        <div className={`flex flex-col w-full bg-background transition-all duration-300 ${isFullscreen ? "fixed inset-0 z-[200] h-screen" : "h-full"}`}>
-            {/* Minimalist Top Toolbar */}
-            <div className="flex items-center justify-between px-6 h-14 border-b bg-muted/20 backdrop-blur-md">
-                <div className="flex items-center gap-4">
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="sm" className="h-8 px-3 text-xs font-bold uppercase tracking-widest text-muted-foreground gap-2">
-                                <span className="text-foreground">{format}</span>
-                                <ChevronDown className="size-3" />
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="start" className="min-w-[150px]">
-                            {/* Only formats that have their own tool page. */}
-                            {PREVIEWABLE_FORMATS.map((fmt) => (
-                                <DropdownMenuItem key={fmt} onClick={() => handleFormatSwitch(fmt)} className="text-[10px] font-bold uppercase">
-                                    {labelForFormat(fmt)}
-                                </DropdownMenuItem>
-                            ))}
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-
-                    <Separator orientation="vertical" className="h-4" />
-
-                    <div className="flex items-center gap-2">
-                        <div className="p-1 bg-primary/10 rounded-md">
-                            <Eye className="size-3.5 text-primary" />
-                        </div>
-                        <input
-                            type="text"
-                            aria-label="File name"
-                            value={fileName}
-                            onChange={(e) => setFileName(e.target.value)}
-                            className="bg-transparent border-none outline-none text-[11px] font-bold text-foreground min-w-[120px] placeholder:text-muted-foreground/50"
-                            spellCheck={false}
-                        />
-                    </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label={showEditor ? "Hide source editor" : "Show source editor"}
-                        className="size-8 rounded-md text-muted-foreground"
-                        onClick={() => setShowEditor(!showEditor)}
-                    >
-                        {showEditor ? <PanelLeftClose className="size-4" /> : <PanelLeftOpen className="size-4" />}
-                    </Button>
-
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon" aria-label="Editor settings" className="size-8 rounded-md text-muted-foreground">
-                                <Settings className="size-4" />
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="w-[200px] p-3 space-y-4">
-                            <div className="space-y-1.5">
-                                <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                                    <Type className="size-3" /> Font Size
-                                </label>
-                                <div className="flex items-center gap-2">
-                                    <input
-                                        type="range"
-                                        aria-label="Font size"
-                                        min="10"
-                                        max="24"
-                                        value={prefFontSize}
-                                        onChange={(e) => setPrefFontSize(Number(e.target.value))}
-                                        className="flex-1 h-1 bg-muted rounded-full appearance-none cursor-pointer accent-primary"
-                                    />
-                                    <span className="text-[10px] font-bold tabular-nums w-4 text-center">{prefFontSize}</span>
-                                </div>
-                            </div>
-                            <div className="space-y-1.5">
-                                <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                                    <Code2 className="size-3" /> Tab Size
-                                </label>
-                                <div className="flex gap-2">
-                                    {[2, 4, 8].map(size => (
-                                        <Button
-                                            key={size}
-                                            variant={prefTabSize === size ? "secondary" : "ghost"}
-                                            size="sm"
-                                            className="h-7 flex-1 text-[10px] font-bold"
-                                            onClick={() => setPrefTabSize(size)}
-                                        >
-                                            {size}
-                                        </Button>
-                                    ))}
-                                </div>
-                            </div>
-                            <div className="space-y-1.5 pt-1">
-                                <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                                    <AlignLeft className="size-3" /> Word Wrap
-                                </label>
-                                <Button
-                                    variant={prefWordWrap === 'on' ? 'secondary' : 'ghost'}
-                                    size="sm"
-                                    className="h-7 w-full text-[10px] font-bold"
-                                    onClick={handleWordWrapToggle}
-                                >
-                                    {prefWordWrap === 'on' ? 'Enabled' : 'Disabled'}
-                                </Button>
-                            </div>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-
-                    <Button variant="ghost" size="icon" aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen"} className="size-8 rounded-md text-muted-foreground" onClick={() => setIsFullscreen(!isFullscreen)}>
-                        <Maximize2 className="size-4" />
-                    </Button>
-                </div>
-            </div>
-
+        <div className={`flex flex-col w-full bg-background transition-all duration-300 h-full`}>
             {/* JSON Formatter Toolbar & Live Validator */}
             {format === 'json' && jsonValidation && (
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/10 px-6 py-2 text-xs">

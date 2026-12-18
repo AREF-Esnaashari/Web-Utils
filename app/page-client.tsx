@@ -13,7 +13,13 @@ import { cn } from "@/lib/utils";
 import { FavoriteToggle } from "@/components/layout/favorite-toggle";
 import { useI18n } from "@/components/layout/locale-provider";
 import { useFavorites } from "@/lib/hooks/use-favorites";
-import { HOME_DEFAULT_CATEGORY, HOME_INITIAL_TOOLS, HOME_PAGE_TOOLS, sliceToolGroups } from "@/lib/visible-tools";
+import {
+    HOME_DEFAULT_CATEGORY,
+    HOME_INITIAL_TOOLS,
+    HOME_PAGE_TOOLS,
+    showsFavoritesFirst,
+    sliceToolGroups,
+} from "@/lib/visible-tools";
 
 const Footer = dynamic(() => import("@/components/common/Footer"));
 
@@ -37,21 +43,24 @@ export default function ToolsListingPage() {
                 tool.description.toLowerCase().includes(query);
             if (!matchesSearch) return false;
             if (activeCategory === "favorites") return isFavorite(tool.id);
+            // Favorites get their own first section here, so the list below holds the other tools.
+            if (showsFavoritesFirst(activeCategory) && isFavorite(tool.id)) return false;
             if (activeCategory === "ready") return tool.status === "Available";
             return activeCategory === "all" || tool.category === activeCategory;
         });
     }, [deferredQuery, activeCategory, isFavorite, toolName, toolDescription]);
 
     const visibleFavorites = useMemo(() => {
-        if (activeCategory !== "all") return [];
+        if (!showsFavoritesFirst(activeCategory)) return [];
         const query = deferredQuery.trim().toLowerCase();
         return favoriteTools.filter(
             (tool) =>
-                !query ||
-                toolName(tool).toLowerCase().includes(query) ||
-                toolDescription(tool).toLowerCase().includes(query) ||
-                tool.name.toLowerCase().includes(query) ||
-                tool.description.toLowerCase().includes(query),
+                (activeCategory !== "ready" || tool.status === "Available") &&
+                (!query ||
+                    toolName(tool).toLowerCase().includes(query) ||
+                    toolDescription(tool).toLowerCase().includes(query) ||
+                    tool.name.toLowerCase().includes(query) ||
+                    tool.description.toLowerCase().includes(query)),
         );
     }, [activeCategory, deferredQuery, favoriteTools, toolName, toolDescription]);
 
@@ -155,7 +164,7 @@ export default function ToolsListingPage() {
                     </div>
 
                     <div className="mt-6 space-y-12 pb-8">
-                        {groupedTools.length === 0 ? (
+                        {groupedTools.length === 0 && visibleFavorites.length === 0 ? (
                             <div className="rounded-2xl border border-dashed bg-muted/20 px-6 py-16 text-center">
                                 <p className="text-sm font-medium text-foreground">{t("home.noMatch")}</p>
                                 <p className="mt-1 text-sm text-muted-foreground">

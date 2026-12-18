@@ -5,6 +5,15 @@ export const HOME_DEFAULT_CATEGORY = "ready";
 /** Extra cards mounted each time the homepage sentinel enters view. */
 export const HOME_PAGE_TOOLS = 36;
 
+/**
+ * Views that open with the visitor's favorites as their own first section,
+ * followed by the other tools (favorites are not repeated below). Category
+ * chips and the Favorites chip show their own list instead.
+ */
+export function showsFavoritesFirst(category: string): boolean {
+    return category === "all" || category === "ready";
+}
+
 export function sliceToolGroups<T extends { tools: readonly unknown[] }>(
     groups: readonly T[],
     visibleCount: number,
