@@ -4,15 +4,14 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/social-character-counter",
     title: "Social Character Counter",
-    description: "Social Character Counter runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Check live character, grapheme, hashtag, mention, and X URL-weighted counts against X/Twitter, Bluesky, Threads, Mastodon, Instagram, LinkedIn, TikTok, and YouTube limits.",
     keywords: [
         "social character counter",
-        "social",
-        "character",
-        "counter",
-        "social media tool",
-        "marketing utility",
-        "link generator",
+        "twitter character counter",
+        "bluesky character limit",
+        "linkedin character counter",
+        "instagram caption counter",
+        "social media counter",
         "free online tool",
         "client-side",
         "privacy first",
@@ -21,11 +20,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Build social and marketing assets with Social Character Counter",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Live character, grapheme, UTF-8 byte, word, hashtag, and URL metrics",
+        "Accurate X/Twitter 23-character t.co URL weighting and Bluesky grapheme counting",
+        "Preview-fold indicators for Instagram (~125), LinkedIn (~210), TikTok, and YouTube",
+        "Zero uploads — copy post, copy summary, or download report.txt in your browser",
     ],
 };
 

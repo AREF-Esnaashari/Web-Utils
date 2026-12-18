@@ -269,6 +269,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "graphql-formatter",
     "video-to-mp3",
     "youtube-chapters-formatter",
+    "social-character-counter",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

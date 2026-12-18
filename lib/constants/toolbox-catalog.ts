@@ -4748,7 +4748,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "social-character-counter",
         name: "Social Character Counter",
-        description: "Social Character Counter runs in your browser. Files stay on this device.",
+        description: "Count characters, Unicode graphemes, hashtags, and X t.co URL weights across X/Twitter, Bluesky, Threads, Instagram, LinkedIn, TikTok, and YouTube — stays on this device.",
         category: "social"
     },
     {

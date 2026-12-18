@@ -38,6 +38,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "graphql-formatter",
     "video-to-mp3",
     "youtube-chapters-formatter",
+    "social-character-counter",
 ]);
 
 const TAKEN_SLUGS = new Set([
