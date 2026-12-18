@@ -1736,7 +1736,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "video-to-mp3",
         name: "Video To MP3",
-        description: "Video To MP3 runs in your browser. Files stay on this device.",
+        description: "Extract audio from video or audio files and encode real 64–320 kbps MP3 tracks locally in your browser — files stay on this device.",
         category: "audio"
     },
     {
