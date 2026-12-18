@@ -4,11 +4,15 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
 const SPEC: ToolSeoSpec = {
     path: "/graphql-formatter",
     title: "Graphql Formatter",
-    description: "Graphql Formatter runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description:
+        "Format, prettify, validate, or minify GraphQL queries, mutations, fragments, and SDL schemas in your browser. Free, private, runs 100% client-side with no uploads.",
     keywords: [
         "graphql formatter",
-        "graphql",
-        "formatter",
+        "graphql beautifier",
+        "graphql prettifier",
+        "graphql minifier",
+        "format graphql query",
+        "graphql schema formatter",
         "developer tool",
         "online dev utility",
         "browser code tool",
@@ -20,11 +24,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Run Graphql Formatter on code and developer data",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Format GraphQL queries, mutations, subscriptions, fragments, and SDL schemas",
+        "Minify GraphQL documents while preserving string literals, block strings, and tokens",
+        "Configure 2-space, 4-space, or tab indentation and 60–120 column line widths",
+        "Report exact line and column positions on GraphQL syntax errors",
+        "Copy formatted output or download a .graphql file — everything stays on your device",
     ],
 };
 

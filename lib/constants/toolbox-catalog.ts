@@ -1892,7 +1892,7 @@ export const TOOLBOX_CATALOG: CatalogEntry[] = [
     {
         slug: "graphql-formatter",
         name: "Graphql Formatter",
-        description: "Graphql Formatter runs in your browser. Files stay on this device.",
+        description: "Format, validate, or minify GraphQL queries, mutations, fragments, and schemas in your browser — stays on this device.",
         category: "developer"
     },
     {

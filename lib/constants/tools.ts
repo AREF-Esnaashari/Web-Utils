@@ -266,6 +266,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "bold-text-generator",
     "robots-txt-generator",
     "code-to-image",
+    "graphql-formatter",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;
