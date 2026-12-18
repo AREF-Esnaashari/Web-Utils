@@ -1,19 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Braces, Check, Copy, Download, Trash2, Upload } from "lucide-react";
+import { useTheme } from "next-themes";
+import { Braces, Check, Code2, Copy, Download, Trash2, Upload } from "lucide-react";
 import { downloadBytes } from "@/components/offline/download";
-import { ToolFrame } from "@/components/tools/_frame";
+import { MonacoEditor as Editor } from "@/components/shared/lazy-monaco";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
+import { useIsMobile } from "@/lib/hooks/use-mobile";
+import { cn } from "@/lib/utils";
 import {
     DEFAULT_GRAPHQL_OPTIONS,
     GRAPHQL_INDENTS,
     GRAPHQL_PRINT_WIDTHS,
     GRAPHQL_SAMPLES,
-    MAX_GRAPHQL_LENGTH,
     formatGraphql,
     validateGraphqlInput,
     type GraphqlDocumentStats,
@@ -30,6 +31,9 @@ const INDENT_LABELS: Record<GraphqlIndentOption, string> = {
 const MAX_UPLOAD_BYTES = 512 * 1024;
 
 export function GraphqlFormatterPage() {
+    const { resolvedTheme } = useTheme();
+    const isMobile = useIsMobile();
+
     const [input, setInput] = useState(GRAPHQL_SAMPLES[0].source);
     const [mode, setMode] = useState<GraphqlFormatMode>(DEFAULT_GRAPHQL_OPTIONS.mode);
     const [indent, setIndent] = useState<GraphqlIndentOption>(DEFAULT_GRAPHQL_OPTIONS.indent);
@@ -166,195 +170,274 @@ export function GraphqlFormatterPage() {
         setBusy(false);
     };
 
+    const editorTheme = resolvedTheme === "dark" ? "vs-dark" : "light";
+    const tabSize = indent === "4" ? 4 : 2;
+    const inputLineCount = input ? input.replace(/\r\n?/g, "\n").split("\n").length : 0;
+
     return (
-        <ToolFrame
-            name="Graphql Formatter"
-            description="Format, validate, or minify GraphQL queries, mutations, fragments, and SDL schemas locally in your browser. Nothing is uploaded."
-        >
-            <div className="space-y-6">
-                {/* Source input */}
-                <div className="space-y-2">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                        <Label htmlFor="graphql-formatter-input">GraphQL input</Label>
-                        <div className="flex flex-wrap items-center gap-1.5">
-                            {GRAPHQL_SAMPLES.map((sample) => (
-                                <Button
-                                    key={sample.id}
-                                    type="button"
-                                    variant="outline"
-                                    size="sm"
-                                    onClick={() => {
-                                        setInput(sample.source);
-                                        setCopied(false);
-                                        setError(null);
-                                    }}
-                                >
-                                    {sample.label} sample
-                                </Button>
-                            ))}
-                            <input
-                                ref={fileInputRef}
-                                type="file"
-                                accept=".graphql,.gql,.txt,text/*"
-                                className="hidden"
-                                onChange={handleFileUpload}
-                            />
-                            <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                onClick={() => fileInputRef.current?.click()}
-                            >
-                                <Upload className="mr-1.5 size-3.5" />
-                                Load file
-                            </Button>
-                            <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                onClick={handleClear}
-                                disabled={!input && !output}
-                            >
-                                <Trash2 className="mr-1.5 size-3.5" />
-                                Clear
-                            </Button>
-                        </div>
+        <div className="flex h-full w-full flex-col bg-background">
+            {/* Top Toolbar */}
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b bg-muted/10 px-4 py-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="mr-2 flex items-center gap-2">
+                        <Code2 className="size-4 text-primary" aria-hidden="true" />
+                        <span className="text-xs font-black uppercase tracking-widest text-foreground">
+                            GraphQL Formatter
+                        </span>
                     </div>
-                    <Textarea
-                        id="graphql-formatter-input"
-                        value={input}
-                        onChange={(event) => {
-                            setInput(event.target.value);
-                            setCopied(false);
-                        }}
-                        rows={8}
-                        maxLength={MAX_GRAPHQL_LENGTH}
-                        spellCheck={false}
-                        placeholder="query GetUser($id: ID!) { user(id: $id) { id name } }"
-                        className="min-h-40 font-mono text-sm"
-                    />
-                    {!input.trim() ? (
-                        <p className="text-xs text-muted-foreground">
-                            Paste a GraphQL query, mutation, fragment, or SDL schema above, or load a sample.
-                        </p>
-                    ) : null}
+                    {GRAPHQL_SAMPLES.map((sample) => (
+                        <Button
+                            key={sample.id}
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            className="h-7 px-2.5 text-xs"
+                            onClick={() => {
+                                setInput(sample.source);
+                                setCopied(false);
+                                setError(null);
+                            }}
+                        >
+                            {sample.label} sample
+                        </Button>
+                    ))}
                 </div>
 
-                {/* Formatting options */}
-                <div className="grid gap-4 sm:grid-cols-4 sm:items-end">
-                    <div className="space-y-1.5">
-                        <Label htmlFor="graphql-formatter-mode">Mode</Label>
-                        <Select
-                            value={mode}
-                            onValueChange={(value) => {
-                                setMode(value as GraphqlFormatMode);
-                                setCopied(false);
-                            }}
-                        >
-                            <SelectTrigger id="graphql-formatter-mode" aria-label="Mode" className="w-full">
-                                <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="format">Format (Pretty)</SelectItem>
-                                <SelectItem value="minify">Minify (Compact)</SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
+                <div className="flex flex-wrap items-center gap-2">
+                    <Select
+                        value={mode}
+                        onValueChange={(value) => {
+                            setMode(value as GraphqlFormatMode);
+                            setCopied(false);
+                        }}
+                    >
+                        <SelectTrigger id="graphql-formatter-mode" aria-label="Mode" size="sm" className="w-40">
+                            <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="format">Format (Pretty)</SelectItem>
+                            <SelectItem value="minify">Minify (Compact)</SelectItem>
+                        </SelectContent>
+                    </Select>
 
-                    <div className="space-y-1.5">
-                        <Label htmlFor="graphql-formatter-indent">Indent</Label>
-                        <Select
-                            value={indent}
-                            disabled={mode === "minify"}
-                            onValueChange={(value) => {
-                                setIndent(value as GraphqlIndentOption);
-                                setCopied(false);
-                            }}
-                        >
-                            <SelectTrigger id="graphql-formatter-indent" aria-label="Indent" className="w-full">
-                                <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                                {GRAPHQL_INDENTS.map((item) => (
-                                    <SelectItem key={item} value={item}>
-                                        {INDENT_LABELS[item]}
-                                    </SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
-                    </div>
+                    <Select
+                        value={indent}
+                        disabled={mode === "minify"}
+                        onValueChange={(value) => {
+                            setIndent(value as GraphqlIndentOption);
+                            setCopied(false);
+                        }}
+                    >
+                        <SelectTrigger id="graphql-formatter-indent" aria-label="Indent" size="sm" className="w-28">
+                            <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {GRAPHQL_INDENTS.map((item) => (
+                                <SelectItem key={item} value={item}>
+                                    {INDENT_LABELS[item]}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
 
-                    <div className="space-y-1.5">
-                        <Label htmlFor="graphql-formatter-width">Line width</Label>
-                        <Select
-                            value={String(printWidth)}
-                            disabled={mode === "minify"}
-                            onValueChange={(value) => {
-                                setPrintWidth(Number(value));
-                                setCopied(false);
-                            }}
+                    <Select
+                        value={String(printWidth)}
+                        disabled={mode === "minify"}
+                        onValueChange={(value) => {
+                            setPrintWidth(Number(value));
+                            setCopied(false);
+                        }}
+                    >
+                        <SelectTrigger
+                            id="graphql-formatter-width"
+                            aria-label="Line width"
+                            size="sm"
+                            className="w-32"
                         >
-                            <SelectTrigger id="graphql-formatter-width" aria-label="Line width" className="w-full">
-                                <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                                {GRAPHQL_PRINT_WIDTHS.map((w) => (
-                                    <SelectItem key={w} value={String(w)}>
-                                        {w} columns
-                                    </SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
-                    </div>
+                            <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {GRAPHQL_PRINT_WIDTHS.map((w) => (
+                                <SelectItem key={w} value={String(w)}>
+                                    {w} columns
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
 
-                    <Button type="button" onClick={handleFormatClick} disabled={busy} className="w-full">
-                        <Braces className="mr-1.5 size-4" />
+                    <Button type="button" size="sm" className="h-8 gap-1.5 text-xs font-semibold" onClick={handleFormatClick} disabled={busy}>
+                        <Braces className="size-3.5" />
                         {mode === "minify" ? "Minify GraphQL" : "Format GraphQL"}
                     </Button>
                 </div>
-
-                {error ? (
-                    <p
-                        role="alert"
-                        className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
-                    >
-                        {error}
-                    </p>
-                ) : null}
-
-                {/* Formatted output */}
-                <div className="space-y-2" aria-live="polite">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                        <Label htmlFor="graphql-formatter-output">Formatted GraphQL output</Label>
-                        {stats ? (
-                            <span className="text-xs text-muted-foreground tabular-nums">
-                                {stats.lines} {stats.lines === 1 ? "line" : "lines"} · {stats.inputChars} →{" "}
-                                {stats.outputChars} chars · {stats.operations} ops · {stats.definitions} defs
-                            </span>
-                        ) : null}
-                    </div>
-                    <Textarea
-                        id="graphql-formatter-output"
-                        aria-label="Formatted GraphQL output"
-                        value={output}
-                        readOnly
-                        rows={11}
-                        spellCheck={false}
-                        placeholder="Formatted GraphQL will appear here..."
-                        className="min-h-44 font-mono text-sm"
-                    />
-                    <div className="flex flex-wrap gap-2">
-                        <Button type="button" variant="outline" onClick={() => void handleCopy()} disabled={busy}>
-                            {copied ? <Check className="mr-1.5 size-4" /> : <Copy className="mr-1.5 size-4" />}
-                            {copied ? "Copied" : "Copy output"}
-                        </Button>
-                        <Button type="button" variant="outline" onClick={handleDownload} disabled={busy}>
-                            <Download className="mr-1.5 size-4" />
-                            Download .graphql
-                        </Button>
-                    </div>
-                </div>
             </div>
-        </ToolFrame>
+
+            {/* Split Workspace: Left = Input, Right = Output */}
+            <div className={cn("min-h-0 min-w-0 flex-1 overflow-hidden", isMobile && "overflow-y-auto custom-scrollbar")}>
+                <ResizablePanelGroup
+                    key={isMobile ? "mobile" : "desktop"}
+                    direction={isMobile ? "vertical" : "horizontal"}
+                    className={cn("min-h-0 min-w-0", isMobile && "min-h-[720px]")}
+                >
+                    {/* Left Panel: GraphQL Input */}
+                    <ResizablePanel defaultSize={50} minSize={25} className="min-h-0 min-w-0">
+                        <div className="flex h-full min-h-0 min-w-0 flex-col border-b bg-muted/5 md:border-r md:border-b-0">
+                            <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b bg-muted/10 px-4">
+                                <div className="flex items-center gap-2.5">
+                                    <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                                        Input
+                                    </span>
+                                    <span className="text-[10px] font-medium tabular-nums text-muted-foreground">
+                                        {inputLineCount} {inputLineCount === 1 ? "line" : "lines"} · {input.length.toLocaleString()} chars
+                                    </span>
+                                </div>
+                                <div className="flex items-center gap-1">
+                                    <input
+                                        ref={fileInputRef}
+                                        type="file"
+                                        accept=".graphql,.gql,.txt,text/*"
+                                        className="hidden"
+                                        onChange={handleFileUpload}
+                                    />
+                                    <Button
+                                        type="button"
+                                        variant="ghost"
+                                        size="sm"
+                                        className="h-7 gap-1 px-2 text-[11px]"
+                                        onClick={() => fileInputRef.current?.click()}
+                                    >
+                                        <Upload className="size-3" />
+                                        Load file
+                                    </Button>
+                                    <Button
+                                        type="button"
+                                        variant="ghost"
+                                        size="sm"
+                                        className="h-7 gap-1 px-2 text-[11px] text-destructive"
+                                        onClick={handleClear}
+                                        disabled={!input && !output}
+                                    >
+                                        <Trash2 className="size-3" />
+                                        Clear
+                                    </Button>
+                                </div>
+                            </div>
+
+                            <div className="relative min-h-0 flex-1 overflow-hidden" data-testid="graphql-input-editor">
+                                <Editor
+                                    height="100%"
+                                    language="graphql"
+                                    value={input}
+                                    onChange={(value) => {
+                                        setInput(value ?? "");
+                                        setCopied(false);
+                                    }}
+                                    theme={editorTheme}
+                                    options={{
+                                        minimap: { enabled: false },
+                                        fontSize: 13,
+                                        lineHeight: 20,
+                                        tabSize,
+                                        lineNumbers: "on",
+                                        lineNumbersMinChars: 3,
+                                        wordWrap: "on",
+                                        automaticLayout: true,
+                                        padding: { top: 12 },
+                                        scrollBeyondLastLine: false,
+                                        renderLineHighlight: "all",
+                                        guides: { indentation: true },
+                                    }}
+                                />
+                            </div>
+                        </div>
+                    </ResizablePanel>
+
+                    <ResizableHandle withHandle />
+
+                    {/* Right Panel: Formatted GraphQL Output */}
+                    <ResizablePanel defaultSize={50} minSize={25} className="min-h-0 min-w-0">
+                        <div className="flex h-full min-h-0 min-w-0 flex-col bg-background">
+                            <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b bg-muted/10 px-4">
+                                <div className="flex items-center gap-2.5" aria-live="polite">
+                                    <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                                        Output
+                                    </span>
+                                    {stats ? (
+                                        <span className="text-[10px] font-medium tabular-nums text-muted-foreground">
+                                            {stats.lines} {stats.lines === 1 ? "line" : "lines"} · {stats.inputChars} →{" "}
+                                            {stats.outputChars} chars · {stats.operations} ops · {stats.definitions} defs
+                                        </span>
+                                    ) : null}
+                                </div>
+                                <div className="flex items-center gap-1.5">
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        size="sm"
+                                        className="h-7 gap-1 px-2.5 text-[11px]"
+                                        onClick={() => void handleCopy()}
+                                        disabled={busy}
+                                    >
+                                        {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
+                                        {copied ? "Copied" : "Copy output"}
+                                    </Button>
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        size="sm"
+                                        className="h-7 gap-1 px-2.5 text-[11px]"
+                                        onClick={handleDownload}
+                                        disabled={busy}
+                                    >
+                                        <Download className="size-3" />
+                                        Download .graphql
+                                    </Button>
+                                </div>
+                            </div>
+
+                            {error ? (
+                                <p
+                                    role="alert"
+                                    className="shrink-0 border-b border-destructive/40 bg-destructive/10 px-4 py-2 text-xs text-destructive"
+                                >
+                                    {error}
+                                </p>
+                            ) : null}
+
+                            <div className="relative min-h-0 flex-1 overflow-hidden" data-testid="graphql-output-editor">
+                                {!output && !error ? (
+                                    <div className="flex h-full items-center justify-center p-6 text-center text-sm text-muted-foreground">
+                                        Paste GraphQL in the Input editor on the left, or choose a sample above.
+                                    </div>
+                                ) : (
+                                    <Editor
+                                        height="100%"
+                                        language="graphql"
+                                        value={output}
+                                        theme={editorTheme}
+                                        options={{
+                                            readOnly: true,
+                                            domReadOnly: true,
+                                            minimap: { enabled: false },
+                                            fontSize: 13,
+                                            lineHeight: 20,
+                                            tabSize,
+                                            lineNumbers: "on",
+                                            lineNumbersMinChars: 3,
+                                            wordWrap: "on",
+                                            automaticLayout: true,
+                                            padding: { top: 12 },
+                                            scrollBeyondLastLine: false,
+                                            renderLineHighlight: "line",
+                                            guides: { indentation: true },
+                                        }}
+                                    />
+                                )}
+                            </div>
+                        </div>
+                    </ResizablePanel>
+                </ResizablePanelGroup>
+            </div>
+        </div>
     );
 }
