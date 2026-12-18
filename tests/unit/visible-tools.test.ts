@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { TOOLS } from "@/lib/constants/tools";
-import { HOME_DEFAULT_CATEGORY, HOME_INITIAL_TOOLS, HOME_PAGE_TOOLS, sliceToolGroups } from "@/lib/visible-tools";
+import {
+    HOME_DEFAULT_CATEGORY,
+    HOME_INITIAL_TOOLS,
+    HOME_PAGE_TOOLS,
+    showsFavoritesFirst,
+    sliceToolGroups,
+} from "@/lib/visible-tools";
 
 describe("homepage tool windowing", () => {
     it("keeps the first paint smaller than the full catalog", () => {
@@ -27,5 +33,17 @@ describe("homepage tool windowing", () => {
         expect(all.hasMore).toBe(false);
         expect(all.groups).toHaveLength(3);
         expect(sliceToolGroups(groups, 0).groups).toEqual([]);
+    });
+});
+
+describe("favorites first on the homepage", () => {
+    it("opens the default view with favorites as the first section", () => {
+        expect(showsFavoritesFirst(HOME_DEFAULT_CATEGORY)).toBe(true);
+        expect(showsFavoritesFirst("all")).toBe(true);
+    });
+
+    it("leaves single categories and the Favorites chip as their own lists", () => {
+        expect(showsFavoritesFirst("favorites")).toBe(false);
+        expect(showsFavoritesFirst("core")).toBe(false);
     });
 });
