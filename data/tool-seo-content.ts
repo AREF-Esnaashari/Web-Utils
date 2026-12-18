@@ -1032,6 +1032,30 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/html-formatter", "/json-formatter", "/editor"],
     },
 
+    "/graphql-formatter": {
+        toolName: "Graphql Formatter",
+        pagePath: "/graphql-formatter",
+        what: "Graphql Formatter parses and reformats GraphQL queries, mutations, subscriptions, fragments, and SDL schemas in your browser. Pick 2-space, 4-space, or tab indentation and 60–120 column line wrapping, switch to Minify mode to strip comments and optional commas while preserving strings and block strings, inspect operation/definition counts, and spot syntax errors with exact line and column numbers.",
+        steps: [
+            "Paste a GraphQL query, mutation, fragment, or SDL schema into the input box, or load a sample or local .graphql file.",
+            "Choose Format (Pretty) to indent and wrap fields, or Minify (Compact) to compress the document.",
+            "Set your preferred indentation (2 spaces, 4 spaces, or tab) and line width (60–120 columns) when formatting.",
+            "Check the formatted preview and operation/definition counts, or fix any syntax error highlighted by line and column.",
+            "Copy the formatted GraphQL or download it as a .graphql file.",
+        ],
+        errors: [
+            { title: "GraphQL syntax error at line X, column Y", description: "Raised when braces, parentheses, arguments, or type definitions are malformed. Jump to the reported line and column to close the block or fix the token." },
+            { title: "GraphQL input exceeds 500,000 characters", description: "Large schema dumps above 500 KB are rejected so the browser stays responsive. Split the schema into smaller modules before formatting." },
+        ],
+        faqs: [
+            { question: "Does it format both queries and GraphQL schemas (SDL)?", answer: "Yes. Queries, mutations, subscriptions, named/inline fragments, variables, directives, and SDL declarations (type, interface, input, enum, scalar, union) are all parsed and formatted cleanly." },
+            { question: "What does Minify mode remove or keep?", answer: "Minify validates your GraphQL first, then strips # comments, redundant commas, and whitespace outside strings and triple-quoted block strings while keeping token boundaries intact." },
+            { question: "Can I load a local .graphql or .gql file?", answer: "Yes. Click Load file to read a local .graphql, .gql, or .txt file under 512 KB straight into the editor." },
+            { question: "Is my GraphQL query or schema uploaded anywhere?", answer: "No. All parsing, formatting, and minifying happen locally in your browser tab." },
+        ],
+        relatedHrefs: ["/json-formatter", "/yaml-formatter", "/html-formatter", "/api-client"],
+    },
+
     "/extract-emails": {
         toolName: "Extract Emails",
         pagePath: "/extract-emails",

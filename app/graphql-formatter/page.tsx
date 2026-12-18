@@ -1,8 +1,15 @@
 import { GraphqlFormatterPage } from "@/components/tools/graphql-formatter";
-import { catalogMetadata } from "@/lib/catalog";
-
-export const metadata = catalogMetadata("graphql-formatter");
+import { ToolPageShell } from "@/components/shared/tool-page-shell";
 
 export default function Page() {
-    return <GraphqlFormatterPage />;
+    return (
+        <ToolPageShell
+            toolSlot={
+                <>
+                    <h1 className="sr-only">Graphql Formatter</h1>
+                    <GraphqlFormatterPage />
+                </>
+            }
+        />
+    );
 }
