@@ -64,11 +64,15 @@ export default function PrivacyPolicyPage() {
 
                     <section>
                         <h2 className="text-xl font-semibold text-foreground mb-3">5. Cookies, analytics and advertising</h2>
-                        <p>On your first visit we ask whether you accept cookies. Google Tag Manager (which loads our analytics) and Google AdSense load only after you click &quot;Accept&quot;. If you decline, they are not loaded and the tools work exactly the same. You can change your choice at any time with the &quot;Cookie settings&quot; link in the footer.</p>
+                        <p>On your first visit we ask whether you accept cookies. Google Tag Manager (which loads our analytics), Google AdSense and Adsterra (an advertising network that fills ad spaces AdSense leaves empty) load only after you click &quot;Accept&quot;. If you decline, they are not loaded and the tools work exactly the same. You can change your choice at any time with the &quot;Cookie settings&quot; link in the footer.</p>
                         <p className="mt-2">When you accept:</p>
                         <ul className="list-disc pl-6 mt-2 space-y-1">
                             <li>Analytics records which pages are visited, approximate location derived from IP address, device and browser type, and how the site is used, so we can see which tools are useful and fix problems.</li>
                             <li>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</li>
+                            <li>
+                                Adsterra serves banner ads in ad spaces that Google AdSense leaves empty. It may use cookies and your IP address to select and measure ads; see the{" "}
+                                <a href="https://adsterra.com/privacy-policy/" className={linkClass} target="_blank" rel="noopener noreferrer">Adsterra privacy policy</a>.
+                            </li>
                         </ul>
                         <p className="mt-2">
                             You can opt out of personalized advertising in Google&apos;s{" "}

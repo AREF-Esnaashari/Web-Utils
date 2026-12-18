@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import React, { Fragment, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Search, Copy, Check, ArrowUpRight, Heart } from "lucide-react";
@@ -204,8 +204,9 @@ export default function ToolsListingPage() {
                                         </div>
                                     </section>
                                 ) : null}
-                                {windowed.groups.map((category) => (
-                                <section key={category.id} aria-labelledby={`category-${category.id}`}>
+                                {windowed.groups.map((category, index) => (
+                                <Fragment key={category.id}>
+                                <section aria-labelledby={`category-${category.id}`}>
                                     <div className="mb-4 flex items-end justify-between gap-4">
                                         <div>
                                             <h2
@@ -234,6 +235,10 @@ export default function ToolsListingPage() {
                                         ))}
                                     </div>
                                 </section>
+                                {/* One ad per page, between the first and second category: seen after a
+                                    short scroll, and below the fold so it never shifts search or the first tools. */}
+                                {index === 0 && windowed.groups.length > 1 ? <AdSlot /> : null}
+                                </Fragment>
                                 ))}
                                 <LoadMoreSentinel
                                     hasMore={windowed.hasMore}
@@ -243,9 +248,6 @@ export default function ToolsListingPage() {
                             </>
                         )}
                     </div>
-
-                    {/* After the whole tool list: below the fold, so it can't shift content into view. */}
-                    <AdSlot className="mb-8" />
 
                     <AdsCard
                         variant="horizontal"
