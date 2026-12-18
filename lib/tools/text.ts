@@ -7,6 +7,7 @@ import { findAndReplace as localFindAndReplace } from "@/lib/find-and-replace";
 
 import { htmlToMarkdown as convertHtmlToMarkdown } from "@/lib/html-to-markdown";
 import { youtubeChaptersToText } from "@/lib/youtube-chapters-formatter";
+import { socialCharacterSummaryToText } from "@/lib/social-character-counter";
 
 
 export function lineNumbers(text: string, fields: Record<string, string> = {}): string {
@@ -399,8 +400,8 @@ export function sitemapXmlGenerator(text: string, fields: Record<string, string>
     return runCatalogText("sitemap-xml-generator", text, fields);
 }
 
-export function socialCharacterCounter(text: string, fields: Record<string, string> = {}): string {
-    return runCatalogText("social-character-counter", text, fields);
+export function socialCharacterCounter(text: string): string {
+    return socialCharacterSummaryToText(text);
 }
 
 export function threadSplitter(text: string, fields: Record<string, string> = {}): string {

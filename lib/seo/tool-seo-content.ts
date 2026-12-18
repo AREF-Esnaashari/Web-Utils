@@ -1057,6 +1057,28 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/html-formatter", "/json-formatter", "/editor"],
     },
 
+    "/social-character-counter": {
+        toolName: "Social Character Counter",
+        pagePath: "/social-character-counter",
+        what: "Social Character Counter checks your draft against real character and grapheme limits for X/Twitter (280 weighted chars with 23-char t.co URLs), Bluesky (300 Unicode graphemes), Meta Threads (500), Mastodon (500), Instagram (2,200), LinkedIn (3,000), TikTok (4,000), and YouTube Titles/Descriptions right in your browser. It also tracks hashtags, mentions, links, UTF-8 bytes, and preview truncation folds.",
+        steps: [
+            "Paste or type your social post or caption into the text box, or load a sample draft.",
+            "Inspect top-level totals (characters, no-space characters, graphemes, words, hashtags, mentions, URLs, and UTF-8 bytes).",
+            "Check each platform card for remaining space, over-limit alerts, or \"See more\" fold warnings.",
+            "Copy your edited post, copy the multi-platform count summary, or download social-character-report.txt.",
+        ],
+        errors: [
+            { title: "Over platform character limit", description: "Highlighted in red whenever your draft exceeds a network's cap so you can trim copy for that target before publishing." },
+            { title: "Instagram hashtag limit warning", description: "Shown when a caption contains more than 30 hashtags, which Instagram rejects when posting." },
+        ],
+        faqs: [
+            { question: "Why is my X/Twitter count smaller than the raw character count?", answer: "X/Twitter shortens every http/https link to 23 characters via t.co, so long URLs only count as 23 weighted characters toward your 280-character post budget." },
+            { question: "Why does Bluesky use graphemes instead of UTF-16 code units?", answer: "Bluesky measures post length in Unicode grapheme clusters (300 max), meaning multi-code-point emoji like family or flag sequences count as 1 character rather than 4–11 code units." },
+            { question: "Does my draft text leave the browser?", answer: "No. Every metric and platform check runs 100% locally in JavaScript." },
+        ],
+        relatedHrefs: ["/youtube-chapters-formatter", "/word-counter", "/bold-text-generator"],
+    },
+
     "/youtube-chapters-formatter": {
         toolName: "Youtube Chapters Formatter",
         pagePath: "/youtube-chapters-formatter",
