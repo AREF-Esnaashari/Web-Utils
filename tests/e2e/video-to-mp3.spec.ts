@@ -28,6 +28,7 @@ test.describe("video to mp3", () => {
     test("validates bad uploads, converts audio to real MP3, shows preview player, and downloads .mp3", async ({
         page,
     }) => {
+        await page.addInitScript(() => window.localStorage.setItem("cookie-consent", "declined"));
         await page.goto("/video-to-mp3");
         await expect(page.getByRole("heading", { name: "Video To MP3" })).toBeVisible();
 
