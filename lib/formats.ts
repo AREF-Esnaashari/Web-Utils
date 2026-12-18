@@ -42,6 +42,33 @@ export const FORMAT_ROUTES: Record<string, string> = {
     'android-xml': '/android-xml-viewer',
 };
 
+const EXTENSION_FORMATS: Record<string, Format> = {
+    html: 'html', htm: 'html',
+    json: 'json',
+    yaml: 'yaml', yml: 'yaml',
+    tsx: 'react', jsx: 'react',
+    md: 'markdown', markdown: 'markdown',
+    xml: 'xml',
+    svg: 'svg',
+    csv: 'csv',
+    ts: 'typescript',
+    js: 'javascript', mjs: 'javascript', cjs: 'javascript',
+    css: 'css',
+    sql: 'sql',
+    py: 'python',
+    go: 'golang',
+    rs: 'rust',
+    cpp: 'cpp', cc: 'cpp', cxx: 'cpp', hpp: 'cpp', h: 'cpp',
+    java: 'java',
+};
+
+/** The editor language a file name's extension asks for (`query.sql` → sql), or null. */
+export function formatFromFileName(fileName: string): Format | null {
+    const dot = fileName.lastIndexOf('.');
+    if (dot < 0 || dot === fileName.length - 1) return null;
+    return EXTENSION_FORMATS[fileName.slice(dot + 1).toLowerCase()] ?? null;
+}
+
 export function routeForFormat(format: string): string {
     return FORMAT_ROUTES[format] ?? '/json-formatter';
 }

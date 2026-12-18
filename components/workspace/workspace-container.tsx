@@ -9,7 +9,6 @@ import {
     Eye,
     Copy as CopyIcon,
     Braces,
-    ChevronDown,
     Maximize2,
     PanelLeftClose,
     PanelLeftOpen,
@@ -21,12 +20,11 @@ import {
     FileCode2
 } from "lucide-react";
 import { PreviewPane } from '@/components/view/preview-pane';
-import { ContainerProps, Format } from '@/lib/formats';
+import { ContainerProps } from '@/lib/formats';
 import yaml from 'js-yaml';
 import {
     DropdownMenu,
     DropdownMenuContent,
-    DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -37,7 +35,7 @@ import {
 import { readEditorFormat, readSessionContent, useEditor, writeEditorFormat } from '@/lib/hooks/use-editor';
 import { useLocalStorage } from '@/lib/hooks/use-local-storage';
 import { useIsMobile } from '@/lib/hooks/use-mobile';
-import { ALL_FORMATS, getLanguage } from '@/lib/formats';
+import { formatFromFileName, getLanguage } from '@/lib/formats';
 import { Separator } from '@/components/ui/separator';
 import { formatSql, formatWithPrettier } from '@/lib/format-code';
 import { formatXml, findXmlError } from '@/lib/xml';
@@ -114,11 +112,14 @@ export function WorkspaceContainer({ initialContent, initialFormat, showPreview 
         });
     };
 
-    const handleFormatChange = (newFormat: Format) => {
-        setFormat(newFormat);
-        writeEditorFormat(newFormat);
-        const namePart = fileName.substring(0, fileName.lastIndexOf('.')) || fileName;
-        setFileName(`${namePart}.${getLanguage(newFormat)}`);
+    // No language dropdown: the file name's extension picks the language.
+    const handleFileNameChange = (name: string) => {
+        setFileName(name);
+        const fromName = formatFromFileName(name);
+        if (fromName && fromName !== format) {
+            setFormat(fromName);
+            writeEditorFormat(fromName);
+        }
     };
 
     const handleSave = () => {
@@ -196,31 +197,15 @@ export function WorkspaceContainer({ initialContent, initialFormat, showPreview 
                         </div>
                         <input
                             type="text"
+                            aria-label="File name (its extension sets the language)"
+                            title="The file extension sets the language, e.g. query.sql or script.py"
                             value={fileName}
-                            onChange={(e) => setFileName(e.target.value)}
+                            onChange={(e) => handleFileNameChange(e.target.value)}
                             className="bg-transparent border-none outline-none text-sm font-semibold text-foreground min-w-[140px]"
                             spellCheck={false}
                         />
                         {!isSaved && <div className="size-2 rounded-full bg-amber-500 animate-pulse" />}
                     </div>
-
-                    <Separator orientation="vertical" className="h-6" />
-
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="sm" className="h-8 text-xs font-medium uppercase tracking-widest text-muted-foreground gap-2">
-                                <span className="text-foreground">{format}</span>
-                                <ChevronDown className="size-3" />
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="start" className="w-[180px]">
-                            {ALL_FORMATS.slice(0, 10).map((fmt) => (
-                                <DropdownMenuItem key={fmt} onClick={() => handleFormatChange(fmt as Format)} className="text-xs uppercase">
-                                    {fmt}
-                                </DropdownMenuItem>
-                            ))}
-                        </DropdownMenuContent>
-                    </DropdownMenu>
                 </div>
 
                 <div className="flex items-center gap-2">
