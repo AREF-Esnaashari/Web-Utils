@@ -35,8 +35,8 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "bold-text-generator",
     "robots-txt-generator",
     "code-to-image",
-    "video-to-mp3",
     "graphql-formatter",
+    "video-to-mp3",
 ]);
 
 const TAKEN_SLUGS = new Set([
