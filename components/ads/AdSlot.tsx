@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { AdBanner } from "@/components/ads/AdBanner";
 import { ConsentGate } from "@/components/common/ConsentGate";
 import { cn } from "@/lib/utils";
@@ -31,6 +32,10 @@ export function AdSlot({
     minHeight = 120,
     className,
 }: AdSlotProps) {
+    // An unfilled or blocked slot is removed entirely, so visitors never see an
+    // "Advertisement" label over a blank box.
+    const [empty, setEmpty] = useState(false);
+    if (empty) return null;
     return (
         <ConsentGate>
             <aside aria-label="Advertisement" className={cn("w-full", className)}>
@@ -38,7 +43,12 @@ export function AdSlot({
                     Advertisement
                 </p>
                 <div style={{ minHeight }}>
-                    <AdBanner dataAdSlot={slot} dataAdFormat={format} dataAdLayoutKey={layoutKey} />
+                    <AdBanner
+                        dataAdSlot={slot}
+                        dataAdFormat={format}
+                        dataAdLayoutKey={layoutKey}
+                        onEmpty={() => setEmpty(true)}
+                    />
                 </div>
             </aside>
         </ConsentGate>
