@@ -97,13 +97,8 @@ jobs:
           name: site
           path: out
 
-      # Workers Free caps a version at 20,000 static files, so only this copy
-      # drops the duplicate RSC segment files. Pages keeps them: the client
-      # router prefetches them and would otherwise get 404s.
-      - if: steps.gate.outputs.run == 'true'
-        name: Prune export for the Workers file limit
-        run: npm run prune:cloudflare
-
+      # wrangler.jsonc's build command prunes out/ to fit the Workers Free
+      # 20,000-file cap before upload. The Pages artifact above stays complete.
       - if: steps.gate.outputs.run == 'true'
         name: Deploy backup to Cloudflare Workers
         run: npx wrangler deploy
