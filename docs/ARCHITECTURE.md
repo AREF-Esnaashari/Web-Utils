@@ -81,7 +81,10 @@ Web-Utils/
 │   ├── video-editor/           # Trimming scrubber, canvas exporter
 │   ├── shared/                 # ToolPageShell, resizable panes
 │   └── ui/                     # Radix & Tailwind UI primitives
-├── lib/                        # Core algorithmic libraries & constants
+├── hooks/                      # Shared React hooks (useEditor, useFavorites, useLocalStorage, …)
+├── lib/                        # Core framework-independent libraries & constants
+│   ├── catalog/                # Domain-split catalog tool handlers (pdf, image, audio, data, …)
+│   ├── catalog-ops.ts          # Typed catalog handler registry & router
 │   ├── tool-worker.ts          # Typed worker protocol, client, image & password workers
 │   ├── image/                  # Pixel kernels and worker-backed processImage()
 │   ├── password/               # Hash-cracker jobs (WASM in a worker)
@@ -92,6 +95,14 @@ Web-Utils/
 ├── docs/                       # Architecture, workers, WASM, performance
 ├── public/                     # Static assets, sql-wasm, ads.txt
 ```
+
+### Enforced Dependency Direction
+
+The codebase enforces a strict one-way dependency DAG via ESLint (`eslint.config.mjs`) and unit tests (`tests/unit/architecture.test.ts`):
+
+- `app/` → may import from `components/`, `hooks/`, and `lib/`
+- `components/` & `hooks/` → may import from `lib/` (must not import from `app/`)
+- `lib/` → pure TypeScript business/processing logic (must not import `react`, `react-dom`, `hooks/`, `components/`, or `app/`, except `lib/tool-seo.tsx` metadata/JSON-LD helper)
 
 ---
 

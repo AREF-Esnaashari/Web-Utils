@@ -28,7 +28,7 @@ import { RoughEdge } from './nodes/rough-edge';
 import { TextNode } from './nodes/text-node';
 import { ImageNode } from './nodes/image-node';
 import { ElementType } from './types';
-import { useHasMounted } from '@/lib/hooks/use-has-mounted';
+import { useHasMounted } from '@/hooks/use-has-mounted';
 import { toast } from "sonner";
 
 function FlowContent() {

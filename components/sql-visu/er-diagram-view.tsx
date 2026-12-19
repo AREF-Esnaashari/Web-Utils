@@ -21,7 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { MonacoEditor as Editor } from "@/components/shared/lazy-monaco";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
-import { useIsMobile } from "@/lib/hooks/use-mobile";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { TableNode, type TableNodeData } from "./nodes/table-node";
 import { FkEdge, type FkEdgeData } from "./edges/fk-edge";
 import { parseDdlToTables } from "@/lib/sql-visu/ddl-parser";

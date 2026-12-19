@@ -53,10 +53,10 @@ import {
     ResizablePanel,
     ResizablePanelGroup,
 } from "@/components/ui/resizable";
-import { useEditor, writeEditorFormat, writeSessionContent } from '@/lib/hooks/use-editor';
+import { useEditor, writeEditorFormat, writeSessionContent } from '@/hooks/use-editor';
 import { CONVERSIONS, type Conversion } from '@/lib/convert';
-import { useLocalStorage } from '@/lib/hooks/use-local-storage';
-import { useIsMobile } from '@/lib/hooks/use-mobile';
+import { useLocalStorage } from '@/hooks/use-local-storage';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { getLanguage, routeForFormat } from '@/lib/formats';
 import { buildPreviewDocument, openSandboxedPreview, svgToDataUrl } from '@/lib/preview-document';
 import { Separator } from '@/components/ui/separator';

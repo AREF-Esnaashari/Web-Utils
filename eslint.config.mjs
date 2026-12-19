@@ -19,8 +19,41 @@ const eslintConfig = defineConfig([
     ".claude/**",
     "data/skills/**",
     // Bundled extension output.
-    "extension/*/dist/**",
+    "extension/*/dist/**",
   ]),
+  {
+    files: ["lib/**/*.{ts,tsx}"],
+    ignores: ["lib/tool-seo.tsx"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            { name: "react", message: "lib/ must remain framework-independent. Put React hooks in hooks/ and UI in components/." },
+            { name: "react-dom", message: "lib/ must remain framework-independent. Put React UI in components/." },
+          ],
+          patterns: [
+            { group: ["@/components/*", "@/components/**"], message: "lib/ must not depend on components/." },
+            { group: ["@/app/*", "@/app/**"], message: "lib/ must not depend on app/." },
+            { group: ["@/hooks/*", "@/hooks/**"], message: "lib/ must not depend on hooks/." },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["components/**/*.{ts,tsx}", "hooks/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            { group: ["@/app/*", "@/app/**"], message: "components/ and hooks/ must not depend on app/ routes." },
+          ],
+        },
+      ],
+    },
+  },
 ]);
 
 export default eslintConfig;

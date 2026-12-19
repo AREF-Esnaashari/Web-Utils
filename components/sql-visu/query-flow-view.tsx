@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { MonacoEditor as Editor } from "@/components/shared/lazy-monaco";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
-import { useIsMobile } from "@/lib/hooks/use-mobile";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { StageNode } from "./nodes/stage-node";
 import { parseSelectToFlow } from "@/lib/sql-visu/query-parser";
 import { layoutQueryFlow } from "@/lib/sql-visu/query-flow-layout";

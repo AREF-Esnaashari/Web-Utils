@@ -11,7 +11,7 @@ import { type Category, type Tool, TOOL_CATEGORIES, LISTED_TOOLS, sortToolsByAcc
 import { cn } from "@/lib/utils";
 import { FavoriteToggle } from "@/components/layout/favorite-toggle";
 import { useI18n } from "@/components/layout/locale-provider";
-import { useFavorites } from "@/lib/hooks/use-favorites";
+import { useFavorites } from "@/hooks/use-favorites";
 import {
     HOME_DEFAULT_CATEGORY,
     HOME_INITIAL_TOOLS,

@@ -21,7 +21,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MonacoEditor as Editor, type OnMount } from "@/components/shared/lazy-monaco";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
-import { useIsMobile } from "@/lib/hooks/use-mobile";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { computeFitViewport } from "@/lib/sql-visu/fit-view";
 import { FrameNode, type FrameNodeData } from "./nodes/frame-node";
 import { HeapNode, type HeapNodeData } from "./nodes/heap-node";

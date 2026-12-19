@@ -9,7 +9,7 @@ import { Slider } from "@/components/ui/slider";
 import { Progress } from "@/components/ui/progress";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { MonacoEditor as Editor } from "@/components/shared/lazy-monaco";
-import { useLocalStorage } from "@/lib/hooks/use-local-storage";
+import { useLocalStorage } from "@/hooks/use-local-storage";
 
 import { CodeVideoConfig, DEFAULT_CONFIG, RESOLUTIONS } from "./types";
 import { getTheme, getBackground } from "./themes";

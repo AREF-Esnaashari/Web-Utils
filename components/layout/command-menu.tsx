@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import { LISTED_TOOLS, TOOL_CATEGORIES, type Tool, sortToolsByAccess } from "@/lib/constants/tools";
 import { useI18n } from "@/components/layout/locale-provider";
-import { useFavorites } from "@/lib/hooks/use-favorites";
+import { useFavorites } from "@/hooks/use-favorites";
 import { toast } from "sonner";
 
 export function CommandMenu() {

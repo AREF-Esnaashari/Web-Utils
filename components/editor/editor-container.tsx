@@ -27,8 +27,8 @@ import {
     DropdownMenuTrigger,
     DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
-import { useEditor } from '@/lib/hooks/use-editor';
-import { useLocalStorage } from '@/lib/hooks/use-local-storage';
+import { useEditor } from '@/hooks/use-editor';
+import { useLocalStorage } from '@/hooks/use-local-storage';
 import { formatFromFileName, getLanguage } from '@/lib/formats';
 import { Separator } from '@/components/ui/separator';
 import { copyAsCode } from '@/lib/copy-as-code';

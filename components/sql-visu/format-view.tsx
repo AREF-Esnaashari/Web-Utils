@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { MonacoEditor as Editor } from "@/components/shared/lazy-monaco";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
-import { useIsMobile } from "@/lib/hooks/use-mobile";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { formatSql } from "@/lib/format-code";
 
 export const SAMPLE_FORMAT_QUERY = `select u.id, u.name, count(p.id) as post_count from users u left join posts p on p.user_id = u.id where u.active = 1 group by u.id, u.name order by post_count desc limit 20;`;

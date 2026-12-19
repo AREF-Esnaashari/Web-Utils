@@ -39,7 +39,7 @@ import { Input } from "@/components/ui/input";
 import { LISTED_TOOLS, TOOLS, TOOL_CATEGORIES, type Tool, type Category, sortToolsByAccess } from "@/lib/constants/tools";
 import { useI18n } from "@/components/layout/locale-provider";
 import { stripLocalePrefix } from "@/lib/locale-url";
-import { toolByPath, useFavorites } from "@/lib/hooks/use-favorites";
+import { toolByPath, useFavorites } from "@/hooks/use-favorites";
 import {
     GITHUB_DISCUSSIONS_URL,
     GITHUB_REPO_URL,

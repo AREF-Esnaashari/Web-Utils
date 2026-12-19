@@ -12,7 +12,7 @@ import { CommandMenu } from "@/components/layout/command-menu";
 import { FavoriteToggle } from "@/components/layout/favorite-toggle";
 import { GithubLinks } from "@/components/layout/github-links";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
-import { toolByPath, useFavorites } from "@/lib/hooks/use-favorites";
+import { toolByPath, useFavorites } from "@/hooks/use-favorites";
 import { JsonLdSchema } from "@/components/seo/Schema";
 import { getBreadcrumbs } from "@/lib/breadcrumbs";
 import { useI18n } from "@/components/layout/locale-provider";

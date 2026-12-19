@@ -1,0 +1,27 @@
+import { base64ToUtf8, hashText, utf8ToBase64 } from "@/lib/encoding-ops";
+import { bytesOf, CatalogRunInput, CatalogRunResult, has } from "@/lib/catalog/shared";
+export async function runSecurity(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
+    if (input.files.length) {
+        const file = input.files[0];
+        const bytes = await bytesOf(file);
+        const digest = await crypto.subtle.digest("SHA-256", bytes as BufferSource);
+        const hex = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+        return { text: `${file.name}\nSHA-256 ${hex}` };
+    }
+    const text = input.text;
+    if (has(slug, "base64") && has(slug, "decrypt", "decode")) return { text: base64ToUtf8(text) };
+    if (has(slug, "hash", "checksum", "sha", "md5", "bcrypt", "argon")) return { text: await hashText(text || " ", "SHA-256") };
+    if (has(slug, "password", "passphrase", "pin", "secret", "key", "backup-codes", "random")) {
+        const bytes = new Uint8Array(16);
+        crypto.getRandomValues(bytes);
+        return { text: [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("") };
+    }
+    if (has(slug, "encrypt")) return { text: utf8ToBase64(text) };
+    if (has(slug, "jwt")) {
+        const parts = text.split(".");
+        if (parts.length < 2) throw new Error("Paste a JWT.");
+        const decode = (part: string) => JSON.stringify(JSON.parse(base64ToUtf8(part)), null, 2);
+        return { text: `${decode(parts[0])}\n${decode(parts[1])}` };
+    }
+    return { text: await hashText(text || " ", "SHA-256") };
+}

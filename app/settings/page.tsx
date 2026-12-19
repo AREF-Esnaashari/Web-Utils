@@ -11,8 +11,8 @@ import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import Footer from "@/components/common/Footer";
 
-import { useLocalStorage } from '@/lib/hooks/use-local-storage';
-import { useHasMounted } from '@/lib/hooks/use-has-mounted';
+import { useLocalStorage } from '@/hooks/use-local-storage';
+import { useHasMounted } from '@/hooks/use-has-mounted';
 import { useI18n } from '@/components/layout/locale-provider';
 import { filterLocales } from '@/lib/i18n';
 

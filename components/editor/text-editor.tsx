@@ -21,7 +21,7 @@ import {
     selectTab,
     updateTab,
 } from "@/lib/editor-tabs";
-import { clearEditorFormat, readEditorFormat, readSessionContent } from "@/lib/hooks/use-editor";
+import { clearEditorFormat, readEditorFormat, readSessionContent } from "@/hooks/use-editor";
 import { cn } from "@/lib/utils";
 
 const STORAGE_KEY = "wu-text-editor-tabs";

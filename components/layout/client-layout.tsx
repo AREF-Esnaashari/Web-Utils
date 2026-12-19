@@ -10,7 +10,7 @@ import { GithubLinks } from "@/components/layout/github-links";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { LocaleProvider, useI18n } from "@/components/layout/locale-provider";
 import { CookieConsent } from "@/components/common/CookieConsent";
-import { toolByPath, useFavorites } from "@/lib/hooks/use-favorites";
+import { toolByPath, useFavorites } from "@/hooks/use-favorites";
 
 function ImmersiveMenu() {
     const pathname = usePathname();

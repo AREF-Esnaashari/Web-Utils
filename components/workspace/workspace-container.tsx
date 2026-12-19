@@ -12,9 +12,9 @@ import {
     ResizablePanel,
     ResizablePanelGroup,
 } from "@/components/ui/resizable";
-import { readEditorFormat, readSessionContent, useEditor, writeEditorFormat } from '@/lib/hooks/use-editor';
-import { useLocalStorage } from '@/lib/hooks/use-local-storage';
-import { useIsMobile } from '@/lib/hooks/use-mobile';
+import { readEditorFormat, readSessionContent, useEditor, writeEditorFormat } from '@/hooks/use-editor';
+import { useLocalStorage } from '@/hooks/use-local-storage';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { formatFromFileName, getLanguage } from '@/lib/formats';
 import { toast } from 'sonner';
 

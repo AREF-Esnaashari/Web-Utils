@@ -1,0 +1,17 @@
+import { textFile } from "@/lib/zip-ops";
+import { catalogEntry } from "@/lib/catalog";
+import { CatalogRunInput, CatalogRunResult } from "@/lib/catalog/shared";
+export function runBusiness(slug: string, input: CatalogRunInput): CatalogRunResult {
+    const name = input.fields.a || "Client";
+    const amount = input.fields.b || "0";
+    const notes = input.fields.c || input.text || "";
+    const body = [
+        catalogEntry(slug)?.name ?? slug,
+        `Name: ${name}`,
+        `Amount / details: ${amount}`,
+        notes,
+        `Created locally on ${new Date().toISOString().slice(0, 10)}`,
+    ].join("\n");
+    const file = textFile(`${slug}.txt`, body);
+    return { text: body, files: [{ ...file, mime: "text/plain" }] };
+}

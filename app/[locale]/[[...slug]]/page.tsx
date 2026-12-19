@@ -9,7 +9,7 @@ import {
 } from "@/lib/locale-url";
 import { isIndexablePath, pageSeo } from "@/lib/page-seo";
 import { toolOgImages } from "@/lib/og-image";
-import { LocalizedJsonLd, renderLocalizedPage } from "@/lib/localized-page";
+import { LocalizedJsonLd, renderLocalizedPage } from "./localized-page";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
