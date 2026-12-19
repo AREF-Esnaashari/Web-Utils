@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { LOCALES } from "@/lib/i18n";
 import {
     INDEXABLE_PATHS,
+    englishFallbackPath,
     RANKING_LOCALES,
     hreflangCode,
     languageAlternates,
@@ -54,5 +55,24 @@ describe("locale URLs", () => {
         expect(INDEXABLE_PATHS).toContain("/");
         expect(localeStaticParams()).toBe(localeStaticParams());
         expect(params.some((item) => item.slug[0] === "bmi-calculator")).toBe(false);
+    });
+});
+
+describe("englishFallbackPath", () => {
+    it("sends a locale URL for an English-only tool to the English page", () => {
+        expect(englishFallbackPath("/fr/base64")).toBe("/base64");
+        expect(englishFallbackPath("/de/word-counter/")).toBe("/word-counter");
+    });
+
+    it("leaves translated pages, English URLs and unknown pages alone", () => {
+        expect(englishFallbackPath("/fr/json-formatter")).toBeNull();
+        expect(englishFallbackPath("/fr")).toBeNull();
+        expect(englishFallbackPath("/base64")).toBeNull();
+        expect(englishFallbackPath("/fr/no-such-tool")).toBeNull();
+        expect(englishFallbackPath("/xx/base64")).toBeNull();
+    });
+
+    it("never points at a page that has its own locale URL", () => {
+        for (const path of INDEXABLE_PATHS) expect(englishFallbackPath(`/fr${path === "/" ? "" : path}`)).toBeNull();
     });
 });

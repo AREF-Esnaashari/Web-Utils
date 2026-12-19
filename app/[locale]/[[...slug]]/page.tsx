@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { isLocale } from "@/lib/i18n";
 import {
+    englishFallbackPath,
     languageAlternates,
     localeStaticParams,
     pathForLocale,
@@ -20,10 +21,17 @@ export function generateStaticParams() {
 
 type PageParams = { locale: string; slug?: string[] };
 
+/** /fr/base64 and the like: the tool exists only in English, so go there (dev only; see localeStaticParams). */
+function redirectEnglishOnlyTool(locale: string, path: string) {
+    const fallback = englishFallbackPath(`/${locale}${path}`);
+    if (fallback) redirect(fallback);
+}
+
 export async function generateMetadata({ params }: { params: Promise<PageParams> }): Promise<Metadata> {
     const { locale, slug } = await params;
     if (!isLocale(locale) || locale === "en") notFound();
     const path = pathFromSlug(slug);
+    redirectEnglishOnlyTool(locale, path);
     const fallbackTitle = path.startsWith("/") ? path.slice(1) : path;
     const indexed = isIndexablePath(path);
     const noindex = path === "/settings" || path === "/documentation" || path === "/ide";
@@ -55,6 +63,7 @@ export default async function LocalePage({ params }: { params: Promise<PageParam
     const { locale, slug } = await params;
     if (!isLocale(locale) || locale === "en") notFound();
     const path = pathFromSlug(slug);
+    redirectEnglishOnlyTool(locale, path);
     const page = await renderLocalizedPage(path, locale);
     if (!page) notFound();
     return (

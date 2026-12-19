@@ -99,13 +99,33 @@ export const RANKING_LOCALES = LOCALES.filter((locale) => locale.id !== "en").ma
 /** Indexed routes plus chrome pages that still need a locale URL for the switcher. */
 export const LOCALIZED_PATHS = [...INDEXABLE_PATHS, "/settings", "/documentation", "/ide"] as const;
 
+/** Tool pages that exist only in English, such as /base64 (catalog tools). */
+const ENGLISH_ONLY_PATHS = new Set(
+    TOOLS.map((tool) => tool.href).filter((href) => /^\/[^/]+$/.test(href) && !LOCALE_PREFIX_PATHS.has(href)),
+);
+
+/**
+ * For a URL like /fr/base64, whose tool has no French page, the English page
+ * to send the visitor to. Null for any other URL.
+ */
+export function englishFallbackPath(pathname: string): string | null {
+    if (!localeFromPathname(pathname)) return null;
+    const rest = stripLocalePrefix(pathname).replace(/\/+$/, "");
+    return ENGLISH_ONLY_PATHS.has(rest) ? rest : null;
+}
+
 let localeStaticParamsCache: { locale: string; slug: string[] }[] | undefined;
 
 export function localeStaticParams(): { locale: string; slug: string[] }[] {
     if (localeStaticParamsCache) return localeStaticParamsCache;
     const params: { locale: string; slug: string[] }[] = [];
+    // `next dev` with output: "export" fails with a 500 on any path missing
+    // here, so in dev the English-only tools are listed too and their page
+    // redirects to the English URL. The export leaves them out (no extra
+    // files); there the 404 page does the same redirect.
+    const paths = process.env.NODE_ENV === "development" ? [...LOCALIZED_PATHS, ...ENGLISH_ONLY_PATHS] : LOCALIZED_PATHS;
     for (const locale of RANKING_LOCALES) {
-        for (const path of LOCALIZED_PATHS) {
+        for (const path of paths) {
             params.push({
                 locale,
                 slug: path === "/" ? [] : path.slice(1).split("/"),
