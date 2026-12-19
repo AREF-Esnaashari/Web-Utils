@@ -29,6 +29,25 @@ export function pickAdsterraUnit(availableWidth: number): AdsterraUnit | null {
 }
 
 /**
+ * A tall unit for the right-hand rail beside centered tools: 160x600
+ * (skyscraper) or 300x600 (half page). Adsterra fixes the size per key, so
+ * create the unit in the Adsterra dashboard and put its key here. Until then
+ * the rail shows the 300x250 rectangle.
+ */
+export const ADSTERRA_RAIL_UNIT: AdsterraUnit | null = null;
+
+/** Space kept between the rail ad and the content or window edge, in px. */
+export const RAIL_GUTTER = 24;
+
+/** The unit for a rail of this width: the tall unit when set and it fits, else the rectangle, else none. */
+export function pickRailUnit(railWidth: number, tallUnit: AdsterraUnit | null = ADSTERRA_RAIL_UNIT): AdsterraUnit | null {
+    const usable = railWidth - 2 * RAIL_GUTTER;
+    if (tallUnit && usable >= tallUnit.width) return tallUnit;
+    if (usable >= ADSTERRA_UNITS.rectangle.width) return ADSTERRA_UNITS.rectangle;
+    return null;
+}
+
+/**
  * The document for one banner's iframe: Adsterra's snippet, plus a reporter
  * that tells the parent whether an ad frame appeared ("filled") or the script
  * failed or rendered nothing, e.g. blocked by an ad blocker ("empty").

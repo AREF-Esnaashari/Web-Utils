@@ -4,6 +4,8 @@ import {
     ADSTERRA_UNITS,
     buildAdsterraDocument,
     pickAdsterraUnit,
+    pickRailUnit,
+    RAIL_GUTTER,
 } from "@/lib/ads/adsterra";
 
 describe("pickAdsterraUnit", () => {
@@ -35,5 +37,20 @@ describe("buildAdsterraDocument", () => {
 
     it("rejects a key that could break out of the document", () => {
         expect(() => buildAdsterraDocument({ key: '"></script><script>', width: 300, height: 250 })).toThrow();
+    });
+});
+
+describe("pickRailUnit", () => {
+    const tall = { key: "a".repeat(32), width: 160, height: 600 };
+
+    it("uses the rectangle while no tall unit is set", () => {
+        expect(pickRailUnit(300 + 2 * RAIL_GUTTER, null)).toBe(ADSTERRA_UNITS.rectangle);
+        expect(pickRailUnit(299 + 2 * RAIL_GUTTER, null)).toBeNull();
+    });
+
+    it("prefers the tall unit once it is set and fits, even in a narrower rail", () => {
+        expect(pickRailUnit(400, tall)).toBe(tall);
+        expect(pickRailUnit(160 + 2 * RAIL_GUTTER, tall)).toBe(tall);
+        expect(pickRailUnit(159 + 2 * RAIL_GUTTER, tall)).toBeNull();
     });
 });

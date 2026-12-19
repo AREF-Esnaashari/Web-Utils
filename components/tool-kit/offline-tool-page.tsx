@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { Download } from "lucide-react";
 import { FileDropZone } from "@/components/tool-kit/file-drop-zone";
 import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
+import { CenteredToolColumn } from "@/components/tool-kit/frame";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -55,17 +56,15 @@ export function OfflineToolPage({ slug, children }: { slug: string; children?: R
     return (
         <ToolPageShell
             toolSlot={
-                <div className="h-full min-h-0 overflow-auto bg-background custom-scrollbar">
-                    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-6 md:p-8">
-                        <header className="space-y-2">
-                            <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
-                            <p className="text-sm text-muted-foreground">{description}</p>
-                        </header>
-                        <div className="rounded-xl border bg-card p-5 shadow-sm md:p-6">
-                            <ToolBody slug={slug} />
-                        </div>
+                <CenteredToolColumn>
+                    <header className="space-y-2">
+                        <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
+                        <p className="text-sm text-muted-foreground">{description}</p>
+                    </header>
+                    <div className="rounded-xl border bg-card p-5 shadow-sm md:p-6">
+                        <ToolBody slug={slug} />
                     </div>
-                </div>
+                </CenteredToolColumn>
             }
         >
             {children}

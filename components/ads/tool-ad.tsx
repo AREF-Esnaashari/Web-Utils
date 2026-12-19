@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { AdSlot } from "@/components/ads/ad-slot";
 import { ToolSideAd } from "@/components/ads/tool-side-ad";
+import { isRailShowing, subscribeRail } from "@/lib/ads/rail-state";
 
 /** Wide enough for the ~760px horizontal banner at the right without crowding the tool. */
 const SIDE_AD_QUERY = "(min-width: 1024px)";
@@ -20,6 +21,8 @@ function subscribe(onChange: () => void) {
  * - Wide screens: the Adsterra slide-in card at the right, plus an AdSense-only
  *   in-page slot. AdSense never goes in the floating card; while AdSense has
  *   nothing to show (e.g. during site review) that slot collapses to nothing.
+ *   While the right-hand rail beside a centered tool shows an ad, the
+ *   slide-in card is left out.
  */
 export function ToolAd() {
     const wide = useSyncExternalStore(
@@ -27,12 +30,13 @@ export function ToolAd() {
         () => window.matchMedia(SIDE_AD_QUERY).matches,
         () => null,
     );
+    const railShowing = useSyncExternalStore(subscribeRail, isRailShowing, () => false);
     if (wide === null) return null;
     if (!wide) return <AdSlot />;
     return (
         <>
             <AdSlot adsterraFallback={false} />
-            <ToolSideAd />
+            {railShowing ? null : <ToolSideAd />}
         </>
     );
 }
