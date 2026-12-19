@@ -54,3 +54,11 @@ describe("pickRailUnit", () => {
         expect(pickRailUnit(159 + 2 * RAIL_GUTTER, tall)).toBeNull();
     });
 });
+
+describe("rail unit", () => {
+    it("uses the 160x600 skyscraper by default", () => {
+        expect(pickRailUnit(1000)).toBe(ADSTERRA_UNITS.skyscraper);
+        expect(ADSTERRA_UNITS.skyscraper).toMatchObject({ width: 160, height: 600 });
+        expect(() => buildAdsterraDocument(ADSTERRA_UNITS.skyscraper)).not.toThrow();
+    });
+});

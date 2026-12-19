@@ -14,6 +14,7 @@ export type AdsterraUnit = {
 export const ADSTERRA_UNITS = {
     leaderboard: { key: "db1848eecf00fe28986d7225db5a0ef3", width: 728, height: 90 },
     rectangle: { key: "c36e29181b4944f7981903e0f11f2048", width: 300, height: 250 },
+    skyscraper: { key: "65f1c0ea05de8a66a26bf0e684e6c2a0", width: 160, height: 600 },
 } as const satisfies Record<string, AdsterraUnit>;
 
 export const ADSTERRA_SCRIPT_ORIGIN = "https://bauval.org";
@@ -29,12 +30,11 @@ export function pickAdsterraUnit(availableWidth: number): AdsterraUnit | null {
 }
 
 /**
- * A tall unit for the right-hand rail beside centered tools: 160x600
- * (skyscraper) or 300x600 (half page). Adsterra fixes the size per key, so
- * create the unit in the Adsterra dashboard and put its key here. Until then
- * the rail shows the 300x250 rectangle.
+ * The tall unit for the right-hand rail beside centered tools (160x600
+ * skyscraper, "160x600_1" in the Adsterra dashboard). Where the rail is too
+ * narrow for it, the rail shows nothing.
  */
-export const ADSTERRA_RAIL_UNIT: AdsterraUnit | null = null;
+export const ADSTERRA_RAIL_UNIT: AdsterraUnit | null = ADSTERRA_UNITS.skyscraper;
 
 /** Space kept between the rail ad and the content or window edge, in px. */
 export const RAIL_GUTTER = 24;
