@@ -69,7 +69,7 @@ function check() {
 }
 window.addEventListener("load", function () { setTimeout(check, 1500); });
 setTimeout(check, 10000);
-var atOptions = ${options};
+window.atOptions = ${options};
 </script>
 <script data-cfasync="false" src="${ADSTERRA_SCRIPT_ORIGIN}/22/${unit.key}" onerror="report('empty')"></script>
 </body></html>`;

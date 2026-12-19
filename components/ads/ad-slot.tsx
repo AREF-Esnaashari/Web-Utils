@@ -42,7 +42,10 @@ export function AdSlot({
     // AdSense first. If it stays empty (unfilled, e.g. while the site is under
     // review, or blocked) an Adsterra banner takes the slot; if that is empty
     // too, the whole slot is removed so visitors never see a labelled blank box.
-    const [source, setSource] = useState<"adsense" | "adsterra" | "none">("adsense");
+    const [chosen, setSource] = useState<"adsense" | "adsterra" | "none">("adsense");
+    // If the fallback is switched off after this slot fell back (another Adsterra ad
+    // appeared on the page), drop the slot rather than show two.
+    const source = chosen === "adsterra" && !adsterraFallback ? "none" : chosen;
     if (source === "none") return null;
     return (
         <ConsentGate>

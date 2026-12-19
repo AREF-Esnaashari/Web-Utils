@@ -1,6 +1,7 @@
 "use client";
 
 import { ToolAdRail } from "@/components/ads/tool-ad-rail";
+import { ToolColumnAd } from "@/components/ads/tool-column-ad";
 import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
 import { useI18n } from "@/components/layout/locale-provider";
 
@@ -13,7 +14,10 @@ export function CenteredToolColumn({ children }: { children: React.ReactNode }) 
     return (
         <div className="h-full min-h-0 overflow-auto bg-background custom-scrollbar">
             <div className="grid min-h-full grid-cols-[minmax(0,1fr)_minmax(0,48rem)_minmax(0,1fr)]">
-                <div className="col-start-2 row-start-1 flex w-full flex-col gap-6 p-6 md:p-8">{children}</div>
+                <div className="col-start-2 row-start-1 flex w-full flex-col gap-6 p-6 md:p-8">
+                    {children}
+                    <ToolColumnAd />
+                </div>
                 <ToolAdRail />
             </div>
         </div>

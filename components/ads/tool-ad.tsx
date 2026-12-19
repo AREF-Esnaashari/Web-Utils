@@ -32,7 +32,8 @@ export function ToolAd() {
     );
     const railShowing = useSyncExternalStore(subscribeRail, isRailShowing, () => false);
     if (wide === null) return null;
-    if (!wide) return <AdSlot />;
+    // Narrow: when the ad under the tool is showing, this slot stays AdSense-only.
+    if (!wide) return <AdSlot adsterraFallback={!railShowing} />;
     return (
         <>
             <AdSlot adsterraFallback={false} />
