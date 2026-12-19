@@ -49,7 +49,7 @@ export default function PrivacyPolicyPage() {
                     <section>
                         <h2 className="text-xl font-semibold text-foreground mb-3">2. Your tool data</h2>
                         <p>Formatting, converting, previewing, editing and generating all run with JavaScript and WebAssembly on your device. That content is not sent to our servers and we cannot see it.</p>
-                        <p className="mt-2">Some tools download open-source libraries from public CDNs when you use them: the HTML preview (Bootstrap and Tailwind CSS from cdn.jsdelivr.net and cdn.tailwindcss.com), the diagram editor (rough.js from cdn.jsdelivr.net) and the Python code visualizer (Pyodide from cdn.jsdelivr.net). Like any web request, these providers receive your IP address and browser details, but not your content. Markup you preview can itself load external resources, which is under your control.</p>
+                        <p className="mt-2">Some tools download open-source libraries from public CDNs when you use them: the HTML preview (Bootstrap and Tailwind CSS from cdn.jsdelivr.net and cdn.tailwindcss.com), the diagram editor (rough.js from cdn.jsdelivr.net) and the Python code visualizer (Pyodide from cdn.jsdelivr.net) and the React preview (React, plus any npm packages your component imports, from esm.sh, and Tailwind CSS from cdn.tailwindcss.com). Like any web request, these providers receive your IP address and browser details, but not your content. Markup you preview can itself load external resources, which is under your control.</p>
                     </section>
 
                     <section>
