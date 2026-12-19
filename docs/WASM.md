@@ -1,6 +1,6 @@
 # Rust / WebAssembly 🦀
 
-The crate in `wasm/` is compiled with `wasm-pack` to `wasm/pkg/` and lazy-loaded only by tools that call `getWasmModule()` (`wasm/loader.ts`, re-exported from `lib/wasm-loader.ts`). The password generator, strength meter, hashes, leak check, and hash cracker use it. The module also initialises inside the password worker.
+The crate in `wasm/` is compiled with `wasm-pack` to `wasm/pkg/` and lazy-loaded only by tools that call `getWasmModule()` (`wasm/loader.ts`). The password generator, strength meter, hashes, leak check, and hash cracker use it. The module also initialises inside the password worker.
 
 ## When to use Rust/WASM
 

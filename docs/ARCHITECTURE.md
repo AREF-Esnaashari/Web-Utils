@@ -57,43 +57,38 @@ No code, database schemas, uploaded images, or credentials ever leave the client
 
 ## 🗂️ Project Directory Structure
 
+The full rules live in [Project Structure](./STRUCTURE.md); this is the map.
+
 ```
 Web-Utils/
-├── app/                        # Next.js App Router routes & metadata
-│   ├── code-visualizer/        # /code-visualizer route
-│   ├── sql-visualization/      # /sql-visualization route
-│   ├── code-video/             # /code-video route
-│   ├── image-editor/           # /image-editor route
-│   ├── video-editor/           # /video-editor route
-│   ├── json-formatter/ …       # one route per format (html-preview, csv-viewer, …)
-│   ├── editor/                 # /editor route
-│   ├── draw/                   # /draw canvas route
-│   ├── crypto/                 # /crypto cryptographic tools
-│   ├── password/               # /password strength & generator
-│   ├── time/                   # /time epoch converter
-│   ├── dummy/                  # /dummy mock file generator
+├── app/                        # Routes only: one top-level folder per tool
+│   ├── <slug>/                 # layout.tsx (metadata) + page.tsx (thin)
+│   │   └── _components/        # Private UI for multi-file tools (code-visualizer, sql-visualization, draw, …)
+│   ├── [locale]/[[...slug]]/   # Translated copies of indexable pages
+│   ├── og/[image]/             # Build-time Open Graph images
 │   ├── layout.tsx              # Root HTML shell & Speculation rules
-│   └── sitemap.ts              # Automated dynamic XML sitemap
-├── components/                 # Feature-scoped & shared UI components
-│   ├── code-visualizer/        # Stack frame nodes, heap nodes, canvas
-│   ├── sql-visualization/      # ER diagram view, query flow, schema tabs
-│   ├── image-editor/           # Crop overlays, filters, canvas ops
-│   ├── video-editor/           # Trimming scrubber, canvas exporter
-│   ├── shared/                 # ToolPageShell, resizable panes
+│   └── sitemap.ts, robots.ts, manifest.ts
+├── components/
+│   ├── tools/                  # One file per single-file tool: <slug>.tsx
+│   ├── tool-kit/               # Shared tool scaffolds: file/form/text tool, page shell, drop zone, …
+│   ├── layout/                 # App shell: navbar, sidebar, footer, command menu, providers
+│   ├── consent/  ads/  seo/    # Cookie consent, ad slots, JSON-LD
+│   ├── editor/  workspace/  format-tool/  preview-pane/  json/   # Features shared by several routes
 │   └── ui/                     # Radix & Tailwind UI primitives
-├── hooks/                      # Shared React hooks (useEditor, useFavorites, useLocalStorage, …)
-├── lib/                        # Core framework-independent libraries & constants
-│   ├── catalog/                # Domain-split catalog tool handlers (pdf, image, audio, data, …)
-│   ├── catalog-ops.ts          # Typed catalog handler registry & router
-│   ├── tool-worker.ts          # Typed worker protocol, client, image & password workers
-│   ├── image/                  # Pixel kernels and worker-backed processImage()
-│   ├── password/               # Hash-cracker jobs (WASM in a worker)
-│   ├── code-visualizer/        # JS/Python tracers and layout engines
-│   ├── constants/              # Tool registry (tools.ts) & navigation
-│   └── formats.ts              # Supported document format definitions
-├── wasm/                       # Rust crate + wasm-pack output (password/hash)
-├── docs/                       # Architecture, workers, WASM, performance
-├── public/                     # Static assets, sql-wasm, ads.txt
+├── hooks/                      # Shared React hooks
+├── lib/                        # Framework-free logic
+│   ├── catalog/                # Catalog registry (index.ts) and per-domain handlers
+│   ├── i18n/  seo/  og/        # Locales and translated SEO, tool metadata, OG cards
+│   ├── workers/                # Typed worker protocol, client and handlers
+│   ├── image/  password/  video-to-mp3/   # Worker-backed processing (*.worker.ts)
+│   ├── constants/              # Tool registry (tools.ts), formats, GitHub links
+│   ├── mcp/                    # Cloudflare Worker entry for /mcp
+│   └── *.ts                    # Pure logic for individual tools, unit-tested in tests/unit/
+├── data/  types/               # Static data, ambient declarations
+├── tests/unit/                 # Vitest, including architecture.test.ts
+├── scripts/  extension/  wasm/ # Build scripts, browser/editor extensions, Rust crate
+├── docs/                       # Architecture, structure, workers, WASM, performance
+└── public/                     # Static assets, sql-wasm, ads.txt
 ```
 
 ### Enforced Dependency Direction

@@ -82,7 +82,19 @@ No `common/`, `shared/` or `misc/` folders: name a folder after what it holds.
 
 ## Barrel files
 
-Do not add `index.ts` files that only re-export. Import the module directly. Barrels pull whole folders into a bundle and hide where code lives. Existing exceptions: `lib/i18n/index.ts` (it holds real code).
+Do not add `index.ts` files that only re-export. Import the module directly. Barrels pull whole folders into a bundle and hide where code lives. `lib/i18n/index.ts` and `lib/catalog/index.ts` are not barrels: they hold the module's own code, so `@/lib/i18n` and `@/lib/catalog` stay short import paths.
+
+## What the tests enforce
+
+`tests/unit/architecture.test.ts` fails when:
+
+- `lib/` imports React or a UI folder, or `components/`/`hooks/` import `app/`
+- a top-level `app/` folder lacks `page.tsx` or `layout.tsx`
+- a file or folder under `app/`, `components/`, `hooks/` or `lib/` is not kebab-case
+- `components/` has a `common/`, `shared/`, `misc/`, `helpers/` or `utils/` folder
+- `components/tools/` has a subfolder, a file with no matching route, or a file imported by anything but its own `page.tsx`
+- a file only re-exports other modules (barrel or shim)
+- `lib/catalog/ops.ts` exceeds 100 lines or a `lib/catalog/` file exceeds 500
 
 ## Adding a tool (checklist)
 

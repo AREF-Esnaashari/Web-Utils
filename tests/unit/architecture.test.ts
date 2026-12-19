@@ -69,6 +69,79 @@ describe("project architecture boundaries", () => {
         expect(missingLayout).toEqual([]);
     });
 
+    it("names source files and folders in kebab-case (docs/STRUCTURE.md)", () => {
+        // Next.js route segments may be [dynamic], [[...catchAll]] or _private.
+        const segment = /^(?:_?[a-z0-9]+(?:-[a-z0-9]+)*|\[\[?(?:\.\.\.)?[a-z]+\]\]?)$/;
+        const file = /^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)*\.(?:ts|tsx)$/;
+        const violations: string[] = [];
+        for (const dir of ["app", "components", "hooks", "lib"]) {
+            for (const full of walkTs(path.join(ROOT, dir))) {
+                const parts = rel(full).split("/");
+                const name = parts.pop()!;
+                if (!file.test(name)) violations.push(rel(full));
+                for (const p of parts.slice(1)) {
+                    if (!segment.test(p)) violations.push(`${rel(full)} (folder "${p}")`);
+                }
+            }
+        }
+        expect([...new Set(violations)]).toEqual([]);
+    });
+
+    it("has no vague catch-all folders in components/", () => {
+        const vague = ["common", "shared", "misc", "helpers", "utils"];
+        const present = fs
+            .readdirSync(path.join(ROOT, "components"), { withFileTypes: true })
+            .filter((e) => e.isDirectory() && vague.includes(e.name))
+            .map((e) => e.name);
+        expect(present).toEqual([]);
+    });
+
+    it("keeps components/tools/ flat, one file per route, used only by that route", () => {
+        const toolsDir = path.join(ROOT, "components/tools");
+        const problems: string[] = [];
+        for (const ent of fs.readdirSync(toolsDir, { withFileTypes: true })) {
+            if (ent.isDirectory()) {
+                problems.push(`components/tools/${ent.name}/ is a folder`);
+                continue;
+            }
+            const slug = ent.name.replace(/\.tsx?$/, "");
+            if (!fs.existsSync(path.join(ROOT, "app", slug, "page.tsx"))) {
+                problems.push(`components/tools/${ent.name} has no app/${slug}/page.tsx`);
+            }
+        }
+        const importer = /from\s+["']@\/components\/tools\/([^"']+)["']/g;
+        for (const dir of ["app", "components", "hooks", "lib"]) {
+            for (const full of walkTs(path.join(ROOT, dir))) {
+                const r = rel(full);
+                for (const m of fs.readFileSync(full, "utf8").matchAll(importer)) {
+                    if (r !== `app/${m[1]}/page.tsx`) problems.push(`${r} imports components/tools/${m[1]}`);
+                }
+            }
+        }
+        expect(problems).toEqual([]);
+    });
+
+    it("has no re-export-only shim or barrel files", () => {
+        const allowed = new Set<string>([]);
+        const shims: string[] = [];
+        for (const dir of ["app", "components", "hooks", "lib"]) {
+            for (const full of walkTs(path.join(ROOT, dir))) {
+                const r = rel(full);
+                if (allowed.has(r) || r.endsWith(".d.ts")) continue;
+                const code = fs
+                    .readFileSync(full, "utf8")
+                    .replace(/\/\*[\s\S]*?\*\//g, "")
+                    .split(/\r?\n/)
+                    .map((l) => l.replace(/\/\/.*$/, "").trim())
+                    .filter(Boolean);
+                if (code.length > 0 && code.every((l) => /^export\s+(?:\*|\{[^}]*\}|type\s+\{[^}]*\})\s+from\s+["'][^"']+["'];?$/.test(l))) {
+                    shims.push(r);
+                }
+            }
+        }
+        expect(shims).toEqual([]);
+    });
+
     it("keeps lib/catalog/ domain modules focused and under 500 lines", () => {
         const routerLines = fs.readFileSync(path.join(ROOT, "lib/catalog/ops.ts"), "utf8").split(/\r?\n/).length;
         expect(routerLines).toBeLessThanOrEqual(100);

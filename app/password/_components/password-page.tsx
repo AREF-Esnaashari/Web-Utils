@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { withBasePath } from "@/lib/base-path";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { getWasmModule } from "@/lib/wasm-loader";
+import { getWasmModule } from "@/wasm/loader";
 import { GeneratorTab } from "@/app/password/_components/generator-tab";
 import { CrackerTab } from "@/app/password/_components/cracker-tab";
 

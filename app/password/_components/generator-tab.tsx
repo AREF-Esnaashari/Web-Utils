@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { TabsContent } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import gsap from "gsap";
-import { getWasmModule } from "@/lib/wasm-loader";
+import { getWasmModule } from "@/wasm/loader";
 
 const HASH_RATES = [
   { value: 100_000, label: "Old Smartphone (100 kH/s)" },
