@@ -13,8 +13,8 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
-import { downloadBytes } from "@/components/offline/download";
-import { ToolFrame } from "@/components/tools/_frame";
+import { downloadBytes } from "@/lib/download";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { fetchCodeGenerator } from "@/lib/tools/developer";
 
 const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE"] as const;

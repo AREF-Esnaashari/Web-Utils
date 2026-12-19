@@ -1,6 +1,6 @@
 "use client";
 
-import { TextTool } from "@/components/tools/_text-tool";
+import { TextTool } from "@/components/tool-kit/text-tool";
 import { ipv6Calculator } from "@/lib/tools/developer";
 
 export function Ipv6CalculatorPage() {

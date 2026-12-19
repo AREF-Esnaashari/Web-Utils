@@ -1,6 +1,6 @@
 "use client";
 
-import { TextTool } from "@/components/tools/_text-tool";
+import { TextTool } from "@/components/tool-kit/text-tool";
 import { sortLines } from "@/lib/tools/text";
 
 export function SortLinesPage() {

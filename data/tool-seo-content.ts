@@ -1,4 +1,4 @@
-import type { ToolSeoContent } from "@/components/shared/tool-seo-section";
+import type { ToolSeoContent } from "@/components/tool-kit/tool-seo-section";
 
 // Below-the-fold SEO/how-to content for each tool page, keyed by its canonical
 // path. Kept separate from the page components so the copy can be reviewed

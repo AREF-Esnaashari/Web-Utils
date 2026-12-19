@@ -1,6 +1,6 @@
 "use client";
 
-import { FileTool } from "@/components/tools/_file-tool";
+import { FileTool } from "@/components/tool-kit/file-tool";
 import { sharpenImage } from "@/lib/tools/image";
 
 export function SharpenImagePage() {

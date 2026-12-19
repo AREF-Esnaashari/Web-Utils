@@ -1,6 +1,6 @@
 "use client";
 
-import { TextTool } from "@/components/tools/_text-tool";
+import { TextTool } from "@/components/tool-kit/text-tool";
 import { base58Base85Codec } from "@/lib/tools/developer";
 
 export function Base58Base85CodecPage() {

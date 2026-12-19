@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { Button } from "@/components/ui/button";
-import { MonacoEditor as Editor, type OnMount } from '@/components/shared/lazy-monaco';
+import { MonacoEditor as Editor, type OnMount } from '@/components/tool-kit/lazy-monaco';
 import { useTheme } from 'next-themes';
 import { Copy as CopyIcon, Download, FileEdit, Maximize2, Minimize2, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { PreviewPane } from '@/components/preview-pane/preview-pane';

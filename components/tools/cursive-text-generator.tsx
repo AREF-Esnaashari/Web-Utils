@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { Check, Copy, Download, Sparkles, Trash2 } from "lucide-react";
-import { downloadBytes } from "@/components/offline/download";
-import { ToolFrame } from "@/components/tools/_frame";
+import { downloadBytes } from "@/lib/download";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useI18n } from "@/components/layout/locale-provider";
-import { ToolFrame } from "@/components/tools/_frame";
+import { ToolFrame } from "@/components/tool-kit/frame";
 
 export function ComingSoonTool({ name, description }: { name: string; description: string }) {
     const { t } = useI18n();

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { downloadBytes } from "@/components/offline/download";
-import { ToolFrame } from "@/components/tools/_frame";
+import { downloadBytes } from "@/lib/download";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

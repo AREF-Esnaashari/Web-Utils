@@ -10,7 +10,7 @@ Measurements below were taken on 2026-12-12, Windows 11, Chrome-class V8, Node 2
 | :--- | :--- | :--- | :--- |
 | `/` | App shell, first 36 tool cards | < 1 s on broadband | Remaining cards mount as you scroll (`lib/visible-tools.ts`); sidebar categories stay collapsed until opened |
 | `/time`, `/qr`, `/crypto` | Route chunk, no Monaco / WASM / mermaid | < 1 s | Lightweight utilities |
-| `/json-formatter` and other format pages | Monaco (dynamic) when the editor mounts | Editor skeleton then Monaco | `components/shared/lazy-monaco.tsx` |
+| `/json-formatter` and other format pages | Monaco (dynamic) when the editor mounts | Editor skeleton then Monaco | `components/tool-kit/lazy-monaco.tsx` |
 | `/password` | Route chunk; WASM on first generate / strength / crack | WASM fetch + init after interaction | `getWasmModule()` |
 | `/image-editor` | Route chunk, canvas | Immediate empty drop zone | Worker starts on first large op / export |
 | `/video-editor` | Route chunk, MediaRecorder capability check | Immediate empty drop zone | Export is real-time, window thread |

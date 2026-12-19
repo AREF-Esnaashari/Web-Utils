@@ -5,7 +5,7 @@ import { ArrowDownUp, Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ToolFrame } from "@/components/tools/_frame";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { brailleToText, textToBraille } from "@/lib/braille";
 
 type Direction = "to-braille" | "to-text";

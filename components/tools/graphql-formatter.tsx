@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { Braces, Check, Code2, Copy, Download, Trash2, Upload } from "lucide-react";
-import { downloadBytes } from "@/components/offline/download";
-import { MonacoEditor as Editor } from "@/components/shared/lazy-monaco";
+import { downloadBytes } from "@/lib/download";
+import { MonacoEditor as Editor } from "@/components/tool-kit/lazy-monaco";
 import { Button } from "@/components/ui/button";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";

@@ -1,5 +1,5 @@
 import { SubtitleSyncShifterPage } from "@/components/tools/subtitle-sync-shifter";
-import { ToolPageShell } from "@/components/shared/tool-page-shell";
+import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("subtitle-sync-shifter");

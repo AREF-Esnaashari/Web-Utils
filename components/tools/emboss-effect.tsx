@@ -1,6 +1,6 @@
 "use client";
 
-import { FileTool } from "@/components/tools/_file-tool";
+import { FileTool } from "@/components/tool-kit/file-tool";
 import { embossEffect } from "@/lib/tools/image";
 
 export function EmbossEffectPage() {

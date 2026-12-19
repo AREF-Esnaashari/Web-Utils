@@ -1,6 +1,6 @@
 "use client";
 
-import { FormTool } from "@/components/tools/_form-tool";
+import { FormTool } from "@/components/tool-kit/form-tool";
 import { dtmfToneGenerator } from "@/lib/tools/audio";
 
 export function DtmfToneGeneratorPage() {

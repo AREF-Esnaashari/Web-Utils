@@ -2,13 +2,13 @@
 
 import { useMemo, useRef, useState } from "react";
 import { AlertCircle, Download, RotateCcw, Wand2 } from "lucide-react";
-import { FileDropZone } from "@/components/shared/file-drop-zone";
+import { FileDropZone } from "@/components/tool-kit/file-drop-zone";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { downloadBytes } from "@/components/offline/download";
+import { downloadBytes } from "@/lib/download";
 import {
     alignSubtitlesToFirstCue,
     detectSubtitleFormat,

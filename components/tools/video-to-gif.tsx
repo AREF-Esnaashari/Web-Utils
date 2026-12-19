@@ -2,14 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, Film, RotateCcw } from "lucide-react";
-import { FileDropZone } from "@/components/shared/file-drop-zone";
-import { OperationStatus, type OperationPhase } from "@/components/shared/operation-status";
-import { ToolFrame } from "@/components/tools/_frame";
+import { FileDropZone } from "@/components/tool-kit/file-drop-zone";
+import { OperationStatus, type OperationPhase } from "@/components/tool-kit/operation-status";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { downloadBytes } from "@/components/offline/download";
+import { downloadBytes } from "@/lib/download";
 import { VIDEO_SIZE_WARN_BYTES, formatBytes } from "@/lib/files";
 import {
     GIF_MAX_FPS,

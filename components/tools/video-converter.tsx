@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, Film, RotateCcw, X } from "lucide-react";
-import { FileDropZone } from "@/components/shared/file-drop-zone";
-import { OperationStatus } from "@/components/shared/operation-status";
+import { FileDropZone } from "@/components/tool-kit/file-drop-zone";
+import { OperationStatus } from "@/components/tool-kit/operation-status";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
@@ -14,7 +14,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { ToolFrame } from "@/components/tools/_frame";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { useVideoConversion } from "@/hooks/use-video-conversion";
 import { VIDEO_SIZE_WARN_BYTES, formatBytes } from "@/lib/files";
 import {

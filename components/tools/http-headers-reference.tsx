@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Check, Copy, Download, FileText, Search } from "lucide-react";
-import { ToolFrame } from "@/components/tools/_frame";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

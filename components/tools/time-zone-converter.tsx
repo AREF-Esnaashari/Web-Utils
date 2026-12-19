@@ -1,6 +1,6 @@
 "use client";
 
-import { FormTool } from "@/components/tools/_form-tool";
+import { FormTool } from "@/components/tool-kit/form-tool";
 import { timeZoneConverter } from "@/lib/tools/calc";
 
 export function TimeZoneConverterPage() {

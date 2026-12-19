@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ToolFrame } from "@/components/tools/_frame";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";

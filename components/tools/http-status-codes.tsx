@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ToolFrame } from "@/components/tools/_frame";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { getAllStatusCodes, lookupStatusCode } from "@/lib/http-status-codes";
 
 type StatusCategory = "1xx" | "2xx" | "3xx" | "4xx" | "5xx";

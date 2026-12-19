@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { Check, Copy, Download, FileCode2, RotateCcw, Search, Trash2 } from "lucide-react";
-import { downloadBytes } from "@/components/offline/download";
-import { ToolFrame } from "@/components/tools/_frame";
+import { downloadBytes } from "@/lib/download";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";

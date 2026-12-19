@@ -5,7 +5,7 @@ import { Braces, Check, Copy, Download, Eraser, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ToolFrame } from "@/components/tools/_frame";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { htmlFormatter } from "@/lib/tools/developer";
 
 const SAMPLE_HTML = "<div><h1>Hello</h1><p>Formatted <b>HTML</b>, indented in your browser.</p></div>";

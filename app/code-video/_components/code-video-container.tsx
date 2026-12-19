@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Progress } from "@/components/ui/progress";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
-import { MonacoEditor as Editor } from "@/components/shared/lazy-monaco";
+import { MonacoEditor as Editor } from "@/components/tool-kit/lazy-monaco";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 
 import { CodeVideoConfig, DEFAULT_CONFIG, RESOLUTIONS } from "./types";

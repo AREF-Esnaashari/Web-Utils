@@ -3,8 +3,8 @@
 import type { ReactNode } from "react";
 import { useMemo, useState } from "react";
 import { Download } from "lucide-react";
-import { FileDropZone } from "@/components/shared/file-drop-zone";
-import { ToolPageShell } from "@/components/shared/tool-page-shell";
+import { FileDropZone } from "@/components/tool-kit/file-drop-zone";
+import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -17,7 +17,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
-import { downloadBytes } from "@/components/offline/download";
+import { downloadBytes } from "@/lib/download";
 import { imagesToPdf, mergePdfs, rotatePdf, splitPdf, tableToPdf } from "@/lib/pdf-ops";
 import { extractZip, makeZip } from "@/lib/zip-ops";
 import { CASE_OPTIONS, changeCase, countText, type CaseOption } from "@/lib/text-ops";
@@ -26,7 +26,7 @@ import { base64ToUtf8, decodeUrl, encodeUrl, hashText, utf8ToBase64 } from "@/li
 import { csvToXlsx, sheetToCsv, xlsxToSheets, type WorkbookSheet } from "@/lib/xlsx-ops";
 import { parseCsv } from "@/lib/csv";
 import { localizedToolName } from "@/lib/i18n";
-import type { FileDropZoneProps } from "@/components/shared/file-drop-zone";
+import type { FileDropZoneProps } from "@/components/tool-kit/file-drop-zone";
 
 const META: Record<string, { title: string; description: string }> = {
     "merge-pdf": { title: "Merge PDF", description: "Combine PDF files in the order you pick. Nothing is uploaded." },

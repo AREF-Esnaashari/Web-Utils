@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { Download } from "lucide-react";
-import { FileDropZone } from "@/components/shared/file-drop-zone";
+import { FileDropZone } from "@/components/tool-kit/file-drop-zone";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { downloadBytes } from "@/components/offline/download";
+import { downloadBytes } from "@/lib/download";
 import { useI18n } from "@/components/layout/locale-provider";
-import { ToolFrame } from "@/components/tools/_frame";
+import { ToolFrame } from "@/components/tool-kit/frame";
 
 export interface FileToolField {
     id: string;

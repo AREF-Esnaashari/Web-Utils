@@ -1,6 +1,6 @@
 "use client";
 
-import { FileTool } from "@/components/tools/_file-tool";
+import { FileTool } from "@/components/tool-kit/file-tool";
 import { imageViewer } from "@/lib/tools/image";
 
 export function ImageViewerPage() {

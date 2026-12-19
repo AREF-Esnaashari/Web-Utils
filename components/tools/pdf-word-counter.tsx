@@ -1,6 +1,6 @@
 "use client";
 
-import { FileTool } from "@/components/tools/_file-tool";
+import { FileTool } from "@/components/tool-kit/file-tool";
 import { pdfWordCounter } from "@/lib/tools/pdf";
 
 export function PdfWordCounterPage() {

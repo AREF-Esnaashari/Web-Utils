@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { Copy, Download, Maximize2, Minimize2, Plus, X } from "lucide-react";
 import { toast } from "sonner";
-import { MonacoEditor as Editor, type OnMount } from "@/components/shared/lazy-monaco";
+import { MonacoEditor as Editor, type OnMount } from "@/components/tool-kit/lazy-monaco";
 import { Button } from "@/components/ui/button";
 import {
     activeTab,

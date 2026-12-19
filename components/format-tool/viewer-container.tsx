@@ -20,7 +20,7 @@ import { labelForFormat } from '@/lib/format-labels';
 import { copyAsCode } from '@/lib/copy-as-code';
 import { toast } from 'sonner';
 import { Button } from "@/components/ui/button";
-import { MonacoEditor as Editor } from '@/components/shared/lazy-monaco';
+import { MonacoEditor as Editor } from '@/components/tool-kit/lazy-monaco';
 import { useTheme } from 'next-themes';
 import {
     Code2,

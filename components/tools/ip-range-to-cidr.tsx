@@ -5,7 +5,7 @@ import { ArrowLeftRight, Check, Copy, Download, Network } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ToolFrame } from "@/components/tools/_frame";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { ipRangeToCidr } from "@/lib/tools/developer";
 
 const EXAMPLE_START = "192.168.1.10";

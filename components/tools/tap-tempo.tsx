@@ -8,8 +8,8 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
-import { ToolFrame } from "@/components/tools/_frame";
-import { downloadBytes } from "@/components/offline/download";
+import { ToolFrame } from "@/components/tool-kit/frame";
+import { downloadBytes } from "@/lib/download";
 import {
     addTap,
     computeTapTempo,

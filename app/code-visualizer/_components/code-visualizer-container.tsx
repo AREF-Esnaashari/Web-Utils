@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { MonacoEditor as Editor, type OnMount } from "@/components/shared/lazy-monaco";
+import { MonacoEditor as Editor, type OnMount } from "@/components/tool-kit/lazy-monaco";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { computeFitViewport } from "@/lib/sql-visu/fit-view";

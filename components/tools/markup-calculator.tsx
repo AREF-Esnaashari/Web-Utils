@@ -1,6 +1,6 @@
 "use client";
 
-import { FormTool } from "@/components/tools/_form-tool";
+import { FormTool } from "@/components/tool-kit/form-tool";
 import { markupCalculator } from "@/lib/tools/calc";
 
 export function MarkupCalculatorPage() {

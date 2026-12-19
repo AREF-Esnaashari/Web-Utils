@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Check, Copy, Flag, Play, RotateCcw, Square, Timer } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ToolFrame } from "@/components/tools/_frame";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { formatElapsed, Stopwatch } from "@/lib/stopwatch";
 
 export function StopwatchPage() {

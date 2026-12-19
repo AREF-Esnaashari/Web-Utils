@@ -5,7 +5,7 @@ import { useTheme } from "next-themes";
 import { AlertTriangle, Copy, Trash, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { MonacoEditor as Editor } from "@/components/shared/lazy-monaco";
+import { MonacoEditor as Editor } from "@/components/tool-kit/lazy-monaco";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { formatSql } from "@/lib/format-code";

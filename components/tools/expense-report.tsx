@@ -5,8 +5,8 @@ import { Download, Plus, Printer, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { downloadBytes } from "@/components/offline/download";
-import { ToolFrame } from "@/components/tools/_frame";
+import { downloadBytes } from "@/lib/download";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { EXPENSE_CATEGORIES, expenseReportCsv, formatCents, summarizeExpenses, type ExpenseItem } from "@/lib/tools/expense-report";
 
 const today = () => new Date().toISOString().slice(0, 10);

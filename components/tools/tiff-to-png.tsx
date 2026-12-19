@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Download, ImageIcon } from "lucide-react";
-import { FileDropZone } from "@/components/shared/file-drop-zone";
-import { downloadBytes } from "@/components/offline/download";
+import { FileDropZone } from "@/components/tool-kit/file-drop-zone";
+import { downloadBytes } from "@/lib/download";
 import { Button } from "@/components/ui/button";
-import { ToolFrame } from "@/components/tools/_frame";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { decodeTiff, encodePng, pngNameForTiff } from "@/lib/tiff-to-png";
 
 interface Converted {

@@ -1,6 +1,6 @@
 "use client";
 
-import { FormTool } from "@/components/tools/_form-tool";
+import { FormTool } from "@/components/tool-kit/form-tool";
 import { contrastChecker } from "@/lib/tools/design";
 
 export function ContrastCheckerPage() {

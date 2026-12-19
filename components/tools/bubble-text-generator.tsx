@@ -1,6 +1,6 @@
 "use client";
 
-import { TextTool } from "@/components/tools/_text-tool";
+import { TextTool } from "@/components/tool-kit/text-tool";
 import { BUBBLE_TEXT_STYLES } from "@/lib/bubble-text";
 import { bubbleTextGenerator } from "@/lib/tools/text";
 

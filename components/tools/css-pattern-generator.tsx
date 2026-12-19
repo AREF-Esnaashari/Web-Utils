@@ -1,6 +1,6 @@
 "use client";
 
-import { FormTool } from "@/components/tools/_form-tool";
+import { FormTool } from "@/components/tool-kit/form-tool";
 import { cssPatternGenerator } from "@/lib/tools/design";
 
 export function CssPatternGeneratorPage() {

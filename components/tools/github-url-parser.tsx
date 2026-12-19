@@ -5,7 +5,7 @@ import { Check, Copy, Github, Link2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ToolFrame } from "@/components/tools/_frame";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { useI18n } from "@/components/layout/locale-provider";
 import { githubUrlParser } from "@/lib/tools/developer";
 

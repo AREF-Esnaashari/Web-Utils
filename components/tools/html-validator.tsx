@@ -5,7 +5,7 @@ import { AlertTriangle, Check, CheckCircle2, Copy, Eraser, FileCode2 } from "luc
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ToolFrame } from "@/components/tools/_frame";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { validateHtml, validateHtmlIssues, type HtmlValidationIssue } from "@/lib/html-validator";
 
 const VALID_SAMPLE = `<!DOCTYPE html>

@@ -1,6 +1,6 @@
 "use client";
 
-import { FormTool } from "@/components/tools/_form-tool";
+import { FormTool } from "@/components/tool-kit/form-tool";
 import { spacingScaleGenerator } from "@/lib/tools/design";
 
 export function SpacingScaleGeneratorPage() {

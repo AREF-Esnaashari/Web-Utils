@@ -19,7 +19,7 @@ import { toast } from "sonner";
 import { AlertTriangle, Download, Plus, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { MonacoEditor as Editor } from "@/components/shared/lazy-monaco";
+import { MonacoEditor as Editor } from "@/components/tool-kit/lazy-monaco";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { TableNode, type TableNodeData } from "./nodes/table-node";

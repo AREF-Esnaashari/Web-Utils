@@ -12,7 +12,7 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
-import { MonacoEditor as Editor } from "@/components/shared/lazy-monaco";
+import { MonacoEditor as Editor } from "@/components/tool-kit/lazy-monaco";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { svgToDataUrl } from "@/lib/preview-document";
 import { diagramToPng, renderUml, type UmlDiagram } from "@/lib/uml/render";

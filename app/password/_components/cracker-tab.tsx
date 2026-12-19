@@ -10,7 +10,7 @@ import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
 import { HASH_ALGORITHMS } from "@/lib/password/crack";
 import { disposePasswordWorker, runPasswordCrack } from "@/lib/password/process";
-import { OperationStatus } from "@/components/shared/operation-status";
+import { OperationStatus } from "@/components/tool-kit/operation-status";
 import { WorkerCancelledError } from "@/lib/tool-worker";
 
 interface CrackerTabProps {

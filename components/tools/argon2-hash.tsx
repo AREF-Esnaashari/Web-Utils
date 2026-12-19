@@ -1,6 +1,6 @@
 "use client";
 
-import { TextTool } from "@/components/tools/_text-tool";
+import { TextTool } from "@/components/tool-kit/text-tool";
 import { argon2Hash } from "@/lib/tools/security";
 
 export function Argon2HashPage() {

@@ -2,9 +2,9 @@
 
 import { useCallback, useState } from "react";
 import { Check, Copy, FileText, Hash } from "lucide-react";
-import { FileDropZone } from "@/components/shared/file-drop-zone";
+import { FileDropZone } from "@/components/tool-kit/file-drop-zone";
 import { Button } from "@/components/ui/button";
-import { ToolFrame } from "@/components/tools/_frame";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { formatBytes } from "@/lib/files";
 import type { PdfPageCount } from "@/lib/pdf-ops";
 

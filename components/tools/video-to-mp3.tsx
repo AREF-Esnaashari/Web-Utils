@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Download, Film, Music, RotateCcw, X } from "lucide-react";
-import { FileDropZone } from "@/components/shared/file-drop-zone";
-import { OperationStatus, type OperationPhase } from "@/components/shared/operation-status";
-import { ToolFrame } from "@/components/tools/_frame";
+import { FileDropZone } from "@/components/tool-kit/file-drop-zone";
+import { OperationStatus, type OperationPhase } from "@/components/tool-kit/operation-status";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

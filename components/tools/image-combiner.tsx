@@ -2,13 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeftRight, Download, Images, X } from "lucide-react";
-import { FileDropZone } from "@/components/shared/file-drop-zone";
+import { FileDropZone } from "@/components/tool-kit/file-drop-zone";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { downloadBytes } from "@/components/offline/download";
-import { ToolFrame } from "@/components/tools/_frame";
+import { downloadBytes } from "@/lib/download";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { formatBytes } from "@/lib/files";
 import { COMBINE_MODES, combineOptionsFromFields, planCombine, type CombineImageSize, type CombineMode } from "@/lib/image-combine";
 import { imageCombiner } from "@/lib/tools/image";

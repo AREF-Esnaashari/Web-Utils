@@ -1,6 +1,6 @@
 "use client";
 
-import { FileTool } from "@/components/tools/_file-tool";
+import { FileTool } from "@/components/tool-kit/file-tool";
 import { textEncodingConverter } from "@/lib/tools/files";
 
 export function TextEncodingConverterPage() {

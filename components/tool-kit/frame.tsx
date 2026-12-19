@@ -1,6 +1,6 @@
 "use client";
 
-import { ToolPageShell } from "@/components/shared/tool-page-shell";
+import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
 import { useI18n } from "@/components/layout/locale-provider";
 
 export function ToolFrame({

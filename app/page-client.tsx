@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Search, Copy, Check, ArrowUpRight, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { AdsCard } from "@/components/shared/ads-card";
+import { AdsCard } from "@/components/ads/ads-card";
 import { type Category, type Tool, TOOL_CATEGORIES, LISTED_TOOLS, sortToolsByAccess } from "@/lib/constants/tools";
 import { cn } from "@/lib/utils";
 import { FavoriteToggle } from "@/components/layout/favorite-toggle";

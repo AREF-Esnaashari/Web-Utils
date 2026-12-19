@@ -1,6 +1,6 @@
 "use client";
 
-import { ComingSoonTool } from "@/components/tools/_coming-soon";
+import { ComingSoonTool } from "@/components/tool-kit/coming-soon";
 
 export function MuteVideoPage() {
     return (

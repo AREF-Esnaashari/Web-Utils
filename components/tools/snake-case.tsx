@@ -1,6 +1,6 @@
 "use client";
 
-import { TextTool } from "@/components/tools/_text-tool";
+import { TextTool } from "@/components/tool-kit/text-tool";
 import { snakeCase } from "@/lib/tools/text";
 
 export function SnakeCasePage() {

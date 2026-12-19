@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { Button } from "@/components/ui/button";
-import { MonacoEditor as Editor, type OnMount } from '@/components/shared/lazy-monaco';
+import { MonacoEditor as Editor, type OnMount } from '@/components/tool-kit/lazy-monaco';
 import { useTheme } from 'next-themes';
 import {
     Save,

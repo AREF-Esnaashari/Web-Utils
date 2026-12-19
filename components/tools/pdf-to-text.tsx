@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { Copy, Download, FileText } from "lucide-react";
-import { FileDropZone } from "@/components/shared/file-drop-zone";
+import { FileDropZone } from "@/components/tool-kit/file-drop-zone";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { downloadBytes } from "@/components/offline/download";
+import { downloadBytes } from "@/lib/download";
 import { useI18n } from "@/components/layout/locale-provider";
-import { ToolFrame } from "@/components/tools/_frame";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { extractPdfText } from "@/lib/pdf-ops";
 
 export function PdfToTextPage() {

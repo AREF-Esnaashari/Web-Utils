@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { Check, Copy, Download, FileSearch } from "lucide-react";
-import { FileDropZone } from "@/components/shared/file-drop-zone";
+import { FileDropZone } from "@/components/tool-kit/file-drop-zone";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ToolFrame } from "@/components/tools/_frame";
-import { downloadBytes } from "@/components/offline/download";
+import { ToolFrame } from "@/components/tool-kit/frame";
+import { downloadBytes } from "@/lib/download";
 import { useI18n } from "@/components/layout/locale-provider";
 import { pageBoxOrientation, pageBoxPaperName, type PdfPageBox } from "@/lib/page-boxes";
 
