@@ -1,0 +1,15 @@
+{
+  "name": "password",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "password_bg.wasm",
+    "password.js",
+    "password.d.ts"
+  ],
+  "main": "password.js",
+  "types": "password.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

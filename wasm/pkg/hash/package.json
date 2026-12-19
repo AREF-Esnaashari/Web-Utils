@@ -1,0 +1,15 @@
+{
+  "name": "hash",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "hash_bg.wasm",
+    "hash.js",
+    "hash.d.ts"
+  ],
+  "main": "hash.js",
+  "types": "hash.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

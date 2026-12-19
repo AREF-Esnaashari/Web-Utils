@@ -1,0 +1,15 @@
+{
+  "name": "brute_force",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "brute_force_bg.wasm",
+    "brute_force.js",
+    "brute_force.d.ts"
+  ],
+  "main": "brute_force.js",
+  "types": "brute_force.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
