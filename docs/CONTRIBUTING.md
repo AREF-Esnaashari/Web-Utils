@@ -53,6 +53,12 @@ On Windows, `npm test` goes through `tests/run-vitest.mjs`, which fixes a vitest
 
 ## 🌿 Issues, branches, commits and pull requests
 
+### Claim an issue before you start
+
+Comment `/assign` on an open issue, or just ask ("Can I work on this?"), and you are assigned automatically with a reply that has the branch and PR names to use. If someone else is already assigned, the reply says who. You can hold up to 2 open assigned issues at a time. Comment `/unassign` if you can no longer work on it, so someone else can pick it up.
+
+### Naming
+
 These naming rules apply to every change.
 
 | What | Format | Example |
