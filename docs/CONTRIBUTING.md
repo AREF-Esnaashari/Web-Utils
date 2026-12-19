@@ -99,7 +99,7 @@ git switch -c WU-275-image-combiner
 | `development` | **Staging**: where every pull request is merged | https://dev.webutils.site (GitHub Pages), deployed on each merge |
 | `main` | **Production**: released code only | https://webutils.site (Cloudflare), deployed and released on each merge |
 
-0. While your PR is open, it has its own preview at `https://preview<PR number>.webutils.site` (the bot comments the link and updates it on every push).
+0. While your PR is open, it has its own preview at `https://preview<PR number>.webutils.site` (on GitHub Pages; the bot comments the link and updates it on every push).
 1. Your PR is merged into `development` and deployed to staging, https://dev.webutils.site. The bot comments the link on your PR.
 2. When `development` is ready, a maintainer opens a pull request from `development` into `main` and merges it with **Create a merge commit** (not squash, so the two branches stay in sync). Only `development` can be merged into `main`; CI rejects any other pull request into `main`.
 3. Each merge into `main` deploys https://webutils.site and creates a version tag and a GitHub release (versions are dates, e.g. `v2026.12.19`), with notes listing the merged pull requests.

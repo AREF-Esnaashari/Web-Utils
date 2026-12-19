@@ -1,14 +1,14 @@
 name: PR Preview
 
 # Every pull request gets its own preview at https://preview<PR number>.webutils.site
-# (for example preview1312.webutils.site), updated on every push and removed
-# when the PR closes.
+# (for example preview1312.webutils.site), on GitHub Pages, updated on every push
+# and removed when the PR closes.
 #
-# Two workflows keep secrets away from pull request code, including PRs from forks:
+# Two workflows keep the token away from pull request code, including PRs from forks:
 # 1. This one builds the PR with no secrets and uploads the static site.
-# 2. preview-deploy.yml runs after it with the Cloudflare secrets, and only
-#    uploads those static files to the Worker "web-utils-pr-<number>". It never
-#    runs code from the pull request.
+# 2. preview-deploy.yml runs after it with the PREVIEW_PAGES_TOKEN secret and only
+#    publishes those static files to the repository web-utils-pr-<number>, served by
+#    GitHub Pages. It never runs code from the pull request.
 # Previews never load ads or analytics and are kept out of search engines.
 
 on:
@@ -56,7 +56,6 @@ jobs:
         name: Keep the preview out of search engines
         run: |
           printf 'User-agent: *\nDisallow: /\n' > out/robots.txt
-          printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > out/_headers
           rm -f out/sitemap.xml
           mv out meta/site
 

@@ -1,13 +1,15 @@
 name: PR Preview deploy
 
-# Publishes what preview.yml built to https://preview<PR number>.webutils.site,
-# as its own Cloudflare Worker "web-utils-pr-<number>", and comments the link
-# on the pull request. When the PR closes, the Worker (and its subdomain) is
-# deleted. Only the built static files are deployed: no code from the pull
-# request runs here, so the Cloudflare secrets are safe even for forks.
+# Publishes what preview.yml built to https://preview<PR number>.webutils.site on
+# GitHub Pages. GitHub Pages allows one custom domain per repository, so each PR
+# gets its own public repository, nishanth-kj/web-utils-pr-<number>, whose
+# `main` branch holds the built site and is served by Pages. The link is
+# commented on the pull request; when the PR closes, the repository is deleted.
+# Only the built static files are published: no code from the pull request runs
+# here, so the token is safe even for PRs from forks.
 #
-# Needs the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
-# (see docs/DEPLOYMENT.md, "PR previews"). Without them it does nothing.
+# Needs the repository secret PREVIEW_PAGES_TOKEN and a one-time DNS setup
+# (docs/DEPLOYMENT.md, "PR previews"). Without the secret it does nothing.
 
 on:
   workflow_run:
@@ -19,14 +21,20 @@ permissions:
   actions: read
   pull-requests: write
 
+env:
+  OWNER: nishanth-kj
+  DOMAIN: webutils.site
+
 jobs:
   publish:
     if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    concurrency:
+      group: preview-deploy-${{ github.event.workflow_run.head_branch }}
+      cancel-in-progress: false
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      TOKEN: ${{ secrets.PREVIEW_PAGES_TOKEN }}
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -42,37 +50,74 @@ jobs:
           action=$(tr -dc 'a-z_' < preview/action)
           sha=$(tr -dc '0-9a-f' < preview/sha)
           if [ -z "$number" ]; then echo "::error::No pull request number in the artifact."; exit 1; fi
-          echo "number=$number" >> "$GITHUB_OUTPUT"
-          echo "action=$action" >> "$GITHUB_OUTPUT"
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::notice::No Cloudflare secrets, so no preview for #$number. See docs/DEPLOYMENT.md, PR previews."
+          {
+            echo "number=$number"
+            echo "action=$action"
+            echo "sha=$sha"
+            echo "repo=web-utils-pr-$number"
+            echo "host=preview$number.$DOMAIN"
+          } >> "$GITHUB_OUTPUT"
+          if [ -z "$TOKEN" ]; then
+            echo "::notice::No PREVIEW_PAGES_TOKEN secret, so no preview for #$number. See docs/DEPLOYMENT.md, PR previews."
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Deploy preview<number>.webutils.site
+      - name: Create the preview repository
         if: steps.pr.outputs.run == 'true' && steps.pr.outputs.action != 'closed'
         env:
+          GH_TOKEN: ${{ secrets.PREVIEW_PAGES_TOKEN }}
+          REPO: ${{ steps.pr.outputs.repo }}
           NUMBER: ${{ steps.pr.outputs.number }}
         run: |
-          cat > wrangler.json <<EOF
-          {
-            "name": "web-utils-pr-${NUMBER}",
-            "compatibility_date": "2026-12-01",
-            "routes": [{ "pattern": "preview${NUMBER}.webutils.site", "custom_domain": true }],
-            "assets": { "directory": "./preview/site", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
-            "workers_dev": false
-          }
+          if ! gh api "repos/$OWNER/$REPO" >/dev/null 2>&1; then
+            gh api -X POST user/repos \
+              -f name="$REPO" \
+              -f description="Preview of nishanth-kj/Web-Utils#$NUMBER (deleted when the PR closes)" \
+              -F private=false -F has_issues=false -F has_projects=false -F has_wiki=false >/dev/null
+            echo "Created $OWNER/$REPO"
+          fi
+
+      - name: Publish the site
+        if: steps.pr.outputs.run == 'true' && steps.pr.outputs.action != 'closed'
+        env:
+          REPO: ${{ steps.pr.outputs.repo }}
+          HOST: ${{ steps.pr.outputs.host }}
+          SHA: ${{ steps.pr.outputs.sha }}
+        run: |
+          cd preview/site
+          echo "$HOST" > CNAME
+          touch .nojekyll
+          git init -q -b main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Preview build of ${SHA:0:7}"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/$OWNER/$REPO.git" main
+
+      - name: Serve it with GitHub Pages on its subdomain
+        if: steps.pr.outputs.run == 'true' && steps.pr.outputs.action != 'closed'
+        env:
+          GH_TOKEN: ${{ secrets.PREVIEW_PAGES_TOKEN }}
+          REPO: ${{ steps.pr.outputs.repo }}
+          HOST: ${{ steps.pr.outputs.host }}
+        run: |
+          if ! gh api "repos/$OWNER/$REPO/pages" >/dev/null 2>&1; then
+            gh api -X POST "repos/$OWNER/$REPO/pages" --input - >/dev/null <<EOF
+          { "build_type": "legacy", "source": { "branch": "main", "path": "/" } }
           EOF
-          npx --yes wrangler@4 deploy --config wrangler.json
+          fi
+          gh api -X PUT "repos/$OWNER/$REPO/pages" -f cname="$HOST" >/dev/null
+          # HTTPS can only be enforced once GitHub has issued the certificate (a few minutes for a new subdomain).
+          gh api -X PUT "repos/$OWNER/$REPO/pages" -F https_enforced=true >/dev/null 2>&1 || echo "HTTPS certificate not issued yet; it will be enforced on the next push."
 
       - name: Delete the preview
         if: steps.pr.outputs.run == 'true' && steps.pr.outputs.action == 'closed'
         env:
-          NUMBER: ${{ steps.pr.outputs.number }}
-        run: npx --yes wrangler@4 delete --name "web-utils-pr-${NUMBER}" --force || echo "No preview Worker to delete."
+          GH_TOKEN: ${{ secrets.PREVIEW_PAGES_TOKEN }}
+          REPO: ${{ steps.pr.outputs.repo }}
+        run: gh api -X DELETE "repos/$OWNER/$REPO" >/dev/null 2>&1 && echo "Deleted $OWNER/$REPO" || echo "No preview repository to delete."
 
       - name: Comment the preview link
         if: steps.pr.outputs.run == 'true'
@@ -81,14 +126,14 @@ jobs:
           NUMBER: ${{ steps.pr.outputs.number }}
           ACTION: ${{ steps.pr.outputs.action }}
           SHA: ${{ steps.pr.outputs.sha }}
+          HOST: ${{ steps.pr.outputs.host }}
         with:
           script: |
             const marker = "<!-- pr-preview -->";
             const number = Number(process.env.NUMBER);
-            const url = `https://preview${number}.webutils.site`;
             const body = process.env.ACTION === "closed"
               ? `${marker}\n**Preview:** removed (PR closed).`
-              : `${marker}\n**Preview:** ${url}\n\nBuilt from ${process.env.SHA.slice(0, 7)}. Updated on every push and removed when this PR closes. A brand-new preview can take a minute before its address works.`;
+              : `${marker}\n**Preview:** https://${process.env.HOST}\n\nBuilt from ${process.env.SHA.slice(0, 7)} and served by GitHub Pages. Updated on every push and removed when this PR closes. A brand-new preview can take a few minutes before it opens over HTTPS.`;
             const { owner, repo } = context.repo;
             const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: number });
             const mine = comments.find((c) => c.body?.includes(marker));

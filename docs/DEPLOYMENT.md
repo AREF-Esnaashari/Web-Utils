@@ -94,22 +94,22 @@ npx wrangler dev               # local preview of the Worker copy, including /mc
 npx wrangler deploy            # manual production deploy (needs npx wrangler login)
 ```
 
-### PR previews (Cloudflare)
+### PR previews (GitHub Pages)
 
-Every pull request gets its own preview at **`https://preview<PR number>.webutils.site`** (for example `preview1312.webutils.site`). A comment on the PR links to it; it updates on every push and is deleted when the PR closes. Previews never load ads or analytics (`NEXT_PUBLIC_DEPLOY_ENV=preview`) and are kept out of search engines (`robots.txt` disallows all, `X-Robots-Tag: noindex`).
+Every pull request gets its own preview at **`https://preview<PR number>.webutils.site`** (for example `preview1312.webutils.site`), served by **GitHub Pages**. A comment on the PR links to it; it updates on every push and is removed when the PR closes. Previews never load ads or analytics (`NEXT_PUBLIC_DEPLOY_ENV=preview`), and their `robots.txt` blocks all crawling.
 
-It takes two workflows, so the Cloudflare secrets never meet pull request code, even from forks:
+GitHub Pages allows one custom domain per repository, so each PR gets its own public repository, `nishanth-kj/web-utils-pr-<number>`, deleted when the PR closes. It takes two workflows, so the token never meets pull request code, even from forks:
 
 1. `preview.yml` (`pull_request`, no secrets) builds the PR and uploads the static site as an artifact.
-2. `preview-deploy.yml` (`workflow_run`, with secrets) downloads only those static files and deploys them as their own Worker, `web-utils-pr-<number>`, with the custom domain `preview<number>.webutils.site` (Cloudflare creates the DNS record). When the PR closes it deletes that Worker. It never checks out or runs PR code.
+2. `preview-deploy.yml` (`workflow_run`, with the token) creates the repository if needed, pushes only those static files (with a `CNAME` file) to its `main` branch, turns on Pages with the custom domain, comments the link, and deletes the repository when the PR closes. It never checks out or runs PR code.
 
-**One-time setup** (until then previews are skipped with a notice):
+**One-time setup** (until the secret exists, previews are skipped with a notice):
 
-1. Cloudflare dashboard → My Profile → API Tokens → Create Token → **Edit Cloudflare Workers** template. Under Zone Resources pick `webutils.site`, and add the permissions **Zone → Workers Routes → Edit** and **Zone → DNS → Edit** (needed for the custom domains). Create it and copy the token.
-2. GitHub → this repository → Settings → Secrets and variables → Actions → New repository secret: `CLOUDFLARE_API_TOKEN` = the token.
-3. Add a second secret `CLOUDFLARE_ACCOUNT_ID` = your account ID (Cloudflare dashboard → Workers & Pages → right-hand side, Account ID).
+1. **Verify the domain** so no one else can claim a `webutils.site` subdomain on GitHub Pages: GitHub → Settings (your account) → Pages → **Add a domain** → `webutils.site`. Add the TXT record it shows in DNS, then click **Verify**.
+2. **Wildcard DNS:** in Cloudflare DNS add `CNAME * → nishanth-kj.github.io`, **DNS only** (grey cloud). Explicit records such as `dev` and the Workers domains for `webutils.site`/`www` still take priority.
+3. **Token:** GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate, with the scopes **`public_repo`** and **`delete_repo`**. Save it in this repository as the Actions secret **`PREVIEW_PAGES_TOKEN`**.
 
-The free Workers plan allows 100 Workers, and each open PR uses one. With these secrets set, `deploy.yml` also deploys production from GitHub Actions, alongside Cloudflare Workers Builds.
+A new preview subdomain needs a few minutes for GitHub to issue its HTTPS certificate; HTTPS is enforced on the next push after that.
 
 ### Ads and consent
 
