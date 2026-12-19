@@ -61,8 +61,10 @@ export function ScreenRecorderPage() {
 
         let stream: MediaStream | null = null;
         try {
+            // audio: true lets the browser offer "Share tab audio" / system audio; the user can still decline it.
             stream = await navigator.mediaDevices.getDisplayMedia({
                 video: { cursor: "always" },
+                audio: true,
             } as unknown as DisplayMediaStreamOptions);
             streamRef.current = stream;
 
@@ -89,6 +91,12 @@ export function ScreenRecorderPage() {
                     description: `Your screen recording (${formatBytes(blob.size)}) is ready.`,
                 });
             };
+
+            // "Stop sharing" in the browser ends the video track; with a shared audio
+            // track still live the recorder would otherwise run on until the time limit.
+            stream.getVideoTracks()[0]?.addEventListener("ended", () => {
+                if (recorder.state !== "inactive") recorder.stop();
+            });
 
             recorder.start();
             setIsRecording(true);

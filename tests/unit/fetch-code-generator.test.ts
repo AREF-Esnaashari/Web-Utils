@@ -84,3 +84,35 @@ describe("fetch-code-generator", () => {
         expect(result.text).toContain("'Content-Type': 'application/json'");
     });
 });
+describe("fetch-code-generator escaping and body", () => {
+    it("sends a JSON body with JSON.stringify instead of a bare object literal", async () => {
+        const result = await runCatalogTool("fetch-code-generator", {
+            files: [],
+            text: SAMPLE_URL,
+            fields: { method: "POST", body: '{"name":"test"}' },
+        });
+        expect(result.text).toContain("body: JSON.stringify({");
+        expect(result.text).toContain('"name": "test"');
+        expect(result.text).not.toMatch(/body: \{/);
+    });
+
+    it("sends any other body as a string literal", async () => {
+        const result = await runCatalogTool("fetch-code-generator", {
+            files: [],
+            text: SAMPLE_URL,
+            fields: { method: "POST", body: "a=1&b=it's" },
+        });
+        expect(result.text).toContain("body: 'a=1&b=it\\'s',");
+    });
+
+    it("escapes quotes in the URL and header values so the code still parses", async () => {
+        const result = await runCatalogTool("fetch-code-generator", {
+            files: [],
+            text: "https://example.com/?q=it's",
+            fields: { headers: "X-Note: don't" },
+        });
+        expect(result.text).toContain("fetch('https://example.com/?q=it\\'s', {");
+        expect(result.text).toContain("'X-Note': 'don\\'t',");
+        expect(() => new Function(result.text ?? "")).not.toThrow();
+    });
+});

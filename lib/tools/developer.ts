@@ -469,14 +469,96 @@ function parseHtml(input: string): JsxHtmlNode[] {
     return root.children;
 }
 
+/** HTML attribute names whose React name differs by more than hyphen-to-camelCase. */
+const JSX_ATTRIBUTE_NAMES: Record<string, string> = {
+    class: "className",
+    for: "htmlFor",
+    tabindex: "tabIndex",
+    readonly: "readOnly",
+    maxlength: "maxLength",
+    minlength: "minLength",
+    colspan: "colSpan",
+    rowspan: "rowSpan",
+    contenteditable: "contentEditable",
+    crossorigin: "crossOrigin",
+    autocomplete: "autoComplete",
+    autofocus: "autoFocus",
+    autoplay: "autoPlay",
+    enctype: "encType",
+    srcset: "srcSet",
+    srcdoc: "srcDoc",
+    usemap: "useMap",
+    frameborder: "frameBorder",
+    allowfullscreen: "allowFullScreen",
+    cellpadding: "cellPadding",
+    cellspacing: "cellSpacing",
+    novalidate: "noValidate",
+    spellcheck: "spellCheck",
+    accesskey: "accessKey",
+    datetime: "dateTime",
+    charset: "charSet",
+    formaction: "formAction",
+    playsinline: "playsInline",
+    referrerpolicy: "referrerPolicy",
+    viewbox: "viewBox",
+    inputmode: "inputMode",
+    enterkeyhint: "enterKeyHint",
+    "http-equiv": "httpEquiv",
+    "accept-charset": "acceptCharset",
+};
+
+/** HTML event attributes (lower case) and their React handler names. */
+const JSX_EVENT_NAMES: Record<string, string> = {
+    onclick: "onClick", ondblclick: "onDoubleClick", onchange: "onChange", oninput: "onInput",
+    onsubmit: "onSubmit", onreset: "onReset", onfocus: "onFocus", onblur: "onBlur",
+    onkeydown: "onKeyDown", onkeyup: "onKeyUp", onkeypress: "onKeyPress",
+    onmousedown: "onMouseDown", onmouseup: "onMouseUp", onmousemove: "onMouseMove",
+    onmouseover: "onMouseOver", onmouseout: "onMouseOut", onmouseenter: "onMouseEnter", onmouseleave: "onMouseLeave",
+    oncontextmenu: "onContextMenu", onwheel: "onWheel", onscroll: "onScroll",
+    ontouchstart: "onTouchStart", ontouchend: "onTouchEnd", ontouchmove: "onTouchMove",
+    onload: "onLoad", onerror: "onError", ondrag: "onDrag", ondrop: "onDrop", ondragover: "onDragOver",
+};
+
+function jsxAttributeName(name: string): string {
+    const lower = name.toLowerCase();
+    if (JSX_ATTRIBUTE_NAMES[lower]) return JSX_ATTRIBUTE_NAMES[lower];
+    if (JSX_EVENT_NAMES[lower]) return JSX_EVENT_NAMES[lower];
+    // data-* and aria-* stay hyphenated in React; other hyphenated (SVG) attributes become camelCase.
+    if (lower.startsWith("data-") || lower.startsWith("aria-")) return name;
+    if (/[-:]/.test(name)) return lower.replace(/[-:]([a-z])/g, (_, letter: string) => letter.toUpperCase());
+    return name;
+}
+
+function unquoteAttribute(value: string): string {
+    const quote = value[0];
+    return (quote === '"' || quote === "'") && value.length >= 2 && value.endsWith(quote) ? value.slice(1, -1) : value;
+}
+
+/** `color: red; font-size: 12px` → `{{ color: "red", fontSize: "12px" }}`. */
+export function cssToJsxStyle(css: string): string {
+    const entries: string[] = [];
+    for (const declaration of css.split(";")) {
+        const colon = declaration.indexOf(":");
+        if (colon === -1) continue;
+        const property = declaration.slice(0, colon).trim();
+        const value = declaration.slice(colon + 1).trim();
+        if (!property || !value) continue;
+        const key = property.startsWith("--")
+            ? JSON.stringify(property)
+            : property.toLowerCase().replace(/^-ms-/, "ms-").replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
+        entries.push(`${key}: ${JSON.stringify(value)}`);
+    }
+    return entries.length ? `{{ ${entries.join(", ")} }}` : "{{}}";
+}
+
 function htmlAttributeToJsx(attribute: HtmlAttribute): string {
-    const name = attribute.name === "class"
-        ? "className"
-        : attribute.name === "for"
-            ? "htmlFor"
-            : attribute.name;
+    const name = jsxAttributeName(attribute.name);
 
     if (attribute.value === null) return name;
+
+    const raw = unquoteAttribute(attribute.value);
+    if (name === "style") return `style=${cssToJsxStyle(raw)}`;
+    if (JSX_EVENT_NAMES[attribute.name.toLowerCase()]) return `${name}={() => { ${raw.trim().replace(/;$/, "")} }}`;
 
     const value = attribute.value.startsWith('"') || attribute.value.startsWith("'")
         ? attribute.value
@@ -485,8 +567,22 @@ function htmlAttributeToJsx(attribute: HtmlAttribute): string {
     return `${name}=${value}`;
 }
 
+/** Text between tags: HTML comments become JSX comments, and literal braces are escaped. */
+function htmlTextToJsx(value: string): string {
+    return value
+        .split(/(<!--[\s\S]*?(?:-->|$))/)
+        .map((part) => {
+            if (part.startsWith("<!--")) {
+                const body = part.replace(/^<!--/, "").replace(/-->$/, "").replace(/\*\//g, "* /").trim();
+                return `{/* ${body} */}`;
+            }
+            return part.replace(/[{}]/g, (brace) => `{'${brace}'}`);
+        })
+        .join("");
+}
+
 function htmlNodeToJsx(node: JsxHtmlNode): string {
-    if (node.kind === "text") return node.value;
+    if (node.kind === "text") return htmlTextToJsx(node.value);
 
     const attributes = node.attributes.map(htmlAttributeToJsx).filter((attribute) => attribute.trim());
     const attrStr = attributes.length > 0 ? " " + attributes.join(" ") : "";

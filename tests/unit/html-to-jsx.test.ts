@@ -18,7 +18,7 @@ describe("htmlToJsx", () => {
 
     it("converts span with style", () => {
         expect(htmlToJsx('<span style="color: red;">text</span>')).toBe(
-            '<span style="color: red;">text</span>'
+            '<span style={{ color: "red" }}>text</span>'
         );
     });
 
@@ -73,7 +73,7 @@ describe("htmlToJsx", () => {
 
     it("converts inline style with multiple properties", () => {
         expect(htmlToJsx('<div style="color: red; font-size: 14px;">Text</div>')).toBe(
-            '<div style="color: red; font-size: 14px;">Text</div>'
+            '<div style={{ color: "red", fontSize: "14px" }}>Text</div>'
         );
     });
 
@@ -118,5 +118,29 @@ describe("htmlToJsx", () => {
         expect(htmlToJsx("<table><tr><td>Cell</td></tr></table>")).toBe(
             "<table><tr><td>Cell</td></tr></table>"
         );
+    });
+
+    it("turns a style string into a style object", () => {
+        expect(htmlToJsx('<div style="font-size: 12px; background-color:#fff; --gap: 4px">x</div>')).toBe(
+            '<div style={{ fontSize: "12px", backgroundColor: "#fff", "--gap": "4px" }}>x</div>'
+        );
+    });
+
+    it("renames HTML attributes to their React names", () => {
+        expect(htmlToJsx('<td colspan="2" tabindex="0">a</td>')).toBe('<td colSpan="2" tabIndex="0">a</td>');
+        expect(htmlToJsx('<input readonly maxlength="5" />')).toBe('<input readOnly maxLength="5" />');
+        expect(htmlToJsx('<svg viewBox="0 0 1 1"><path stroke-width="2" /></svg>')).toBe('<svg viewBox="0 0 1 1"><path strokeWidth="2" /></svg>');
+    });
+
+    it("keeps data- and aria- attributes hyphenated", () => {
+        expect(htmlToJsx('<button data-id="1" aria-label="Close">x</button>')).toBe('<button data-id="1" aria-label="Close">x</button>');
+    });
+
+    it("turns inline event handlers into functions", () => {
+        expect(htmlToJsx('<button onclick="save();">Save</button>')).toBe('<button onClick={() => { save() }}>Save</button>');
+    });
+
+    it("turns comments into JSX comments and escapes braces in text", () => {
+        expect(htmlToJsx('<p><!-- note -->a {b}</p>')).toBe("<p>{/* note */}a {'{'}b{'}'}</p>");
     });
 });

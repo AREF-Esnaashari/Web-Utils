@@ -1,8 +1,14 @@
 import { HtmlFormatterPage } from "@/components/tools/html-formatter";
 import { catalogMetadata } from "@/lib/catalog";
+import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
+import { ToolHelp } from "@/components/tool-kit/tool-seo-section";
 
 export const metadata = catalogMetadata("html-formatter");
 
 export default function Page() {
-    return <HtmlFormatterPage />;
+    return (
+        <ToolPageShell toolSlot={<HtmlFormatterPage />}>
+            <ToolHelp path="/html-formatter" />
+        </ToolPageShell>
+    );
 }

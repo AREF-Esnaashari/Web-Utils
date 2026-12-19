@@ -1354,4 +1354,788 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         ],
         relatedHrefs: ["/video-converter", "/stereo-mono-converter", "/video-to-gif"],
     },
+
+    "/pdf-page-dimensions": {
+        toolName: "PDF Page Dimensions",
+        pagePath: "/pdf-page-dimensions",
+        what: "PDF Page Dimensions lists the width and height of every page in a PDF, in points and millimetres, with its orientation, rotation and paper size. Use it to check a file before printing or submitting it, or to find the one landscape or Letter-sized page in an A4 document. The PDF is read in your browser and never uploaded.",
+        steps: [
+            "Drop a PDF on the page or choose one from your device.",
+            "Click Show page dimensions.",
+            "Read the table: page number, size in points and millimetres, paper, orientation and rotation.",
+            "Click Copy report to copy the table, or Download CSV to save it as a spreadsheet.",
+        ],
+        errors: [
+            { title: "The paper says Custom", description: "The page does not match A3, A4, A5, Letter, Legal or Tabloid. The exact size is still shown in points and millimetres." },
+            { title: "Orientation looks wrong when printed", description: "Rotation shows the page's /Rotate value. A portrait page rotated by 90 degrees prints as landscape." },
+            { title: "Could not copy the report", description: "The browser blocked clipboard access. Select the text in the table and copy it manually, or use Download CSV." },
+        ],
+        faqs: [
+            { question: "Which paper sizes does it recognise?", answer: "A3, A4, A5, Letter, Legal and Tabloid. Any other size is labelled Custom." },
+            { question: "What is a PDF point?", answer: "1/72 of an inch. An A4 page is about 595 × 842 points, or 210 × 297 mm." },
+            { question: "Is my PDF uploaded?", answer: "No. The file is read in this browser tab only." },
+        ],
+        relatedHrefs: ["/pdf-page-counter", "/rotate-pdf", "/split-pdf"],
+    },
+
+    "/image-color-picker": {
+        toolName: "Image Color Picker",
+        pagePath: "/image-color-picker",
+        what: "Image Color Picker shows an image and gives you the hex colour of any pixel you click. It can also give the centre pixel, the average colour or the dominant colour of the whole image, which is useful for matching a brand colour or building a palette from a photo. The image is read in your browser and never uploaded.",
+        steps: [
+            "Drop a PNG, JPEG, WebP or GIF image on the page, or click Choose an image.",
+            "Click any pixel in the preview to pick its colour.",
+            "Or use the buttons for the centre pixel, average colour or dominant colour.",
+            "Click Copy hex to copy the value.",
+        ],
+        errors: [
+            { title: "Could not read this image", description: "The file is not an image the browser can decode. Try a PNG, JPEG or WebP file." },
+            { title: "Could not copy", description: "The browser blocked clipboard access. Select the hex value and copy it manually." },
+        ],
+        faqs: [
+            { question: "How is the dominant colour found?", answer: "Pixels are grouped into buckets of similar colours, the largest bucket wins, and its colours are averaged into one hex value." },
+            { question: "What is the difference between average and dominant?", answer: "Average mixes every pixel, so a photo often averages to a muddy grey or brown. Dominant is the colour that covers the most area." },
+            { question: "Is my image uploaded?", answer: "No. It is decoded in this tab only." },
+        ],
+        relatedHrefs: ["/image-color-blindness-preview", "/image-editor", "/halftone-effect"],
+    },
+
+    "/image-combiner": {
+        toolName: "Image Combiner",
+        pagePath: "/image-combiner",
+        what: "Image Combiner joins two images into one PNG: side by side, stacked top to bottom, or with the second image laid over the first. Use it for before-and-after comparisons, joining two screenshots, or a simple watermark. The images are combined in your browser and never uploaded.",
+        steps: [
+            "Drop two images on the page or click Choose images. The first goes on the left or on top.",
+            "Choose a Layout: Side by side, Stacked (top to bottom) or Overlay.",
+            "Set the gap between images in pixels, or the second image's opacity for Overlay.",
+            "Click Combine images, check the preview, then download the PNG.",
+        ],
+        errors: [
+            { title: "Image Combiner joins two images", description: "It takes exactly two images. Remove one to add another." },
+            { title: "Only image files can be combined", description: "Other file types were skipped. Use PNG, JPEG or WebP." },
+            { title: "These settings cannot be used", description: "Use a whole-number gap from 0 to 1000 pixels and an opacity from 0 to 100." },
+        ],
+        faqs: [
+            { question: "What if the images are different sizes?", answer: "Each image keeps its own size. The canvas grows to fit both, the smaller image is centred, and any empty space stays transparent in the PNG." },
+            { question: "Can I combine more than two images?", answer: "Not here. Use the Sprite Sheet Generator to arrange many images in a grid." },
+            { question: "Are my images uploaded?", answer: "No. They are combined in this tab only." },
+        ],
+        relatedHrefs: ["/sprite-sheet-generator", "/image-editor", "/images-to-pdf"],
+    },
+
+    "/sprite-sheet-generator": {
+        toolName: "Sprite Sheet Generator",
+        pagePath: "/sprite-sheet-generator",
+        what: "Sprite Sheet Generator packs several images into one PNG grid, in the order you add them. Game developers use sprite sheets for animation frames, and web developers use them to load many icons in one request. The sheet is built in your browser and never uploaded.",
+        steps: [
+            "Drop PNG, JPEG or WebP images on the page or click Choose images.",
+            "Set Columns, or leave 0 for an automatic, roughly square grid.",
+            "Set the padding around each sprite and the margin around the whole sheet, in pixels.",
+            "Click Create sprite sheet. The PNG downloads automatically, and a preview appears.",
+        ],
+        errors: [
+            { title: "Could not read an image", description: "One file is not an image the browser can decode. Try PNG, JPEG or WebP files." },
+            { title: "No sprite sheet was created", description: "Add at least one image before creating the sheet." },
+        ],
+        faqs: [
+            { question: "In what order are images placed?", answer: "Left to right, then top to bottom, in the order they were added." },
+            { question: "What if my images are different sizes?", answer: "Each cell is sized to fit the largest image, so the grid stays even." },
+            { question: "Does it export a JSON or CSS map?", answer: "No. It exports the PNG only. With equal cells, each frame's position is its column and row multiplied by the cell size." },
+        ],
+        relatedHrefs: ["/image-combiner", "/video-to-gif", "/image-editor"],
+    },
+
+    "/tiff-to-png": {
+        toolName: "TIFF to PNG",
+        pagePath: "/tiff-to-png",
+        what: "TIFF to PNG converts a .tif or .tiff image to PNG, keeping transparency. Browsers cannot show TIFF files, so converting to PNG lets you preview, share or upload scans and print files anywhere. The file is decoded in your browser and never uploaded.",
+        steps: [
+            "Drop a .tif or .tiff file on the page or click Choose a TIFF file.",
+            "Wait for the preview to appear.",
+            "Download the PNG.",
+        ],
+        errors: [
+            { title: "LZW-compressed TIFFs are not supported", description: "Re-save the file as uncompressed or PackBits TIFF in an image editor, then try again." },
+            { title: "The file is corrupt or truncated", description: "A tag or image data points outside the file. Re-save the TIFF and try again." },
+            { title: "Planar or mixed bit depth TIFFs fail", description: "Only single-plane images with one bit depth for every channel are supported. Re-save with standard settings." },
+        ],
+        faqs: [
+            { question: "Which TIFF files work?", answer: "Uncompressed or PackBits TIFFs with 1, 8 or 16 bits per sample, in grayscale, RGB or palette colour." },
+            { question: "Does it convert every page of a multi-page TIFF?", answer: "No. It converts the first image in the file." },
+            { question: "Is the TIFF uploaded?", answer: "No. It is decoded and re-encoded in this tab only." },
+        ],
+        relatedHrefs: ["/image-editor", "/images-to-pdf", "/image-color-picker"],
+    },
+
+    "/screen-recorder": {
+        toolName: "Screen Recorder",
+        pagePath: "/screen-recorder",
+        what: "Screen Recorder captures a screen, window or browser tab straight from your browser, with no app or extension to install. It is handy for short bug reports, demos and walkthroughs. Recordings stop after 60 seconds, are previewed on the page, and download as a WebM video. Nothing is uploaded.",
+        steps: [
+            "Click Start Recording.",
+            "In the browser's picker, choose a screen, window or tab. To include sound, tick the option to share audio if your browser shows one.",
+            "Do what you want to record, then click Stop recording or stop sharing from the browser bar. It stops on its own after 60 seconds.",
+            "Watch the preview, then click Download to save the WebM file.",
+        ],
+        errors: [
+            { title: "Permission denied", description: "Screen sharing was blocked or cancelled. Click Start Recording again and allow sharing in the browser's picker." },
+            { title: "Unsupported", description: "This browser cannot record the screen as WebM. Use a recent Chrome, Edge or Firefox on a desktop computer." },
+            { title: "Screen could not be read", description: "The capture was interrupted. Close other screen-capture apps and try again." },
+        ],
+        faqs: [
+            { question: "Is there a time limit?", answer: "Yes. Each recording stops automatically after 60 seconds." },
+            { question: "Does it record sound?", answer: "Only audio the browser agrees to share. Chrome and Edge can share a tab's audio, and on Windows the whole system's audio. The microphone is not recorded." },
+            { question: "Why WebM and not MP4?", answer: "WebM is the format browsers record natively. Use the Video Converter to turn it into MP4 if your browser supports that." },
+            { question: "Does it work on phones?", answer: "Mobile browsers generally do not allow screen capture from a web page, so use a desktop browser." },
+        ],
+        relatedHrefs: ["/video-converter", "/video-to-gif", "/video-editor"],
+    },
+
+    "/stereo-mono-converter": {
+        toolName: "Stereo to Mono Converter",
+        pagePath: "/stereo-mono-converter",
+        what: "Stereo to Mono Converter mixes the channels of a WAV file down to a single mono channel and saves a new WAV. Mono files are half the size of stereo and are what many voice, podcast and phone systems expect. The audio is processed in your browser and never uploaded.",
+        steps: [
+            "Drop a .wav file on the page or click Choose file.",
+            "Click Run.",
+            "Save the downloaded file, named after the original with -mono.wav at the end.",
+        ],
+        errors: [
+            { title: "This converter reads uncompressed WAV audio", description: "The file is MP3, AAC, compressed WAV or another format. Convert it to PCM WAV first, for example with the Video Converter's WAV audio output." },
+        ],
+        faqs: [
+            { question: "Which WAV files work?", answer: "Uncompressed PCM WAV with 8, 16, 24 or 32-bit samples, with any number of channels." },
+            { question: "Does it change the sample rate?", answer: "No. The sample rate and bit depth stay the same; only the channel count changes." },
+            { question: "Is my audio uploaded?", answer: "No. The file is read and written in this tab only." },
+        ],
+        relatedHrefs: ["/video-converter", "/video-to-mp3", "/tap-tempo"],
+    },
+
+    "/subtitle-sync-shifter": {
+        toolName: "Subtitle Sync Shifter",
+        pagePath: "/subtitle-sync-shifter",
+        what: "Subtitle Sync Shifter fixes subtitles that appear too early or too late. Shift every cue by a fixed offset, or set when the first cue should start and the rest follow. It reads SRT, VTT, ASS and SSA files and keeps the same format. Everything runs in your browser.",
+        steps: [
+            "Drop a subtitle file on the page, click Choose subtitle, or paste the text into the box.",
+            "Choose a shift mode: a fixed offset, or align so the first cue starts at a time you set.",
+            "Enter the time in seconds (for example -2.5) or as a timecode (00:00:01.500).",
+            "Click Shift subtitles or Align subtitles, then download the result.",
+        ],
+        errors: [
+            { title: "The offset moves a cue before 0:00", description: "A negative offset pushed a cue before the start. Use a smaller offset, or tick Clamp at 0:00. Cues that end before 0:00 are then dropped." },
+            { title: "A cue is missing a valid timing line", description: "The file has a block without a line like 00:00:01,000 --> 00:00:04,000. Fix that block in a text editor." },
+            { title: "VTT files must start with WEBVTT", description: "Add WEBVTT as the first line of the file." },
+            { title: "No subtitle cues found", description: "The text is not an SRT, VTT, ASS or SSA subtitle file." },
+        ],
+        faqs: [
+            { question: "Should I use a positive or negative offset?", answer: "Positive makes subtitles appear later. Negative makes them appear earlier." },
+            { question: "What if the subtitles drift more over time?", answer: "That is a frame-rate mismatch, not a fixed offset. This tool shifts all cues by the same amount, so it fixes constant delays only." },
+            { question: "Is my file uploaded?", answer: "No. The file is read and rewritten in this tab only." },
+        ],
+        relatedHrefs: ["/video-converter", "/youtube-chapters-formatter", "/find-and-replace"],
+    },
+
+    "/tap-tempo": {
+        toolName: "Tap Tempo",
+        pagePath: "/tap-tempo",
+        what: "Tap Tempo measures the tempo of a song in beats per minute. Tap the big button or the Space key in time with the beat, clap into the microphone, or tap along to an audio or video file you load. It shows the BPM with the median interval, consistency and the milliseconds per beat, and can play a metronome at the measured tempo.",
+        steps: [
+            "Tap the big button or press Space in time with the beat. Tap at least twice.",
+            "Or load an audio or video file, press play and tap along, or turn on the microphone and clap.",
+            "Read the BPM. More taps give a steadier result.",
+            "Turn on the metronome to check the tempo by ear, or copy the tempo report.",
+        ],
+        errors: [
+            { title: "Microphone permission was denied", description: "Allow microphone access in your browser settings, or use the tap button or Space key instead." },
+            { title: "No microphone was found", description: "Connect a microphone, or use the tap button or Space key." },
+            { title: "Quiet claps are missed, or noise counts as taps", description: "Raise the microphone sensitivity to catch quiet claps, or lower it if room noise registers as taps." },
+        ],
+        faqs: [
+            { question: "How many taps do I need?", answer: "Two give a first reading. Eight or more give a much steadier BPM." },
+            { question: "What happens if I pause?", answer: "After the pause time you set, the next tap starts a new measurement." },
+            { question: "Is the audio file or microphone uploaded?", answer: "No. Files play only in this browser, and the microphone is only used to detect claps." },
+        ],
+        relatedHrefs: ["/stopwatch", "/stereo-mono-converter", "/video-to-mp3"],
+    },
+
+    "/video-converter": {
+        toolName: "Video Converter",
+        pagePath: "/video-converter",
+        what: "Video Converter re-encodes a video to WebM or MP4, or extracts its audio track as WAV. You can scale it down to 1080p, 720p or 480p, pick 30, 24 or 15 frames per second, and trade quality for file size. It uses your browser's own decoder and encoder, so the file never leaves your device.",
+        steps: [
+            "Drop a video or audio file on the page, or click to choose one. Files up to 2 GB work.",
+            "Choose the output format: WebM video, MP4 video or WAV audio.",
+            "For video, choose resolution, frame rate and quality, and whether to keep the audio track.",
+            "Click Convert, wait for it to finish, then preview and download the result.",
+        ],
+        errors: [
+            { title: "MP4 video is not in the format list", description: "This browser cannot record MP4, so only WebM and WAV are offered. Recent Chrome and Edge can record MP4." },
+            { title: "The file will not load", description: "The browser cannot decode this codec. Most browsers do not play AVI, MKV with exotic codecs, or HEVC without hardware support." },
+            { title: "Conversion is slow", description: "Video is re-encoded in real time while it plays, so a 10-minute video takes about 10 minutes. A lower resolution does not shorten that." },
+        ],
+        faqs: [
+            { question: "Which input formats work?", answer: "Any format your browser can play, typically MP4, WebM, MOV and OGV for video and MP3, WAV, M4A, OGG and FLAC for audio." },
+            { question: "Does scaling keep the aspect ratio?", answer: "Yes. Frames are scaled to fit the chosen size without stretching." },
+            { question: "What does WAV output contain?", answer: "The file's audio as uncompressed 16-bit PCM at the original sample rate." },
+            { question: "Is my video uploaded?", answer: "No. It is decoded and encoded in this tab only." },
+        ],
+        relatedHrefs: ["/video-to-gif", "/video-to-mp3", "/screen-recorder"],
+    },
+
+    "/video-to-gif": {
+        toolName: "Video to GIF",
+        pagePath: "/video-to-gif",
+        what: "Video to GIF turns a clip from a video into an animated GIF. Pick the start and end time, frame rate and width, and choose whether it loops. GIFs are useful for short demos, reactions and documentation where video does not autoplay. The video is processed in your browser and never uploaded.",
+        steps: [
+            "Drop an MP4, WebM, MOV or OGV video on the page, or click Choose video.",
+            "Set Start and End in seconds. Clips can be up to 60 seconds.",
+            "Set the frame rate (1 to 30 fps) and the width (16 to 960 pixels), and tick Loop forever if you want it to repeat.",
+            "Click Convert to GIF, then preview and download it.",
+        ],
+        errors: [
+            { title: "This browser could not decode the video", description: "The codec is not supported by your browser. Convert the video to MP4 or WebM with the Video Converter first." },
+            { title: "Seeking the video timed out", description: "The browser took too long to jump through the video. Try a shorter clip." },
+            { title: "This selection needs too many frames", description: "A GIF can have at most 300 frames. Lower the frame rate or shorten the clip." },
+        ],
+        faqs: [
+            { question: "Why is my GIF so large?", answer: "GIF is an old format with no modern compression. Lower the width, the frame rate or the clip length to shrink it." },
+            { question: "Why do colours look banded?", answer: "GIF allows at most 256 colours per frame, so smooth gradients get steps." },
+            { question: "What is the maximum video size?", answer: "512 MB." },
+            { question: "Is my video uploaded?", answer: "No. Frames are captured and encoded in this tab only." },
+        ],
+        relatedHrefs: ["/video-converter", "/sprite-sheet-generator", "/screen-recorder"],
+    },
+
+    "/fetch-code-generator": {
+        toolName: "Fetch Code Generator",
+        pagePath: "/fetch-code-generator",
+        what: "Fetch Code Generator writes JavaScript fetch() code for an HTTP request from a URL, method, headers and body. It saves you from remembering the options object and escaping strings by hand. A JSON body is wrapped in JSON.stringify so the request really sends JSON. Nothing is sent anywhere; the tool only writes code.",
+        steps: [
+            "Enter the request URL.",
+            "Enter the method, for example GET, POST, PUT or DELETE.",
+            "Add headers, one per line as Name: value, for example Content-Type: application/json.",
+            "Add a body if the request needs one, then click Generate code and copy or download the result.",
+        ],
+        errors: [
+            { title: "Enter a URL", description: "The URL field is empty. Paste the full address, including https://." },
+            { title: "A header line is ignored", description: "Each header needs a colon, as in Authorization: Bearer token. Lines without one are skipped." },
+            { title: "The server says the body is not JSON", description: "Add a Content-Type: application/json header. fetch() does not set it for you." },
+        ],
+        faqs: [
+            { question: "How is the body sent?", answer: "If the body is a JSON object or array, the code sends it with JSON.stringify. Anything else, such as form-encoded text, is sent as a string." },
+            { question: "Does it make the request?", answer: "No. It only writes the code. Run the code in your app or browser console, or use the API Client to send requests." },
+            { question: "Why does my request fail with a CORS error?", answer: "The server must allow requests from your page's origin. That is a server setting, not something the fetch code can change." },
+        ],
+        relatedHrefs: ["/api-client", "/http-headers-reference", "/http-status-codes", "/json-formatter"],
+    },
+
+    "/git-command-reference": {
+        toolName: "Git Command Reference",
+        pagePath: "/git-command-reference",
+        what: "Git Command Reference is a searchable list of 28 common git commands, grouped into getting started, everyday work, branching and history, syncing, and fixing mistakes. Each one shows its syntax and an example. You can also paste a git command to get a plain-English explanation of what it does.",
+        steps: [
+            "Search by command or keyword, for example undo, remote or stage.",
+            "Or filter by category to browse related commands.",
+            "Read the syntax and example for each command.",
+            "To explain a command, paste it into Explain a command and copy the result if you need it.",
+        ],
+        errors: [
+            { title: "No matching commands", description: "Try a shorter or different word, such as reset instead of uncommit, or clear the category filter." },
+            { title: "Could not copy", description: "The browser blocked clipboard access. Select the text and copy it manually." },
+        ],
+        faqs: [
+            { question: "How do I undo my last commit?", answer: "Search for undo. git reset --soft HEAD~1 undoes the commit but keeps your changes; git revert creates a new commit that reverses it, which is safer on shared branches." },
+            { question: "Does it run git?", answer: "No. It is a reference and explainer only. Nothing touches your repositories." },
+            { question: "Does it cover every git command?", answer: "No. It covers the commands most people use day to day. See the official git documentation for the rest." },
+        ],
+        relatedHrefs: ["/gitignore-generator", "/github-url-parser", "/editor"],
+    },
+
+    "/github-url-parser": {
+        toolName: "GitHub URL Parser",
+        pagePath: "/github-url-parser",
+        what: "GitHub URL Parser splits a github.com link into its owner, repository and type, plus the issue or pull request number, commit, release tag or file path. It is useful in scripts, bug triage and docs when you need the parts of a link rather than the whole thing. Parsing runs in your browser.",
+        steps: [
+            "Paste a GitHub URL, such as https://github.com/owner/repo/issues/123.",
+            "Click Parse URL.",
+            "Read the owner, repository, type and any number, commit, tag or path.",
+            "Click Copy result to copy the parsed fields.",
+        ],
+        errors: [
+            { title: "Paste a GitHub URL", description: "The link is not on github.com or has no owner and repository. Use a full link like https://github.com/owner/repo." },
+        ],
+        faqs: [
+            { question: "Which link types does it recognise?", answer: "Repositories, issues, pull requests, commits, releases (tags), and files or folders (blob and tree links)." },
+            { question: "Does it call the GitHub API?", answer: "No. It only reads the URL text, so it works for private repositories without signing in." },
+        ],
+        relatedHrefs: ["/git-command-reference", "/url-encoder", "/gitignore-generator"],
+    },
+
+    "/html-formatter": {
+        toolName: "HTML Formatter",
+        pagePath: "/html-formatter",
+        what: "HTML Formatter re-indents HTML so the structure is easy to read, with 2 spaces, 4 spaces or tabs. Short inline content such as <p>Hello</p> stays on one line, so the result does not sprawl. It is useful for cleaning up minified markup or HTML copied from a CMS or email. Everything runs in your browser.",
+        steps: [
+            "Paste HTML into the HTML to format box, or load the sample.",
+            "Choose an indent: 2 spaces, 4 spaces or Tab.",
+            "Read the formatted HTML on the right.",
+            "Click Copy formatted HTML.",
+        ],
+        errors: [
+            { title: "Could not format that HTML", description: "There is usually an unclosed quote inside a tag, such as class=\"box. Close it and try again." },
+            { title: "Paste some HTML to format first", description: "The input is empty. Paste HTML or load the sample." },
+        ],
+        faqs: [
+            { question: "Does it fix broken HTML?", answer: "No. It only changes whitespace and indentation. Use the HTML Validator to find unclosed or mismatched tags." },
+            { question: "Does it minify HTML?", answer: "No. It makes HTML more readable, not smaller." },
+            { question: "Is my HTML uploaded?", answer: "No. It is formatted in this tab only." },
+        ],
+        relatedHrefs: ["/html-validator", "/html-preview", "/html-to-jsx", "/html-to-markdown"],
+    },
+
+    "/html-validator": {
+        toolName: "HTML Validator",
+        pagePath: "/html-validator",
+        what: "HTML Validator checks HTML for structural mistakes: closing tags that do not match, closing tags with no opening tag, and tags that are never closed. It also notes a missing DOCTYPE, <html>, <head> or <body>. Each problem shows its line and column. Everything runs in your browser.",
+        steps: [
+            "Paste HTML into the HTML to validate box, or load the example.",
+            "Click Validate HTML.",
+            "Read the report. Each issue shows line:column and what is wrong.",
+            "Fix the issues and validate again until it says HTML is valid. Copy the report if you need it.",
+        ],
+        errors: [
+            { title: "Closing tag does not match", description: "A tag was closed out of order, such as <b><i>text</b></i>. Close the inner tag first." },
+            { title: "Unclosed tag", description: "An element was opened and never closed. Void elements like <br> and <img> do not need closing tags." },
+            { title: "Unexpected closing tag", description: "There is a closing tag with no matching opening tag. Remove it or add the opening tag." },
+        ],
+        faqs: [
+            { question: "Is this the same as the W3C validator?", answer: "No. It checks tag structure only. It does not check attributes, element nesting rules or accessibility. Use the W3C validator for a full standards check." },
+            { question: "Why is a missing DOCTYPE only a suggestion?", answer: "Snippets and fragments often have no DOCTYPE. Full pages should start with <!DOCTYPE html>." },
+            { question: "Is my HTML uploaded?", answer: "No. It is checked in this tab only." },
+        ],
+        relatedHrefs: ["/html-formatter", "/html-preview", "/xml-formatter"],
+    },
+
+    "/http-headers-reference": {
+        toolName: "HTTP Headers Reference",
+        pagePath: "/http-headers-reference",
+        what: "HTTP Headers Reference describes 75 common request and response headers, including caching, CORS, security and content headers. You can search them, filter by request or response, and paste a raw header block to check every line and get a cleaned-up, normalised copy. Everything runs in your browser.",
+        steps: [
+            "Search headers by name or topic, for example cache or CORS.",
+            "Filter by Request, Response or both.",
+            "To check headers, paste a block into Raw headers, one Name: value per line.",
+            "Read the normalised headers and any lines that could not be read, then click Copy headers.",
+        ],
+        errors: [
+            { title: "Some lines could not be read", description: "Each line must look like Name: value. Remove blank values, stray text or a status line such as HTTP/1.1 200 OK." },
+            { title: "Not in the reference list", description: "The header is valid but less common or custom, such as X-Request-ID. It is kept in the normalised output." },
+        ],
+        faqs: [
+            { question: "Are header names case-sensitive?", answer: "No. HTTP header names are case-insensitive. HTTP/2 and HTTP/3 send them in lower case." },
+            { question: "What does normalising change?", answer: "It trims extra spaces and writes each header in a consistent Name: value form, so the block is easy to compare and paste." },
+            { question: "Does it send any request?", answer: "No. It is a reference and checker only." },
+        ],
+        relatedHrefs: ["/http-status-codes", "/fetch-code-generator", "/api-client"],
+    },
+
+    "/http-status-codes": {
+        toolName: "HTTP Status Codes",
+        pagePath: "/http-status-codes",
+        what: "HTTP Status Codes explains 62 status codes, from 100 Continue to 511 Network Authentication Required. Look one up by number or name, or browse by class: 1xx informational, 2xx success, 3xx redirects, 4xx client errors and 5xx server errors. It runs in your browser.",
+        steps: [
+            "Type a code or name, such as 404 or Not Found.",
+            "Or pick a class (1xx to 5xx) to browse related codes.",
+            "Read the meaning of each code.",
+            "Click Copy list to copy the codes shown.",
+        ],
+        errors: [
+            { title: "Unknown status code", description: "The number is not in the standard list. Vendor codes such as Cloudflare's 520 are not included." },
+        ],
+        faqs: [
+            { question: "What is the difference between 401 and 403?", answer: "401 Unauthorized means you are not signed in or your credentials are missing. 403 Forbidden means the server knows who you are but you are not allowed." },
+            { question: "301 or 302?", answer: "301 is a permanent redirect that search engines follow and remember. 302 is temporary." },
+            { question: "What does 502 vs 504 mean?", answer: "502 Bad Gateway means a proxy got an invalid response from the server behind it. 504 Gateway Timeout means it got no response in time." },
+        ],
+        relatedHrefs: ["/http-headers-reference", "/api-client", "/fetch-code-generator"],
+    },
+
+    "/html-to-jsx": {
+        toolName: "HTML to JSX",
+        pagePath: "/html-to-jsx",
+        what: "HTML to JSX converts HTML into JSX you can paste into a React component. class becomes className and for becomes htmlFor, style strings become style objects, attributes such as tabindex and colspan get their React names, inline event handlers become functions, and HTML comments become JSX comments. Everything runs in your browser.",
+        steps: [
+            "Paste HTML into the input box.",
+            "Run the conversion.",
+            "Copy the JSX into your component. Wrap it in a single parent element or a fragment (<>...</>) if there are several top-level tags.",
+        ],
+        errors: [
+            { title: "React says adjacent JSX elements must be wrapped", description: "The HTML had several top-level elements. Wrap the output in <>...</> or a <div>." },
+            { title: "An event handler does nothing", description: "onclick=\"save()\" becomes onClick={() => { save() }}. The function save must exist in your component." },
+        ],
+        faqs: [
+            { question: "What does it convert?", answer: "class, for, style, about 30 attributes that React spells differently, hyphenated SVG attributes like stroke-width, inline event handlers, comments, self-closing void tags like <br />, and literal { and } in text." },
+            { question: "Does it change data- and aria- attributes?", answer: "No. React keeps them hyphenated, so they are left as they are." },
+            { question: "Is my HTML uploaded?", answer: "No. It is converted in this tab only." },
+        ],
+        relatedHrefs: ["/react-preview", "/html-formatter", "/html-to-markdown"],
+    },
+
+    "/ip-range-to-cidr": {
+        toolName: "IP Range to CIDR",
+        pagePath: "/ip-range-to-cidr",
+        what: "IP Range to CIDR turns an IPv4 start and end address into the smallest list of CIDR blocks that covers exactly that range. Use it for firewall rules, allow-lists and cloud security groups, which usually accept CIDR notation rather than ranges. Everything runs in your browser.",
+        steps: [
+            "Enter the start IP address, for example 192.168.1.0.",
+            "Enter the end IP address, for example 192.168.1.255.",
+            "Read the CIDR blocks. Use Swap start and end if you entered them the wrong way round.",
+            "Click Copy all to copy the blocks, one per line.",
+        ],
+        errors: [
+            { title: "Enter both a start IP and an end IP", description: "One field is empty. Fill in both, for example 192.168.1.0 to 192.168.1.255." },
+            { title: "Invalid IP address format", description: "Use four numbers from 0 to 255 separated by dots, such as 10.0.0.1." },
+        ],
+        faqs: [
+            { question: "Why do I get several blocks?", answer: "A CIDR block must start on a boundary that matches its size. A range like 10.0.0.5 to 10.0.0.20 needs several blocks to cover exactly." },
+            { question: "Does it support IPv6?", answer: "No, IPv4 only. Use the IPv6 Calculator for IPv6 subnets." },
+        ],
+        relatedHrefs: ["/ipv6-calculator", "/http-headers-reference", "/url-encoder"],
+    },
+
+    "/ipv6-calculator": {
+        toolName: "IPv6 Calculator",
+        pagePath: "/ipv6-calculator",
+        what: "IPv6 Calculator takes an IPv6 address with an optional prefix, such as 2001:db8::1/64, and shows the network, first and last address, subnet mask, wildcard, host bits, address type and total number of addresses. It also shows the full, expanded form of each address. Everything runs in your browser.",
+        steps: [
+            "Enter one IPv6 address, with a prefix length if you have one, for example 2001:db8::1/64.",
+            "Run the calculation.",
+            "Read the network, range, mask, address count and type.",
+        ],
+        errors: [
+            { title: "Not a valid IPv6 address", description: "Check for more than one :: or groups longer than four hex digits." },
+            { title: "This is an IPv4 address", description: "Enter an IPv6 address such as 2001:db8::1. Use IP Range to CIDR for IPv4." },
+            { title: "Prefix length out of range", description: "The prefix must be a whole number from 0 to 128." },
+        ],
+        faqs: [
+            { question: "What if I leave out the prefix?", answer: "The address is treated as a single host (/128)." },
+            { question: "What does :: mean?", answer: "It stands for one run of zero groups. 2001:db8::1 expands to 2001:0db8:0000:0000:0000:0000:0000:0001." },
+        ],
+        relatedHrefs: ["/ip-range-to-cidr", "/http-headers-reference", "/hash-generator"],
+    },
+
+    "/braille-translator": {
+        toolName: "Braille Translator",
+        pagePath: "/braille-translator",
+        what: "Braille Translator converts text to uncontracted (Grade 1) Unified English Braille and back. It handles letters, capitals, numbers and punctuation, and outputs Unicode braille characters (⠁⠃⠉) you can paste anywhere. It is useful for learning braille, signage drafts and checking transcriptions. Everything runs in your browser.",
+        steps: [
+            "Choose a direction: Text → Braille or Braille → Text.",
+            "Type or paste your text or braille.",
+            "Copy the result.",
+        ],
+        errors: [
+            { title: "Some characters have no braille equivalent", description: "Only letters, numbers and common punctuation are translated. Other characters, such as emoji, are left as they are and listed below the result." },
+        ],
+        faqs: [
+            { question: "Is this Grade 1 or Grade 2 braille?", answer: "Grade 1 (uncontracted). Each letter is spelled out. Grade 2 contractions are not used." },
+            { question: "Can I emboss or print the output?", answer: "The output is Unicode braille, which displays on screen. Embossers usually need their own software and a braille-ready file." },
+        ],
+        relatedHrefs: ["/classical-ciphers", "/case-converter", "/bubble-text-generator"],
+    },
+
+    "/classical-ciphers": {
+        toolName: "Classical Ciphers",
+        pagePath: "/classical-ciphers",
+        what: "Classical Ciphers encrypts and decrypts text with the Caesar cipher, ROT13, Atbash or Vigenère. Only letters change; case, digits, spaces and punctuation are kept. It can also try all 25 Caesar shifts at once when you do not know the key. It is meant for puzzles, teaching and CTFs, not for protecting real secrets. Everything runs in your browser.",
+        steps: [
+            "Choose a cipher: Caesar, ROT13, Atbash or Vigenère.",
+            "Choose Encrypt or Decrypt.",
+            "Enter the shift (Caesar) or keyword (Vigenère).",
+            "Type or paste your text and read the result. For an unknown Caesar shift, use Try all 25.",
+        ],
+        errors: [
+            { title: "Shift must be a whole number", description: "Enter a number such as 3 or -3, with no decimals." },
+            { title: "Enter a keyword with at least one letter", description: "Vigenère needs a keyword with letters A to Z. Digits and spaces in the keyword are ignored." },
+        ],
+        faqs: [
+            { question: "Are these ciphers secure?", answer: "No. They can be broken in seconds. Use proper encryption for anything sensitive." },
+            { question: "What is ROT13?", answer: "A Caesar shift of 13. Applying it twice gives back the original text." },
+            { question: "What does Atbash do?", answer: "It reverses the alphabet: A becomes Z, B becomes Y, and so on." },
+        ],
+        relatedHrefs: ["/braille-translator", "/crypto", "/hash-generator"],
+    },
+
+    "/docx-to-markdown": {
+        toolName: "DOCX to Markdown",
+        pagePath: "/docx-to-markdown",
+        what: "DOCX to Markdown converts a Word .docx document into Markdown, keeping headings, bold, italic, links, lists and tables. Use it to move documents into a wiki, README, static site or notes app. The file is read in your browser and never uploaded.",
+        steps: [
+            "Drop a .docx file on the page or click Choose file.",
+            "Click Run.",
+            "Copy the Markdown or download it.",
+        ],
+        errors: [
+            { title: "Older .doc files are not supported", description: "Open the file in Word or LibreOffice and save it as .docx first." },
+            { title: "Choose a .docx file to convert", description: "No file was selected, or the file is not a Word document." },
+            { title: "Images are missing", description: "Images are not extracted. Save them from Word separately and add them to the Markdown." },
+        ],
+        faqs: [
+            { question: "What formatting is kept?", answer: "Headings, bold, italic, links, bulleted and numbered lists, and tables." },
+            { question: "Does it work with Google Docs?", answer: "Yes. In Google Docs, choose File, Download, Microsoft Word (.docx), then convert that file." },
+            { question: "Is my document uploaded?", answer: "No. It is read in this tab only." },
+        ],
+        relatedHrefs: ["/markdown-preview", "/html-to-markdown", "/word-counter"],
+    },
+
+    "/email-list-cleaner": {
+        toolName: "Email List Cleaner",
+        pagePath: "/email-list-cleaner",
+        what: "Email List Cleaner pulls the valid email addresses out of a messy list and tidies them: it removes duplicates, lowercases addresses, drops shared inboxes such as info@ and noreply@, and sorts the result. Invalid entries are listed separately so you can fix them. Everything runs in your browser.",
+        steps: [
+            "Paste your list into the Email list box. Commas, semicolons, spaces and new lines all work as separators.",
+            "Pick options: Remove duplicates, Lowercase addresses, Remove role addresses, Sort A to Z.",
+            "Read the cleaned list and the entries that were skipped as invalid.",
+            "Copy the cleaned list.",
+        ],
+        errors: [
+            { title: "No valid email addresses", description: "Each address needs a name, an @ and a domain such as example.com." },
+            { title: "An address was skipped as invalid", description: "Check it for spaces, a missing @, or a domain without a dot." },
+        ],
+        faqs: [
+            { question: "Are duplicates matched without case?", answer: "Yes. Ana@Example.com and ana@example.com count as the same address. The first one is kept." },
+            { question: "What are role addresses?", answer: "Shared inboxes such as info@, support@, sales@ and noreply@. Many email tools recommend leaving them out of marketing lists." },
+            { question: "Does it check that mailboxes exist?", answer: "No. It checks the format only. It never contacts mail servers." },
+        ],
+        relatedHrefs: ["/extract-emails", "/find-and-replace", "/join-split-lines"],
+    },
+
+    "/find-and-replace": {
+        toolName: "Find and Replace",
+        pagePath: "/find-and-replace",
+        what: "Find and Replace changes text in bulk, with options for matching case, whole words only and regular expressions, plus a live count of matches. With regular expressions you can reuse captured groups in the replacement. It is useful for cleaning data, renaming things in code or fixing repeated typos. Everything runs in your browser.",
+        steps: [
+            "Paste your text into the Text box.",
+            "Enter what to find and what to replace it with.",
+            "Set options: Match case, Whole words, Regular expression, and Replace all (off replaces the first match only).",
+            "Read the result and the match count, then copy it.",
+        ],
+        errors: [
+            { title: "Enter text to find", description: "The Find box is empty." },
+            { title: "Invalid regular expression", description: "The pattern has an error, such as an unclosed ( or [. Fix it, or turn off Regular expression to search for the text literally." },
+        ],
+        faqs: [
+            { question: "How do I use capture groups?", answer: "Turn on Regular expression, capture with parentheses, and use $1, $2 or a named group $<name> in the replacement. For example, find (\\w+)@(\\w+) and replace with $2 at $1." },
+            { question: "How do I replace line breaks?", answer: "Turn on Regular expression and search for \\n." },
+            { question: "Is my text uploaded?", answer: "No. It is edited in this tab only." },
+        ],
+        relatedHrefs: ["/join-split-lines", "/case-converter", "/word-counter"],
+    },
+
+    "/html-to-markdown": {
+        toolName: "HTML to Markdown",
+        pagePath: "/html-to-markdown",
+        what: "HTML to Markdown converts HTML into clean Markdown. It handles headings, paragraphs, bold and italic, links, images, lists, blockquotes, inline code, code blocks, horizontal rules and line breaks. Use it to move web content into a README, wiki or notes app. Malformed HTML still converts as well as it can. Everything runs in your browser.",
+        steps: [
+            "Paste HTML into the input box.",
+            "Run the conversion.",
+            "Copy the Markdown.",
+        ],
+        errors: [
+            { title: "Some tags disappear", description: "Tags with no Markdown equivalent, such as <span> or <div>, are dropped and their text is kept." },
+            { title: "Tables need a header line", description: "Each table row becomes cells separated by |, but the --- header line a Markdown table needs is not added. Add it under the first row." },
+        ],
+        faqs: [
+            { question: "Does it keep links and images?", answer: "Yes. Links become [text](url) and images become ![alt](src)." },
+            { question: "Can I convert a whole web page?", answer: "Yes, paste its HTML. Scripts, styles and layout markup are left out of the result." },
+            { question: "Is my HTML uploaded?", answer: "No. It is converted in this tab only." },
+        ],
+        relatedHrefs: ["/markdown-preview", "/docx-to-markdown", "/html-formatter", "/html-to-jsx"],
+    },
+
+    "/join-split-lines": {
+        toolName: "Join and Split Lines",
+        pagePath: "/join-split-lines",
+        what: "Join and Split Lines turns a list with one item per line into a single line joined by a separator, or splits a separated line back into one item per line. It is handy for building SQL IN lists, comma-separated tags or CSV values from a column you copied. Everything runs in your browser.",
+        steps: [
+            "Paste your text.",
+            "Set the separator, for example , or ; or a space. The default is a comma and a space.",
+            "If the text has several lines, they are joined with the separator. If it is one line, it is split at each separator.",
+            "Copy the result.",
+        ],
+        errors: [
+            { title: "Nothing was split", description: "The single line does not contain the separator. Check the separator, including any space after the comma." },
+            { title: "Blank lines disappeared", description: "Empty lines are skipped when joining, so the result has no empty items." },
+        ],
+        faqs: [
+            { question: "How do I make a SQL IN list?", answer: "Put each value on its own line with quotes if needed, set the separator to , and join. Then wrap the result in IN ( ... )." },
+            { question: "Is my text uploaded?", answer: "No. It is processed in this tab only." },
+        ],
+        relatedHrefs: ["/find-and-replace", "/email-list-cleaner", "/case-converter"],
+    },
+
+    "/stopwatch": {
+        toolName: "Stopwatch",
+        pagePath: "/stopwatch",
+        what: "Stopwatch times how long something takes, to the millisecond, right in your browser. Start, stop and reset it, and record laps to see each split and the running total. You can copy all lap times as text. Nothing is uploaded.",
+        steps: [
+            "Click Start to begin timing.",
+            "Click Lap to record a split without stopping.",
+            "Click Stop to pause. Start again to continue from the same time, or Reset to clear it.",
+            "Click Copy lap times to copy every lap and its total.",
+        ],
+        errors: [
+            { title: "Could not copy", description: "The browser blocked clipboard access. Select the lap times and copy them manually." },
+        ],
+        faqs: [
+            { question: "Does it keep running in another tab?", answer: "Yes. Time is measured from the clock, not by counting ticks, so it stays accurate even when the tab is in the background." },
+            { question: "What is the difference between a lap and the total?", answer: "A lap is the time since the previous lap. The total is the time since you started." },
+        ],
+        relatedHrefs: ["/time-calculator", "/time", "/tap-tempo"],
+    },
+
+    "/time-calculator": {
+        toolName: "Time Calculator",
+        pagePath: "/time-calculator",
+        what: "Time Calculator works with hours and minutes. Add up a list of durations, find the time between two clock times (even across midnight), or move a clock time forward or back by a duration. Results come in hours and minutes, decimal hours, total minutes and total seconds. Everything runs in your browser.",
+        steps: [
+            "Choose a calculation: Add up durations, Time between, or Clock ± duration.",
+            "Enter durations one per line, like 8h 30m, or clock times like 09:15 or 5:40 pm.",
+            "For Clock ± duration, switch between adding and subtracting.",
+            "Read the result as a duration, decimal hours, total minutes and total seconds.",
+        ],
+        errors: [
+            { title: "Could not calculate", description: "A time is not in a format it recognises. Use 9:15, 09:15, 9:15 am, or durations like 1h 20m or 90m." },
+            { title: "The time between looks wrong", description: "If the end is earlier than the start, the end is treated as the next day. Check the Crosses midnight line." },
+        ],
+        faqs: [
+            { question: "How do I turn hours and minutes into decimal hours?", answer: "Add up durations shows decimal hours, so 7h 45m reads as 7.75. Many timesheets and invoices need that format." },
+            { question: "Does it handle overnight shifts?", answer: "Yes. In Time between, an end time earlier than the start time is counted as the next day." },
+        ],
+        relatedHrefs: ["/time-card-calculator", "/stopwatch", "/time"],
+    },
+
+    "/unit-converter": {
+        toolName: "Unit Converter",
+        pagePath: "/unit-converter",
+        what: "Unit Converter converts between units of length, mass, temperature, volume, area, speed, time and data size, showing the value in every unit of the category at once. Results update as you type. It is useful for recipes, travel, engineering and storage sizes. Everything runs in your browser.",
+        steps: [
+            "Choose a category, such as Length or Temperature.",
+            "Enter a value and pick the unit it is in.",
+            "Read the converted values for every other unit in the category.",
+            "Use Swap units to reverse a pair.",
+        ],
+        errors: [
+            { title: "Could not convert this value", description: "The value is not a number. Use digits with a dot for decimals, such as 12.5." },
+        ],
+        faqs: [
+            { question: "Are data sizes in 1000s or 1024s?", answer: "Both are offered. kB, MB and GB use 1000; KiB, MiB and GiB use 1024." },
+            { question: "How is temperature converted?", answer: "With the exact formulas, not a fixed ratio. For example, °F = °C × 9/5 + 32." },
+        ],
+        relatedHrefs: ["/time-calculator", "/case-converter", "/word-counter"],
+    },
+
+    "/totp-generator": {
+        toolName: "TOTP Generator",
+        pagePath: "/totp-generator",
+        what: "TOTP Generator produces time-based one-time passwords (the 6- or 8-digit codes from authenticator apps) from a Base32 secret or an otpauth:// link, following RFC 6238. It also builds a provisioning link and QR code. Developers use it to test two-factor login. Codes are computed in your browser with Web Crypto, and the secret is never sent anywhere.",
+        steps: [
+            "Paste a Base32 secret, such as JBSWY3DPEHPK3PXP, or a full otpauth:// link.",
+            "Set the algorithm (SHA-1, SHA-256 or SHA-512), digits (6 or 8) and period in seconds. Most services use SHA-1, 6 digits and 30 seconds.",
+            "Read the current code, plus the previous and next codes.",
+            "Add an issuer and account name to get an otpauth:// link and QR code, then copy the code or link.",
+        ],
+        errors: [
+            { title: "Invalid TOTP configuration", description: "The secret is not valid Base32. Use only letters A to Z and digits 2 to 7, without spaces." },
+            { title: "Invalid otpauth:// URI", description: "The link is incomplete. It should look like otpauth://totp/Issuer:account?secret=...&issuer=..." },
+            { title: "The code does not match the app", description: "Check your device clock is correct, and that the algorithm, digits and period match the service." },
+        ],
+        faqs: [
+            { question: "Is it safe to paste a real 2FA secret?", answer: "The secret stays in this tab. Still, anyone who has the secret can generate your codes, so only use real secrets on a trusted device." },
+            { question: "Why show the previous and next codes?", answer: "Many servers accept codes from one window either side to allow for clock drift." },
+        ],
+        relatedHrefs: ["/password", "/qr", "/hash-generator", "/crypto"],
+    },
+
+    "/expense-report": {
+        toolName: "Expense Report",
+        pagePath: "/expense-report",
+        what: "Expense Report lets you list expenses with a date, category, description and amount, and work out the totals for you: by category, reimbursable and not reimbursable, and what the employee is owed after any cash advance. Export it as CSV for a spreadsheet, or print it. Nothing is uploaded.",
+        steps: [
+            "Enter a report title, the employee's name and the currency.",
+            "Add a row for each expense with its date, category, description and amount, and mark whether it is reimbursable.",
+            "Enter any cash advance received.",
+            "Check the totals, then export CSV or click Print.",
+        ],
+        errors: [
+            { title: "Check the expenses", description: "An amount is empty or not a number. Use digits with a dot for decimals, such as 42.50." },
+            { title: "Owed back by employee", description: "The cash advance was larger than the reimbursable total. The difference is what the employee returns." },
+        ],
+        faqs: [
+            { question: "Does it convert currencies?", answer: "No. All amounts are in the one currency you enter." },
+            { question: "Can I save the report?", answer: "Export CSV to keep the data, or print to PDF from the print dialog." },
+            { question: "Is my data uploaded?", answer: "No. It stays in this tab." },
+        ],
+        relatedHrefs: ["/time-card-calculator", "/csv-viewer", "/csv-to-xlsx"],
+    },
+
+    "/bubble-text-generator": {
+        toolName: "Bubble Text Generator",
+        pagePath: "/bubble-text-generator",
+        what: "Bubble Text Generator turns letters and digits into circled Unicode characters, such as Ⓗⓔⓛⓛⓞ, in an outline, filled or squared style. Because the output is plain Unicode text, it can be pasted into social profiles, chats and documents. Everything runs in your browser.",
+        steps: [
+            "Type or paste your text.",
+            "Choose a style: outline, filled or squared.",
+            "Copy the result and paste it where you need it.",
+        ],
+        errors: [
+            { title: "Some characters stay plain", description: "Only letters and digits have bubble versions. Punctuation and accented letters are kept as they are." },
+            { title: "Boxes or question marks appear", description: "The app or font you pasted into does not support these Unicode characters. Try a different app or font." },
+        ],
+        faqs: [
+            { question: "Is bubble text accessible?", answer: "Not very. Screen readers may read each circled letter separately or skip it, so do not use it for important text." },
+            { question: "Does it work on Instagram and Discord?", answer: "Usually, yes. They display Unicode text, so the bubble letters paste straight in." },
+        ],
+        relatedHrefs: ["/bold-text-generator", "/cursive-text-generator", "/case-converter"],
+    },
+
+    "/halftone-effect": {
+        toolName: "Halftone Effect",
+        pagePath: "/halftone-effect",
+        what: "Halftone Effect turns a photo into a pattern of dots, like an old newspaper or comic print. You choose the dot size and the screen angle, then download the result. It works well for posters, retro graphics and print-style artwork. The image is processed in your browser and never uploaded.",
+        steps: [
+            "Drop an image on the page or click Choose file.",
+            "Set the dot size in pixels. Larger dots give a bolder, more graphic look.",
+            "Set the screen angle in degrees. 45 is the classic print angle.",
+            "Click Run and download the result.",
+        ],
+        errors: [
+            { title: "Add an image first", description: "No image was chosen. Drop a PNG, JPEG or WebP file." },
+            { title: "Could not read the image", description: "The file is not an image the browser can decode. Try PNG, JPEG or WebP." },
+        ],
+        faqs: [
+            { question: "What do the settings change?", answer: "Dot size sets how coarse the pattern is. The screen angle rotates the grid of dots, which changes how the pattern reads." },
+            { question: "Is my image uploaded?", answer: "No. It is processed in this tab only." },
+        ],
+        relatedHrefs: ["/image-editor", "/image-color-picker", "/image-color-blindness-preview"],
+    },
+
+    "/image-color-blindness-preview": {
+        toolName: "Image Color Blindness Preview",
+        pagePath: "/image-color-blindness-preview",
+        what: "Image Color Blindness Preview shows how an image looks to people with the three main types of colour blindness: deuteranopia and protanopia (red-green) and tritanopia (blue-yellow). Designers use it to check that charts, maps and interfaces do not rely on colour alone. The image is processed in your browser and never uploaded.",
+        steps: [
+            "Drop an image on the page or click Choose file.",
+            "Enter the mode: deuteranopia, protanopia or tritanopia.",
+            "Click Run and compare the preview with the original.",
+            "Download the simulated image if you want to share it.",
+        ],
+        errors: [
+            { title: "Add an image first", description: "No image was chosen. Drop a PNG, JPEG or WebP file." },
+            { title: "The preview looks unchanged", description: "Check the mode is spelled exactly deuteranopia, protanopia or tritanopia. Images with few reds and greens change little in red-green modes." },
+        ],
+        faqs: [
+            { question: "Which type is most common?", answer: "Deuteranopia and other red-green types are the most common, affecting around 1 in 12 men and 1 in 200 women." },
+            { question: "How accurate is the simulation?", answer: "It uses standard colour matrices for complete colour blindness. Real vision varies, and milder forms are more common." },
+            { question: "Is my image uploaded?", answer: "No. It is processed in this tab only." },
+        ],
+        relatedHrefs: ["/image-color-picker", "/image-editor", "/halftone-effect"],
+    },
 };

@@ -16,6 +16,55 @@ import { generateGitignore, parseGitignoreArgs } from "@/lib/gitignore";
 import { formatHeaderBlock } from "@/lib/http-headers";
 import { formatIpv6Report } from "@/lib/ipv6";
 import { has } from "@/lib/catalog/shared";
+/** A single-quoted JavaScript string literal for any text (quotes, backslashes and line breaks escaped). */
+function jsString(value: string): string {
+    const escaped = value
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/\r/g, "\\r")
+        .replace(/\n/g, "\\n")
+        .replace(/\u2028/g, "\\u2028")
+        .replace(/\u2029/g, "\\u2029");
+    return `'${escaped}'`;
+}
+
+/**
+ * fetch() code for a request. A JSON body is sent with JSON.stringify so the
+ * request carries JSON (a bare object literal would be sent as
+ * "[object Object]"); any other body is sent as a string.
+ */
+export function buildFetchCode(url: string, method: string, headers: Record<string, string>, body: string): string {
+    const lines = [`fetch(${jsString(url)}, {`, `  method: ${jsString(method)},`];
+    const entries = Object.entries(headers);
+    if (entries.length > 0) {
+        lines.push("  headers: {");
+        for (const [key, value] of entries) lines.push(`    ${jsString(key)}: ${jsString(value)},`);
+        lines.push("  },");
+    }
+    const trimmed = body.trim();
+    if (trimmed) {
+        let json: unknown;
+        let isJson = false;
+        try {
+            json = JSON.parse(trimmed);
+            isJson = typeof json === "object" && json !== null;
+        } catch {
+            isJson = false;
+        }
+        if (isJson) {
+            const pretty = JSON.stringify(json, null, 2).split("\n").join("\n  ");
+            lines.push(`  body: JSON.stringify(${pretty}),`);
+        } else {
+            lines.push(`  body: ${jsString(body)},`);
+        }
+    }
+    lines.push("})");
+    lines.push(".then(response => response.json())");
+    lines.push(".then(data => console.log(data))");
+    lines.push(".catch(error => console.error('Error:', error))");
+    return lines.join("\n");
+}
+
 export async function runDeveloper(slug: string, text: string, fields: Record<string, string> = {}): Promise<string> {
     if (has(slug, "fetch-code-generator")) {
         const url = (text || fields.url || "").trim();
@@ -31,23 +80,7 @@ export async function runDeveloper(slug: string, text: string, fields: Record<st
             if (key) acc[key] = value;
             return acc;
         }, {} as Record<string, string>);
-        let code = `fetch('${url}', {\n`;
-        code += `  method: '${method}',\n`;
-        if (Object.keys(headers).length > 0) {
-            code += `  headers: {\n`;
-            for (const [key, value] of Object.entries(headers)) {
-                code += `    '${key}': '${value}',\n`;
-            }
-            code += `  },\n`;
-        }
-        if (body) {
-            code += `  body: ${body},\n`;
-        }
-        code += `})\n`;
-        code += `.then(response => response.json())\n`;
-        code += `.then(data => console.log(data))\n`;
-        code += `.catch(error => console.error('Error:', error))`;
-        return code;
+        return buildFetchCode(url, method, headers, body);
     }
 
     if (has(slug, "ipv6")) return formatIpv6Report(text);

@@ -106,7 +106,7 @@ export function FetchCodeGeneratorPage() {
                         value={body}
                         onChange={(event) => setBody(event.target.value)}
                     />
-                    <p className="text-xs text-muted-foreground">Sent as-is. Ignored by GET unless you add it.</p>
+                    <p className="text-xs text-muted-foreground">JSON is sent with JSON.stringify; anything else is sent as text. Leave it empty for GET.</p>
                 </div>
                 <Button type="button" disabled={busy} onClick={() => void generate()}>
                     <Play className="size-4" />
