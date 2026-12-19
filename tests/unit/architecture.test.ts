@@ -50,7 +50,7 @@ describe("project architecture boundaries", () => {
     it("keeps app/ tool routes consistent with page.tsx and layout.tsx", () => {
         const appDir = path.join(ROOT, "app");
         const allowedWithoutPage = new Set(["og"]);
-        const allowedWithoutLayout = new Set(["og", "contributors"]);
+        const allowedWithoutLayout = new Set(["og"]);
         const missingPage: string[] = [];
         const missingLayout: string[] = [];
 
@@ -70,6 +70,8 @@ describe("project architecture boundaries", () => {
     });
 
     it("keeps lib/catalog/ domain modules focused and under 500 lines", () => {
+        const routerLines = fs.readFileSync(path.join(ROOT, "lib/catalog-ops.ts"), "utf8").split(/\r?\n/).length;
+        expect(routerLines).toBeLessThanOrEqual(100);
         const catalogDir = path.join(ROOT, "lib/catalog");
         const oversized: string[] = [];
         for (const file of walkTs(catalogDir)) {
