@@ -82,15 +82,28 @@ These naming rules apply to every change.
 - **Commits and PR titles keep the hash:** `WU-#275 Implement Image Combiner`.
 - Write the description in the imperative ("Add…", "Fix…", "Remove…").
 - One issue per PR. Do not batch unrelated tools.
-- Branch from the latest `main`. Rebase onto `upstream/main` before you open or update the PR.
-- PRs are **squash-merged**, so the PR title becomes the commit on `main`.
+- **Branch from `development`, and open your PR against `development`** (it is the default branch). Rebase onto `upstream/development` before you open or update the PR.
+- PRs are **squash-merged**, so the PR title becomes the commit on `development`.
 
 ```bash
-git switch main
+git switch development
 git fetch upstream
-git merge --ff-only upstream/main
+git merge --ff-only upstream/development
 git switch -c WU-275-image-combiner
 ```
+
+### Branches and releases
+
+| Branch | What it is | Where it runs |
+| :--- | :--- | :--- |
+| `development` | **Staging**: where every pull request is merged | https://dev.webutils.site (GitHub Pages), deployed on each merge |
+| `main` | **Production**: released code only | https://webutils.site (Cloudflare), deployed and released on each merge |
+
+1. Your PR is merged into `development` and deployed to staging, https://dev.webutils.site. The bot comments the link on your PR.
+2. When `development` is ready, a maintainer opens a pull request from `development` into `main` and merges it with **Create a merge commit** (not squash, so the two branches stay in sync). Only `development` can be merged into `main`; CI rejects any other pull request into `main`.
+3. Each merge into `main` deploys https://webutils.site and creates a version tag and a GitHub release (versions are dates, e.g. `v2026.12.19`), with notes listing the merged pull requests.
+
+Both `main` and `development` are protected: changes only through pull requests, no force-pushes, no deletion. Merged PR branches are deleted automatically. Staging has no ads or analytics and is hidden from search engines.
 
 **Pull requests:** pick the template that fits by adding `?template=…` to the compare URL:
 [`new_tool.md`](../.github/PULL_REQUEST_TEMPLATE/new_tool.md) · [`bug_fix.md`](../.github/PULL_REQUEST_TEMPLATE/bug_fix.md) · [`feature.md`](../.github/PULL_REQUEST_TEMPLATE/feature.md) · [`docs.md`](../.github/PULL_REQUEST_TEMPLATE/docs.md).

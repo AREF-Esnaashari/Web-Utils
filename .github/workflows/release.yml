@@ -1,0 +1,67 @@
+name: Release
+
+# Every merge into `main` (from `development`) is a release: it gets a
+# version tag and a GitHub release with notes generated from the pull
+# requests merged since the previous release. Production itself is deployed
+# by deploy.yml on the same push.
+#
+# Versions are dates: v2026.12.19, then v2026.12.19.2 for a second release
+# on the same day.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const sha = context.sha;
+
+            // Already released this exact commit (e.g. a re-run): nothing to do.
+            const tags = await github.paginate(github.rest.repos.listTags, { owner, repo, per_page: 100 });
+            const existing = tags.find((tag) => tag.commit.sha === sha);
+            if (existing) {
+              core.notice(`Commit ${sha.slice(0, 7)} is already released as ${existing.name}.`);
+              return;
+            }
+
+            const now = new Date();
+            const base = `v${now.getUTCFullYear()}.${now.getUTCMonth() + 1}.${now.getUTCDate()}`;
+            const sameDay = tags
+              .map((tag) => tag.name)
+              .filter((name) => name === base || name.startsWith(`${base}.`));
+            const version = sameDay.length === 0 ? base : `${base}.${sameDay.length + 1}`;
+
+            const previous = tags.map((tag) => tag.name).find((name) => /^v\d{4}\.\d{1,2}\.\d{1,2}(\.\d+)?$/.test(name));
+            const notes = await github.rest.repos.generateReleaseNotes({
+              owner,
+              repo,
+              tag_name: version,
+              target_commitish: sha,
+              ...(previous ? { previous_tag_name: previous } : {}),
+            });
+
+            const release = await github.rest.repos.createRelease({
+              owner,
+              repo,
+              tag_name: version,
+              target_commitish: sha,
+              name: `Web Utils ${version}`,
+              body: notes.data.body,
+              make_latest: "true",
+            });
+            core.notice(`Released ${version}: ${release.data.html_url}`);

@@ -1,10 +1,9 @@
-name: Deploy
+name: Deploy production
 
-# Builds the static export (out/) once and publishes it to:
-#  - GitHub Pages: the primary host. Cloudflare proxies webutils.site to it.
-#  - Cloudflare Workers (wrangler.jsonc): a warm backup, plus the /mcp endpoint.
-#    Runs only when the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets
-#    exist; a failure here never blocks the Pages deploy.
+# `main` is production: https://webutils.site (and www), served by the
+# Cloudflare Worker "web-utils" (wrangler.jsonc: static export in out/ plus the
+# /mcp endpoint). Every merge into `main` (from `development`) deploys here and
+# is released by release.yml. Staging (`development`) is deploy-staging.yml.
 on:
   push:
     branches: [main]
@@ -12,18 +11,29 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: deploy-production
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    environment:
+      name: production
+      url: https://webutils.site
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
+      - name: Check the Cloudflare secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are needed to deploy webutils.site."
+            exit 1
+          fi
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
@@ -36,69 +46,5 @@ jobs:
       - name: Build static export
         run: npm run build
 
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: out
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: site
-          path: out
-          retention-days: 1
-          include-hidden-files: true
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-
-  backup-cloudflare:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    continue-on-error: true
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-    steps:
-      - name: Skip without Cloudflare secrets
-        id: gate
-        run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "No Cloudflare secrets; skipping the backup deploy."
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - if: steps.gate.outputs.run == 'true'
-        uses: actions/checkout@v4
-
-      - if: steps.gate.outputs.run == 'true'
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - if: steps.gate.outputs.run == 'true'
-        run: npm ci
-
-      - if: steps.gate.outputs.run == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          name: site
-          path: out
-
-      # wrangler.jsonc's build command prunes out/ to fit the Workers Free
-      # 20,000-file cap before upload. The Pages artifact above stays complete.
-      - if: steps.gate.outputs.run == 'true'
-        name: Deploy backup to Cloudflare Workers
+      - name: Deploy to webutils.site (Cloudflare Workers)
         run: npx wrangler deploy

@@ -63,7 +63,7 @@ jobs:
             }
 
             const naming = (n) => [
-              `- Branch: \`WU-${n}-<short-slug>\``,
+              `- Branch from \`development\`: \`WU-${n}-<short-slug>\`, and open the PR against \`development\``,
               `- PR title: \`WU-#${n} <description>\`, and end the PR body with \`Closes #${n}\``,
               "- Read the [contributing guide](https://github.com/nishanth-kj/Web-Utils/blob/main/docs/CONTRIBUTING.md) before you start.",
             ].join("\n");

@@ -28,11 +28,21 @@ Search engines verify submissions by fetching `https://webutils.site/<key>.txt`,
 
 ---
 
-## 🌐 Hosting: GitHub Pages behind Cloudflare
+## 🌐 Hosting: production on Cloudflare, staging on GitHub Pages
 
-Production is a static export (`output: 'export'`) published by GitHub Actions to **GitHub Pages**, which serves the main traffic. **Cloudflare** carries the traffic for `webutils.site` (DNS, proxy/CDN, TLS, security headers, redirects) and keeps a warm backup copy on Workers. Nothing is deployed to Vercel.
+The site is a static export (`output: 'export'`). **Production** (`main`) is served by the Cloudflare Worker `web-utils` at **https://webutils.site** and `www`, attached as Workers custom domains (`wrangler.jsonc`). **Staging** (`development`) is served by **GitHub Pages** at **https://dev.webutils.site** (a DNS-only `dev` CNAME to `nishanth-kj.github.io`). Nothing is deployed to Vercel.
 
-`.github/workflows/deploy.yml` runs on every push to `main` (and by hand from the Actions tab): `npm ci`, `npm run build`, then deploys `out/` to Pages and, as a backup, to Cloudflare Workers. `npm run build` runs `next build` and writes static pages for old URLs (`scripts/write-redirect-pages.mjs`).
+`.github/workflows/deploy.yml` runs on every push to `main` (and by hand from the Actions tab): `npm ci`, `npm run build`, then `npx wrangler deploy` to the Worker.
+
+### Branches, the dev site and releases
+
+| Push to | Workflow | Result |
+| :--- | :--- | :--- |
+| `development` | `deploy-staging.yml` | Preview build (no ads or analytics, `robots.txt` disallows all, no sitemap) published to **https://dev.webutils.site** on GitHub Pages. The merged PR gets a comment with the link. |
+| `main` | `deploy.yml` | Production at https://webutils.site on the Cloudflare Worker `web-utils`. Needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets. |
+| `main` | `release.yml` | A version tag and GitHub release, named by date (`v2026.12.19`, then `v2026.12.19.2` the same day), with notes generated from the merged PRs. |
+
+Every pull request targets `development` (the default branch). Only `development` may be merged into `main`; the `branch-flow` job in `ci.yml` fails any other pull request into `main`. Deploys come only from these GitHub Actions workflows, after the code is merged: Cloudflare's own Workers Builds is turned off (no automatic builds, no branch previews).
 
 ### One-time GitHub setup
 
@@ -69,20 +79,19 @@ Remove the old records that point at Vercel. Leave the records **DNS only** (gre
   GitHub Pages can't set these headers itself. HTML and SVG previews are isolated in the browser (opaque-origin sandboxed iframes and `<img>` rendering), so they don't depend on them.
 - **Rules → Redirect Rules** (optional): `www.webutils.site/*` → `https://webutils.site/${1}` (301), and the old `/view/<format>` URLs listed in `public/_redirects` as 301s. Without these rules, the static redirect pages still send visitors and crawlers to the new URL.
 
-### Cloudflare Workers backup (and /mcp)
+### Cloudflare Workers (production and /mcp)
 
-The same `out/` build is also deployed to Cloudflare Workers by the `backup-cloudflare` job in `deploy.yml`, so a current copy is always warm. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` (template **Edit Cloudflare Workers**, plus **Zone → Workers Routes → Edit** for webutils.site) and `CLOUDFLARE_ACCOUNT_ID`. Without them the job skips. A failed backup deploy never blocks Pages.
+Production deploys need two repository secrets: `CLOUDFLARE_API_TOKEN` (template **Edit Cloudflare Workers**, plus **Zone → Workers Routes → Edit** and **DNS → Edit** for webutils.site, so custom domains can be managed) and `CLOUDFLARE_ACCOUNT_ID`. Without them the deploy fails.
 
-- `wrangler.jsonc` uploads `out/` as static assets and runs `lib/mcp/http.ts` only for `/mcp`. Its route `webutils.site/mcp*` sends just the MCP endpoint to the Worker; every other path goes to GitHub Pages.
-- `public/_headers` and `public/_redirects` apply on the Worker copy only (Pages ignores them, Cloudflare rules cover the main site).
-- Cloudflare Workers **Free** allows 20,000 static files per version, so `wrangler.jsonc` sets `build.command` to `npm run prune:cloudflare` (`scripts/prune-export-assets.mjs`), which runs before every `wrangler deploy` (the backup job and Cloudflare Workers Builds). It deletes the duplicate Next.js 16 RSC segment files (`__next._full.txt`, `__next._head.txt`, `__next._index.txt`) and fails if the export is still over the cap. Pages keeps those files: the client router prefetches them, and removing them makes every prefetched link log a 404.
-- The backup also answers at `https://web-utils.<your-subdomain>.workers.dev`. Check it there any time.
+- `wrangler.jsonc` uploads `out/` as static assets for `webutils.site` and `www` (Workers custom domains) and runs `lib/mcp/http.ts` only for `/mcp`.
+- `public/_headers` and `public/_redirects` apply in production (the Worker). GitHub Pages (staging) ignores them.
+- Cloudflare Workers **Free** allows 20,000 static files per version. The export is under that today; if a deploy fails on the file cap, reduce the exported files before raising the plan.
 
-**Failover when GitHub Pages is down:** Cloudflare dashboard → Workers & Pages → `web-utils` → Settings → Domains & Routes → add route `webutils.site/*` (zone webutils.site). Traffic moves to the Worker within seconds. Delete that route to send traffic back to Pages. The DNS records stay as they are.
+**Rolling back production:** Cloudflare dashboard → Workers & Pages → `web-utils` → Deployments → pick the previous version → Rollback (or `npx wrangler rollback`). The site switches back within seconds.
 
 ```bash
 npx wrangler dev               # local preview of the Worker copy, including /mcp
-npx wrangler deploy            # manual backup deploy (needs npx wrangler login)
+npx wrangler deploy            # manual production deploy (needs npx wrangler login)
 ```
 
 ### PR previews (GitHub only)

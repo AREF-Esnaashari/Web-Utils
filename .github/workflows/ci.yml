@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, development]
   pull_request:
 
 concurrency:
@@ -10,6 +10,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Releases flow development -> main. Only development may be merged into main;
+  # every other pull request targets development.
+  branch-flow:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check the pull request targets the right branch
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          if [ "$BASE" = "main" ] && { [ "$HEAD" != "development" ] || [ "$SAME_REPO" != "true" ]; }; then
+            echo "::error::Pull requests into main must come from this repository's development branch. Change the base branch of this pull request to development."
+            exit 1
+          fi
+          echo "$HEAD -> $BASE is allowed."
+
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 20
