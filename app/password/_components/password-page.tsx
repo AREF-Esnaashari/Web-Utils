@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import { withBasePath } from "@/lib/base-path";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getWasmModule } from "@/lib/wasm-loader";
-import { GeneratorTab } from "@/components/password/generator-tab";
-import { CrackerTab } from "@/components/password/cracker-tab";
+import { GeneratorTab } from "@/app/password/_components/generator-tab";
+import { CrackerTab } from "@/app/password/_components/cracker-tab";
 
 export function PasswordPage() {
   const [dbContent, setDbContent] = useState<string | null>(null);

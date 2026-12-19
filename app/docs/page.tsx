@@ -1,4 +1,4 @@
-import { DocsPage } from "@/components/docs";
+import { DocsPage } from "@/app/docs/_components";
 
 export default function Page() {
     return <DocsPage />;

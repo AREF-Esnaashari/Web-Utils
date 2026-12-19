@@ -1,4 +1,4 @@
-import type { IndexablePath } from "@/lib/locale-url";
+import type { IndexablePath } from "@/lib/i18n/locale-url";
 
 type PageSeo = { title: string; description: string };
 export const INDIA_LOCALE_IDS = ["ta", "te", "mr", "gu", "kn", "ml", "pa"] as const;

@@ -5,10 +5,10 @@ import {
     homeEn,
     settingsExtraEn,
     statusEn,
-} from "@/lib/i18n-ui";
-import { localizedToolName } from "@/lib/i18n-tools";
+} from "@/lib/i18n/ui";
+import { localizedToolName } from "@/lib/i18n/tools";
 
-export { localizedToolName } from "@/lib/i18n-tools";
+export { localizedToolName } from "@/lib/i18n/tools";
 
 export const LOCALES = [
     { id: "en", label: "English" },

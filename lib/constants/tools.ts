@@ -37,7 +37,7 @@ import {
     Music,
     Code2,
 } from 'lucide-react';
-import { PREVIEWABLE_FORMATS, routeForFormat } from '@/lib/formats';
+import { PREVIEWABLE_FORMATS, routeForFormat } from '@/lib/constants/formats';
 import { seoForFormat } from '@/lib/format-labels';
 import { TOOLBOX_CATALOG, type CatalogCategoryId } from '@/lib/constants/toolbox-catalog';
 

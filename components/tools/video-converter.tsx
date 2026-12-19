@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { ToolFrame } from "@/components/tools/_frame";
-import { useVideoConversion } from "@/components/video-converter/use-video-conversion";
+import { useVideoConversion } from "@/hooks/use-video-conversion";
 import { VIDEO_SIZE_WARN_BYTES, formatBytes } from "@/lib/files";
 import {
     FPS_OPTIONS,

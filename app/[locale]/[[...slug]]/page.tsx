@@ -55,7 +55,7 @@ export default async function LocalePage({ params }: { params: Promise<PageParam
     const { locale, slug } = await params;
     if (!isLocale(locale) || locale === "en") notFound();
     const path = pathFromSlug(slug);
-    const page = renderLocalizedPage(path, locale);
+    const page = await renderLocalizedPage(path, locale);
     if (!page) notFound();
     return (
         <>

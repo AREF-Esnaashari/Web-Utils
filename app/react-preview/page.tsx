@@ -1,4 +1,4 @@
-import { FormatToolPage } from "@/components/view/format-tool";
+import { FormatToolPage } from "@/components/format-tool/format-tool";
 
 export default function Page() {
     return <FormatToolPage format="react" />;

@@ -1,4 +1,4 @@
-import { CodeVideoPage } from "@/components/code-video/code-video-page";
+import { CodeVideoPage } from "@/app/code-video/_components/code-video-page";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
 import { ToolHelp } from "@/components/shared/tool-seo-section";
 

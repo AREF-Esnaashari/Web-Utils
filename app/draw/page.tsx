@@ -1,4 +1,4 @@
-import { DrawPage } from "@/components/draw/draw-page";
+import { DrawPage } from "@/app/draw/_components/draw-page";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
 import { ToolHelp } from "@/components/shared/tool-seo-section";
 

@@ -19,7 +19,7 @@ import {
     Download,
     FileCode2
 } from "lucide-react";
-import { ContainerProps } from '@/lib/formats';
+import { ContainerProps } from '@/lib/constants/formats';
 import yaml from 'js-yaml';
 import {
     DropdownMenu,
@@ -29,7 +29,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useEditor } from '@/hooks/use-editor';
 import { useLocalStorage } from '@/hooks/use-local-storage';
-import { formatFromFileName, getLanguage } from '@/lib/formats';
+import { formatFromFileName, getLanguage } from '@/lib/constants/formats';
 import { Separator } from '@/components/ui/separator';
 import { copyAsCode } from '@/lib/copy-as-code';
 import { toast } from "sonner";

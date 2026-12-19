@@ -3,19 +3,12 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const catalogSource = readFileSync(join(root, "lib/constants/toolbox-catalog.ts"), "utf8");
+const entries = JSON.parse(readFileSync(join(root, "data/toolbox-catalog.json"), "utf8"));
 const catalogLib = readFileSync(join(root, "lib/catalog.ts"), "utf8");
-const i18nSource = readFileSync(join(root, "lib/i18n.ts"), "utf8");
+const i18nSource = readFileSync(join(root, "lib/i18n/index.ts"), "utf8");
 const toolsSource = readFileSync(join(root, "lib/constants/tools.ts"), "utf8");
 
-const entries = [...catalogSource.matchAll(
-    /\{\s*slug: "([^"]+)",\s*name: "([^"]+)",\s*description: "([^"]*)",\s*category: "([^"]+)"\s*\}/g,
-)].map((match) => ({
-    slug: match[1],
-    name: match[2],
-    description: match[3],
-    category: match[4],
-}));
+
 
 const localeIds = new Set([...i18nSource.matchAll(/id: "([a-z]{2})"/g)].map((match) => match[1]));
 const quoted = (from, until) => {

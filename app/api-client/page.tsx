@@ -1,4 +1,4 @@
-import { ApiClientPage } from "@/components/api-client/api-client-page";
+import { ApiClientPage } from "@/app/api-client/_components/api-client-page";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
 import { ToolHelp } from "@/components/shared/tool-seo-section";
 

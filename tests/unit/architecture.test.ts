@@ -55,7 +55,7 @@ describe("project architecture boundaries", () => {
         const missingLayout: string[] = [];
 
         for (const ent of fs.readdirSync(appDir, { withFileTypes: true })) {
-            if (!ent.isDirectory() || ent.name.startsWith("[")) continue;
+            if (!ent.isDirectory() || ent.name.startsWith("[") || ent.name.startsWith("_")) continue;
             const files = fs.readdirSync(path.join(appDir, ent.name));
             if (!allowedWithoutPage.has(ent.name) && !files.includes("page.tsx")) {
                 missingPage.push(ent.name);

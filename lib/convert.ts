@@ -1,10 +1,8 @@
 import yaml from "js-yaml";
 import { csvToRecords, stringifyCsv } from "@/lib/csv";
 import { parseMultipleJson } from "@/lib/json-parser";
-import type { Format } from "@/lib/formats";
-
 export interface Conversion {
-    to: Format;
+    to: string;
     label: string;
     convert: (content: string) => string;
 }
@@ -42,7 +40,7 @@ export function jsonToCsv(content: string): string {
     ]);
 }
 
-export const CONVERSIONS: Partial<Record<Format, Conversion[]>> = {
+export const CONVERSIONS: Partial<Record<string, Conversion[]>> = {
     json: [
         { to: "yaml", label: "JSON to YAML", convert: jsonToYaml },
         { to: "csv", label: "JSON to CSV", convert: jsonToCsv },

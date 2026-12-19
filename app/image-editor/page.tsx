@@ -1,4 +1,4 @@
-import { ImageEditorPage } from "@/components/image-editor/image-editor-page";
+import { ImageEditorPage } from "@/app/image-editor/_components/image-editor-page";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
 import { ToolHelp } from "@/components/shared/tool-seo-section";
 

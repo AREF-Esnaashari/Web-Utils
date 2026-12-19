@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ALL_FORMATS, formatFromFileName, getLanguage, PREVIEWABLE_FORMATS } from "@/lib/formats";
+import { ALL_FORMATS, formatFromFileName, getLanguage, PREVIEWABLE_FORMATS } from "@/lib/constants/formats";
 import { labelForFormat, seoForFormat } from "@/lib/format-labels";
 
 describe("getLanguage", () => {

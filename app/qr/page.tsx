@@ -1,4 +1,4 @@
-import { QrCodePage } from "@/components/qr-code/qr-code-page";
+import { QrCodePage } from "@/app/qr/_components/qr-code-page";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
 import { ToolHelp } from "@/components/shared/tool-seo-section";
 

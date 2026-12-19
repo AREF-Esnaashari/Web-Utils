@@ -1,4 +1,4 @@
-import { DummyFilePage } from "@/components/dummy/dummy-page";
+import { DummyFilePage } from "@/app/dummy/_components/dummy-page";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
 import { ToolHelp } from "@/components/shared/tool-seo-section";
 

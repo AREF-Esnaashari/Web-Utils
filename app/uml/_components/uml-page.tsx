@@ -17,7 +17,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { svgToDataUrl } from "@/lib/preview-document";
 import { diagramToPng, renderUml, type UmlDiagram } from "@/lib/uml/render";
 import { DEFAULT_UML_SOURCE, UML_SAMPLES, type UmlSample } from "@/lib/uml/samples";
-import { ZoomablePreview } from "@/components/uml/zoomable-preview";
+import { ZoomablePreview } from "@/app/uml/_components/zoomable-preview";
 
 const STORAGE_KEY = "web-uml-source";
 const RENDER_DELAY_MS = 250;

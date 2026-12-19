@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 import { MonacoEditor as Editor, type OnMount } from '@/components/shared/lazy-monaco';
 import { useTheme } from 'next-themes';
 import { Copy as CopyIcon, Download, FileEdit, Maximize2, Minimize2, PanelLeftClose, PanelLeftOpen } from "lucide-react";
-import { PreviewPane } from '@/components/view/preview-pane';
-import { ContainerProps } from '@/lib/formats';
+import { PreviewPane } from '@/components/preview-pane/preview-pane';
+import { ContainerProps } from '@/lib/constants/formats';
 import {
     ResizableHandle,
     ResizablePanel,
@@ -15,7 +15,7 @@ import {
 import { readEditorFormat, readSessionContent, useEditor, writeEditorFormat } from '@/hooks/use-editor';
 import { useLocalStorage } from '@/hooks/use-local-storage';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { formatFromFileName, getLanguage } from '@/lib/formats';
+import { formatFromFileName, getLanguage } from '@/lib/constants/formats';
 import { toast } from 'sonner';
 
 export function WorkspaceContainer({ initialContent, initialFormat, showPreview = true }: ContainerProps) {

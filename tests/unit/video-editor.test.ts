@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_FILTERS, buildCanvasFilter, formatTime, withExtension } from "@/components/video-editor/types";
+import { DEFAULT_FILTERS, buildCanvasFilter, formatTime, withExtension } from "@/app/video-editor/_components/types";
 
 describe("buildCanvasFilter", () => {
     it("emits CSS filter functions in preview order", () => {

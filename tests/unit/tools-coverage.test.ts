@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { TOOLS, sortToolsByAccess } from "@/lib/constants/tools";
-import { PREVIEWABLE_FORMATS } from "@/lib/formats";
+import { PREVIEWABLE_FORMATS } from "@/lib/constants/formats";
 
 /**
  * Every sidebar tool must have a unit test (or, for UI-only tools, an e2e spec).

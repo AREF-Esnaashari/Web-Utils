@@ -1,4 +1,4 @@
-import { PasswordPage } from "@/components/password/password-page";
+import { PasswordPage } from "@/app/password/_components/password-page";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
 import { ToolHelp } from "@/components/shared/tool-seo-section";
 

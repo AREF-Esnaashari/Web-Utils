@@ -1,7 +1,7 @@
 import { LOCALES, type Locale } from "@/lib/i18n";
-import { INDEXABLE_PATHS, type IndexablePath } from "@/lib/locale-url";
-import { PAGE_SEO_MORE } from "@/lib/page-seo-more";
-import { PAGE_SEO_INDIA } from "@/lib/page-seo-india";
+import { INDEXABLE_PATHS, type IndexablePath } from "@/lib/i18n/locale-url";
+import { PAGE_SEO_MORE } from "@/lib/i18n/page-seo-more";
+import { PAGE_SEO_INDIA } from "@/lib/i18n/page-seo-india";
 
 export type PageSeo = { title: string; description: string };
 

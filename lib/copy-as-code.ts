@@ -1,4 +1,4 @@
-import { getLanguage } from "./formats";
+import { getLanguage } from "@/lib/constants/formats";
 import { formatMultipleJson } from "./json-parser";
 
 /**

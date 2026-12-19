@@ -1,4 +1,4 @@
-import { applyUiChromeFills, UI_CHROME_FILLS } from "./i18n-ui-fill";
+import { applyUiChromeFills, UI_CHROME_FILLS } from "./ui-fill";
 
 export const homeEn = {
     title: "Free browser tools.",

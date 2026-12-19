@@ -1,17 +1,17 @@
 import React, { useMemo } from 'react';
-import { HTMLViewer } from '@/components/view/html-viewer';
-import { SVGViewer } from '@/components/view/svg-viewer';
-import { CodeViewer } from '@/components/view/code-viewer';
-import { TableViewer } from '@/components/view/table-viewer';
+import { HTMLViewer } from '@/components/preview-pane/html-viewer';
+import { SVGViewer } from '@/components/preview-pane/svg-viewer';
+import { CodeViewer } from '@/components/preview-pane/code-viewer';
+import { TableViewer } from '@/components/preview-pane/table-viewer';
 import { JsonTreeViewer } from '@/components/json/tree-viewer';
-import { AndroidXmlViewer } from '@/components/view/android-viewer';
-import { ReactViewer } from '@/components/view/react-viewer';
+import { AndroidXmlViewer } from '@/components/preview-pane/android-viewer';
+import { ReactViewer } from '@/components/preview-pane/react-viewer';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { LayoutIcon } from "lucide-react";
-import { PREVIEWABLE_FORMATS } from '@/lib/formats';
+import { PREVIEWABLE_FORMATS } from '@/lib/constants/formats';
 import { csvToRecords, recordsToCsv } from '@/lib/csv';
-import { Format } from '@/lib/formats';
+import { Format } from '@/lib/constants/formats';
 
 interface PreviewPaneProps {
     format: Format;

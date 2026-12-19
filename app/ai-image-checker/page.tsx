@@ -1,4 +1,4 @@
-import { AiImageCheckerPage } from "@/components/ai-image-checker/ai-image-checker-page";
+import { AiImageCheckerPage } from "@/app/ai-image-checker/_components/ai-image-checker-page";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
 import { ToolHelp } from "@/components/shared/tool-seo-section";
 

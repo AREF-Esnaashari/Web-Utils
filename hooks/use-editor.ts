@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Format } from '@/lib/formats';
-import { ALL_FORMATS } from '@/lib/formats';
+import type { Format } from '@/lib/constants/formats';
 
 interface UseEditorOptions {
     initialContent: string;
@@ -42,7 +41,7 @@ export function clearEditorFormat() {
 export function readEditorFormat(): Format | null {
     if (typeof window === 'undefined') return null;
     const value = sessionStorage.getItem(EDITOR_FORMAT_KEY);
-    return value && (ALL_FORMATS as string[]).includes(value) ? (value as Format) : null;
+    return value || null;
 }
 
 export function useEditor({ initialContent, initialFormat, debounceMs = 500 }: UseEditorOptions) {

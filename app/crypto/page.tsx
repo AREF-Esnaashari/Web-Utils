@@ -1,4 +1,4 @@
-import { UuidPage } from "@/components/crypto/uuid-page";
+import { UuidPage } from "@/app/crypto/_components/uuid-page";
 import type { Metadata } from "next";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
 import { ToolHelp } from "@/components/shared/tool-seo-section";

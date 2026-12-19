@@ -1,4 +1,4 @@
-import { CodeVisualizerContainer } from "@/components/code-visualizer/code-visualizer-container";
+import { CodeVisualizerContainer } from "@/app/code-visualizer/_components/code-visualizer-container";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
 import { ToolHelp } from "@/components/shared/tool-seo-section";
 

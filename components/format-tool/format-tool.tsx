@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { ViewerContainer } from "@/components/view/viewer-container";
+import { ViewerContainer } from "@/components/format-tool/viewer-container";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
 import { ToolHelp } from "@/components/shared/tool-seo-section";
 import { DEFAULT_CONTENT } from "@/lib/default-content";
 import { labelForFormat, seoForFormat } from "@/lib/format-labels";
-import { routeForFormat } from "@/lib/formats";
+import { routeForFormat } from "@/lib/constants/formats";
 import { metadataAlternates } from "@/lib/locale-url";
-import type { Format } from "@/lib/formats";
+import type { Format } from "@/lib/constants/formats";
 
 // Shared page, layout and metadata for the per-format tools
 // (/json-formatter, /html-preview, …). Each route folder is a two-line file

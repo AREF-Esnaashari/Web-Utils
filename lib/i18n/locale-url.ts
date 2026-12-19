@@ -1,34 +1,15 @@
 import { LOCALES, type Locale, isLocale } from "@/lib/i18n";
-import { PREVIEWABLE_FORMATS, routeForFormat } from "@/lib/formats";
+import { TOOLS } from "@/lib/constants/tools";
 
 export const SITE_ORIGIN = "https://webutils.site";
 
-export const TOOL_ROUTES = [
-    "/editor",
-    "/draw",
-    "/time",
-    "/crypto",
-    "/password",
-    "/dummy",
-    "/sql-visualization",
-    "/uml",
-    "/circuit",
-    "/code-video",
-    "/code-visualizer",
-    "/video-editor",
-    "/image-editor",
-    "/qr",
-    "/api-client",
-    "/signature",
-    "/ai-image-checker",
-    "/system-design",
-    ...PREVIEWABLE_FORMATS.map((format) => routeForFormat(format)),
-] as const;
+export const TOOL_ROUTES = TOOLS
+    .filter((tool) => !tool.id.startsWith("catalog-") && tool.href !== "/ide")
+    .map((tool) => tool.href);
 
 export const INFO_ROUTES = [
     "/docs",
     "/about",
-    "/contributors",
     "/faq",
     "/contact",
     "/privacy",
@@ -40,6 +21,10 @@ export const INDEXABLE_PATHS = ["/", ...TOOL_ROUTES, ...INFO_ROUTES] as const;
 export type IndexablePath = (typeof INDEXABLE_PATHS)[number];
 
 const LOCALE_PREFIX_PATHS = new Set<string>([...INDEXABLE_PATHS, "/settings", "/documentation", "/ide"]);
+
+export function isLocalizedPath(path: string): boolean {
+    return LOCALE_PREFIX_PATHS.has(path);
+}
 
 /** hreflang uses zh-Hans; the URL prefix stays /zh. */
 export function hreflangCode(locale: Locale): string {

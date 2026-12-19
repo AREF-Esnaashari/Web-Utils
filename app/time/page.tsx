@@ -1,4 +1,4 @@
-import { TimePage } from "@/components/time";
+import { TimePage } from "@/app/time/_components";
 import type { Metadata } from "next";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
 import { ToolHelp } from "@/components/shared/tool-seo-section";

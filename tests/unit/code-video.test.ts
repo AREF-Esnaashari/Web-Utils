@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { LANGUAGES, getGrammar } from "@/components/code-video/languages";
-import { THEMES, getTheme } from "@/components/code-video/themes";
-import { buildRenderModel } from "@/components/code-video/renderer";
+import { LANGUAGES, getGrammar } from "@/app/code-video/_components/languages";
+import { THEMES, getTheme } from "@/app/code-video/_components/themes";
+import { buildRenderModel } from "@/app/code-video/_components/renderer";
 
 describe("code-video languages and themes", () => {
     it("registers a unique grammar for every language", () => {

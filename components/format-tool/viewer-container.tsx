@@ -2,8 +2,8 @@
 
 import React, { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { PreviewPane } from '@/components/view/preview-pane';
-import { ContainerProps, Format } from '@/lib/formats';
+import { PreviewPane } from '@/components/preview-pane/preview-pane';
+import { ContainerProps, Format } from '@/lib/constants/formats';
 import yaml from 'js-yaml';
 import { formatSql, formatWithPrettier } from '@/lib/format-code';
 import {
@@ -57,7 +57,8 @@ import { useEditor, writeEditorFormat, writeSessionContent } from '@/hooks/use-e
 import { CONVERSIONS, type Conversion } from '@/lib/convert';
 import { useLocalStorage } from '@/hooks/use-local-storage';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { getLanguage, routeForFormat } from '@/lib/formats';
+import { getLanguage } from '@/lib/constants/formats';
+import { routeForFormat } from '@/lib/constants/formats';
 import { buildPreviewDocument, openSandboxedPreview, svgToDataUrl } from '@/lib/preview-document';
 import { Separator } from '@/components/ui/separator';
 

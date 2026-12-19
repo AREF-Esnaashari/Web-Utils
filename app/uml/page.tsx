@@ -1,4 +1,4 @@
-import { UmlPage } from "@/components/uml/uml-page";
+import { UmlPage } from "@/app/uml/_components/uml-page";
 import { ToolPageShell } from "@/components/shared/tool-page-shell";
 import { ToolHelp } from "@/components/shared/tool-seo-section";
 

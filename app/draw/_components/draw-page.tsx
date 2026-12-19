@@ -18,7 +18,7 @@ import 'reactflow/dist/style.css';
 import { Sun, Moon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
-import { Button } from "../ui/button";
+import { Button } from "@/components/ui/button";
 import { Toolbar } from './toolbar';
 import { StylePanel } from './style-panel';
 import { ZoomControls } from './zoom-controls';
