@@ -2,14 +2,13 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { parseRedirects, writeRedirectPages } from "../../scripts/write-redirect-pages.mjs";
+import { REDIRECTS, writeRedirectPages } from "../../scripts/write-redirect-pages.mjs";
 
 describe("write-redirect-pages", () => {
-    it("reads every redirect in public/_redirects", () => {
-        const redirects = parseRedirects(readFileSync(join(process.cwd(), "public", "_redirects"), "utf8"));
-        expect(redirects).toContainEqual(["/view", "/json-formatter"]);
-        expect(redirects).toContainEqual(["/view/android-xml", "/android-xml-viewer"]);
-        expect(redirects.every(([from, to]: [string, string]) => from.startsWith("/") && to.startsWith("/"))).toBe(true);
+    it("defines valid redirect pairs for moved /view routes", () => {
+        expect(REDIRECTS).toContainEqual(["/view", "/json-formatter"]);
+        expect(REDIRECTS).toContainEqual(["/view/android-xml", "/android-xml-viewer"]);
+        expect(REDIRECTS.every(([from, to]) => from.startsWith("/") && to.startsWith("/"))).toBe(true);
     });
 
     it("writes a page for both URL forms that points to the new URL", () => {

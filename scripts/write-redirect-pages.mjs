@@ -1,13 +1,25 @@
 /**
- * GitHub Pages can't send HTTP redirects, so each old URL in public/_redirects
- * (the one list of moved URLs; the Cloudflare Workers backup applies it as real
- * 301s) gets a tiny static page that points to the new one: canonical link plus
- * an instant meta refresh, which Google treats like a permanent redirect.
+ * GitHub Pages can't send HTTP redirects, so each moved URL gets a tiny static
+ * page that points to the new one: canonical link plus an instant meta
+ * refresh, which Google treats like a permanent redirect.
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const SITE = "https://webutils.site";
+
+export const REDIRECTS = [
+    ["/view", "/json-formatter"],
+    ["/view/html", "/html-preview"],
+    ["/view/json", "/json-formatter"],
+    ["/view/yaml", "/yaml-formatter"],
+    ["/view/react", "/react-preview"],
+    ["/view/markdown", "/markdown-preview"],
+    ["/view/xml", "/xml-formatter"],
+    ["/view/svg", "/svg-viewer"],
+    ["/view/csv", "/csv-viewer"],
+    ["/view/android-xml", "/android-xml-viewer"],
+];
 
 /** Parse `from to [status]` lines; skip comments and blanks. */
 export function parseRedirects(text) {
@@ -52,8 +64,7 @@ export function writeRedirectPages(outDir, redirects, basePath = "") {
 
 const invoked = process.argv[1]?.replaceAll("\\", "/");
 if (invoked?.endsWith("write-redirect-pages.mjs")) {
-    const redirects = parseRedirects(readFileSync(join(process.cwd(), "public", "_redirects"), "utf8"));
     const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "");
-    const count = writeRedirectPages(join(process.cwd(), "out"), redirects, basePath);
+    const count = writeRedirectPages(join(process.cwd(), "out"), REDIRECTS, basePath);
     console.log(`write-redirect-pages: wrote ${count} redirect pages`);
 }

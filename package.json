@@ -8,12 +8,10 @@
     "prune:cloudflare": "node scripts/prune-export-assets.mjs",
     "catalog:pages": "node scripts/generate-catalog-pages.mjs",
     "og:image": "node scripts/generate-og-image.mjs",
-    "contributors": "node scripts/fetch-contributors.mjs",
     "start": "serve out",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "node tests/run-vitest.mjs run",
-    "test:e2e": "playwright test",
     "test:bundle": "node tests/check-bundle.mjs",
     "build:extensions": "node extension/build.mjs"
   },
@@ -98,7 +96,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",
-    "@playwright/test": "^1.64.1",
     "@tailwindcss/postcss": "^4",
     "@types/babel__standalone": "^7.1.9",
     "@types/chrome": "^0.3.10",
