@@ -26,6 +26,10 @@ Web Utils is a collection of small tools for PDFs, images, video, audio, text, c
 
 The full list of tools is in [docs/TOOLS.md](docs/TOOLS.md).
 
+| Tool | Description |
+| :--- | :--- |
+| [Hashtag Formatter](/hashtag-formatter) | Format hashtags, choose spaces or new lines, and optionally remove duplicates. |
+
 ## MCP server
 
 AI agents can use the text and data tools through the MCP server at `https://webutils.site/mcp`:

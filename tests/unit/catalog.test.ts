@@ -30,7 +30,7 @@ describe("catalog tools", () => {
     it("keeps dedicated catalog tools available and the rest coming soon", () => {
         const catalogTools = TOOLS.filter((tool) => tool.id.startsWith("catalog-"));
         expect(catalogTools.length).toBeGreaterThan(700);
-        expect(IMPLEMENTED_CATALOG_SLUGS.size).toBe(68);
+        expect(IMPLEMENTED_CATALOG_SLUGS.size).toBe(69);
         const ready = catalogTools.filter((tool) => tool.status === "Available");
         const soon = catalogTools.filter((tool) => tool.status === "Coming Soon");
         expect(ready.every((tool) => IMPLEMENTED_CATALOG_SLUGS.has(tool.href.slice(1)))).toBe(true);

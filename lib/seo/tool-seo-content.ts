@@ -29,6 +29,15 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/hashtag-formatter": {
+        toolName: "Hashtag Formatter",
+        pagePath: "/hashtag-formatter",
+        what: "Format lists of words and hashtags for posts. Choose spaces or new lines and optionally remove duplicates without sending text to a server.",
+        steps: ["Enter words or hashtags separated by spaces, commas or new lines.","Choose how to separate the output.","Choose whether to remove duplicates.","Copy the formatted hashtags."],
+        errors: [{ title: "Check your input", description: "Use only letters, digits and underscores, with at least one letter or underscore per tag." }],
+        faqs: [{ question: "Does this add hashtags automatically?", answer: "Yes. Each accepted word or tag is prefixed with a single hash sign." }, { question: "Does my data leave my device?", answer: "No. Processing happens locally in your browser." }],
+        relatedHrefs: ["/word-counter", "/case-converter"],
+    },
     "/json-formatter": {
         toolName: "JSON Formatter",
         pagePath: "/json-formatter",

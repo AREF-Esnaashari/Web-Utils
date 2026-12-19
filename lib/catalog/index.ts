@@ -8,6 +8,7 @@ const BY_SLUG = new Map(TOOLBOX_CATALOG.map((entry) => [entry.slug, entry]));
 
 
 const DEDICATED_CATALOG_PAGES = new Set([
+    "hashtag-formatter",
     "pdf-page-dimensions",
     "halftone-effect",
     "image-color-blindness-preview",
