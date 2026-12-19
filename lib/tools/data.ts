@@ -1,4 +1,4 @@
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { runCatalogTool } from "@/lib/catalog/ops";
 
 export function dotenvIniConverter(files: File[], fields: Record<string, string>, text: string) {
     return runCatalogTool("dotenv-ini-converter", { files, fields, text });

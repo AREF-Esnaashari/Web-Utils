@@ -22,7 +22,7 @@ describe("project architecture boundaries", () => {
         const violations: string[] = [];
         for (const file of walkTs(path.join(ROOT, "lib"))) {
             const r = rel(file);
-            if (r === "lib/tool-seo.tsx") continue; // Next.js metadata/JSON-LD helper (import type ReactNode only)
+            if (r === "lib/seo/tool-seo.tsx") continue; // Next.js metadata/JSON-LD helper (import type ReactNode only)
             const src = fs.readFileSync(file, "utf8");
             if (/^\s*import\b[^\n]*\bfrom\s+["'](?:react|react-dom)["']/m.test(src)) {
                 violations.push(`${r}: imports react/react-dom`);
@@ -70,7 +70,7 @@ describe("project architecture boundaries", () => {
     });
 
     it("keeps lib/catalog/ domain modules focused and under 500 lines", () => {
-        const routerLines = fs.readFileSync(path.join(ROOT, "lib/catalog-ops.ts"), "utf8").split(/\r?\n/).length;
+        const routerLines = fs.readFileSync(path.join(ROOT, "lib/catalog/ops.ts"), "utf8").split(/\r?\n/).length;
         expect(routerLines).toBeLessThanOrEqual(100);
         const catalogDir = path.join(ROOT, "lib/catalog");
         const oversized: string[] = [];

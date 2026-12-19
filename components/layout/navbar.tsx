@@ -14,7 +14,7 @@ import { GithubLinks } from "@/components/layout/github-links";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { toolByPath, useFavorites } from "@/hooks/use-favorites";
 import { JsonLdSchema } from "@/components/seo/schema";
-import { getBreadcrumbs } from "@/lib/breadcrumbs";
+import { getBreadcrumbs } from "@/lib/seo/breadcrumbs";
 import { useI18n } from "@/components/layout/locale-provider";
 import { cn } from "@/lib/utils";
 

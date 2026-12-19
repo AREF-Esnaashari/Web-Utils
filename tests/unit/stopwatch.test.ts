@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { runCatalogTool } from "@/lib/catalog/ops";
 import { formatElapsed, Stopwatch, runStopwatchAction } from "@/lib/stopwatch";
 import { stopwatch } from "@/lib/tools/calc";
 

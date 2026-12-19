@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { inflateSync } from "node:zlib";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { runCatalogTool } from "@/lib/catalog-ops";
-import { catalogSpec } from "@/lib/catalog-kind";
+import { runCatalogTool } from "@/lib/catalog/ops";
+import { catalogSpec } from "@/lib/catalog/kind";
 import { decodeTiff, encodePng, isTiff, pngNameForTiff, tiffToPngBytes } from "@/lib/tiff-to-png";
 
 interface TiffOptions {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getBreadcrumbs } from "@/lib/breadcrumbs";
+import { getBreadcrumbs } from "@/lib/seo/breadcrumbs";
 import { TOOLS } from "@/lib/constants/tools";
 
 describe("getBreadcrumbs", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DICTIONARIES, LOCALES, dictionaryKeys, filterLocales, localeDir, localizedToolName, translate } from "@/lib/i18n";
-import { softwareApplicationJsonLd } from "@/lib/tool-seo";
+import { softwareApplicationJsonLd } from "@/lib/seo/tool-seo";
 
 describe("i18n", () => {
     it("lists only implemented locales", () => {

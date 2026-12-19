@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const entries = JSON.parse(readFileSync(join(root, "data/toolbox-catalog.json"), "utf8"));
-const catalogLib = readFileSync(join(root, "lib/catalog.ts"), "utf8");
+const catalogLib = readFileSync(join(root, "lib/catalog/index.ts"), "utf8");
 const i18nSource = readFileSync(join(root, "lib/i18n/index.ts"), "utf8");
 const toolsSource = readFileSync(join(root, "lib/constants/tools.ts"), "utf8");
 
@@ -76,7 +76,7 @@ function jsList(items) {
 
 function layoutSource(spec) {
     return `import type { Metadata } from "next";
-import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-seo";
 
 const SPEC: ToolSeoSpec = {
     path: ${JSON.stringify(spec.path)},

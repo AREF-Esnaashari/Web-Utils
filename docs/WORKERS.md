@@ -4,7 +4,7 @@ CPU-heavy tool work runs in a Dedicated Worker when the browser supports it, and
 
 ## Protocol
 
-Messages are defined in `lib/tool-worker-protocol.ts`.
+Messages are defined in `lib/workers/tool-worker-protocol.ts`.
 
 | Direction | `kind` | Purpose |
 | :--- | :--- | :--- |
@@ -19,7 +19,7 @@ Messages are defined in `lib/tool-worker-protocol.ts`.
 ## Client
 
 ```ts
-import { ToolWorker, workersSupported } from "@/lib/tool-worker";
+import { ToolWorker, workersSupported } from "@/lib/workers/tool-worker";
 
 const worker = new ToolWorker({
     createWorker: () => new Worker(new URL("./my.worker.ts", import.meta.url), { type: "module" }),

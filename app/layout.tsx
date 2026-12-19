@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { GoogleTagManager } from '@next/third-parties/google';
 import Script from "next/script";
 import { AdSenseLoader } from "@/components/ads/adsense-loader";
-import { CONSENT_MODE_DEFAULTS_SCRIPT } from "@/lib/consent";
+import { CONSENT_MODE_DEFAULTS_SCRIPT } from "@/lib/ads/consent";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { ClientLayout } from "@/components/layout/client-layout";
@@ -108,7 +108,7 @@ export default function RootLayout({
         {!IS_PREVIEW && (
           <>
             <meta name="google-adsense-account" content="ca-pub-2215957287486434" />
-            {/* Google Consent Mode v2: denied by default until the visitor accepts (lib/consent.ts). */}
+            {/* Google Consent Mode v2: denied by default until the visitor accepts (lib/ads/consent.ts). */}
             <script id="consent-mode-defaults" dangerouslySetInnerHTML={{ __html: CONSENT_MODE_DEFAULTS_SCRIPT }} />
             <script
               id="adsense-pause"

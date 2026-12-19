@@ -8,7 +8,7 @@ import {
     pathFromSlug,
 } from "@/lib/i18n/locale-url";
 import { isIndexablePath, pageSeo } from "@/lib/i18n/page-seo";
-import { toolOgImages } from "@/lib/og-image";
+import { toolOgImages } from "@/lib/og/og-image";
 import { LocalizedJsonLd, renderLocalizedPage } from "./localized-page";
 
 export const dynamic = "force-static";

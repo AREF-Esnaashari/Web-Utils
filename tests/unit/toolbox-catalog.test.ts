@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CATALOG_CATEGORY_IDS, TOOLBOX_CATALOG } from "@/lib/constants/toolbox-catalog";
+import { CATALOG_CATEGORY_IDS, TOOLBOX_CATALOG } from "@/lib/catalog/categories";
 import { IMPLEMENTED_CATALOG_SLUGS, TOOLS, TOOL_CATEGORIES } from "@/lib/constants/tools";
 
 describe("toolbox catalog", () => {

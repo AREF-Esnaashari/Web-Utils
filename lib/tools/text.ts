@@ -1,5 +1,5 @@
 import { bubbleText } from "@/lib/bubble-text";
-import { runCatalogText } from "@/lib/catalog-text";
+import { runCatalogText } from "@/lib/catalog/text";
 import { extractEmailsFromText, type ExtractEmailsSeparator, type ExtractEmailsSort } from "@/lib/extract-emails";
 import { cleanEmailList } from "@/lib/email-list-cleaner";
 

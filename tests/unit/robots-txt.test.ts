@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { runCatalogText } from "@/lib/catalog-text";
+import { runCatalogText } from "@/lib/catalog/text";
 import { generateRobotsTxt } from "@/lib/robots-txt";
 
 const defaults = { userAgent: "*", allow: "", disallow: "", sitemap: "" };

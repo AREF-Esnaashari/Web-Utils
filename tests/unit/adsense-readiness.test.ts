@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isAdsInventoryPath, isCatalogPath, isThinCatalogPath } from "@/lib/catalog";
 import { IMPLEMENTED_CATALOG_SLUGS, LISTED_TOOLS, TOOLS } from "@/lib/constants/tools";
-import { TOOLBOX_CATALOG } from "@/lib/constants/toolbox-catalog";
+import { TOOLBOX_CATALOG } from "@/lib/catalog/categories";
 import { TOOL_SEO_CONTENT } from "@/data/tool-seo-content";
 
 // Google Publisher Policies: no ads on screens "without publisher-content or with low-value

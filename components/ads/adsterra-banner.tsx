@@ -6,7 +6,7 @@ import {
     buildAdsterraDocument,
     pickAdsterraUnit,
     type AdsterraUnit,
-} from "@/lib/adsterra";
+} from "@/lib/ads/adsterra";
 
 type AdsterraBannerProps = {
     /** A fixed unit. Without it the widest unit that fits the slot is used. */

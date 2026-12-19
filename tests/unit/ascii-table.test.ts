@@ -9,8 +9,8 @@ import {
     validateAsciiCategory,
 } from "@/lib/ascii-table";
 import { isThinCatalogPath } from "@/lib/catalog";
-import { catalogSpec } from "@/lib/catalog-kind";
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { catalogSpec } from "@/lib/catalog/kind";
+import { runCatalogTool } from "@/lib/catalog/ops";
 import { asciiTable } from "@/lib/tools/developer";
 
 describe("ascii table", () => {

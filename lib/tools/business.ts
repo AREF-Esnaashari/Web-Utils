@@ -1,5 +1,5 @@
 import { expenseReportText } from "@/lib/tools/expense-report";
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { runCatalogTool } from "@/lib/catalog/ops";
 
 function runCatalogBusiness(slug: string, fields: Record<string, string>): Promise<string> {
     return runCatalogTool(slug, { files: [], fields, text: "" }).then((result) => result.text ?? "");

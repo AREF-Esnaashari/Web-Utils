@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { TOOL_OG_IMAGE_HEIGHT as HEIGHT, TOOL_OG_IMAGE_WIDTH as WIDTH, type ToolOgCard } from "@/lib/og-image";
+import { TOOL_OG_IMAGE_HEIGHT as HEIGHT, TOOL_OG_IMAGE_WIDTH as WIDTH, type ToolOgCard } from "@/lib/og/og-image";
 import { ogIconDataUrl } from "@/lib/og/icons";
 
 /**

@@ -1,4 +1,4 @@
-import { ToolWorker, type RunOptions } from "@/lib/tool-worker";
+import { ToolWorker, type RunOptions } from "@/lib/workers/tool-worker";
 import { applyImageJob, type ImageJob, type ImageJobResult } from "./ops";
 
 function createImageWorker(): Worker {

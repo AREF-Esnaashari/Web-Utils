@@ -1,4 +1,4 @@
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { runCatalogTool } from "@/lib/catalog/ops";
 
 export function argon2Hash(text: string, fields: Record<string, string> = {}) {
     return runCatalogTool("argon2-hash", { files: [], fields, text });

@@ -11,7 +11,7 @@ Background: Next.js is unopinionated about layout and lists three strategies (co
 | `app/` | Routes: `page.tsx`, `layout.tsx`, metadata files, and private `_components/` for multi-file tools | Code that two or more routes import |
 | `components/` | Tool UI (`tools/`) and React UI shared by two or more routes | Business logic, non-UI helpers |
 | `hooks/` | React hooks shared by two or more places | Hooks used by one tool (colocate them) |
-| `lib/` | Framework-free TypeScript: tool logic, registries, i18n, SEO helpers, workers | `react`, `react-dom`, `@/components`, `@/hooks`, `@/app` (except `lib/tool-seo.tsx`) |
+| `lib/` | Framework-free TypeScript: tool logic, registries, i18n, SEO helpers, workers | `react`, `react-dom`, `@/components`, `@/hooks`, `@/app` (except `lib/seo/tool-seo.tsx`) |
 | `data/` | Static data files (`.json`, large content tables) | Code with behaviour |
 | `types/` | Global ambient declarations (`*.d.ts`) | Types that belong to one module (export them from that module) |
 | `tests/unit/` | Vitest tests, one file per module under test | Test helpers shared by nothing |

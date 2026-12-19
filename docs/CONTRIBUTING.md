@@ -89,7 +89,7 @@ These apply to every pull request. PRs that break them are sent back.
 2. **Keep the existing routes and file layout.** Follow [DESIGN.md](./DESIGN.md). Do not nest tools under a parent route, and do not add a `/tools/[slug]` catch-all. If a URL ever moves, add it to `public/_redirects`. The build turns it into a redirect page for GitHub Pages, and the Cloudflare backup serves it as a 301.
 3. **Pure logic in `lib/`, with tests.** Parsing, converting and computing go in a DOM-free module under `lib/`, unit-tested in `tests/unit/`. Page components render and wire up events.
 4. **Load heavy things on demand.** Large libraries (Monaco, Mermaid, Pyodide, sql.js, mp4-muxer) are loaded with dynamic `import()` when a tool needs them, never in a shared bundle or layout. `tests/check-bundle.mjs` enforces this after a production build.
-5. **Workers for CPU-heavy work.** Image pixels and password cracking use `lib/tool-worker.ts` (typed run/progress/cancel/error, transferable buffers, main-thread fallback). See [Workers](./WORKERS.md). Do not put File/Canvas/MediaRecorder work in a worker unless the API exists there.
+5. **Workers for CPU-heavy work.** Image pixels and password cracking use `lib/workers/tool-worker.ts` (typed run/progress/cancel/error, transferable buffers, main-thread fallback). See [Workers](./WORKERS.md). Do not put File/Canvas/MediaRecorder work in a worker unless the API exists there.
 6. **Rust/WASM only with evidence.** Follow [WASM](./WASM.md). Keep browser APIs in TypeScript. Lazy-load `getWasmModule()` from the tools that need it.
 7. **SVG only for icons and artwork.** Don't add PNG or ICO icons.
 8. **No AI attribution** in code, comments, docs, commit messages or PR descriptions.
@@ -118,7 +118,7 @@ Do this:
 
 Do **not**:
 
-- Patch only `lib/catalog-ops.ts` / `lib/catalog-kind.ts` and leave `components/tools/<slug>.tsx` as a stub.
+- Patch only `lib/catalog/ops.ts` / `lib/catalog/kind.ts` and leave `components/tools/<slug>.tsx` as a stub.
 - Reuse one shared catalog page for many slugs.
 - Add the catalog slug to `TOOL_ROUTES`, `INDEXABLE_PATHS`, or locale `generateStaticParams`.
 - Generate locale-prefixed HTML for catalog tools.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { catalogSpec } from "@/lib/catalog-kind";
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { catalogSpec } from "@/lib/catalog/kind";
+import { runCatalogTool } from "@/lib/catalog/ops";
 
 function sampleImageFile(): File {
     const buffer = new Uint8Array(4);

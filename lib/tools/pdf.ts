@@ -1,4 +1,4 @@
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { runCatalogTool } from "@/lib/catalog/ops";
 
 export function addImageToPdf(files: File[], fields: Record<string, string>, text: string) {
     return runCatalogTool("add-image-to-pdf", { files, fields, text });

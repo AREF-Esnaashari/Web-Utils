@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
-import { TOOL_OG_IMAGE_HEIGHT, TOOL_OG_IMAGE_WIDTH, toolOgCards } from "@/lib/og-image";
+import { TOOL_OG_IMAGE_HEIGHT, TOOL_OG_IMAGE_WIDTH, toolOgCards } from "@/lib/og/og-image";
 import { ToolOgCardView, loadOgAssets } from "@/lib/og/tool-card";
 
 // One Open Graph image per tool, rendered during `next build` into /og/<slug>.png.

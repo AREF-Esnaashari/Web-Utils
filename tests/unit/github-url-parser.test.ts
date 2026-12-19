@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { runCatalogTool } from "@/lib/catalog/ops";
 
 const githubValidUrls = [
     {

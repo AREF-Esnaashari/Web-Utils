@@ -1,4 +1,4 @@
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { runCatalogTool } from "@/lib/catalog/ops";
 
 async function runCatalogToolSync(slug: string, fields: Record<string, string>): Promise<string> {
     const result = await runCatalogTool(slug, { files: [], fields, text: "" });

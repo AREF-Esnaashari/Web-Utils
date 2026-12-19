@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { CONSENT_CHANGE_EVENT, getStoredConsent } from "@/lib/consent";
+import { CONSENT_CHANGE_EVENT, getStoredConsent } from "@/lib/ads/consent";
 
 function subscribe(callback: () => void) {
     window.addEventListener(CONSENT_CHANGE_EVENT, callback);

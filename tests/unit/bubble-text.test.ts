@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { runCatalogTool } from "@/lib/catalog/ops";
 import {
     BUBBLE_TEXT_MAX_LENGTH,
     DEFAULT_BUBBLE_TEXT_STYLE,

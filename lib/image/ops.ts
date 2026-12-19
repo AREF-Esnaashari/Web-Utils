@@ -1,4 +1,4 @@
-import type { WorkerHandlerContext } from "@/lib/tool-worker-handler";
+import type { WorkerHandlerContext } from "@/lib/workers/tool-worker-handler";
 
 export interface ImageAdjustments {
     brightness: number;

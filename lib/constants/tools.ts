@@ -39,7 +39,7 @@ import {
 } from 'lucide-react';
 import { PREVIEWABLE_FORMATS, routeForFormat } from '@/lib/constants/formats';
 import { seoForFormat } from '@/lib/format-labels';
-import { TOOLBOX_CATALOG, type CatalogCategoryId } from '@/lib/constants/toolbox-catalog';
+import { TOOLBOX_CATALOG, type CatalogCategoryId } from '@/lib/catalog/categories';
 
 const FORMAT_ICONS: Record<string, LucideIcon> = {
     html: Globe,

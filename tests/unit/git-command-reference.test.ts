@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { runCatalogTool } from "@/lib/catalog-ops";
-import { catalogSpec } from "@/lib/catalog-kind";
+import { runCatalogTool } from "@/lib/catalog/ops";
+import { catalogSpec } from "@/lib/catalog/kind";
 import {
     GIT_COMMANDS,
     GIT_COMMAND_CATEGORIES,

@@ -1,6 +1,6 @@
 "use client";
 
-import { clearStoredConsent } from "@/lib/consent";
+import { clearStoredConsent } from "@/lib/ads/consent";
 import { useI18n } from "@/components/layout/locale-provider";
 
 export function CookieSettingsButton({ className }: { className?: string }) {

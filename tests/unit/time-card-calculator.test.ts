@@ -7,8 +7,8 @@ import {
     parseTimeCardEntries,
 } from "@/lib/time-card-calculator";
 import { timeCardCalculator } from "@/lib/tools/calc";
-import { runCatalogTool } from "@/lib/catalog-ops";
-import { catalogSpec } from "@/lib/catalog-kind";
+import { runCatalogTool } from "@/lib/catalog/ops";
+import { catalogSpec } from "@/lib/catalog/kind";
 import { catalogMetadata, isAdsInventoryPath, isCatalogPath, isThinCatalogPath } from "@/lib/catalog";
 import { IMPLEMENTED_CATALOG_SLUGS, TOOLS } from "@/lib/constants/tools";
 

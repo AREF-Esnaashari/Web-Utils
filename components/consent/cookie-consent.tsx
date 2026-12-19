@@ -3,7 +3,7 @@
 import React, { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Info } from "lucide-react";
-import { CONSENT_CHANGE_EVENT, getStoredConsent, setStoredConsent } from "@/lib/consent";
+import { CONSENT_CHANGE_EVENT, getStoredConsent, setStoredConsent } from "@/lib/ads/consent";
 import { useI18n } from "@/components/layout/locale-provider";
 
 function subscribe(callback: () => void) {

@@ -4,7 +4,7 @@ import {
     ADSTERRA_UNITS,
     buildAdsterraDocument,
     pickAdsterraUnit,
-} from "@/lib/adsterra";
+} from "@/lib/ads/adsterra";
 
 describe("pickAdsterraUnit", () => {
     it("uses the 728x90 leaderboard where it fits", () => {

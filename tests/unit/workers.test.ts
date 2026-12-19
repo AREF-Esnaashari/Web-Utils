@@ -8,7 +8,7 @@ import {
     WorkerCancelledError,
     WorkerUnavailableError,
     type WorkerScope,
-} from "@/lib/tool-worker";
+} from "@/lib/workers/tool-worker";
 
 function createLoopbackWorker<P, R>(
     handler: Parameters<typeof registerWorkerHandler<P, R>>[0]

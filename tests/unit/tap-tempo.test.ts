@@ -12,7 +12,7 @@ import {
     removeLastTap,
     tempoLabel,
 } from "@/lib/tap-tempo";
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { runCatalogTool } from "@/lib/catalog/ops";
 import { IMPLEMENTED_CATALOG_SLUGS, TOOLS } from "@/lib/constants/tools";
 
 describe("tap tempo maths", () => {

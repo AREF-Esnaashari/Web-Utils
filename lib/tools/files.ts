@@ -1,4 +1,4 @@
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { runCatalogTool } from "@/lib/catalog/ops";
 
 export function batchFileRename(files: File[], fields: Record<string, string>, text: string) {
     return runCatalogTool("batch-file-rename", { files, fields, text });

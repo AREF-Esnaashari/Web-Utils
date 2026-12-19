@@ -1,4 +1,4 @@
-import { runCatalogCalc } from "@/lib/catalog-calc";
+import { runCatalogCalc } from "@/lib/catalog/calc";
 import { calculateTimeCardFromFields } from "@/lib/time-card-calculator";
 import { runStopwatchAction } from "@/lib/stopwatch";
 

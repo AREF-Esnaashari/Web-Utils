@@ -23,7 +23,7 @@ const eslintConfig = defineConfig([
   ]),
   {
     files: ["lib/**/*.{ts,tsx}"],
-    ignores: ["lib/tool-seo.tsx"],
+    ignores: ["lib/seo/tool-seo.tsx"],
     rules: {
       "no-restricted-imports": [
         "error",

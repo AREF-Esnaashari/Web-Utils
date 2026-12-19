@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/tool-seo";
+import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-seo";
 
 const SPEC: ToolSeoSpec = {
     path: "/batch-image-resizer",

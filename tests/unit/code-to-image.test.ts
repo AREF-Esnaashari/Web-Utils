@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isThinCatalogPath } from "@/lib/catalog";
 import { IMPLEMENTED_CATALOG_SLUGS } from "@/lib/constants/tools";
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { runCatalogTool } from "@/lib/catalog/ops";
 import {
     CODE_LANGUAGES,
     DEFAULT_CODE_SAMPLE,

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { catalogSpec } from "@/lib/catalog-kind";
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { catalogSpec } from "@/lib/catalog/kind";
+import { runCatalogTool } from "@/lib/catalog/ops";
 import { isThinCatalogPath } from "@/lib/catalog";
 import {
     DEFAULT_FACEBOOK_COVER_OPTIONS,

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
-import { isEmptyAdSlot } from "@/lib/ad-slot-state";
+import { isEmptyAdSlot } from "@/lib/ads/ad-slot-state";
 
 type AdBannerProps = {
     dataAdSlot: string;

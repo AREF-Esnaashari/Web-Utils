@@ -1,5 +1,5 @@
 import { BUBBLE_TEXT_STYLES } from "@/lib/bubble-text";
-import type { CatalogCategoryId } from "@/lib/constants/toolbox-catalog";
+import type { CatalogCategoryId } from "@/lib/catalog/categories";
 import { catalogEntry } from "@/lib/catalog";
 
 export type CatalogUi = "files" | "text" | "form";

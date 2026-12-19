@@ -15,7 +15,7 @@ Traditional web utility sites often rely on server-side processing, introducing 
   │     ├── Pyodide (Python in WebAssembly)
   │     ├── JS-Interpreter (Sandboxed AST interpreter)
   │     └── sql-wasm (SQLite WASM)
-  ├── Background workers (`lib/tool-worker.ts`)
+  ├── Background workers (`lib/workers/tool-worker.ts`)
   │     ├── Image pixel ops / export
   │     └── Password cracker (Rust WASM)
   ├── Rendering & Graphics Subsystem
@@ -102,7 +102,7 @@ The codebase enforces a strict one-way dependency DAG via ESLint (`eslint.config
 
 - `app/` → may import from `components/`, `hooks/`, and `lib/`
 - `components/` & `hooks/` → may import from `lib/` (must not import from `app/`)
-- `lib/` → pure TypeScript business/processing logic (must not import `react`, `react-dom`, `hooks/`, `components/`, or `app/`, except `lib/tool-seo.tsx` metadata/JSON-LD helper)
+- `lib/` → pure TypeScript business/processing logic (must not import `react`, `react-dom`, `hooks/`, `components/`, or `app/`, except `lib/seo/tool-seo.tsx` metadata/JSON-LD helper)
 
 ---
 

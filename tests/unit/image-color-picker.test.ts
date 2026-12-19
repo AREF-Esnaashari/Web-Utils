@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { runCatalogTool } from "@/lib/catalog-ops";
-import { catalogSpec } from "@/lib/catalog-kind";
+import { runCatalogTool } from "@/lib/catalog/ops";
+import { catalogSpec } from "@/lib/catalog/kind";
 import { averageHex, centerPixelHex, dominantHex, pickHex, pixelHex } from "@/lib/image-color-picker";
 
 const RED_1X1 = new Uint8ClampedArray([255, 0, 0, 255]);

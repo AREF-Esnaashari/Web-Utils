@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { generateBoldText } from "@/lib/bold-text";
-import { runCatalogText } from "@/lib/catalog-text";
+import { runCatalogText } from "@/lib/catalog/text";
 
 describe("generateBoldText", () => {
     it("converts letters and digits while preserving other characters", () => {

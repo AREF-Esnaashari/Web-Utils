@@ -1,5 +1,5 @@
 import { parseWav } from "@/lib/audio-ops";
-import type { WorkerHandlerContext } from "@/lib/tool-worker-handler";
+import type { WorkerHandlerContext } from "@/lib/workers/tool-worker-handler";
 
 /** 2 GB keeps source media and decoded PCM comfortably within typical browser tab memory. */
 export const MAX_VIDEO_TO_MP3_BYTES = 2 * 1024 * 1024 * 1024;

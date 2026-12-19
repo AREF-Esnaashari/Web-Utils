@@ -9,7 +9,7 @@ import { htmlToJsx } from "@/lib/tools/developer";
 import { lookupStatusCode, validateStatusCode } from "@/lib/http-status-codes";
 import { validateHtml } from "@/lib/html-validator";
 import { encodeHtmlEntities, parseHtmlEntityOptionsFromFields } from "@/lib/html-entities";
-import { runCatalogText } from "@/lib/catalog-text";
+import { runCatalogText } from "@/lib/catalog/text";
 import { runGitCommandReference } from "@/lib/git-command-reference";
 import { runAsciiTableTool } from "@/lib/ascii-table";
 import { generateGitignore, parseGitignoreArgs } from "@/lib/gitignore";

@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { PDFDocument } from "pdf-lib";
-import { TOOLBOX_CATALOG } from "@/lib/constants/toolbox-catalog";
-import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { TOOLBOX_CATALOG } from "@/lib/catalog/categories";
+import { catalogSpec, mergedCatalogFields } from "@/lib/catalog/kind";
+import { runCatalogTool } from "@/lib/catalog/ops";
 
 const SAMPLE_IMAGE_FILE = (name: string, mime: string, dataURL: string) => {
     const blob = atob(dataURL.split(",")[1]);

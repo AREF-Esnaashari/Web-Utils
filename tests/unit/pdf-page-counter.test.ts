@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PDFDocument } from "pdf-lib";
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { runCatalogTool } from "@/lib/catalog/ops";
 import { countPdfPages, pdfPageCounter, summarizePdfPageCounts } from "@/lib/pdf-ops";
 
 async function onePagePdf(): Promise<Uint8Array> {

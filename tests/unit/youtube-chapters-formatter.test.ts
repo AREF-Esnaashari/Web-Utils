@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isThinCatalogPath } from "@/lib/catalog";
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { runCatalogTool } from "@/lib/catalog/ops";
 import { IMPLEMENTED_CATALOG_SLUGS } from "@/lib/constants/tools";
 import { youtubeChaptersFormatter } from "@/lib/tools/text";
 import {

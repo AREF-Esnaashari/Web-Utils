@@ -1,6 +1,6 @@
-import { catalogSpec, mergedCatalogFields } from "@/lib/catalog-kind";
-import { runCatalogCalc } from "@/lib/catalog-calc";
-import { runCatalogText } from "@/lib/catalog-text";
+import { catalogSpec, mergedCatalogFields } from "@/lib/catalog/kind";
+import { runCatalogCalc } from "@/lib/catalog/calc";
+import { runCatalogText } from "@/lib/catalog/text";
 import { runAudio } from "@/lib/catalog/audio";
 import { runBusiness } from "@/lib/catalog/business";
 import { runData } from "@/lib/catalog/data";

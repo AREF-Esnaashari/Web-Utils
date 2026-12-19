@@ -1,4 +1,4 @@
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { runCatalogTool } from "@/lib/catalog/ops";
 import { formatHeaderBlock } from "@/lib/http-headers";
 
 async function runCatalogTextDev(slug: string, text: string, fields: Record<string, string>): Promise<string> {

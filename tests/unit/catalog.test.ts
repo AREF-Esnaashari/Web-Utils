@@ -6,10 +6,10 @@ import {
     isCatalogPath,
     isThinCatalogPath,
 } from "@/lib/catalog";
-import { toolMetadata } from "@/lib/tool-seo";
+import { toolMetadata } from "@/lib/seo/tool-seo";
 import robots from "@/app/robots";
-import { catalogSpec } from "@/lib/catalog-kind";
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { catalogSpec } from "@/lib/catalog/kind";
+import { runCatalogTool } from "@/lib/catalog/ops";
 import { LOCALES } from "@/lib/i18n";
 import { IMPLEMENTED_CATALOG_SLUGS, TOOLS } from "@/lib/constants/tools";
 

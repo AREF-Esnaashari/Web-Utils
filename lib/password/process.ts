@@ -1,4 +1,4 @@
-import { ToolWorker, type RunOptions } from "@/lib/tool-worker";
+import { ToolWorker, type RunOptions } from "@/lib/workers/tool-worker";
 import { runCrackJob, type CrackJob, type CrackResult } from "./crack";
 import { getWasmModule } from "@/lib/wasm-loader";
 

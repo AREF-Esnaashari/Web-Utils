@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { AdsterraBanner } from "@/components/ads/adsterra-banner";
 import { ConsentGate } from "@/components/consent/consent-gate";
-import { ADSTERRA_UNITS } from "@/lib/adsterra";
+import { ADSTERRA_UNITS } from "@/lib/ads/adsterra";
 import { cn } from "@/lib/utils";
 
 /** Wait before sliding in, so the ad never appears while the tool is loading. */

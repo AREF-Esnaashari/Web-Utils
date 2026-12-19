@@ -1,4 +1,4 @@
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { runCatalogTool } from "@/lib/catalog/ops";
 
 export function audioInspector(files: File[], fields: Record<string, string>, text: string) {
     return runCatalogTool("audio-inspector", { files, fields, text });

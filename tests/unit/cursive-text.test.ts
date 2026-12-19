@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isThinCatalogPath } from "@/lib/catalog";
-import { catalogSpec } from "@/lib/catalog-kind";
-import { runCatalogTool } from "@/lib/catalog-ops";
+import { catalogSpec } from "@/lib/catalog/kind";
+import { runCatalogTool } from "@/lib/catalog/ops";
 import {
     CURSIVE_STYLES,
     generateAllCursiveStyles,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isEmptyAdSlot } from "@/lib/ad-slot-state";
+import { isEmptyAdSlot } from "@/lib/ads/ad-slot-state";
 
 describe("isEmptyAdSlot", () => {
     it("treats an unfilled AdSense response as empty", () => {

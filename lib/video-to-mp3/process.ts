@@ -1,4 +1,4 @@
-import { ToolWorker, type RunOptions } from "@/lib/tool-worker";
+import { ToolWorker, type RunOptions } from "@/lib/workers/tool-worker";
 import { encodePcmToMp3Job, type Mp3EncodeJob, type Mp3EncodeResult } from "@/lib/video-to-mp3";
 
 function createMp3Worker(): Worker {

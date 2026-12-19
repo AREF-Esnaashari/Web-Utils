@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { isThinCatalogPath } from "@/lib/catalog";
 import { IMPLEMENTED_CATALOG_SLUGS } from "@/lib/constants/tools";
 import { encodeWav } from "@/lib/video-converter";
-import { runCatalogTool } from "@/lib/catalog-ops";
-import { runOnMainThread, WorkerCancelledError } from "@/lib/tool-worker";
+import { runCatalogTool } from "@/lib/catalog/ops";
+import { runOnMainThread, WorkerCancelledError } from "@/lib/workers/tool-worker";
 import {
     MAX_VIDEO_TO_MP3_BYTES,
     buildMp3OutputFilename,
