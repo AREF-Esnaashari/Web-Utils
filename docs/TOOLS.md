@@ -329,3 +329,4 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 
 - **Hashtag Formatter** (/hashtag-formatter): Format hashtags, choose spaces or new lines, and optionally remove duplicates. Processing stays in the browser.
 - **Fancy to Plain Text** (/fancy-to-plain-text): Normalize compatible styled Unicode text and optionally remove strike or underline overlays. Processing stays in the browser.
+- **Meta Tag Generator** (/meta-tag-generator): Generate escaped title, description, canonical URL and Open Graph tags. Processing stays in the browser.

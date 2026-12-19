@@ -29,6 +29,15 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/meta-tag-generator": {
+        toolName: "Meta Tag Generator",
+        pagePath: "/meta-tag-generator",
+        what: "Create HTML title and description tags along with Open Graph metadata for a page. Optional absolute URLs add canonical and social image tags.",
+        steps: ["Enter a title and description.","Optionally enter your page and image URLs.","Review the generated HTML tags.","Copy the tags into the head of your page."],
+        errors: [{ title: "Check your input", description: "Enter a title and description, and use absolute HTTP or HTTPS URLs without credentials." }],
+        faqs: [{ question: "Are special characters escaped?", answer: "Yes. The generator escapes HTML special characters in titles, descriptions and URLs." }, { question: "Does my data leave my device?", answer: "No. Processing happens locally in your browser." }],
+        relatedHrefs: ["/word-counter", "/case-converter"],
+    },
     "/fancy-to-plain-text": {
         toolName: "Fancy to Plain Text",
         pagePath: "/fancy-to-plain-text",

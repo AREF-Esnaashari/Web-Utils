@@ -188,6 +188,7 @@ const CATALOG_ICONS: Record<CatalogCategoryId, LucideIcon> = {
 export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "hashtag-formatter",
     "fancy-to-plain-text",
+    "meta-tag-generator",
     "fetch-code-generator",
     "html-to-jsx",
     "braille-translator",
