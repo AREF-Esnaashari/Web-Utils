@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { Github, MessagesSquare, Star, Users } from "lucide-react";
+import { Github, MessagesSquare, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useI18n } from "@/components/layout/locale-provider";
@@ -25,8 +24,7 @@ export function GithubLinks({
     className?: string;
     variant?: "navbar" | "immersive" | "footer" | "sidebar";
 }) {
-    const { t, hrefFor } = useI18n();
-    const contributorsHref = hrefFor("/contributors");
+    const { t } = useI18n();
 
     if (variant === "footer") {
         return (
@@ -43,10 +41,6 @@ export function GithubLinks({
                         {t(item.key)}
                     </a>
                 ))}
-                <Link href={contributorsHref} className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground">
-                    <Users className="size-3.5" aria-hidden />
-                    {t("nav.contributors")}
-                </Link>
             </span>
         );
     }
@@ -58,16 +52,6 @@ export function GithubLinks({
 
     return (
         <div className={cn(wrapClass, className)}>
-            <Tooltip>
-                <TooltipTrigger asChild>
-                    <Button variant="ghost" size="icon-sm" className="hidden sm:inline-flex" asChild>
-                        <Link href={contributorsHref} aria-label={t("nav.contributors")}>
-                            <Users className="size-[18px]" />
-                        </Link>
-                    </Button>
-                </TooltipTrigger>
-                <TooltipContent side="bottom">{t("nav.contributors")}</TooltipContent>
-            </Tooltip>
             {ITEMS.map((item) => (
                 <Tooltip key={item.key}>
                     <TooltipTrigger asChild>

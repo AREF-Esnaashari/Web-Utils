@@ -45,8 +45,7 @@ export default function AboutPage() {
                         <p>
                             Web Utils is an independent, open-source project. The full source code is public on{" "}
                             <a href="https://github.com/nishanth-kj/Web-Utils" className="text-primary underline underline-offset-4" target="_blank" rel="noopener noreferrer">GitHub</a>,
-                            where anyone can read how each tool works, report a bug or suggest a tool. The people who have contributed are listed on the{" "}
-                            <Link href="/contributors" className="text-primary underline underline-offset-4">contributors page</Link>.
+                            where anyone can read how each tool works, report a bug or suggest a tool.
                         </p>
                     </section>
 

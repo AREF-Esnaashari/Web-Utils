@@ -5,6 +5,7 @@ import { CodeViewer } from '@/components/view/code-viewer';
 import { TableViewer } from '@/components/view/table-viewer';
 import { JsonTreeViewer } from '@/components/json/tree-viewer';
 import { AndroidXmlViewer } from '@/components/view/android-viewer';
+import { ReactViewer } from '@/components/view/react-viewer';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { LayoutIcon } from "lucide-react";
@@ -85,11 +86,12 @@ export function PreviewPane({ format, content, setContent, useBootstrap = false,
                     )}
                 </div>
             )}
-            {['yaml', 'react', 'xml'].includes(format) && (
+            {format === 'react' && <ReactViewer content={content} />}
+            {['yaml', 'xml'].includes(format) && (
                 <div className="bg-background h-full overflow-auto p-0">
-                    <CodeViewer 
-                        content={content} 
-                        language={format === 'react' ? 'tsx' : format === 'yaml' ? 'yaml' : 'xml'} 
+                    <CodeViewer
+                        content={content}
+                        language={format === 'yaml' ? 'yaml' : 'xml'}
                         wrapLines={true} 
                     />
                 </div>
