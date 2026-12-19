@@ -1,5 +1,6 @@
 import { GraphqlFormatterPage } from "@/components/tools/graphql-formatter";
 import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
+import { ToolHelp } from "@/components/tool-kit/tool-seo-section";
 
 export default function Page() {
     return (
@@ -10,6 +11,8 @@ export default function Page() {
                     <GraphqlFormatterPage />
                 </>
             }
-        />
+        >
+            <ToolHelp path="/graphql-formatter" />
+        </ToolPageShell>
     );
 }
