@@ -55,7 +55,17 @@ On Windows, `npm test` goes through `tests/run-vitest.mjs`, which fixes a vitest
 
 ### Claim an issue before you start
 
-Comment `/assign` on an open issue, or just ask ("Can I work on this?"), and you are assigned automatically with a reply that has the branch and PR names to use. If someone else is already assigned, the reply says who. You can hold up to 2 open assigned issues at a time. Comment `/unassign` if you can no longer work on it, so someone else can pick it up.
+Every tool has its own **Implement &lt;Tool&gt;** issue (label `new-tool`). Pick one with no assignee.
+
+| To | Comment |
+| :--- | :--- |
+| Claim it | `/assign` (or `/take`, `/claim`), or just ask: "Can I work on this?", "I'd like to work on this", "Assign me" |
+| Give it back | `/unassign` (or `/drop`, `/release`) |
+
+- You're assigned automatically, and the reply gives the branch and PR names to use. If someone else already has the issue, the reply says who.
+- You can hold **2 open issues** at a time. Finish or release one before claiming another.
+- **Open a pull request within 7 days.** A draft PR is fine, as long as its description says `Closes #<issue>`. With no PR after 7 days you get one reminder, and 3 days after that the issue is unassigned so someone else can take it. You're welcome to claim it again later.
+- Maintainers are not limited and their claims don't expire.
 
 ### Naming
 

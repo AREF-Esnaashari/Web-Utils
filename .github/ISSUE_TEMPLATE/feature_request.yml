@@ -9,6 +9,8 @@ body:
         ## Got an idea? We'd love to hear it!
         Please describe your feature request clearly so we can evaluate and prioritize it.
 
+        Want to work on it yourself? After you open the issue, comment `/assign` on it to claim it. See [Claim an issue](https://github.com/nishanth-kj/Web-Utils/blob/main/docs/CONTRIBUTING.md#claim-an-issue-before-you-start).
+
   - type: dropdown
     id: feature-type
     attributes:

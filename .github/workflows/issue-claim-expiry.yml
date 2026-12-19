@@ -1,0 +1,140 @@
+name: Issue claim expiry
+
+# Claims that go quiet go back to the pool. An outside contributor who has
+# held an issue for 7 days without an open PR linked to it gets one reminder;
+# 3 days after that, if there is still no PR, they are unassigned. Maintainers
+# (write access or above) are never touched.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only log what would happen; post nothing"
+        type: boolean
+        default: true
+
+permissions:
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: issue-claim-expiry
+  cancel-in-progress: false
+
+jobs:
+  expire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        with:
+          script: |
+            const REMIND_AFTER_DAYS = 7;
+            const UNASSIGN_AFTER_REMINDER_DAYS = 3;
+            const DAY_MS = 24 * 60 * 60 * 1000;
+            const reminderMarker = (user) => `<!-- claim-reminder:${String(user).toLowerCase()} -->`;
+
+            // "remind", "unassign" or "none" for one assignee on one issue.
+            function decideExpiry({ assignedAt, remindedAt, hasOpenPr, now = Date.now() }) {
+              if (hasOpenPr) return "none";
+              const assignedMs = new Date(assignedAt).getTime();
+              if (!Number.isFinite(assignedMs)) return "none";
+              // A reminder from an earlier claim (before this assignment) does not count.
+              const remindedMs = remindedAt ? new Date(remindedAt).getTime() : NaN;
+              if (!(Number.isFinite(remindedMs) && remindedMs >= assignedMs)) {
+                return now - assignedMs >= REMIND_AFTER_DAYS * DAY_MS ? "remind" : "none";
+              }
+              return now - remindedMs >= UNASSIGN_AFTER_REMINDER_DAYS * DAY_MS ? "unassign" : "none";
+            }
+
+            const reminderReply = (user, n) => [
+              reminderMarker(user),
+              `Hi @${user}, you have had this issue for ${REMIND_AFTER_DAYS} days and there is no pull request linked to it yet.`,
+              "",
+              `Please open a PR (a draft is fine) with \`Closes #${n}\` in its description within ${UNASSIGN_AFTER_REMINDER_DAYS} days, or comment \`/unassign\` if you cannot work on it now. Otherwise the issue will be unassigned so someone else can pick it up.`,
+            ].join("\n");
+            const expiredReply = (user) =>
+              `@${user} has been unassigned because no pull request was opened within ${REMIND_AFTER_DAYS + UNASSIGN_AFTER_REMINDER_DAYS} days. This issue is open to claim again: comment \`/assign\` to take it. @${user}, you are welcome to claim it again when you are ready.`;
+
+            const dryRun = process.env.DRY_RUN === "true";
+            const { owner, repo } = context.repo;
+            const lower = (s) => String(s ?? "").toLowerCase();
+
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: "open", assignee: "*", per_page: 100,
+            });
+            const assigned = issues.filter((issue) => !issue.pull_request);
+            core.info(`${assigned.length} open assigned issues${dryRun ? " (dry run)" : ""}`);
+
+            const maintainerCache = new Map();
+            async function isMaintainer(login) {
+              if (!maintainerCache.has(login)) {
+                let level = "none";
+                try {
+                  level = (await github.rest.repos.getCollaboratorPermissionLevel({ owner, repo, username: login })).data.permission;
+                } catch {}
+                maintainerCache.set(login, ["admin", "maintain", "write"].includes(level));
+              }
+              return maintainerCache.get(login);
+            }
+
+            const query = `query($owner: String!, $repo: String!, $number: Int!) {
+              repository(owner: $owner, name: $repo) {
+                issue(number: $number) {
+                  closedByPullRequestsReferences(first: 20, includeClosedPrs: false) { nodes { state } }
+                  timelineItems(last: 100, itemTypes: [ASSIGNED_EVENT, CROSS_REFERENCED_EVENT, ISSUE_COMMENT]) {
+                    nodes {
+                      __typename
+                      ... on AssignedEvent { createdAt assignee { ... on User { login } } }
+                      ... on CrossReferencedEvent { source { ... on PullRequest { state author { login } } } }
+                      ... on IssueComment { createdAt body }
+                    }
+                  }
+                }
+              }
+            }`;
+
+            const summary = { reminded: 0, unassigned: 0, kept: 0 };
+            for (const issue of assigned) {
+              const data = await github.graphql(query, { owner, repo, number: issue.number });
+              const nodes = data.repository.issue.timelineItems.nodes;
+              const closingPrOpen = data.repository.issue.closedByPullRequestsReferences.nodes.some((pr) => pr.state === "OPEN");
+
+              for (const { login } of issue.assignees) {
+                if (await isMaintainer(login)) continue;
+                const assignedAt = nodes
+                  .filter((n) => n.__typename === "AssignedEvent" && lower(n.assignee?.login) === lower(login))
+                  .map((n) => n.createdAt)
+                  .pop();
+                if (!assignedAt) continue;
+                const remindedAt = nodes
+                  .filter((n) => n.__typename === "IssueComment" && n.body?.includes(reminderMarker(login)))
+                  .map((n) => n.createdAt)
+                  .pop() ?? null;
+                const ownOpenPr = nodes.some(
+                  (n) => n.__typename === "CrossReferencedEvent" && n.source?.state === "OPEN" && lower(n.source?.author?.login) === lower(login),
+                );
+                const action = decideExpiry({ assignedAt, remindedAt, hasOpenPr: closingPrOpen || ownOpenPr });
+                const target = { owner, repo, issue_number: issue.number };
+
+                if (action === "remind") {
+                  core.info(`#${issue.number} @${login}: reminder (assigned ${assignedAt})`);
+                  summary.reminded += 1;
+                  if (!dryRun) await github.rest.issues.createComment({ ...target, body: reminderReply(login, issue.number) });
+                } else if (action === "unassign") {
+                  core.info(`#${issue.number} @${login}: unassign (reminded ${remindedAt})`);
+                  summary.unassigned += 1;
+                  if (!dryRun) {
+                    await github.rest.issues.removeAssignees({ ...target, assignees: [login] });
+                    await github.rest.issues.createComment({ ...target, body: expiredReply(login) });
+                  }
+                } else {
+                  summary.kept += 1;
+                }
+              }
+            }
+            core.notice(`Claims: ${summary.reminded} reminded, ${summary.unassigned} unassigned, ${summary.kept} unchanged${dryRun ? " (dry run, nothing posted)" : ""}.`);

@@ -1,8 +1,11 @@
 name: Issue self-assign
 
-# Contributors claim an issue by commenting "/assign" or asking to work on it
-# ("can I work on this?", "assign me"). "/unassign" releases it. Rules and
-# wording live in scripts/issue-assign.mjs (unit-tested).
+# Contributors claim an issue by commenting "/assign" (or /take, /claim) or by
+# asking ("can I work on this?", "I'd like to work on this", "assign me").
+# "/unassign" (or /drop, /release) gives it back. Quoted text, code, "can
+# someone work on this?", pull requests, closed issues and bots are ignored.
+# Outside contributors can hold 2 open issues; maintainers have no limit.
+# Stale claims are released by issue-claim-expiry.yml.
 
 on:
   issue_comment:
@@ -10,7 +13,6 @@ on:
 
 permissions:
   issues: write
-  contents: read
 
 concurrency:
   group: issue-assign-${{ github.event.issue.number }}
@@ -23,59 +25,95 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: scripts/issue-assign.mjs
-          sparse-checkout-cone-mode: false
-
       - uses: actions/github-script@v7
         with:
           script: |
-            const { parseAssignCommand, decideClaim, assignedReply } = await import(
-              `${process.env.GITHUB_WORKSPACE}/scripts/issue-assign.mjs`
-            );
+            const MAX_OPEN_CLAIMS = 2;
+            const MAINTAINER_ROLES = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
+            const CLAIM_PATTERNS = [
+              /^\/(assign|take|claim)\b(?!\s*@)/m,
+              /\bassign\s+(?:this\s+|it\s+)?(?:issue\s+)?to\s+me\b/,
+              /\b(?:please\s+)?assign\s+me\b/,
+              /\b(?:can|could|may)\s+i\s+(?:please\s+)?(?:work|take|pick\s+up|handle|do)\b[^?.!\n]{0,30}\b(?:this|it|on\s+this|on\s+it|this\s+issue|this\s+one)\b/,
+              /\bi(?:'d|\s+would)\s+(?:like|love)\s+to\s+(?:work\s+on|take|pick\s+up|handle|implement|fix)\b/,
+              /\bi\s+(?:want|wish)\s+to\s+(?:work\s+on|take|pick\s+up|implement|fix)\s+(?:this|it)\b/,
+              /\bi(?:'ll|\s+will|\s+can)\s+(?:work\s+on|take|pick\s+up|handle)\s+(?:this|it)\b/,
+              /\blet\s+me\s+(?:work\s+on|take|handle)\s+(?:this|it)\b/,
+            ];
+            const UNCLAIM_PATTERN = /^\/(unassign|drop|release)\b/m;
+
+            // The commenter's own words: quoted lines and code are dropped.
+            function ownText(body) {
+              return String(body ?? "")
+                .replace(/```[\s\S]*?```/g, " ")
+                .replace(/`[^`\n]*`/g, " ")
+                .split(/\r?\n/)
+                .filter((line) => !/^\s*>/.test(line))
+                .join("\n")
+                .trim();
+            }
+
+            function parseCommand(body) {
+              const text = ownText(body);
+              if (!text) return null;
+              if (UNCLAIM_PATTERN.test(text)) return "unassign";
+              const lower = text.toLowerCase();
+              if (/\b(?:can|could)\s+(?:someone|anyone|somebody)\b/.test(lower)) return null;
+              return CLAIM_PATTERNS.some((pattern) => pattern.test(lower)) ? "assign" : null;
+            }
+
+            const naming = (n) => [
+              `- Branch: \`WU-${n}-<short-slug>\``,
+              `- PR title: \`WU-#${n} <description>\`, and end the PR body with \`Closes #${n}\``,
+              "- Read the [contributing guide](https://github.com/nishanth-kj/Web-Utils/blob/main/docs/CONTRIBUTING.md) before you start.",
+            ].join("\n");
+
             const { comment, issue } = context.payload;
-            const command = parseAssignCommand(comment.body);
-            if (!command) return;
+            const command = parseCommand(comment.body);
+            if (!command || issue.state !== "open") return;
 
             const user = comment.user.login;
+            const same = (a, b) => a.toLowerCase() === b.toLowerCase();
             const target = { owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number };
             const assignees = (issue.assignees ?? []).map((a) => a.login);
             const reply = (body) => github.rest.issues.createComment({ ...target, body });
 
             if (command === "unassign") {
-              if (!assignees.some((login) => login.toLowerCase() === user.toLowerCase())) return;
+              if (!assignees.some((login) => same(login, user))) return;
               await github.rest.issues.removeAssignees({ ...target, assignees: [user] });
               await reply(`@${user} is no longer assigned. This issue is open for someone else to pick up.`);
               return;
             }
 
-            // Open issues already assigned to this person in this repo, not counting this one.
-            const search = await github.rest.search.issuesAndPullRequests({
-              q: `repo:${context.repo.owner}/${context.repo.repo} is:issue is:open assignee:${user}`,
-              per_page: 100,
-            });
-            const openClaims = search.data.items.filter((item) => item.number !== issue.number).length;
+            if (assignees.some((login) => same(login, user))) return;
+            const others = assignees.filter((login) => !same(login, user));
+            if (others.length > 0) {
+              await reply(`Thanks @${user}! This issue is already assigned to ${others.map((l) => `@${l}`).join(", ")}. Please pick another open issue without an assignee, or ask here if it has gone quiet.`);
+              return;
+            }
 
-            const decision = decideClaim({
-              user,
-              role: comment.author_association,
-              isBot: comment.user.type === "Bot",
-              issueOpen: issue.state === "open",
-              isPullRequest: Boolean(issue.pull_request),
-              assignees,
-              openClaims,
-            });
-
-            if (decision.action === "assign") {
-              const result = await github.rest.issues.addAssignees({ ...target, assignees: [user] });
-              const assignedNow = (result.data.assignees ?? []).some((a) => a.login.toLowerCase() === user.toLowerCase());
-              if (!assignedNow) {
-                core.warning(`GitHub did not assign ${user}; they may not be able to be assigned in this repository.`);
-                await reply(`Thanks @${user}! GitHub would not let me assign you automatically, so a maintainer will assign you. You can start in the meantime.`);
+            if (!MAINTAINER_ROLES.has(comment.author_association)) {
+              const search = await github.rest.search.issuesAndPullRequests({
+                q: `repo:${context.repo.owner}/${context.repo.repo} is:issue is:open assignee:${user}`,
+                per_page: 100,
+              });
+              const openClaims = search.data.items.filter((item) => item.number !== issue.number).length;
+              if (openClaims >= MAX_OPEN_CLAIMS) {
+                await reply(`Thanks @${user}! You already have ${openClaims} open assigned issues, and the limit is ${MAX_OPEN_CLAIMS}. Please finish or release one first (comment \`/unassign\` on it), then claim this one.`);
                 return;
               }
-              await reply(assignedReply(user, issue.number));
-            } else if (decision.reply) {
-              await reply(decision.reply);
             }
+
+            const result = await github.rest.issues.addAssignees({ ...target, assignees: [user] });
+            if (!(result.data.assignees ?? []).some((a) => same(a.login, user))) {
+              core.warning(`GitHub did not assign ${user}.`);
+              await reply(`Thanks @${user}! GitHub would not let me assign you automatically, so a maintainer will assign you. You can start in the meantime.`);
+              return;
+            }
+            await reply([
+              `Assigned to @${user}. Thanks for picking this up!`,
+              "",
+              naming(issue.number),
+              "",
+              "Please open a pull request (a draft is fine) within 7 days, or the issue goes back to the pool. Changed your mind? Comment `/unassign`.",
+            ].join("\n"));

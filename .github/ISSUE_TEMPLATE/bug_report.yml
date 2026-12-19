@@ -9,6 +9,8 @@ body:
         ## Thanks for reporting a bug!
         Please fill out this form as completely as possible so we can investigate quickly.
 
+        Want to work on it yourself? After you open the issue, comment `/assign` on it to claim it. See [Claim an issue](https://github.com/nishanth-kj/Web-Utils/blob/main/docs/CONTRIBUTING.md#claim-an-issue-before-you-start).
+
   - type: input
     id: tool-affected
     attributes:
