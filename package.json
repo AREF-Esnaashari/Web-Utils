@@ -10,7 +10,6 @@
     "typecheck": "tsc --noEmit",
     "test": "node tests/run-vitest.mjs run",
     "test:bundle": "node tests/check-bundle.mjs",
-    "test:export": "node tests/check-export.mjs",
     "build:extensions": "node extension/build.mjs"
   },
   "dependencies": {
