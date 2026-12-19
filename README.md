@@ -26,6 +26,13 @@ Web Utils is a collection of small tools for PDFs, images, video, audio, text, c
 
 The full list of tools is in [docs/TOOLS.md](docs/TOOLS.md).
 
+| Tool | Description |
+| :--- | :--- |
+| [Hashtag Formatter](/hashtag-formatter) | Format hashtags, choose spaces or new lines, and optionally remove duplicates. |
+| [Fancy to Plain Text](/fancy-to-plain-text) | Normalize compatible styled Unicode text and optionally remove strike or underline overlays. |
+| [Meta Tag Generator](/meta-tag-generator) | Generate escaped title, description, canonical URL and Open Graph tags. |
+| [Split Bill Calculator](/split-bill-calculator) | Split a bill and tip evenly with accurate cent rounding. |
+
 ## MCP server
 
 AI agents can use the text and data tools through the MCP server at `https://webutils.site/mcp`:

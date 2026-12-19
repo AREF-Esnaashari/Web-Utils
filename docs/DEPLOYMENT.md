@@ -32,17 +32,17 @@ Search engines verify submissions by fetching `https://webutils.site/<key>.txt`,
 
 The site is a static export (`output: 'export'`). **Production** (`main`) is served by the Cloudflare Worker `web-utils` at **https://webutils.site** and `www`, attached as Workers custom domains (`wrangler.jsonc`). **Staging** (`development`) is served by **GitHub Pages** at **https://dev.webutils.site** (a DNS-only `dev` CNAME to `nishanth-kj.github.io`). Nothing is deployed to Vercel.
 
-`.github/workflows/deploy.yml` runs on every push to `main` (and by hand from the Actions tab): `npm ci`, `npm run build`, then `npx wrangler deploy` to the Worker.
+**Cloudflare Workers Builds** deploys every push to `main` to the Worker (Cloudflare dashboard → Workers & Pages → `web-utils` → Settings → Builds: branch `main` only, previews off). `.github/workflows/deploy.yml` builds the same commit as a check, and also runs `npx wrangler deploy` when the Cloudflare secrets below are set.
 
 ### Branches, the dev site and releases
 
 | Push to | Workflow | Result |
 | :--- | :--- | :--- |
 | `development` | `deploy-staging.yml` | Preview build (no ads or analytics, `robots.txt` disallows all, no sitemap) published to **https://dev.webutils.site** on GitHub Pages. The merged PR gets a comment with the link. |
-| `main` | `deploy.yml` | Production at https://webutils.site on the Cloudflare Worker `web-utils`. Needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets. |
+| `main` | Cloudflare Workers Builds (+ `deploy.yml`) | Production at https://webutils.site on the Cloudflare Worker `web-utils`. |
 | `main` | `release.yml` | A version tag and GitHub release, named by date (`v2026.12.19`, then `v2026.12.19.2` the same day), with notes generated from the merged PRs. |
 
-Every pull request targets `development` (the default branch). Only `development` may be merged into `main`; the `branch-flow` job in `ci.yml` fails any other pull request into `main`. Deploys come only from these GitHub Actions workflows, after the code is merged: Cloudflare's own Workers Builds is turned off (no automatic builds, no branch previews).
+Every pull request targets `development` (the default branch). Only `development` may be merged into `main`; the `branch-flow` job in `ci.yml` fails any other pull request into `main`. Cloudflare Workers Builds builds `main` only and has branch previews turned off, so no other branch or pull request is ever deployed to Cloudflare.
 
 ### One-time GitHub setup
 
@@ -81,7 +81,7 @@ Remove the old records that point at Vercel. Leave the records **DNS only** (gre
 
 ### Cloudflare Workers (production and /mcp)
 
-Production deploys need two repository secrets: `CLOUDFLARE_API_TOKEN` (template **Edit Cloudflare Workers**, plus **Zone → Workers Routes → Edit** and **DNS → Edit** for webutils.site, so custom domains can be managed) and `CLOUDFLARE_ACCOUNT_ID`. Without them the deploy fails.
+Optional: with the repository secrets `CLOUDFLARE_API_TOKEN` (template **Edit Cloudflare Workers**, plus **Zone → Workers Routes → Edit** and **DNS → Edit** for webutils.site) and `CLOUDFLARE_ACCOUNT_ID`, `deploy.yml` also deploys from GitHub Actions. Without them it only checks the build.
 
 - `wrangler.jsonc` uploads `out/` as static assets for `webutils.site` and `www` (Workers custom domains) and runs `lib/mcp/http.ts` only for `/mcp`.
 - `public/_headers` and `public/_redirects` apply in production (the Worker). GitHub Pages (staging) ignores them.

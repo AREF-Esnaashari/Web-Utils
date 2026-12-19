@@ -83,7 +83,7 @@ These naming rules apply to every change.
 - Write the description in the imperative ("Add…", "Fix…", "Remove…").
 - One issue per PR. Do not batch unrelated tools.
 - **Branch from `development`, and open your PR against `development`** (it is the default branch). Rebase onto `upstream/development` before you open or update the PR.
-- PRs are **squash-merged**, so the PR title becomes the commit on `development`.
+- PRs are merged with **rebase** (or a merge commit), never squashed, so your commits and authorship are kept on `development`. Keep your commits clean: one or a few commits, each with a `WU-#<issue> …` subject.
 
 ```bash
 git switch development

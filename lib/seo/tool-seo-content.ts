@@ -29,6 +29,42 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/split-bill-calculator": {
+        toolName: "Split Bill Calculator",
+        pagePath: "/split-bill-calculator",
+        what: "Split a bill and optional tip evenly between a group. Any remainder is distributed in whole cents so the individual amounts add up to the total.",
+        steps: ["Enter the bill amount.","Enter a tip percentage, or leave it at zero.","Enter the number of people.","Review the total and each share."],
+        errors: [{ title: "Check your input", description: "Use a non-negative amount with up to two decimal places and a whole number of people from 1 to 1000." }],
+        faqs: [{ question: "How are fractional cents handled?", answer: "The tip is rounded to cents and any remaining cents are assigned to individual shares." }, { question: "Does my data leave my device?", answer: "No. Processing happens locally in your browser." }],
+        relatedHrefs: ["/word-counter", "/case-converter"],
+    },
+    "/meta-tag-generator": {
+        toolName: "Meta Tag Generator",
+        pagePath: "/meta-tag-generator",
+        what: "Create HTML title and description tags along with Open Graph metadata for a page. Optional absolute URLs add canonical and social image tags.",
+        steps: ["Enter a title and description.","Optionally enter your page and image URLs.","Review the generated HTML tags.","Copy the tags into the head of your page."],
+        errors: [{ title: "Check your input", description: "Enter a title and description, and use absolute HTTP or HTTPS URLs without credentials." }],
+        faqs: [{ question: "Are special characters escaped?", answer: "Yes. The generator escapes HTML special characters in titles, descriptions and URLs." }, { question: "Does my data leave my device?", answer: "No. Processing happens locally in your browser." }],
+        relatedHrefs: ["/word-counter", "/case-converter"],
+    },
+    "/fancy-to-plain-text": {
+        toolName: "Fancy to Plain Text",
+        pagePath: "/fancy-to-plain-text",
+        what: "Normalize compatible Unicode styles into ordinary characters using Unicode compatibility normalization. Optional overlay removal strips common strike and underline marks.",
+        steps: ["Paste styled text into the input.","Optionally remove common overlays.","Review the normalized result.","Copy the result or clear the input."],
+        errors: [{ title: "Check your input", description: "Some decorative characters have no compatibility equivalent and remain unchanged." }],
+        faqs: [{ question: "Does normalization change anything else?", answer: "It can change ligatures and full-width characters as well as supported styled text." }, { question: "Does my data leave my device?", answer: "No. Processing happens locally in your browser." }],
+        relatedHrefs: ["/word-counter", "/case-converter"],
+    },
+    "/hashtag-formatter": {
+        toolName: "Hashtag Formatter",
+        pagePath: "/hashtag-formatter",
+        what: "Format lists of words and hashtags for posts. Choose spaces or new lines and optionally remove duplicates without sending text to a server.",
+        steps: ["Enter words or hashtags separated by spaces, commas or new lines.","Choose how to separate the output.","Choose whether to remove duplicates.","Copy the formatted hashtags."],
+        errors: [{ title: "Check your input", description: "Use only letters, digits and underscores, with at least one letter or underscore per tag." }],
+        faqs: [{ question: "Does this add hashtags automatically?", answer: "Yes. Each accepted word or tag is prefixed with a single hash sign." }, { question: "Does my data leave my device?", answer: "No. Processing happens locally in your browser." }],
+        relatedHrefs: ["/word-counter", "/case-converter"],
+    },
     "/json-formatter": {
         toolName: "JSON Formatter",
         pagePath: "/json-formatter",

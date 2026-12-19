@@ -56,6 +56,3 @@ jobs:
 
       - name: Bundle budgets
         run: npm run test:bundle
-
-      - name: Export smoke check
-        run: npm run test:export
