@@ -9,6 +9,7 @@ Welcome to the **Web Utils** documentation. This directory provides comprehensiv
 | Document | Description |
 | :--- | :--- |
 | **[Architecture](./ARCHITECTURE.md)** | Technical design, client-side privacy philosophy, WebAssembly runtimes, and application layout. |
+| **[Project Structure](./STRUCTURE.md)** | Where code lives: folder rules, naming, dependency direction, and the add-a-tool checklist. |
 | **[Workers](./WORKERS.md)** | Typed Web Worker protocol, client, fallbacks, and how to add a worker. |
 | **[WebAssembly](./WASM.md)** | WASM decision matrix, JS API, `wasm-pack` build, and CI policy. |
 | **[Performance](./PERFORMANCE.md)** | Benchmark matrix, bundle budgets, and profiling notes. |
