@@ -29,6 +29,15 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/split-bill-calculator": {
+        toolName: "Split Bill Calculator",
+        pagePath: "/split-bill-calculator",
+        what: "Split a bill and optional tip evenly between a group. Any remainder is distributed in whole cents so the individual amounts add up to the total.",
+        steps: ["Enter the bill amount.","Enter a tip percentage, or leave it at zero.","Enter the number of people.","Review the total and each share."],
+        errors: [{ title: "Check your input", description: "Use a non-negative amount with up to two decimal places and a whole number of people from 1 to 1000." }],
+        faqs: [{ question: "How are fractional cents handled?", answer: "The tip is rounded to cents and any remaining cents are assigned to individual shares." }, { question: "Does my data leave my device?", answer: "No. Processing happens locally in your browser." }],
+        relatedHrefs: ["/word-counter", "/case-converter"],
+    },
     "/meta-tag-generator": {
         toolName: "Meta Tag Generator",
         pagePath: "/meta-tag-generator",
