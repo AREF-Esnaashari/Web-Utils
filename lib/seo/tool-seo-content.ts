@@ -1,4 +1,29 @@
-import type { ToolSeoContent } from "@/components/tool-kit/tool-seo-section";
+export interface ToolFaqEntry {
+    question: string;
+    answer: string;
+}
+
+export interface ToolErrorEntry {
+    title: string;
+    description: string;
+}
+
+export interface ToolSeoContent {
+    /** Human name used in headings, e.g. "JSON Formatter". */
+    toolName: string;
+    /** Canonical path this content describes, e.g. "/view/json". Used for the FAQPage schema URL. */
+    pagePath: string;
+    /** 2-4 sentence answer to "what is this and who is it for". */
+    what: string;
+    /** 3-6 short imperative steps. */
+    steps: string[];
+    errors: ToolErrorEntry[];
+    faqs: ToolFaqEntry[];
+    /** hrefs from lib/constants/tools.ts to cross-link. */
+    relatedHrefs: string[];
+    /** Overrides the default "stays in the browser" note for tools that do talk to a server. */
+    privacy?: string;
+}
 
 // Below-the-fold SEO/how-to content for each tool page, keyed by its canonical
 // path. Kept separate from the page components so the copy can be reviewed

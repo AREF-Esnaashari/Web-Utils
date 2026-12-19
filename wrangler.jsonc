@@ -7,10 +7,6 @@
   "name": "web-utils",
   "main": "lib/mcp/http.ts",
   "compatibility_date": "2026-12-01",
-  // Workers Free caps a version at 20,000 static files. Every wrangler deploy
-  // (the backup job and Cloudflare Workers Builds) first drops the duplicate
-  // RSC segment files from out/. GitHub Pages keeps them for prefetching.
-  "build": { "command": "npm run prune:cloudflare" },
   // Only /mcp on the main domain reaches this Worker; GitHub Pages serves the
   // rest. Failover: add a webutils.site/* route (see docs/DEPLOYMENT.md).
   "routes": [{ "pattern": "webutils.site/mcp*", "zone_name": "webutils.site" }],

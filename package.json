@@ -4,10 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbo",
-    "build": "next build && node scripts/write-redirect-pages.mjs",
-    "prune:cloudflare": "node scripts/prune-export-assets.mjs",
-    "catalog:pages": "node scripts/generate-catalog-pages.mjs",
-    "og:image": "node scripts/generate-og-image.mjs",
+    "build": "next build",
     "start": "serve out",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

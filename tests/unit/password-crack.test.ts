@@ -16,19 +16,23 @@ function ctx(): WorkerHandlerContext {
 function fakeWasm(passwords: Record<string, string>): PasswordWasm {
     const hashToPassword = new Map(Object.entries(passwords).map(([password, hash]) => [hash, password]));
     return {
-        compute_hash(_algo, text) {
-            return passwords[text] ?? "00";
+        Hash: {
+            compute_hash(_algo, text) {
+                return passwords[text] ?? "00";
+            },
         },
-        brute_force_batch(targetHashHex, _algorithm, charsetStr, startIdx, batchSize) {
-            const charset = [...charsetStr];
-            for (let i = 0; i < batchSize; i++) {
-                const idx = Number(startIdx) + i;
-                const attempt = charset[idx] ?? "";
-                if (hashToPassword.get(targetHashHex) === attempt) {
-                    return { found: true, password: attempt, checked: i + 1 };
+        BruteForce: {
+            brute_force_batch(targetHashHex, _algorithm, charsetStr, startIdx, batchSize) {
+                const charset = [...charsetStr];
+                for (let i = 0; i < batchSize; i++) {
+                    const idx = Number(startIdx) + i;
+                    const attempt = charset[idx] ?? "";
+                    if (hashToPassword.get(targetHashHex) === attempt) {
+                        return { found: true, password: attempt, checked: i + 1 };
+                    }
                 }
-            }
-            return { found: false, password: "", checked: batchSize };
+                return { found: false, password: "", checked: batchSize };
+            },
         },
     };
 }

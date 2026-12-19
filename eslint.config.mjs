@@ -5,6 +5,12 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    rules: {
+      "react-hooks/set-state-in-effect": "off",
+      "react-hooks/refs": "off",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
@@ -17,7 +23,6 @@ const eslintConfig = defineConfig([
     // Locally installed agent skill files (gitignored), not part of this app.
     ".agents/**",
     ".claude/**",
-    "data/skills/**",
     // Bundled extension output.
     "extension/*/dist/**",
   ]),

@@ -1,4 +1,4 @@
-declare module "@/data/toolbox-catalog.json" {
+declare module "@/lib/constants/toolbox-catalog.json" {
     const data: Array<{
         slug: string;
         name: string;

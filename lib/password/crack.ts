@@ -41,14 +41,18 @@ export interface CrackResult {
 }
 
 export interface PasswordWasm {
-    compute_hash(algo: string, text: string): string;
-    brute_force_batch(
-        targetHashHex: string,
-        algorithm: string,
-        charsetStr: string,
-        startIdx: bigint,
-        batchSize: number
-    ): { found: boolean; password: string; checked: number };
+    Hash: {
+        compute_hash(algo: string, text: string): string;
+    };
+    BruteForce: {
+        brute_force_batch(
+            targetHashHex: string,
+            algorithm: string,
+            charsetStr: string,
+            startIdx: bigint,
+            batchSize: number
+        ): { found: boolean; password: string; checked: number };
+    };
 }
 
 const DICT_PROGRESS_EVERY = 250;
@@ -71,7 +75,7 @@ export async function runCrackJob(
                 ctx.throwIfAborted();
                 ctx.reportProgress(total === 0 ? 1 : i / total, words[i], "dictionary");
             }
-            const hash = wasm.compute_hash(job.algorithm, words[i]).toLowerCase();
+            const hash = wasm.Hash.compute_hash(job.algorithm, words[i]).toLowerCase();
             if (hash === target) {
                 ctx.reportProgress(1, words[i], "dictionary");
                 return { found: true, password: words[i], checked: i + 1 };
@@ -87,7 +91,7 @@ export async function runCrackJob(
     while (idx < job.limit) {
         ctx.throwIfAborted();
         const size = Math.min(batchSize, job.limit - idx);
-        const res = wasm.brute_force_batch(target, job.algorithm, job.charset, BigInt(idx), size);
+        const res = wasm.BruteForce.brute_force_batch(target, job.algorithm, job.charset, BigInt(idx), size);
         checked += res.checked;
         if (res.found) {
             ctx.reportProgress(1, res.password, "bruteforce");

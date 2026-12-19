@@ -9,34 +9,9 @@ import {
 import { JsonLdSchema } from "@/components/seo/schema";
 import { TOOLS } from "@/lib/constants/tools";
 import { ToolAd } from "@/components/ads/tool-ad";
-import { TOOL_SEO_CONTENT } from "@/data/tool-seo-content";
+import { TOOL_SEO_CONTENT, type ToolSeoContent } from "@/lib/seo/tool-seo-content";
 
-export interface ToolFaqEntry {
-    question: string;
-    answer: string;
-}
-
-export interface ToolErrorEntry {
-    title: string;
-    description: string;
-}
-
-export interface ToolSeoContent {
-    /** Human name used in headings, e.g. "JSON Formatter". */
-    toolName: string;
-    /** Canonical path this content describes, e.g. "/view/json". Used for the FAQPage schema URL. */
-    pagePath: string;
-    /** 2-4 sentence answer to "what is this and who is it for". */
-    what: string;
-    /** 3-6 short imperative steps. */
-    steps: string[];
-    errors: ToolErrorEntry[];
-    faqs: ToolFaqEntry[];
-    /** hrefs from lib/constants/tools.ts to cross-link. */
-    relatedHrefs: string[];
-    /** Overrides the default "stays in the browser" note for tools that do talk to a server. */
-    privacy?: string;
-}
+export type { ToolFaqEntry, ToolErrorEntry, ToolSeoContent } from "@/lib/seo/tool-seo-content";
 
 export function ToolSeoSection({ toolName, pagePath, what, steps, errors, faqs, relatedHrefs, privacy }: ToolSeoContent) {
     const relatedTools = relatedHrefs

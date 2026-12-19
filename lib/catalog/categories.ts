@@ -22,6 +22,6 @@ export interface CatalogEntry {
     category: CatalogCategoryId;
 }
 
-import catalogData from "@/data/toolbox-catalog.json";
+import catalogData from "@/lib/constants/toolbox-catalog.json";
 
 export const TOOLBOX_CATALOG = catalogData as CatalogEntry[];

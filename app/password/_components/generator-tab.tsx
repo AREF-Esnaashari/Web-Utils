@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { TabsContent } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import gsap from "gsap";
-import { getWasmModule } from "@/wasm/loader";
+import { getWasmModule, type WasmModule } from "@/wasm/loader";
 
 const HASH_RATES = [
   { value: 100_000, label: "Old Smartphone (100 kH/s)" },
@@ -33,7 +33,7 @@ interface GeneratorTabProps {
   dbContent: string | null;
 }
 
-type WasmModule = typeof import("@/wasm/pkg/wasm.js");
+
 
 export function GeneratorTab({ dbContent }: GeneratorTabProps) {
   const [wasmModule, setWasmModule] = useState<WasmModule | null>(null);
@@ -80,10 +80,10 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
     let newPass = "";
     if (generateMode === "random") {
       if (!useUpper && !useLower && !useNumbers && !useSymbols) return;
-      newPass = wasmModule.generate_password(length, useUpper, useLower, useNumbers, useSymbols);
+      newPass = wasmModule.Password.generate_password(length, useUpper, useLower, useNumbers, useSymbols);
     } else {
       if (dbContent) {
-        newPass = wasmModule.generate_passphrase(dbContent, numWords, separator);
+        newPass = wasmModule.Password.generate_passphrase(dbContent, numWords, separator);
       } else {
         newPass = "waiting-for-dictionary...";
       }
@@ -108,7 +108,7 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
 
     async function analyze() {
       // 1. Strength
-      const result = wasm.check_password_strength(password, hashRate);
+      const result = wasm.Password.check_password_strength(password, hashRate);
       setStrength({
         entropy: result.entropy,
         time_to_crack_seconds: result.time_to_crack_seconds,
@@ -118,7 +118,7 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
 
       // 2. Leak Check
       if (dbContent) {
-        const leaked = wasm.check_if_leaked(password, dbContent);
+        const leaked = wasm.Password.check_if_leaked(password, dbContent);
         setIsLeaked(leaked);
       }
 
@@ -126,7 +126,7 @@ export function GeneratorTab({ dbContent }: GeneratorTabProps) {
       const newHashes: Record<string, string> = {};
       const displayAlgos = ["MD5", "SHA-1", "SHA-224", "SHA-256", "SHA-384", "SHA-512", "SHA3-224", "SHA3-256", "SHA3-384", "SHA3-512", "RIPEMD-160", "BLAKE3"];
       for (const algo of displayAlgos) {
-        newHashes[algo] = wasm.compute_hash(algo, password);
+        newHashes[algo] = wasm.Hash.compute_hash(algo, password);
       }
       setHashes(newHashes);
 

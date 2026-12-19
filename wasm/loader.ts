@@ -1,33 +1,70 @@
 /**
- * Lazy WASM loader. Safe on the window thread and in a Dedicated Worker:
- * wasm-bindgen resolves `wasm_bg.wasm` via `import.meta.url` and does not
- * touch the DOM.
+ * Lazy WASM loaders for each crate under `wasm/pkg/`. Safe on the window
+ * thread and in a Dedicated Worker: each module resolves its own `*_bg.wasm`
+ * via `import.meta.url` without touching the DOM.
  */
-let wasmModule: typeof import("./pkg/wasm.js") | null = null;
-let initPromise: Promise<typeof import("./pkg/wasm.js")> | null = null;
+type PasswordWasm = typeof import("./pkg/password/password.js");
+type HashWasm = typeof import("./pkg/hash/hash.js");
+type BruteForceWasm = typeof import("./pkg/brute_force/brute_force.js");
 
-export async function getWasmModule() {
-    if (wasmModule) return wasmModule;
+export type WasmModule = {
+    Password: PasswordWasm["PasswordBinding"];
+    Hash: HashWasm["HashBinding"];
+    BruteForce: BruteForceWasm["BruteForceBinding"];
+};
 
-    if (!initPromise) {
-        initPromise = (async () => {
-            const wasm = await import("./pkg/wasm.js");
-            await wasm.default();
-            return wasm;
-        })();
-    }
-
-    try {
-        wasmModule = await initPromise;
-        return wasmModule;
-    } catch (err) {
-        initPromise = null;
-        throw err;
-    }
+function createLoader<T extends { default: () => Promise<unknown> }>(importer: () => Promise<T>) {
+    let mod: T | null = null;
+    let init: Promise<T> | null = null;
+    return {
+        async load(): Promise<T> {
+            if (mod) return mod;
+            if (!init) {
+                init = (async () => {
+                    const loaded = await importer();
+                    await loaded.default();
+                    return loaded;
+                })();
+            }
+            try {
+                mod = await init;
+                return mod;
+            } catch (err) {
+                init = null;
+                throw err;
+            }
+        },
+        reset() {
+            mod = null;
+            init = null;
+        },
+    };
 }
 
-/** Test-only: drop the cached module so the next call loads again. */
+const passwordLoader = createLoader(() => import("./pkg/password/password.js"));
+const hashLoader = createLoader(() => import("./pkg/hash/hash.js"));
+const bruteForceLoader = createLoader(() => import("./pkg/brute_force/brute_force.js"));
+
+export const getPasswordWasm = () => passwordLoader.load();
+export const getHashWasm = () => hashLoader.load();
+export const getBruteForceWasm = () => bruteForceLoader.load();
+
+export async function getWasmModule(): Promise<WasmModule> {
+    const [password, hash, bruteForce] = await Promise.all([
+        getPasswordWasm(),
+        getHashWasm(),
+        getBruteForceWasm(),
+    ]);
+    return {
+        Password: password.PasswordBinding,
+        Hash: hash.HashBinding,
+        BruteForce: bruteForce.BruteForceBinding,
+    };
+}
+
+/** Test-only: drop cached modules so the next call loads again. */
 export function resetWasmModule() {
-    wasmModule = null;
-    initPromise = null;
+    passwordLoader.reset();
+    hashLoader.reset();
+    bruteForceLoader.reset();
 }
