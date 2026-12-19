@@ -17,13 +17,25 @@ function rel(p: string): string {
     return path.relative(ROOT, p).replace(/\\/g, "/");
 }
 
-describe("project architecture boundaries", () => {
+// Several checks scan the same ~2,000 source files; read each one once.
+const sourceCache = new Map<string, string>();
+function readSource(full: string): string {
+    let src = sourceCache.get(full);
+    if (src === undefined) {
+        src = fs.readFileSync(full, "utf8");
+        sourceCache.set(full, src);
+    }
+    return src;
+}
+
+// Whole-tree scans are I/O bound and slow down when the suite runs in parallel.
+describe("project architecture boundaries", { timeout: 30_000 }, () => {
     it("keeps lib/ free of React, hooks, components/, and app/ imports", () => {
         const violations: string[] = [];
         for (const file of walkTs(path.join(ROOT, "lib"))) {
             const r = rel(file);
             if (r === "lib/seo/tool-seo.tsx") continue; // Next.js metadata/JSON-LD helper (import type ReactNode only)
-            const src = fs.readFileSync(file, "utf8");
+            const src = readSource(file);
             if (/^\s*import\b[^\n]*\bfrom\s+["'](?:react|react-dom)["']/m.test(src)) {
                 violations.push(`${r}: imports react/react-dom`);
             }
@@ -38,7 +50,7 @@ describe("project architecture boundaries", () => {
         const violations: string[] = [];
         for (const dir of ["components", "hooks"]) {
             for (const file of walkTs(path.join(ROOT, dir))) {
-                const src = fs.readFileSync(file, "utf8");
+                const src = readSource(file);
                 if (/^\s*import\b[^\n]*\bfrom\s+["']@\/app\//m.test(src)) {
                     violations.push(`${rel(file)}: imports @/app/`);
                 }
@@ -113,7 +125,7 @@ describe("project architecture boundaries", () => {
         for (const dir of ["app", "components", "hooks", "lib"]) {
             for (const full of walkTs(path.join(ROOT, dir))) {
                 const r = rel(full);
-                for (const m of fs.readFileSync(full, "utf8").matchAll(importer)) {
+                for (const m of readSource(full).matchAll(importer)) {
                     if (r !== `app/${m[1]}/page.tsx`) problems.push(`${r} imports components/tools/${m[1]}`);
                 }
             }
@@ -128,8 +140,7 @@ describe("project architecture boundaries", () => {
             for (const full of walkTs(path.join(ROOT, dir))) {
                 const r = rel(full);
                 if (allowed.has(r) || r.endsWith(".d.ts")) continue;
-                const code = fs
-                    .readFileSync(full, "utf8")
+                const code = readSource(full)
                     .replace(/\/\*[\s\S]*?\*\//g, "")
                     .split(/\r?\n/)
                     .map((l) => l.replace(/\/\/.*$/, "").trim())
@@ -148,7 +159,7 @@ describe("project architecture boundaries", () => {
         const catalogDir = path.join(ROOT, "lib/catalog");
         const oversized: string[] = [];
         for (const file of walkTs(catalogDir)) {
-            const lines = fs.readFileSync(file, "utf8").split(/\r?\n/).length;
+            const lines = readSource(file).split(/\r?\n/).length;
             if (lines > 500) {
                 oversized.push(`${rel(file)} (${lines} lines)`);
             }
