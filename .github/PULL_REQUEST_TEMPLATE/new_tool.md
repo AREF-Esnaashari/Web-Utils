@@ -27,7 +27,7 @@ Use this list only for a new core route that should be indexed.
 - [ ] `app/<route>/layout.tsx`: title, description, keywords, canonical, Open Graph and `SoftwareApplication` JSON-LD
 - [ ] `app/<route>/page.tsx` renders the unique tool component
 - [ ] `lib/constants/tools.ts` entry (name, description, href, category, icon)
-- [ ] `lib/locale-url.ts` `TOOL_ROUTES` (indexable routes only)
+- [ ] `lib/i18n/locale-url.ts` `TOOL_ROUTES` (indexable routes only)
 - [ ] `app/layout.tsx` speculation-rules exclusion when the page is heavy
 - [ ] `README.md` tool table
 - [ ] `docs/TOOLS.md` section

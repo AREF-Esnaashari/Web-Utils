@@ -1,5 +1,5 @@
 import React from 'react';
-import Footer from "@/components/common/Footer";
+import Footer from "@/components/layout/footer";
 import {
   Accordion,
   AccordionContent,
@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/accordion";
 
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { metadataAlternates } from "@/lib/i18n/locale-url";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",

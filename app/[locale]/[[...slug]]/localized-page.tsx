@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import type { Locale } from "@/lib/i18n";
-import { absoluteUrl, isLocalizedPath, pathForLocale } from "@/lib/locale-url";
-import { pageSeo } from "@/lib/page-seo";
+import { absoluteUrl, isLocalizedPath, pathForLocale } from "@/lib/i18n/locale-url";
+import { pageSeo } from "@/lib/i18n/page-seo";
 import { FORMAT_ROUTES, type Format } from "@/lib/constants/formats";
 import { FormatToolPage } from "@/components/format-tool/format-tool";
 

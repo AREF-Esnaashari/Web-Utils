@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { metadataAlternates } from "@/lib/i18n/locale-url";
 
 export const metadata: Metadata = {
   title: "API & System Docs",

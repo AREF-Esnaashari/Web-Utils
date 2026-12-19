@@ -126,12 +126,12 @@ Do **not**:
 
 ### Brand-new indexable tools
 
-A **new** core/indexable route (the small set in `lib/locale-url.ts` `TOOL_ROUTES`, such as `/api-client`) is registered in these places. Catalog slugs already have routes; skip this list for them.
+A **new** core/indexable route (the small set in `lib/i18n/locale-url.ts` `TOOL_ROUTES`, such as `/api-client`) is registered in these places. Catalog slugs already have routes; skip this list for them.
 
 1. `app/<route>/layout.tsx`: `ToolSeoSpec` (title, description, keywords, canonical, Open Graph) and `SoftwareApplication` JSON-LD via `ToolSeoLayout`. Copy an existing layout such as `app/uml/layout.tsx`.
 2. `app/<route>/page.tsx`: render the unique tool component.
 3. `lib/constants/tools.ts`: the entry that drives the sidebar, homepage, search and breadcrumbs.
-4. `lib/locale-url.ts`: add the route to `TOOL_ROUTES` **only** if this page should be indexed and get locale-prefixed URLs.
+4. `lib/i18n/locale-url.ts`: add the route to `TOOL_ROUTES` **only** if this page should be indexed and get locale-prefixed URLs.
 5. `app/layout.tsx`: add the route to the speculation-rules exclusion list when the page is heavy.
 6. `README.md`: a row in the tool table.
 7. `docs/TOOLS.md`: a section describing the tool.

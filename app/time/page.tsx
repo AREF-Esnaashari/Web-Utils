@@ -1,8 +1,8 @@
-import { TimePage } from "@/app/time/_components";
+import { TimePage } from "@/app/time/_components/time-page";
 import type { Metadata } from "next";
 import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
 import { ToolHelp } from "@/components/tool-kit/tool-seo-section";
-import { metadataAlternates } from "@/lib/locale-url";
+import { metadataAlternates } from "@/lib/i18n/locale-url";
 
 export const metadata: Metadata = {
   title: "Unix Epoch Time Converter",

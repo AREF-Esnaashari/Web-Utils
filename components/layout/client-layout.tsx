@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { stripLocalePrefix } from "@/lib/locale-url";
+import { stripLocalePrefix } from "@/lib/i18n/locale-url";
 import { SidebarInset, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { Navbar } from "@/components/layout/navbar";
 import { AppSidebar } from "@/components/layout/app-sidebar";
@@ -9,7 +9,7 @@ import { FavoriteToggle } from "@/components/layout/favorite-toggle";
 import { GithubLinks } from "@/components/layout/github-links";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { LocaleProvider, useI18n } from "@/components/layout/locale-provider";
-import { CookieConsent } from "@/components/common/CookieConsent";
+import { CookieConsent } from "@/components/consent/cookie-consent";
 import { toolByPath, useFavorites } from "@/hooks/use-favorites";
 
 function ImmersiveMenu() {

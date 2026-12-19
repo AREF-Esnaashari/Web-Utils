@@ -3,7 +3,7 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { HelpCircle, Book, Code, Sparkles, Terminal } from 'lucide-react';
-import Footer from "@/components/common/Footer";
+import Footer from "@/components/layout/footer";
 
 export default function DocumentationPage() {
     return (

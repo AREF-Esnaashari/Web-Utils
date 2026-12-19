@@ -14,7 +14,7 @@ import {
 } from "@/lib/i18n";
 import type { Tool } from "@/lib/constants/tools";
 import { isCatalogPath } from "@/lib/catalog";
-import { localeFromPathname, pathForLocale, stripLocalePrefix } from "@/lib/locale-url";
+import { localeFromPathname, pathForLocale, stripLocalePrefix } from "@/lib/i18n/locale-url";
 
 type I18nContextValue = {
     locale: Locale;

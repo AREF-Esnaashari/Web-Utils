@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "@/lib/i18n";
-import { INDEXABLE_PATHS } from "@/lib/locale-url";
-import { everyPathHasEveryLocale, pageSeo } from "@/lib/page-seo";
+import { INDEXABLE_PATHS } from "@/lib/i18n/locale-url";
+import { everyPathHasEveryLocale, pageSeo } from "@/lib/i18n/page-seo";
 
 describe("page SEO", () => {
     it("has a title and description for every indexable path in every locale", () => {

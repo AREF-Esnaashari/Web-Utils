@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { toolOgImages } from "@/lib/og-image";
 import { LOCALES } from "@/lib/i18n";
 import { TOOLBOX_CATALOG, type CatalogEntry } from "@/lib/constants/toolbox-catalog";
-import { metadataAlternates, stripLocalePrefix } from "@/lib/locale-url";
+import { metadataAlternates, stripLocalePrefix } from "@/lib/i18n/locale-url";
 
 const BY_SLUG = new Map(TOOLBOX_CATALOG.map((entry) => [entry.slug, entry]));
 

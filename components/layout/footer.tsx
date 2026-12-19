@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { CookieSettingsButton } from "@/components/common/CookieSettingsButton";
+import { CookieSettingsButton } from "@/components/consent/cookie-settings-button";
 import { GithubLinks } from "@/components/layout/github-links";
 import { useI18n } from "@/components/layout/locale-provider";
 

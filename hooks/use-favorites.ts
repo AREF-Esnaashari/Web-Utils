@@ -8,7 +8,7 @@ import {
     readFavorites,
     writeFavorites,
 } from "@/lib/favorites";
-import { stripLocalePrefix } from "@/lib/locale-url";
+import { stripLocalePrefix } from "@/lib/i18n/locale-url";
 
 const KNOWN_IDS = TOOLS.map((tool) => tool.id);
 

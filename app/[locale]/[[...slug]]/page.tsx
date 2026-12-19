@@ -6,8 +6,8 @@ import {
     localeStaticParams,
     pathForLocale,
     pathFromSlug,
-} from "@/lib/locale-url";
-import { isIndexablePath, pageSeo } from "@/lib/page-seo";
+} from "@/lib/i18n/locale-url";
+import { isIndexablePath, pageSeo } from "@/lib/i18n/page-seo";
 import { toolOgImages } from "@/lib/og-image";
 import { LocalizedJsonLd, renderLocalizedPage } from "./localized-page";
 

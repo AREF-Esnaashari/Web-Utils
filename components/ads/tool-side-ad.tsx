@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
-import { AdsterraBanner } from "@/components/ads/AdsterraBanner";
-import { ConsentGate } from "@/components/common/ConsentGate";
+import { AdsterraBanner } from "@/components/ads/adsterra-banner";
+import { ConsentGate } from "@/components/consent/consent-gate";
 import { ADSTERRA_UNITS } from "@/lib/adsterra";
 import { cn } from "@/lib/utils";
 

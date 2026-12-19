@@ -14,7 +14,7 @@ import {
     Heart,
     PanelLeftClose,
 } from "lucide-react";
-import { Logo } from "@/components/common/logo";
+import { Logo } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
 
 import {
@@ -38,7 +38,7 @@ import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/component
 import { Input } from "@/components/ui/input";
 import { LISTED_TOOLS, TOOLS, TOOL_CATEGORIES, type Tool, type Category, sortToolsByAccess } from "@/lib/constants/tools";
 import { useI18n } from "@/components/layout/locale-provider";
-import { stripLocalePrefix } from "@/lib/locale-url";
+import { stripLocalePrefix } from "@/lib/i18n/locale-url";
 import { toolByPath, useFavorites } from "@/hooks/use-favorites";
 import {
     GITHUB_DISCUSSIONS_URL,

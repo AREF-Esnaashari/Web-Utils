@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import ToolsListingPageClient from './page-client';
-import { metadataAlternates } from '@/lib/locale-url';
+import { metadataAlternates } from '@/lib/i18n/locale-url';
 
 export const metadata: Metadata = {
   title: 'Web Utils | Free Offline Browser Tools',

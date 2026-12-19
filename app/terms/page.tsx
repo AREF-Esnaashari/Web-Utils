@@ -1,8 +1,8 @@
 import React from 'react';
-import Footer from "@/components/common/Footer";
+import Footer from "@/components/layout/footer";
 
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { metadataAlternates } from "@/lib/i18n/locale-url";
 
 // Update this date whenever the terms change.
 const EFFECTIVE_DATE = "October 14, 2026";

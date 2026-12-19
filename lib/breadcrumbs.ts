@@ -1,6 +1,6 @@
 import { TOOLS } from "@/lib/constants/tools";
 import { localizedToolName, translate, type Locale } from "@/lib/i18n";
-import { localeFromPathname, pathForLocale, stripLocalePrefix } from "@/lib/locale-url";
+import { localeFromPathname, pathForLocale, stripLocalePrefix } from "@/lib/i18n/locale-url";
 
 export interface BreadcrumbSegment {
     label: string;

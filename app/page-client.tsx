@@ -20,7 +20,7 @@ import {
     sliceToolGroups,
 } from "@/lib/visible-tools";
 
-const Footer = dynamic(() => import("@/components/common/Footer"));
+const Footer = dynamic(() => import("@/components/layout/footer"));
 
 export default function ToolsListingPage() {
     const { hrefFor, t, toolName, toolDescription, categoryLabel, categoryDescription } = useI18n();

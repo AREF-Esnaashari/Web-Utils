@@ -8,7 +8,7 @@ import {
     absoluteUrl,
     languageAlternatesAbsolute,
     pathForLocale,
-} from "@/lib/locale-url";
+} from "@/lib/i18n/locale-url";
 
 export const dynamic = "force-static";
 

@@ -9,7 +9,7 @@ import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
-import Footer from "@/components/common/Footer";
+import Footer from "@/components/layout/footer";
 
 import { useLocalStorage } from '@/hooks/use-local-storage';
 import { useHasMounted } from '@/hooks/use-has-mounted';

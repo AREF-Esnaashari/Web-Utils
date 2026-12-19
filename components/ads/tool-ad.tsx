@@ -1,8 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { AdSlot } from "@/components/ads/AdSlot";
-import { ToolSideAd } from "@/components/ads/ToolSideAd";
+import { AdSlot } from "@/components/ads/ad-slot";
+import { ToolSideAd } from "@/components/ads/tool-side-ad";
 
 /** Wide enough for the ~760px horizontal banner at the right without crowding the tool. */
 const SIDE_AD_QUERY = "(min-width: 1024px)";

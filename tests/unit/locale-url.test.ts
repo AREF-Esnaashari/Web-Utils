@@ -11,7 +11,7 @@ import {
     pathForLocale,
     pathFromSlug,
     stripLocalePrefix,
-} from "@/lib/locale-url";
+} from "@/lib/i18n/locale-url";
 
 describe("locale URLs", () => {
     it("keeps English unprefixed and prefixes every other locale", () => {

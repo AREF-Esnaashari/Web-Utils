@@ -5,7 +5,7 @@ import { ToolHelp } from "@/components/tool-kit/tool-seo-section";
 import { DEFAULT_CONTENT } from "@/lib/default-content";
 import { labelForFormat, seoForFormat } from "@/lib/format-labels";
 import { routeForFormat } from "@/lib/constants/formats";
-import { metadataAlternates } from "@/lib/locale-url";
+import { metadataAlternates } from "@/lib/i18n/locale-url";
 import type { Format } from "@/lib/constants/formats";
 
 // Shared page, layout and metadata for the per-format tools

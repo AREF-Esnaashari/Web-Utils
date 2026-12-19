@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { isThinCatalogPath, robotsForPath } from "@/lib/catalog";
-import { metadataAlternates } from "@/lib/locale-url";
+import { metadataAlternates } from "@/lib/i18n/locale-url";
 import { toolOgImages } from "@/lib/og-image";
 
 export type ToolSeoSpec = {

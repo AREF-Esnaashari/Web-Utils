@@ -1,6 +1,6 @@
 import React from 'react';
-import Footer from "@/components/common/Footer";
-import { metadataAlternates } from "@/lib/locale-url";
+import Footer from "@/components/layout/footer";
+import { metadataAlternates } from "@/lib/i18n/locale-url";
 
 export const metadata = {
   title: "Contact Us",

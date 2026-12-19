@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { ConsentGate } from "@/components/common/ConsentGate";
+import { ConsentGate } from "@/components/consent/consent-gate";
 import { isAdsInventoryPath } from "@/lib/catalog";
 
 function UnpauseAds() {

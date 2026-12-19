@@ -2,15 +2,15 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { GoogleTagManager } from '@next/third-parties/google';
 import Script from "next/script";
-import { AdSenseLoader } from "@/components/ads/AdSenseLoader";
+import { AdSenseLoader } from "@/components/ads/adsense-loader";
 import { CONSENT_MODE_DEFAULTS_SCRIPT } from "@/lib/consent";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { ClientLayout } from "@/components/layout/client-layout";
 import { Toaster } from "@/components/ui/sonner";
-import { DeferOnPrerender } from "@/components/common/DeferOnPrerender";
-import { ConsentGate } from "@/components/common/ConsentGate";
-import { AdsScript } from "@/components/ads/AdsScript";
+import { DeferOnPrerender } from "@/components/consent/defer-on-prerender";
+import { ConsentGate } from "@/components/consent/consent-gate";
+import { AdsScript } from "@/components/ads/ads-script";
 import { IS_PREVIEW, withBasePath } from "@/lib/base-path";
 
 const geistSans = Geist({

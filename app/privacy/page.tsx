@@ -1,9 +1,9 @@
 import React from 'react';
 import Link from "next/link";
-import Footer from "@/components/common/Footer";
+import Footer from "@/components/layout/footer";
 
 import type { Metadata } from "next";
-import { metadataAlternates } from "@/lib/locale-url";
+import { metadataAlternates } from "@/lib/i18n/locale-url";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",

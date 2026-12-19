@@ -13,7 +13,7 @@ import {
     Cpu
 } from 'lucide-react';
 
-import Footer from "@/components/common/Footer";
+import Footer from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
 
 const GITHUB_URL = "https://github.com/nishanth-kj/Web-Utils";

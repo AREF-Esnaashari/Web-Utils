@@ -17,7 +17,7 @@ describe("AdSense site snippets", () => {
     });
 
     it("loads the official AdSense script once, after hydration, without next/script", () => {
-        const loader = readFileSync(join(process.cwd(), "components/ads/AdSenseLoader.tsx"), "utf8");
+        const loader = readFileSync(join(process.cwd(), "components/ads/adsense-loader.tsx"), "utf8");
         expect(loader).toContain(
             "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2215957287486434",
         );

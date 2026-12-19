@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { AdBanner } from "@/components/ads/AdBanner";
-import { AdsterraBanner } from "@/components/ads/AdsterraBanner";
-import { ConsentGate } from "@/components/common/ConsentGate";
+import { AdBanner } from "@/components/ads/ad-banner";
+import { AdsterraBanner } from "@/components/ads/adsterra-banner";
+import { ConsentGate } from "@/components/consent/consent-gate";
 import { cn } from "@/lib/utils";
 
 // The site's AdSense in-feed unit. To use a dedicated unit for a placement

@@ -2,7 +2,7 @@ import { UuidPage } from "@/app/crypto/_components/uuid-page";
 import type { Metadata } from "next";
 import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
 import { ToolHelp } from "@/components/tool-kit/tool-seo-section";
-import { metadataAlternates } from "@/lib/locale-url";
+import { metadataAlternates } from "@/lib/i18n/locale-url";
 
 export const metadata: Metadata = {
   title: "UUID Generator",

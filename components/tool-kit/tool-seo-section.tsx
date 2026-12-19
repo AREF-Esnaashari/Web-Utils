@@ -6,9 +6,9 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from "@/components/ui/accordion";
-import { JsonLdSchema } from "@/components/seo/Schema";
+import { JsonLdSchema } from "@/components/seo/schema";
 import { TOOLS } from "@/lib/constants/tools";
-import { ToolAd } from "@/components/ads/ToolAd";
+import { ToolAd } from "@/components/ads/tool-ad";
 import { TOOL_SEO_CONTENT } from "@/data/tool-seo-content";
 
 export interface ToolFaqEntry {
