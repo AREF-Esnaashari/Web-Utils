@@ -1,135 +1,68 @@
 name: PR Preview
 
-# One preview per pull request, built and hosted with GitHub only:
-#   https://preview.webutils.site/pr-<number>/
-# Each PR build goes into its own folder on the gh-pages branch of the
-# previews repository (GitHub Pages, custom domain preview.webutils.site).
-# The folder is replaced on every push and deleted when the PR closes.
-# Setup: docs/DEPLOYMENT.md → "PR previews".
+# Every pull request gets its own preview at https://preview<PR number>.webutils.site
+# (for example preview1312.webutils.site), updated on every push and removed
+# when the PR closes.
+#
+# Two workflows keep secrets away from pull request code, including PRs from forks:
+# 1. This one builds the PR with no secrets and uploads the static site.
+# 2. preview-deploy.yml runs after it with the Cloudflare secrets, and only
+#    uploads those static files to the Worker "web-utils-pr-<number>". It never
+#    runs code from the pull request.
+# Previews never load ads or analytics and are kept out of search engines.
+
 on:
   pull_request:
     types: [opened, synchronize, reopened, closed]
 
 permissions:
   contents: read
-  pull-requests: write
 
-env:
-  PREVIEWS_REPO: ${{ vars.PREVIEWS_REPO || format('{0}-previews', github.repository) }}
-  PREVIEW_HOST: ${{ vars.PREVIEW_HOST || 'preview.webutils.site' }}
-  PR_DIR: pr-${{ github.event.pull_request.number }}
+concurrency:
+  group: preview-build-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
-  deploy:
-    if: github.event.action != 'closed'
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # Newer pushes to the same PR replace older ones.
-    concurrency:
-      group: preview-build-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
     steps:
-      - name: Check the deploy key is available
-        id: gate
-        env:
-          KEY: ${{ secrets.PREVIEWS_DEPLOY_KEY }}
+      - name: Record the pull request
         run: |
-          # Secrets are not passed to pull requests from forks.
-          if [ -z "$KEY" ]; then
-            echo "No PREVIEWS_DEPLOY_KEY (fork PR or not set up); skipping the preview."
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          fi
+          mkdir -p meta
+          echo "${{ github.event.pull_request.number }}" > meta/number
+          echo "${{ github.event.pull_request.head.sha }}" > meta/sha
+          echo "${{ github.event.action }}" > meta/action
 
-      - if: steps.gate.outputs.run == 'true'
+      - if: github.event.action != 'closed'
         uses: actions/checkout@v4
 
-      - if: steps.gate.outputs.run == 'true'
+      - if: github.event.action != 'closed'
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      - if: steps.gate.outputs.run == 'true'
+      - if: github.event.action != 'closed'
         run: npm ci
 
-      - if: steps.gate.outputs.run == 'true'
+      - if: github.event.action != 'closed'
         name: Build preview
         env:
-          NEXT_PUBLIC_BASE_PATH: /${{ env.PR_DIR }}
           NEXT_PUBLIC_DEPLOY_ENV: preview
         run: npm run build
 
-      - if: steps.gate.outputs.run == 'true'
-        name: Publish to the previews repository
-        uses: ./.github/actions/publish-preview
-        with:
-          deploy-key: ${{ secrets.PREVIEWS_DEPLOY_KEY }}
-          repo: ${{ env.PREVIEWS_REPO }}
-          host: ${{ env.PREVIEW_HOST }}
-          dir: ${{ env.PR_DIR }}
-          source: out
-          message: "Preview ${{ env.PR_DIR }} @ ${{ github.event.pull_request.head.sha }}"
-
-      - if: steps.gate.outputs.run == 'true'
-        name: Comment the preview link
-        uses: actions/github-script@v7
-        env:
-          URL: https://${{ env.PREVIEW_HOST }}/${{ env.PR_DIR }}/
-          SHA: ${{ github.event.pull_request.head.sha }}
-        with:
-          script: |
-            const marker = "<!-- pr-preview -->";
-            const body = `${marker}\n**Preview:** ${process.env.URL}\n\nBuilt from ${process.env.SHA.slice(0, 7)}. GitHub Pages can take a minute or two to publish. Removed when this PR closes.`;
-            const { owner, repo } = context.repo;
-            const issue_number = context.payload.pull_request.number;
-            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
-            const mine = comments.find((c) => c.body?.includes(marker));
-            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
-            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
-
-  remove:
-    if: github.event.action == 'closed'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    # Same group as deploy: closing cancels an in-flight build and waits for
-    # it to stop, so a late publish can't bring the folder back after removal.
-    concurrency:
-      group: preview-build-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
-    steps:
-      - name: Check the deploy key is available
-        id: gate
-        env:
-          KEY: ${{ secrets.PREVIEWS_DEPLOY_KEY }}
+      - if: github.event.action != 'closed'
+        name: Keep the preview out of search engines
         run: |
-          if [ -z "$KEY" ]; then echo "run=false" >> "$GITHUB_OUTPUT"; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
+          printf 'User-agent: *\nDisallow: /\n' > out/robots.txt
+          printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > out/_headers
+          rm -f out/sitemap.xml
+          mv out meta/site
 
-      - if: steps.gate.outputs.run == 'true'
-        uses: actions/checkout@v4
+      - uses: actions/upload-artifact@v4
         with:
-          sparse-checkout: .github/actions
-
-      - if: steps.gate.outputs.run == 'true'
-        name: Delete the preview folder
-        uses: ./.github/actions/publish-preview
-        with:
-          deploy-key: ${{ secrets.PREVIEWS_DEPLOY_KEY }}
-          repo: ${{ env.PREVIEWS_REPO }}
-          host: ${{ env.PREVIEW_HOST }}
-          dir: ${{ env.PR_DIR }}
-          source: ""
-          message: "Remove ${{ env.PR_DIR }} (PR closed)"
-
-      - if: steps.gate.outputs.run == 'true'
-        name: Mark the comment as removed
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const marker = "<!-- pr-preview -->";
-            const { owner, repo } = context.repo;
-            const issue_number = context.payload.pull_request.number;
-            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
-            const mine = comments.find((c) => c.body?.includes(marker));
-            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body: `${marker}\n**Preview:** removed (PR closed).` });
+          name: preview
+          path: meta
+          retention-days: 3
+          include-hidden-files: true

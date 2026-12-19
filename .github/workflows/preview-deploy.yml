@@ -1,0 +1,96 @@
+name: PR Preview deploy
+
+# Publishes what preview.yml built to https://preview<PR number>.webutils.site,
+# as its own Cloudflare Worker "web-utils-pr-<number>", and comments the link
+# on the pull request. When the PR closes, the Worker (and its subdomain) is
+# deleted. Only the built static files are deployed: no code from the pull
+# request runs here, so the Cloudflare secrets are safe even for forks.
+#
+# Needs the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
+# (see docs/DEPLOYMENT.md, "PR previews"). Without them it does nothing.
+
+on:
+  workflow_run:
+    workflows: [PR Preview]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: write
+
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: preview
+          path: preview
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Read the pull request
+        id: pr
+        run: |
+          number=$(tr -dc '0-9' < preview/number)
+          action=$(tr -dc 'a-z_' < preview/action)
+          sha=$(tr -dc '0-9a-f' < preview/sha)
+          if [ -z "$number" ]; then echo "::error::No pull request number in the artifact."; exit 1; fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          echo "action=$action" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::No Cloudflare secrets, so no preview for #$number. See docs/DEPLOYMENT.md, PR previews."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy preview<number>.webutils.site
+        if: steps.pr.outputs.run == 'true' && steps.pr.outputs.action != 'closed'
+        env:
+          NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          cat > wrangler.json <<EOF
+          {
+            "name": "web-utils-pr-${NUMBER}",
+            "compatibility_date": "2026-12-01",
+            "routes": [{ "pattern": "preview${NUMBER}.webutils.site", "custom_domain": true }],
+            "assets": { "directory": "./preview/site", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
+            "workers_dev": false
+          }
+          EOF
+          npx --yes wrangler@4 deploy --config wrangler.json
+
+      - name: Delete the preview
+        if: steps.pr.outputs.run == 'true' && steps.pr.outputs.action == 'closed'
+        env:
+          NUMBER: ${{ steps.pr.outputs.number }}
+        run: npx --yes wrangler@4 delete --name "web-utils-pr-${NUMBER}" --force || echo "No preview Worker to delete."
+
+      - name: Comment the preview link
+        if: steps.pr.outputs.run == 'true'
+        uses: actions/github-script@v7
+        env:
+          NUMBER: ${{ steps.pr.outputs.number }}
+          ACTION: ${{ steps.pr.outputs.action }}
+          SHA: ${{ steps.pr.outputs.sha }}
+        with:
+          script: |
+            const marker = "<!-- pr-preview -->";
+            const number = Number(process.env.NUMBER);
+            const url = `https://preview${number}.webutils.site`;
+            const body = process.env.ACTION === "closed"
+              ? `${marker}\n**Preview:** removed (PR closed).`
+              : `${marker}\n**Preview:** ${url}\n\nBuilt from ${process.env.SHA.slice(0, 7)}. Updated on every push and removed when this PR closes. A brand-new preview can take a minute before its address works.`;
+            const { owner, repo } = context.repo;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: number });
+            const mine = comments.find((c) => c.body?.includes(marker));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else if (process.env.ACTION !== "closed") await github.rest.issues.createComment({ owner, repo, issue_number: number, body });
