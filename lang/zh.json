@@ -1,0 +1,388 @@
+{
+  "messages": {
+    "nav": {
+      "search": "搜索工具...",
+      "toggleTheme": "切换主题",
+      "toggleSidebar": "打开或关闭侧边栏",
+      "language": "语言",
+      "home": "首页",
+      "github": "GitHub",
+      "star": "Star",
+      "discussions": "Discussions",
+      "contributors": "Contributors",
+      "favorite": "收藏",
+      "unfavorite": "取消收藏",
+      "favorites": "收藏",
+      "languageSearch": "搜索语言"
+    },
+    "sidebar": {
+      "tools": "工具",
+      "filter": "筛选工具...",
+      "noMatch": "没有与“{query}”匹配的工具。",
+      "docs": "文档",
+      "settings": "设置",
+      "close": "关闭侧边栏",
+      "open": "打开侧边栏"
+    },
+    "command": {
+      "title": "搜索工具",
+      "description": "跳转到 Web Utils 工具",
+      "empty": "未找到工具。",
+      "pages": "页面"
+    },
+    "category": {
+      "core": "核心工作区",
+      "formats": "文档格式",
+      "time": "时间与日期",
+      "crypto": "加密",
+      "media": "媒体与资源",
+      "utilities": "实用工具",
+      "pdf": "PDF 与文档",
+      "images": "图片",
+      "audio": "音频与视频",
+      "developer": "开发",
+      "data": "数据与表格",
+      "text": "文本与写作",
+      "design": "设计与颜色",
+      "calc": "计算器",
+      "security": "安全与隐私",
+      "business": "商务与财务",
+      "social": "社交与营销",
+      "files": "文件与压缩包"
+    },
+    "footer": {
+      "docs": "文档",
+      "faq": "常见问题",
+      "about": "关于",
+      "contact": "联系",
+      "privacy": "隐私",
+      "terms": "条款",
+      "cookies": "Cookie 设置"
+    },
+    "settings": {
+      "languageTitle": "语言",
+      "title": "设置",
+      "description": "管理偏好、工作区和主题。",
+      "appearance": "外观",
+      "appearanceDescription": "自定义 Web Utils 的外观。",
+      "light": "浅色",
+      "dark": "深色",
+      "system": "系统",
+      "editor": "编辑器",
+      "editorDescription": "Monaco 工作区的默认设置。",
+      "fontSize": "默认字号",
+      "tabSize": "缩进宽度",
+      "time": "日期与时间",
+      "timeDescription": "纪元转换和时间显示的默认值。",
+      "timeZone": "默认时区",
+      "localTime": "本地时间",
+      "epochFormat": "纪元格式",
+      "seconds": "秒（10 位）",
+      "millis": "毫秒（13 位）",
+      "clockFormat": "时钟格式",
+      "hour12": "12 小时",
+      "hour24": "24 小时",
+      "data": "你的数据",
+      "dataDescription": "导出或导入此浏览器中保存的全部内容：收藏、语言、主题、编辑器和工具数据。不会上传。",
+      "export": "导出全部数据",
+      "import": "导入全部数据",
+      "reset": "重置全部数据",
+      "resetConfirm": "清除此浏览器中的全部 Web Utils 数据？页面将会重新加载。",
+      "exported": "已导出本地数据。",
+      "imported": "已导入本地数据。",
+      "importError": "该文件不是有效的 Web Utils 备份。",
+      "languageDescription": "选择整个网站的语言：菜单、工具和页面。"
+    },
+    "home": {
+      "title": "免费浏览器工具。",
+      "subtitle": "PDF、图片、代码和数据。离线运行，无需上传。",
+      "all": "全部",
+      "ready": "可用",
+      "toolCount": "{count} 个工具",
+      "noMatch": "没有符合搜索的工具。",
+      "tryDifferent": "换个关键词，或重置筛选。",
+      "clearFilters": "清除筛选",
+      "favoritesHint": "你固定的工具。保存在这台设备上。",
+      "listed": "已列出",
+      "adsTitle": "大多数工具完全在浏览器中运行",
+      "adsDescription": "无需注册。Web Utils 在本地处理数据，而不是发到服务器。",
+      "adsCta": "了解我们的做法",
+      "cookieBanner": "工具在此浏览器中运行。我们使用 Cookie 进行分析和广告。",
+      "cookiePrivacy": "隐私政策",
+      "cookieDecline": "拒绝",
+      "cookieAccept": "接受",
+      "copyEpoch": "复制 Unix epoch",
+      "copiedEpoch": "已复制"
+    },
+    "status": {
+      "available": "可用",
+      "comingSoon": "即将推出",
+      "beta": "测试"
+    },
+    "catalog": {
+      "generic": "{name} 在浏览器中运行。文件留在这台设备上。",
+      "dropFiles": "拖放文件",
+      "dropHint": "在此浏览器中处理。不会上传。",
+      "run": "运行",
+      "working": "处理中…",
+      "done": "完成。",
+      "error": "出错了。",
+      "input": "输入",
+      "result": "结果",
+      "optionalText": "可选文本",
+      "filesSelected": "{count} 个文件",
+      "chooseFile": "选择文件"
+    },
+    "categoryDesc": {
+      "core": "编码和预览的主要环境",
+      "formats": "HTML、XML、CSV 等查看器",
+      "time": "纪元时间、时区和时长",
+      "crypto": "哈希、加密和安全文本",
+      "media": "图片和视频转换、编辑",
+      "utilities": "生成器和日常工具",
+      "pdf": "在此标签页合并、拆分、旋转和转换 PDF",
+      "images": "在本地缩放、转换和编辑图片",
+      "audio": "在本机裁剪和转换音视频",
+      "developer": "编码、哈希和格式化",
+      "data": "不离开浏览器的 CSV、JSON 和表格",
+      "text": "统计、大小写和本地生成文本",
+      "design": "色板、对比度和视觉辅助",
+      "calc": "单位、金融和日常计算器",
+      "security": "在本机进行哈希和隐私检查",
+      "business": "发票、利息和办公辅助",
+      "social": "卡片、UTM 链接和社交图",
+      "files": "无需上传即可压缩和查看"
+    }
+  },
+  "toolNames": {
+    "Quick Draw": "快速绘图",
+    "Text Editor": "文本编辑器",
+    "Epoch Converter": "Epoch 转换",
+    "Password Generator & Checker": "密码生成与检测",
+    "UUID Generator": "UUID 生成器",
+    "Dummy File Generator": "占位文件生成器",
+    "SQL Visualizer": "SQL 可视化",
+    "Code Typing Video": "代码打字视频",
+    "UML Diagram Editor": "UML 图编辑器",
+    "Circuit Simulator": "电路模拟器",
+    "Code Visualizer": "代码可视化",
+    "Video Editor": "视频编辑器",
+    "Image Editor": "图片编辑器",
+    "QR Code Generator": "二维码生成器",
+    "API Client": "API 客户端",
+    "Digital Signature": "数字签名",
+    "AI Image Checker": "AI 图片检测",
+    "System Design": "系统设计",
+    "HTML Viewer & Live Preview": "HTML 预览",
+    "JSON Formatter & Validator": "JSON 格式化",
+    "YAML Formatter & Validator": "YAML 格式化",
+    "React JSX Viewer & Formatter": "React JSX 查看器",
+    "Markdown Previewer": "Markdown 预览",
+    "XML Formatter & Viewer": "XML 格式化",
+    "SVG Viewer & Editor": "SVG 查看器",
+    "CSV Viewer & Editor": "CSV 查看器",
+    "Android XML Layout Viewer": "Android XML 布局查看器"
+  },
+  "toolWords": {
+    "to": "转",
+    "generator": "生成器",
+    "calculator": "计算器",
+    "converter": "转换器",
+    "text": "文本",
+    "viewer": "查看器",
+    "editor": "编辑器",
+    "formatter": "格式化",
+    "extractor": "提取器",
+    "extract": "提取",
+    "maker": "生成",
+    "counter": "计数器",
+    "checker": "检测器",
+    "analyzer": "分析器",
+    "splitter": "分割器",
+    "split": "分割",
+    "merge": "合并",
+    "rotate": "旋转",
+    "remove": "移除",
+    "image": "图片",
+    "images": "图片",
+    "video": "视频",
+    "audio": "音频",
+    "file": "文件",
+    "color": "颜色",
+    "add": "添加",
+    "random": "随机",
+    "code": "代码",
+    "table": "表格",
+    "validator": "验证器",
+    "decoder": "解码器",
+    "encoder": "编码器",
+    "compress": "压缩",
+    "resize": "缩放",
+    "crop": "裁剪",
+    "reverse": "反转",
+    "preview": "预览",
+    "password": "密码",
+    "watermark": "水印",
+    "word": "字词",
+    "page": "页",
+    "pages": "页",
+    "date": "日期",
+    "time": "时间",
+    "signature": "签名",
+    "invoice": "发票",
+    "tool": "工具",
+    "and": "和",
+    "from": "从",
+    "photo": "照片",
+    "email": "邮箱",
+    "character": "字符",
+    "line": "行",
+    "lines": "行",
+    "size": "尺寸",
+    "encrypt": "加密",
+    "percentage": "百分比",
+    "unit": "单位"
+  },
+  "pages": {
+    "/": {
+      "title": "Web Utils | 代码预览与开发者工具",
+      "description": "在浏览器中格式化、转换、预览和生成。免费、无需注册、不上传任何内容。"
+    },
+    "/editor": {
+      "title": "带标签页的在线文本编辑器",
+      "description": "浏览器中的 Notepad++ 风格文本编辑器：标签页、Markdown、JSON、HTML、JavaScript、SQL、Python 等语法高亮，并自动保存。"
+    },
+    "/json-formatter": {
+      "title": "JSON 格式化与校验",
+      "description": "在线格式化、校验和修复 JSON，并以树或表格查看。免费且私密：JSON 不会离开浏览器。"
+    },
+    "/html-preview": {
+      "title": "HTML 查看器与实时预览",
+      "description": "边写边预览 HTML，一键加入 Bootstrap 5 和 Tailwind CSS，并可全页打开。免费的浏览器 HTML 查看器。"
+    },
+    "/yaml-formatter": {
+      "title": "YAML 格式化与校验",
+      "description": "在线校验并重新缩进 YAML，带语法高亮。完全在浏览器中运行的免费 YAML 格式化工具。"
+    },
+    "/react-preview": {
+      "title": "React JSX 查看器与格式化",
+      "description": "查看并格式化 React JSX/TSX 组件，带语法高亮。完全在浏览器中运行。"
+    },
+    "/markdown-preview": {
+      "title": "Markdown 预览",
+      "description": "编写 Markdown 并查看 GitHub 风格实时预览，支持表格、任务列表和代码块。在浏览器中免费运行。"
+    },
+    "/xml-formatter": {
+      "title": "XML 格式化与查看",
+      "description": "美化 XML 并用语法高亮查看。免费的浏览器 XML 格式化工具。"
+    },
+    "/svg-viewer": {
+      "title": "SVG 查看器与编辑器",
+      "description": "粘贴 SVG 代码，在高亮标记旁即时预览图形并可下载。免费的浏览器 SVG 查看器。"
+    },
+    "/csv-viewer": {
+      "title": "CSV 查看器与编辑器",
+      "description": "将 CSV 打开为可排序、可编辑的表格，然后复制或下载。免费的浏览器 CSV 工具。"
+    },
+    "/android-xml-viewer": {
+      "title": "Android XML 布局查看器",
+      "description": "预览 Android XML 布局文件，属性高亮。免费的浏览器查看器。"
+    },
+    "/draw": {
+      "title": "图表与绘图工具",
+      "description": "在手绘画布上画图、线框和想法。完全在浏览器中运行。"
+    },
+    "/time": {
+      "title": "Epoch 时间戳转换",
+      "description": "在浏览器中转换 Unix 时间戳与可读日期。"
+    },
+    "/crypto": {
+      "title": "UUID 生成器",
+      "description": "为应用和测试生成 UUID v4。仅在客户端运行。"
+    },
+    "/password": {
+      "title": "高级密码生成与检测",
+      "description": "生成强密码，并用 WebAssembly 对照泄露库检测强度。不会上传任何内容。"
+    },
+    "/dummy": {
+      "title": "占位文件生成器",
+      "description": "为测试创建任意大小或类型的占位文件。在浏览器中生成。"
+    },
+    "/sql-visualization": {
+      "title": "SQL 可视化",
+      "description": "将 CREATE TABLE 转为 ER 图，将 SELECT 转为可读的执行流水线。"
+    },
+    "/uml": {
+      "title": "UML 图编辑器",
+      "description": "用文本编写类图、时序图、活动图、状态图和用例图，实时预览并导出 SVG 或 PNG。"
+    },
+    "/circuit": {
+      "title": "电路仿真器",
+      "description": "连接电池、电阻、灯泡、LED、开关和电容，实时查看电压与电流。"
+    },
+    "/code-video": {
+      "title": "代码打字视频生成器",
+      "description": "把代码片段做成打字动画视频，导出 MP4 或 PNG。在浏览器中运行。"
+    },
+    "/code-visualizer": {
+      "title": "代码可视化 — 逐步调试器",
+      "description": "逐行执行 JavaScript 或 Python，实时查看变量、调用栈和堆对象。"
+    },
+    "/video-editor": {
+      "title": "视频编辑器",
+      "description": "裁剪视频，调整亮度、对比度、饱和度、旋转和翻转，导出 WebM。全在浏览器中完成。"
+    },
+    "/image-editor": {
+      "title": "图像编辑器",
+      "description": "裁剪、缩放、旋转和调色，然后导出 PNG 或 JPEG。在浏览器中运行。"
+    },
+    "/qr": {
+      "title": "二维码生成器",
+      "description": "为网址、文本、邮箱、电话和 Wi-Fi 生成可定制二维码。免费，在浏览器中完成。"
+    },
+    "/api-client": {
+      "title": "API 客户端 – 在线 HTTP 请求测试",
+      "description": "发送 GET、POST、PUT、PATCH、DELETE，编辑参数、请求头和正文，查看响应并复制为 cURL。"
+    },
+    "/signature": {
+      "title": "数字签名 – 在线签名与验证",
+      "description": "生成密钥对，对文本或文件签名，并用 Web Crypto 的 ECDSA、Ed25519 或 RSA-PSS 验证。"
+    },
+    "/ai-image-checker": {
+      "title": "AI 图像检测 – 内容凭证与元数据",
+      "description": "查看图像是否带有 AI 生成元数据：C2PA 内容凭证、IPTC 来源类型和生成参数。"
+    },
+    "/system-design": {
+      "title": "系统设计图工具 – 架构图制作",
+      "description": "将负载均衡、服务、数据库、缓存和队列拖到画布上，连线并导出 SVG。"
+    },
+    "/docs": {
+      "title": "API 与系统文档",
+      "description": "Web Utils 的技术 API 文档与系统架构参考。"
+    },
+    "/about": {
+      "title": "关于",
+      "description": "了解 Web Utils 的使命、功能以及隐私优先的架构。"
+    },
+    "/contributors": {
+      "title": "贡献者",
+      "description": "构建 Web Utils 的人：GitHub 上的提交、已合并的拉取请求、仓库统计和每周活动。"
+    },
+    "/faq": {
+      "title": "常见问题",
+      "description": "关于使用 Web Utils 工具、隐私和数据存储的常见问题解答。"
+    },
+    "/contact": {
+      "title": "联系我们",
+      "description": "就支持、反馈或商务合作联系 Web Utils 团队。"
+    },
+    "/privacy": {
+      "title": "隐私政策",
+      "description": "Web Utils 如何处理数据：工具在浏览器中处理输入；分析和广告仅在同意 Cookie 后加载。"
+    },
+    "/terms": {
+      "title": "服务条款",
+      "description": "阅读使用 Web Utils 开发者工具套件的服务条款。"
+    }
+  }
+}

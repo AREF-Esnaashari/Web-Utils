@@ -1,0 +1,337 @@
+{
+  "messages": {
+    "nav": {
+      "search": "Tìm công cụ...",
+      "toggleTheme": "Đổi giao diện",
+      "toggleSidebar": "Hiện hoặc ẩn thanh bên",
+      "language": "Ngôn ngữ",
+      "home": "Trang chủ",
+      "github": "GitHub",
+      "star": "Star",
+      "discussions": "Discussions",
+      "contributors": "Contributors",
+      "favorite": "Yêu thích",
+      "unfavorite": "Bỏ yêu thích",
+      "favorites": "Yêu thích",
+      "languageSearch": "Tìm ngôn ngữ"
+    },
+    "sidebar": {
+      "tools": "Công cụ",
+      "filter": "Lọc công cụ...",
+      "noMatch": "Không có công cụ nào khớp “{query}”.",
+      "docs": "Tài liệu",
+      "settings": "Cài đặt",
+      "close": "Đóng thanh bên",
+      "open": "Mở thanh bên"
+    },
+    "command": {
+      "title": "Tìm công cụ",
+      "description": "Chuyển tới công cụ Web Utils",
+      "empty": "Không tìm thấy công cụ.",
+      "pages": "Trang"
+    },
+    "category": {
+      "core": "Không gian làm việc",
+      "formats": "Định dạng tài liệu",
+      "time": "Ngày và giờ",
+      "crypto": "Mật mã",
+      "media": "Media và tệp",
+      "utilities": "Tiện ích",
+      "pdf": "PDF và tài liệu",
+      "images": "Hình ảnh",
+      "audio": "Âm thanh và video",
+      "developer": "Lập trình",
+      "data": "Dữ liệu và bảng tính",
+      "text": "Văn bản",
+      "design": "Thiết kế và màu",
+      "calc": "Máy tính",
+      "security": "Bảo mật và quyền riêng tư",
+      "business": "Kinh doanh và tài chính",
+      "social": "Mạng xã hội và marketing",
+      "files": "Tệp và lưu trữ"
+    },
+    "footer": {
+      "docs": "Tài liệu",
+      "faq": "FAQ",
+      "about": "Giới thiệu",
+      "contact": "Liên hệ",
+      "privacy": "Quyền riêng tư",
+      "terms": "Điều khoản",
+      "cookies": "Cài đặt cookie"
+    },
+    "settings": {
+      "languageTitle": "Ngôn ngữ",
+      "title": "Cài đặt",
+      "description": "Quản lý tùy chọn, không gian làm việc và giao diện.",
+      "appearance": "Giao diện",
+      "appearanceDescription": "Tùy chỉnh giao diện Web Utils.",
+      "light": "Sáng",
+      "dark": "Tối",
+      "system": "Hệ thống",
+      "editor": "Trình soạn thảo",
+      "editorDescription": "Cài đặt mặc định cho không gian Monaco.",
+      "fontSize": "Cỡ chữ",
+      "tabSize": "Cỡ tab",
+      "time": "Ngày và giờ",
+      "timeDescription": "Tùy chọn epoch và hiển thị giờ.",
+      "timeZone": "Múi giờ",
+      "localTime": "Giờ địa phương",
+      "epochFormat": "Định dạng epoch",
+      "seconds": "Giây (10 chữ số)",
+      "millis": "Mili giây (13 chữ số)",
+      "clockFormat": "Định dạng đồng hồ",
+      "hour12": "12 giờ",
+      "hour24": "24 giờ",
+      "data": "Dữ liệu của bạn",
+      "dataDescription": "Xuất hoặc nhập mọi thứ trong trình duyệt này: yêu thích, ngôn ngữ, giao diện, trình soạn và dữ liệu công cụ. Không tải lên.",
+      "export": "Xuất tất cả dữ liệu",
+      "import": "Nhập tất cả dữ liệu",
+      "reset": "Đặt lại tất cả dữ liệu",
+      "resetConfirm": "Xóa tất cả dữ liệu Web Utils trong trình duyệt này? Trang sẽ tải lại.",
+      "exported": "Đã xuất dữ liệu cục bộ.",
+      "imported": "Đã nhập dữ liệu cục bộ.",
+      "importError": "Tệp đó không phải bản sao lưu Web Utils hợp lệ.",
+      "languageDescription": "Chọn ngôn ngữ cho cả trang: menu, công cụ và các trang."
+    },
+    "home": {
+      "title": "Công cụ miễn phí trên trình duyệt.",
+      "subtitle": "PDF, ảnh, mã và dữ liệu. Offline, không tải lên.",
+      "all": "Tất cả",
+      "ready": "Sẵn sàng",
+      "toolCount": "{count} công cụ",
+      "noMatch": "Không có công cụ khớp với tìm kiếm đó.",
+      "tryDifferent": "Thử từ khác hoặc đặt lại bộ lọc.",
+      "clearFilters": "Xóa bộ lọc",
+      "favoritesHint": "Công cụ bạn đã ghim. Chúng ở lại trên thiết bị này.",
+      "listed": "Đã liệt kê",
+      "adsTitle": "Hầu hết công cụ chạy ngay trên trình duyệt",
+      "adsDescription": "Không cần tài khoản. Web Utils xử lý dữ liệu tại chỗ, không gửi lên máy chủ.",
+      "adsCta": "Đọc cách chúng tôi làm",
+      "cookieBanner": "Công cụ chạy trong trình duyệt này. Chúng tôi dùng cookie cho phân tích và quảng cáo.",
+      "cookiePrivacy": "Chính sách quyền riêng tư",
+      "cookieDecline": "Từ chối",
+      "cookieAccept": "Chấp nhận",
+      "copyEpoch": "Copy Unix epoch",
+      "copiedEpoch": "Copied epoch"
+    },
+    "status": {
+      "available": "Sẵn sàng",
+      "comingSoon": "Sắp có",
+      "beta": "Beta"
+    },
+    "catalog": {
+      "generic": "{name} chạy trong trình duyệt. Tệp ở lại trên thiết bị này.",
+      "dropFiles": "Thả tệp",
+      "dropHint": "Xử lý trong trình duyệt này. Không tải lên.",
+      "run": "Chạy",
+      "working": "Đang xử lý…",
+      "done": "Xong.",
+      "error": "Đã xảy ra lỗi.",
+      "input": "Đầu vào",
+      "result": "Kết quả",
+      "optionalText": "Văn bản tùy chọn",
+      "filesSelected": "{count} tệp",
+      "chooseFile": "Chọn tệp"
+    },
+    "categoryDesc": {
+      "core": "Môi trường chính để viết và xem trước mã",
+      "formats": "Trình xem HTML, XML, CSV và các định dạng khác",
+      "time": "Epoch, múi giờ và thời lượng",
+      "crypto": "Băm, mã hóa và văn bản an toàn",
+      "media": "Chuyển đổi và chỉnh sửa ảnh, video",
+      "utilities": "Bộ tạo và tiện ích hằng ngày",
+      "pdf": "Gộp, tách, xoay và chuyển PDF trong tab này",
+      "images": "Đổi kích thước, chuyển và sửa ảnh trên thiết bị",
+      "audio": "Cắt và chuyển âm thanh, video trên thiết bị này",
+      "developer": "Bộ mã hóa, băm và định dạng",
+      "data": "CSV, JSON và bảng không rời trình duyệt",
+      "text": "Đếm, đổi chữ hoa/thường và tạo văn bản tại chỗ",
+      "design": "Bảng màu, tương phản và trợ giúp hình ảnh",
+      "calc": "Máy tính đơn vị, tài chính và hằng ngày",
+      "security": "Băm, mã hóa và quyền riêng tư trên thiết bị này",
+      "business": "Hóa đơn, lãi, lương và trợ giúp văn phòng",
+      "social": "Thẻ xem trước, liên kết UTM và ảnh mạng xã hội",
+      "files": "Nén và giải nén tệp mà không tải lên"
+    }
+  },
+  "toolNames": {},
+  "toolWords": {
+    "to": "sang",
+    "generator": "trình tạo",
+    "calculator": "máy tính",
+    "converter": "bộ chuyển",
+    "text": "văn bản",
+    "viewer": "trình xem",
+    "editor": "trình sửa",
+    "formatter": "bộ định dạng",
+    "extract": "trích xuất",
+    "maker": "tạo",
+    "counter": "đếm",
+    "checker": "kiểm tra",
+    "split": "tách",
+    "merge": "gộp",
+    "rotate": "xoay",
+    "remove": "xóa",
+    "image": "ảnh",
+    "images": "ảnh",
+    "video": "video",
+    "audio": "âm thanh",
+    "file": "tệp",
+    "color": "màu",
+    "add": "thêm",
+    "random": "ngẫu nhiên",
+    "code": "mã",
+    "table": "bảng",
+    "password": "mật khẩu",
+    "word": "từ",
+    "page": "trang",
+    "date": "ngày",
+    "time": "thời gian",
+    "invoice": "hóa đơn",
+    "tool": "công cụ",
+    "and": "và",
+    "from": "từ",
+    "photo": "ảnh",
+    "email": "email",
+    "size": "kích thước",
+    "encrypt": "mã hóa"
+  },
+  "pages": {
+    "/": {
+      "title": "Web Utils | Xem trước mã và công cụ cho lập trình viên",
+      "description": "Định dạng, chuyển đổi, xem trước và tạo trong trình duyệt. Miễn phí, không tài khoản, không tải gì lên."
+    },
+    "/editor": {
+      "title": "Trình soạn và định dạng mã",
+      "description": "Soạn thảo trong trình duyệt với tô sáng cú pháp cho JSON, YAML, HTML, JavaScript, TypeScript, SQL, Markdown và hơn thế."
+    },
+    "/json-formatter": {
+      "title": "Trình định dạng và kiểm tra JSON",
+      "description": "Định dạng, kiểm tra và sửa JSON, rồi xem dạng cây hoặc bảng. JSON không rời trình duyệt."
+    },
+    "/html-preview": {
+      "title": "Trình xem và xem trước HTML",
+      "description": "Xem HTML khi gõ, với Bootstrap 5 và Tailwind CSS, rồi mở toàn trang. Miễn phí trong trình duyệt."
+    },
+    "/yaml-formatter": {
+      "title": "Trình định dạng và kiểm tra YAML",
+      "description": "Kiểm tra và căn lề YAML với tô sáng cú pháp. Miễn phí trong trình duyệt."
+    },
+    "/react-preview": {
+      "title": "Trình xem và định dạng React JSX",
+      "description": "Xem và định dạng thành phần React JSX/TSX. Miễn phí trong trình duyệt."
+    },
+    "/markdown-preview": {
+      "title": "Xem trước Markdown",
+      "description": "Viết Markdown và xem trước kiểu GitHub. Miễn phí trong trình duyệt."
+    },
+    "/xml-formatter": {
+      "title": "Trình định dạng và xem XML",
+      "description": "Làm đẹp XML và kiểm tra với tô sáng cú pháp. Miễn phí trong trình duyệt."
+    },
+    "/svg-viewer": {
+      "title": "Trình xem và sửa SVG",
+      "description": "Dán mã SVG, xem đồ họa và tải xuống. Miễn phí trong trình duyệt."
+    },
+    "/csv-viewer": {
+      "title": "Trình xem và sửa CSV",
+      "description": "Mở CSV thành bảng sắp xếp, chỉnh sửa, rồi sao chép hoặc tải. Miễn phí trong trình duyệt."
+    },
+    "/android-xml-viewer": {
+      "title": "Trình xem layout XML Android",
+      "description": "Xem trước layout XML Android với tô sáng thuộc tính. Miễn phí trong trình duyệt."
+    },
+    "/draw": {
+      "title": "Công cụ sơ đồ và vẽ",
+      "description": "Phác sơ đồ, wireframe và ý tưởng bằng tay. Trong trình duyệt."
+    },
+    "/time": {
+      "title": "Bộ chuyển epoch",
+      "description": "Chuyển tem thời gian Unix và ngày đọc được trong trình duyệt."
+    },
+    "/crypto": {
+      "title": "Trình tạo UUID",
+      "description": "Tạo UUID v4 cho ứng dụng và kiểm thử. Chỉ trên máy khách."
+    },
+    "/password": {
+      "title": "Tạo và kiểm tra mật khẩu",
+      "description": "Tạo mật khẩu mạnh và kiểm tra bằng WebAssembly. Không tải gì lên."
+    },
+    "/dummy": {
+      "title": "Tạo tệp giả",
+      "description": "Tạo tệp thử mọi kích thước hoặc kiểu. Trong trình duyệt."
+    },
+    "/sql-visualization": {
+      "title": "Trực quan SQL",
+      "description": "Đổi CREATE TABLE thành sơ đồ ER và SELECT thành pipeline dễ đọc."
+    },
+    "/uml": {
+      "title": "Trình sửa sơ đồ UML",
+      "description": "Viết sơ đồ lớp, tuần tự, hoạt động, trạng thái và use case bằng chữ, xem trước, xuất SVG hoặc PNG."
+    },
+    "/circuit": {
+      "title": "Mô phỏng mạch",
+      "description": "Nối pin, điện trở, bóng, LED, công tắc, tụ và xem điện áp, dòng điện trực tiếp."
+    },
+    "/code-video": {
+      "title": "Tạo video gõ mã",
+      "description": "Đổi đoạn mã thành video gõ, xuất MP4 hoặc PNG. Trong trình duyệt."
+    },
+    "/code-visualizer": {
+      "title": "Trực quan mã — gỡ lỗi từng bước",
+      "description": "Chạy JavaScript hoặc Python từng dòng và xem biến, ngăn xếp, heap trực tiếp."
+    },
+    "/video-editor": {
+      "title": "Trình sửa video",
+      "description": "Cắt video, chỉnh sáng, tương phản, bão hòa, xoay, lật, xuất WebM. Trong trình duyệt."
+    },
+    "/image-editor": {
+      "title": "Trình sửa ảnh",
+      "description": "Cắt, đổi cỡ, xoay, chỉnh màu, xuất PNG hoặc JPEG. Trong trình duyệt."
+    },
+    "/qr": {
+      "title": "Tạo mã QR",
+      "description": "Tạo QR cho URL, chữ, email, điện thoại và Wi-Fi. Miễn phí trong trình duyệt."
+    },
+    "/api-client": {
+      "title": "Máy khách API – thử yêu cầu HTTP",
+      "description": "Gửi GET, POST, PUT, PATCH, DELETE, sửa params, header, thân, xem phản hồi, sao chép cURL."
+    },
+    "/signature": {
+      "title": "Chữ ký số – ký và xác minh tệp",
+      "description": "Tạo cặp khóa, ký chữ hoặc tệp, xác minh bằng ECDSA, Ed25519 hoặc RSA-PSS (Web Crypto)."
+    },
+    "/ai-image-checker": {
+      "title": "Kiểm tra ảnh AI – chứng chỉ và siêu dữ liệu",
+      "description": "Xem ảnh có siêu dữ liệu AI không: C2PA, IPTC và tham số trình tạo."
+    },
+    "/system-design": {
+      "title": "Thiết kế hệ thống – sơ đồ kiến trúc",
+      "description": "Kéo bộ cân tải, dịch vụ, CSDL, cache và hàng đợi, nối rồi xuất SVG."
+    },
+    "/docs": {
+      "title": "Tài liệu API và hệ thống",
+      "description": "Tài liệu API kỹ thuật và tham chiếu kiến trúc của Web Utils."
+    },
+    "/about": {
+      "title": "Giới thiệu",
+      "description": "Tìm hiểu sứ mệnh, tính năng và kiến trúc ưu tiên quyền riêng tư của Web Utils."
+    },
+    "/faq": {
+      "title": "Câu hỏi thường gặp",
+      "description": "Trả lời về cách Web Utils hoạt động, quyền riêng tư và công cụ trong trình duyệt."
+    },
+    "/contact": {
+      "title": "Liên hệ",
+      "description": "Liên hệ nhóm Web Utils về hỗ trợ, góp ý hoặc hợp tác."
+    },
+    "/privacy": {
+      "title": "Chính sách quyền riêng tư",
+      "description": "Web Utils xử lý dữ liệu thế nào: công cụ chạy trong trình duyệt; phân tích và quảng cáo chỉ sau cookie."
+    },
+    "/terms": {
+      "title": "Điều khoản dịch vụ",
+      "description": "Đọc điều khoản khi dùng bộ công cụ lập trình Web Utils."
+    }
+  }
+}

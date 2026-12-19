@@ -1,0 +1,337 @@
+{
+  "messages": {
+    "nav": {
+      "search": "Hulpmiddelen zoeken...",
+      "toggleTheme": "Thema wisselen",
+      "toggleSidebar": "Zijbalk tonen of verbergen",
+      "language": "Taal",
+      "home": "Home",
+      "github": "GitHub",
+      "star": "Star",
+      "discussions": "Discussions",
+      "contributors": "Contributors",
+      "favorite": "Favoriet",
+      "unfavorite": "Favoriet verwijderen",
+      "favorites": "Favorieten",
+      "languageSearch": "Talen zoeken"
+    },
+    "sidebar": {
+      "tools": "Hulpmiddelen",
+      "filter": "Hulpmiddelen filteren...",
+      "noMatch": "Geen hulpmiddelen komen overeen met “{query}”.",
+      "docs": "Documentatie",
+      "settings": "Instellingen",
+      "close": "Zijbalk sluiten",
+      "open": "Zijbalk openen"
+    },
+    "command": {
+      "title": "Hulpmiddelen zoeken",
+      "description": "Ga naar een Web Utils-hulpmiddel",
+      "empty": "Geen hulpmiddelen gevonden.",
+      "pages": "Pagina's"
+    },
+    "category": {
+      "core": "Werkruimte",
+      "formats": "Documentformaten",
+      "time": "Datum en tijd",
+      "crypto": "Cryptografie",
+      "media": "Media en bestanden",
+      "utilities": "Hulpmiddelen",
+      "pdf": "PDF en documenten",
+      "images": "Afbeeldingen",
+      "audio": "Audio en video",
+      "developer": "Ontwikkeling",
+      "data": "Data en spreadsheets",
+      "text": "Tekst en schrijven",
+      "design": "Ontwerp en kleur",
+      "calc": "Rekenmachines",
+      "security": "Beveiliging en privacy",
+      "business": "Zakelijk en financiën",
+      "social": "Social en marketing",
+      "files": "Bestanden en archieven"
+    },
+    "footer": {
+      "docs": "Docs",
+      "faq": "FAQ",
+      "about": "Over",
+      "contact": "Contact",
+      "privacy": "Privacy",
+      "terms": "Voorwaarden",
+      "cookies": "Cookie-instellingen"
+    },
+    "settings": {
+      "languageTitle": "Taal",
+      "title": "Instellingen",
+      "description": "Beheer voorkeuren, werkruimte en thema's.",
+      "appearance": "Weergave",
+      "appearanceDescription": "Pas het uiterlijk van Web Utils aan.",
+      "light": "Licht",
+      "dark": "Donker",
+      "system": "Systeem",
+      "editor": "Editor",
+      "editorDescription": "Standaardinstellingen voor Monaco-werkruimten.",
+      "fontSize": "Lettergrootte",
+      "tabSize": "Tabgrootte",
+      "time": "Datum en tijd",
+      "timeDescription": "Voorkeuren voor epoch en tijdweergave.",
+      "timeZone": "Tijdzone",
+      "localTime": "Lokale tijd",
+      "epochFormat": "Epoch-indeling",
+      "seconds": "Seconden (10 cijfers)",
+      "millis": "Milliseconden (13 cijfers)",
+      "clockFormat": "Klokindeling",
+      "hour12": "12 uur",
+      "hour24": "24 uur",
+      "data": "Jouw gegevens",
+      "dataDescription": "Exporteer of importeer alles in deze browser: favorieten, taal, thema, editor en gereedschapsgegevens. Niets wordt geüpload.",
+      "export": "Alle gegevens exporteren",
+      "import": "Alle gegevens importeren",
+      "reset": "Alle gegevens resetten",
+      "resetConfirm": "Alle Web Utils-gegevens in deze browser wissen? De pagina wordt herladen.",
+      "exported": "Lokale gegevens geëxporteerd.",
+      "imported": "Lokale gegevens geïmporteerd.",
+      "importError": "Dat bestand is geen geldige Web Utils-back-up.",
+      "languageDescription": "Kies de taal voor de hele site: menu's, hulpmiddelen en pagina's."
+    },
+    "home": {
+      "title": "Gratis browsertools.",
+      "subtitle": "PDF, afbeeldingen, code en data. Offline, geen uploads.",
+      "all": "Alles",
+      "ready": "Klaar",
+      "toolCount": "{count} tools",
+      "noMatch": "Geen tools komen overeen met die zoekopdracht.",
+      "tryDifferent": "Probeer een ander woord of zet de filters terug.",
+      "clearFilters": "Filters wissen",
+      "favoritesHint": "Hulpmiddelen die je vastzette. Ze blijven op dit apparaat.",
+      "listed": "Vermeld",
+      "adsTitle": "De meeste hulpmiddelen draaien in je browser",
+      "adsDescription": "Geen account nodig. Web Utils verwerkt je gegevens lokaal in plaats van ze naar een server te sturen.",
+      "adsCta": "Lees onze aanpak",
+      "cookieBanner": "Hulpmiddelen draaien in deze browser. We gebruiken cookies voor analyse en advertenties.",
+      "cookiePrivacy": "Privacybeleid",
+      "cookieDecline": "Weigeren",
+      "cookieAccept": "Accepteren",
+      "copyEpoch": "Copy Unix epoch",
+      "copiedEpoch": "Copied epoch"
+    },
+    "status": {
+      "available": "Beschikbaar",
+      "comingSoon": "Binnenkort",
+      "beta": "Bèta"
+    },
+    "catalog": {
+      "generic": "{name} draait in je browser. Bestanden blijven op dit apparaat.",
+      "dropFiles": "Sleep bestanden",
+      "dropHint": "Verwerkt in deze browser. Er wordt niets geüpload.",
+      "run": "Uitvoeren",
+      "working": "Bezig…",
+      "done": "Klaar.",
+      "error": "Er ging iets mis.",
+      "input": "Invoer",
+      "result": "Resultaat",
+      "optionalText": "Optionele tekst",
+      "filesSelected": "{count} bestanden",
+      "chooseFile": "Kies bestand"
+    },
+    "categoryDesc": {
+      "core": "Hoofdomgevingen om te coderen en voor te vertonen",
+      "formats": "Viewers voor HTML, XML, CSV en meer",
+      "time": "Epoch, tijdzones en duur",
+      "crypto": "Hashen, versleutelen en veilige tekst",
+      "media": "Converters en editors voor beeld en video",
+      "utilities": "Generatoren en dagelijkse hulpmiddelen",
+      "pdf": "PDF's samenvoegen, splitsen, draaien en converteren in dit tabblad",
+      "images": "Foto's lokaal vergroten, converteren en bewerken",
+      "audio": "Audio en video knippen en converteren op dit apparaat",
+      "developer": "Encoders, hashes en formatters",
+      "data": "CSV, JSON en tabellen die de browser niet verlaten",
+      "text": "Tel, wijzig hoofdletters en genereer tekst lokaal",
+      "design": "Paletten, contrast en visuele hulpmiddelen",
+      "calc": "Eenheden-, financiële en dagelijkse rekenmachines",
+      "security": "Hashes, encoding en privacy op dit apparaat",
+      "business": "Facturen, rente, loon en kantoorhulpmiddelen",
+      "social": "Voorbeeldkaarten, UTM-links en sociale afbeeldingen",
+      "files": "Zip en unzip bestanden zonder te uploaden"
+    }
+  },
+  "toolNames": {},
+  "toolWords": {
+    "to": "naar",
+    "generator": "generator",
+    "calculator": "rekenmachine",
+    "converter": "converter",
+    "text": "tekst",
+    "viewer": "viewer",
+    "editor": "editor",
+    "formatter": "formatter",
+    "extract": "extract",
+    "maker": "maker",
+    "counter": "teller",
+    "checker": "controle",
+    "split": "splitsen",
+    "merge": "samenvoegen",
+    "rotate": "draaien",
+    "remove": "verwijderen",
+    "image": "afbeelding",
+    "images": "afbeeldingen",
+    "video": "video",
+    "audio": "audio",
+    "file": "bestand",
+    "color": "kleur",
+    "add": "toevoegen",
+    "random": "willekeurig",
+    "code": "code",
+    "table": "tabel",
+    "password": "wachtwoord",
+    "word": "woorden",
+    "page": "pagina",
+    "date": "datum",
+    "time": "tijd",
+    "invoice": "factuur",
+    "tool": "tool",
+    "and": "en",
+    "from": "van",
+    "photo": "foto",
+    "email": "e-mail",
+    "size": "grootte",
+    "encrypt": "versleutelen"
+  },
+  "pages": {
+    "/": {
+      "title": "Web Utils | Codevoorbeeld en ontwikkelaarstools",
+      "description": "Formatteren, converteren, voorvertonen en genereren in de browser. Gratis, geen account, niets wordt geüpload."
+    },
+    "/editor": {
+      "title": "Code-editor en formatter",
+      "description": "Editor in de browser met syntaxiskleuring voor JSON, YAML, HTML, JavaScript, TypeScript, SQL, Markdown en meer."
+    },
+    "/json-formatter": {
+      "title": "JSON-formatter en validator",
+      "description": "JSON online formatteren, valideren en herstellen, daarna als boom of tabel bekijken. Blijft in de browser."
+    },
+    "/html-preview": {
+      "title": "HTML-viewer en livevoorbeeld",
+      "description": "HTML tijdens het typen voorvertonen, met Bootstrap 5 en Tailwind CSS, daarna volledig openen. Gratis in de browser."
+    },
+    "/yaml-formatter": {
+      "title": "YAML-formatter en validator",
+      "description": "YAML controleren en opnieuw laten inspringen, met syntaxiskleuring. Gratis in de browser."
+    },
+    "/react-preview": {
+      "title": "React-JSX-viewer en formatter",
+      "description": "React JSX/TSX-componenten bekijken en formatteren. Gratis in de browser."
+    },
+    "/markdown-preview": {
+      "title": "Markdown-voorbeeld",
+      "description": "Markdown schrijven en live in GitHub-stijl zien — tabellen, taken, codeblokken. Gratis in de browser."
+    },
+    "/xml-formatter": {
+      "title": "XML-formatter en viewer",
+      "description": "XML mooi maken en inspecteren met syntaxiskleuring. Gratis in de browser."
+    },
+    "/svg-viewer": {
+      "title": "SVG-viewer en editor",
+      "description": "SVG-code plakken, de grafiek voorvertonen en downloaden. Gratis in de browser."
+    },
+    "/csv-viewer": {
+      "title": "CSV-viewer en editor",
+      "description": "CSV openen als sorteerbare, bewerkbare tabel, daarna kopiëren of downloaden. Gratis in de browser."
+    },
+    "/android-xml-viewer": {
+      "title": "Android-XML-layoutviewer",
+      "description": "Android-XML-layouts voorvertonen met attribuutkleuring. Gratis in de browser."
+    },
+    "/draw": {
+      "title": "Diagram- en tekenhulpmiddel",
+      "description": "Schets diagrammen, wireframes en ideeën op een vrijhand-canvas. In de browser."
+    },
+    "/time": {
+      "title": "Epoch-converter",
+      "description": "Unix-tijdstempels en leesbare datums in de browser omzetten."
+    },
+    "/crypto": {
+      "title": "UUID-generator",
+      "description": "UUID v4 maken voor apps en tests. Alleen in de client."
+    },
+    "/password": {
+      "title": "Wachtwoordgenerator en -checker",
+      "description": "Sterke wachtwoorden maken en met WebAssembly toetsen. Niets wordt geüpload."
+    },
+    "/dummy": {
+      "title": "Dummy-bestandsgenerator",
+      "description": "Testbestanden van elk formaat of type maken. In de browser."
+    },
+    "/sql-visualization": {
+      "title": "SQL-visualisatie",
+      "description": "Maak van CREATE TABLE ER-diagrammen en van SELECT leesbare uitvoeringspijplijnen."
+    },
+    "/uml": {
+      "title": "UML-diagrameditor",
+      "description": "Klassen-, sequentie-, activiteit-, toestand- en use-casediagrammen als tekst schrijven, live voorvertonen, als SVG of PNG exporteren."
+    },
+    "/circuit": {
+      "title": "Circuitsimulator",
+      "description": "Batterijen, weerstanden, lampen, leds, schakelaars en condensatoren bedraden en spanningen en stromen live zien."
+    },
+    "/code-video": {
+      "title": "Code-typvideo-generator",
+      "description": "Maak van een codesnipper een typvideo en exporteer MP4 of PNG. In de browser."
+    },
+    "/code-visualizer": {
+      "title": "Codevisualisatie — stapsgewijze debugger",
+      "description": "JavaScript of Python regel voor regel uitvoeren en variabelen, stack en heap live zien."
+    },
+    "/video-editor": {
+      "title": "Videobewerker",
+      "description": "Video knippen, helderheid, contrast, verzadiging, rotatie en spiegeling aanpassen, als WebM exporteren. In de browser."
+    },
+    "/image-editor": {
+      "title": "Afbeeldingsbewerker",
+      "description": "Bijsnijden, schalen, draaien en kleuren aanpassen, daarna PNG of JPEG exporteren. In de browser."
+    },
+    "/qr": {
+      "title": "QR-codegenerator",
+      "description": "QR-codes voor URL’s, tekst, e-mail, telefoon en wifi. Gratis in de browser."
+    },
+    "/api-client": {
+      "title": "API-client – HTTP-verzoeken testen",
+      "description": "GET, POST, PUT, PATCH en DELETE versturen, params, headers en body bewerken, antwoord bekijken, als cURL kopiëren."
+    },
+    "/signature": {
+      "title": "Digitale handtekening – bestanden ondertekenen en controleren",
+      "description": "Sleutelpaar maken, tekst of bestanden ondertekenen, controleren met ECDSA, Ed25519 of RSA-PSS (Web Crypto)."
+    },
+    "/ai-image-checker": {
+      "title": "AI-beeldbchecker – referenties en metadata",
+      "description": "Zie of een afbeelding AI-metadata draagt: C2PA, IPTC en generatorparameters."
+    },
+    "/system-design": {
+      "title": "Systeemontwerp – architectuurdiagrammen",
+      "description": "Sleep load balancers, services, databases, caches en wachtrijen, verbind ze en exporteer SVG."
+    },
+    "/docs": {
+      "title": "API- en systeemdocumentatie",
+      "description": "Technische API-documentatie en architectuurreferenties van Web Utils."
+    },
+    "/about": {
+      "title": "Over",
+      "description": "Leer de missie, functies en privacygerichte architectuur van Web Utils kennen."
+    },
+    "/faq": {
+      "title": "Veelgestelde vragen",
+      "description": "Antwoorden over hoe Web Utils werkt, privacy en de hulpmiddelen in de browser."
+    },
+    "/contact": {
+      "title": "Contact",
+      "description": "Neem contact op met het Web Utils-team voor support, feedback of samenwerking."
+    },
+    "/privacy": {
+      "title": "Privacybeleid",
+      "description": "Hoe Web Utils gegevens behandelt: tools in de browser; analyse en advertenties pas na cookies."
+    },
+    "/terms": {
+      "title": "Servicevoorwaarden",
+      "description": "Lees de voorwaarden voor het gebruik van de ontwikkelaarstools van Web Utils."
+    }
+  }
+}

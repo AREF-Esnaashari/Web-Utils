@@ -1,0 +1,337 @@
+{
+  "messages": {
+    "nav": {
+      "search": "Cari alat...",
+      "toggleTheme": "Ganti tema",
+      "toggleSidebar": "Tampilkan atau sembunyikan bilah sisi",
+      "language": "Bahasa",
+      "home": "Beranda",
+      "github": "GitHub",
+      "star": "Star",
+      "discussions": "Discussions",
+      "contributors": "Contributors",
+      "favorite": "Favorit",
+      "unfavorite": "Hapus favorit",
+      "favorites": "Favorit",
+      "languageSearch": "Cari bahasa"
+    },
+    "sidebar": {
+      "tools": "Alat",
+      "filter": "Saring alat...",
+      "noMatch": "Tidak ada alat yang cocok dengan “{query}”.",
+      "docs": "Dokumentasi",
+      "settings": "Pengaturan",
+      "close": "Tutup bilah sisi",
+      "open": "Buka bilah sisi"
+    },
+    "command": {
+      "title": "Cari alat",
+      "description": "Buka alat Web Utils",
+      "empty": "Alat tidak ditemukan.",
+      "pages": "Halaman"
+    },
+    "category": {
+      "core": "Ruang kerja",
+      "formats": "Format dokumen",
+      "time": "Tanggal dan waktu",
+      "crypto": "Kriptografi",
+      "media": "Media dan berkas",
+      "utilities": "Utilitas",
+      "pdf": "PDF dan dokumen",
+      "images": "Gambar",
+      "audio": "Audio dan video",
+      "developer": "Pengembang",
+      "data": "Data dan spreadsheet",
+      "text": "Teks dan tulisan",
+      "design": "Desain dan warna",
+      "calc": "Kalkulator",
+      "security": "Keamanan dan privasi",
+      "business": "Bisnis dan keuangan",
+      "social": "Sosial dan pemasaran",
+      "files": "Berkas dan arsip"
+    },
+    "footer": {
+      "docs": "Docs",
+      "faq": "FAQ",
+      "about": "Tentang",
+      "contact": "Kontak",
+      "privacy": "Privasi",
+      "terms": "Ketentuan",
+      "cookies": "Pengaturan cookie"
+    },
+    "settings": {
+      "languageTitle": "Bahasa",
+      "title": "Pengaturan",
+      "description": "Kelola preferensi, ruang kerja, dan tema.",
+      "appearance": "Tampilan",
+      "appearanceDescription": "Sesuaikan tampilan Web Utils.",
+      "light": "Terang",
+      "dark": "Gelap",
+      "system": "Sistem",
+      "editor": "Editor",
+      "editorDescription": "Pengaturan bawaan ruang kerja Monaco.",
+      "fontSize": "Ukuran font",
+      "tabSize": "Ukuran tab",
+      "time": "Tanggal dan waktu",
+      "timeDescription": "Preferensi epoch dan tampilan waktu.",
+      "timeZone": "Zona waktu",
+      "localTime": "Waktu lokal",
+      "epochFormat": "Format epoch",
+      "seconds": "Detik (10 digit)",
+      "millis": "Milidetik (13 digit)",
+      "clockFormat": "Format jam",
+      "hour12": "12 jam",
+      "hour24": "24 jam",
+      "data": "Data Anda",
+      "dataDescription": "Ekspor atau impor semua di browser ini: favorit, bahasa, tema, editor, dan data alat. Tidak ada yang diunggah.",
+      "export": "Ekspor semua data",
+      "import": "Impor semua data",
+      "reset": "Reset semua data",
+      "resetConfirm": "Hapus semua data Web Utils di browser ini? Halaman akan dimuat ulang.",
+      "exported": "Data lokal diekspor.",
+      "imported": "Data lokal diimpor.",
+      "importError": "Berkas itu bukan cadangan Web Utils yang valid.",
+      "languageDescription": "Pilih bahasa untuk seluruh situs: menu, alat, dan halaman."
+    },
+    "home": {
+      "title": "Alat gratis di browser.",
+      "subtitle": "PDF, gambar, kode, dan data. Offline, tanpa unggah.",
+      "all": "Semua",
+      "ready": "Siap",
+      "toolCount": "{count} alat",
+      "noMatch": "Tidak ada alat yang cocok dengan pencarian itu.",
+      "tryDifferent": "Coba kata lain atau atur ulang filter.",
+      "clearFilters": "Hapus filter",
+      "favoritesHint": "Alat yang Anda sematkan. Tetap di perangkat ini.",
+      "listed": "Terdaftar",
+      "adsTitle": "Sebagian besar alat berjalan di browser",
+      "adsDescription": "Tanpa akun. Web Utils memproses data secara lokal, tidak mengirim ke server.",
+      "adsCta": "Baca pendekatan kami",
+      "cookieBanner": "Alat berjalan di browser ini. Kami memakai cookie untuk analitik dan iklan.",
+      "cookiePrivacy": "Kebijakan privasi",
+      "cookieDecline": "Tolak",
+      "cookieAccept": "Terima",
+      "copyEpoch": "Copy Unix epoch",
+      "copiedEpoch": "Copied epoch"
+    },
+    "status": {
+      "available": "Tersedia",
+      "comingSoon": "Segera",
+      "beta": "Beta"
+    },
+    "catalog": {
+      "generic": "{name} berjalan di browser. File tetap di perangkat ini.",
+      "dropFiles": "Letakkan file",
+      "dropHint": "Diproses di browser ini. Tidak diunggah.",
+      "run": "Jalankan",
+      "working": "Memproses…",
+      "done": "Selesai.",
+      "error": "Terjadi kesalahan.",
+      "input": "Masukan",
+      "result": "Hasil",
+      "optionalText": "Teks opsional",
+      "filesSelected": "{count} file",
+      "chooseFile": "Pilih file"
+    },
+    "categoryDesc": {
+      "core": "Lingkungan utama untuk menulis dan pratinjau kode",
+      "formats": "Penampil HTML, XML, CSV, dan format lain",
+      "time": "Epoch, zona waktu, dan durasi",
+      "crypto": "Hash, enkripsi, dan teks aman",
+      "media": "Pengonversi dan penyunting gambar serta video",
+      "utilities": "Generator dan utilitas harian",
+      "pdf": "Gabung, pisah, putar, dan konversi PDF di tab ini",
+      "images": "Ubah ukuran, konversi, dan sunting foto secara lokal",
+      "audio": "Potong dan konversi audio serta video di perangkat ini",
+      "developer": "Encoder, hasher, dan formatter",
+      "data": "CSV, JSON, dan tabel yang tidak meninggalkan browser",
+      "text": "Hitung, ubah huruf, dan buat teks secara lokal",
+      "design": "Palet, kontras, dan bantuan visual",
+      "calc": "Kalkulator satuan, keuangan, dan harian",
+      "security": "Hash, pengodean, dan privasi di perangkat ini",
+      "business": "Faktur, bunga, gaji, dan bantuan kantor",
+      "social": "Kartu pratinjau, tautan UTM, dan gambar sosial",
+      "files": "Zip dan unzip berkas tanpa mengunggah"
+    }
+  },
+  "toolNames": {},
+  "toolWords": {
+    "to": "ke",
+    "generator": "pembuat",
+    "calculator": "kalkulator",
+    "converter": "konverter",
+    "text": "teks",
+    "viewer": "penampil",
+    "editor": "editor",
+    "formatter": "pemformat",
+    "extract": "ekstrak",
+    "maker": "pembuat",
+    "counter": "penghitung",
+    "checker": "pemeriksa",
+    "split": "pisah",
+    "merge": "gabung",
+    "rotate": "putar",
+    "remove": "hapus",
+    "image": "gambar",
+    "images": "gambar",
+    "video": "video",
+    "audio": "audio",
+    "file": "berkas",
+    "color": "warna",
+    "add": "tambah",
+    "random": "acak",
+    "code": "kode",
+    "table": "tabel",
+    "password": "kata sandi",
+    "word": "kata",
+    "page": "halaman",
+    "date": "tanggal",
+    "time": "waktu",
+    "invoice": "faktur",
+    "tool": "alat",
+    "and": "dan",
+    "from": "dari",
+    "photo": "foto",
+    "email": "email",
+    "size": "ukuran",
+    "encrypt": "enkripsi"
+  },
+  "pages": {
+    "/": {
+      "title": "Web Utils | Pratinjau kode dan alat pengembang",
+      "description": "Format, konversi, pratinjau, dan hasilkan di browser. Gratis, tanpa akun, tidak ada yang diunggah."
+    },
+    "/editor": {
+      "title": "Editor dan pemformat kode",
+      "description": "Editor di browser dengan penyorotan sintaks untuk JSON, YAML, HTML, JavaScript, TypeScript, SQL, Markdown, dan lainnya."
+    },
+    "/json-formatter": {
+      "title": "Pemformat dan validator JSON",
+      "description": "Format, validasi, dan perbaiki JSON, lalu jelajahi sebagai pohon atau tabel. JSON tidak keluar dari browser."
+    },
+    "/html-preview": {
+      "title": "Penampil dan pratinjau HTML",
+      "description": "Pratinjau HTML sambil mengetik, dengan Bootstrap 5 dan Tailwind CSS, lalu buka halaman penuh. Gratis di browser."
+    },
+    "/yaml-formatter": {
+      "title": "Pemformat dan validator YAML",
+      "description": "Validasi dan indentasi YAML dengan penyorotan sintaks. Gratis di browser."
+    },
+    "/react-preview": {
+      "title": "Penampil dan pemformat React JSX",
+      "description": "Lihat dan format komponen React JSX/TSX. Gratis di browser."
+    },
+    "/markdown-preview": {
+      "title": "Pratinjau Markdown",
+      "description": "Tulis Markdown dan lihat pratinjau bergaya GitHub. Gratis di browser."
+    },
+    "/xml-formatter": {
+      "title": "Pemformat dan penampil XML",
+      "description": "Rapikan XML dan periksa dengan penyorotan sintaks. Gratis di browser."
+    },
+    "/svg-viewer": {
+      "title": "Penampil dan editor SVG",
+      "description": "Tempel kode SVG, pratinjau grafik, lalu unduh. Gratis di browser."
+    },
+    "/csv-viewer": {
+      "title": "Penampil dan editor CSV",
+      "description": "Buka CSV sebagai tabel yang bisa diurutkan dan diedit, lalu salin atau unduh. Gratis di browser."
+    },
+    "/android-xml-viewer": {
+      "title": "Penampil layout XML Android",
+      "description": "Pratinjau layout XML Android dengan penyorotan atribut. Gratis di browser."
+    },
+    "/draw": {
+      "title": "Alat diagram dan gambar",
+      "description": "Sketsa diagram, wireframe, dan ide dengan tangan. Di browser."
+    },
+    "/time": {
+      "title": "Pengonversi epoch",
+      "description": "Ubah stempel waktu Unix dan tanggal yang mudah dibaca di browser."
+    },
+    "/crypto": {
+      "title": "Pembuat UUID",
+      "description": "Buat UUID v4 untuk aplikasi dan pengujian. Hanya di klien."
+    },
+    "/password": {
+      "title": "Pembuat dan pemeriksa kata sandi",
+      "description": "Buat kata sandi kuat dan periksa dengan WebAssembly. Tidak ada yang diunggah."
+    },
+    "/dummy": {
+      "title": "Pembuat berkas dummy",
+      "description": "Buat berkas uji ukuran atau jenis apa pun. Di browser."
+    },
+    "/sql-visualization": {
+      "title": "Visualisasi SQL",
+      "description": "Ubah CREATE TABLE jadi diagram ER dan SELECT jadi pipeline eksekusi yang mudah dibaca."
+    },
+    "/uml": {
+      "title": "Editor diagram UML",
+      "description": "Tulis diagram kelas, sekuens, aktivitas, state, dan use case sebagai teks, pratinjau, ekspor SVG atau PNG."
+    },
+    "/circuit": {
+      "title": "Simulator rangkaian",
+      "description": "Sambungkan baterai, resistor, lampu, LED, sakelar, dan kapasitor, lalu lihat tegangan dan arus secara langsung."
+    },
+    "/code-video": {
+      "title": "Pembuat video mengetik kode",
+      "description": "Ubah cuplikan kode jadi video ketikan, ekspor MP4 atau PNG. Di browser."
+    },
+    "/code-visualizer": {
+      "title": "Visualisasi kode — debugger langkah demi langkah",
+      "description": "Jalankan JavaScript atau Python baris demi baris dan lihat variabel, tumpukan, dan heap secara langsung."
+    },
+    "/video-editor": {
+      "title": "Editor video",
+      "description": "Potong video, atur kecerahan, kontras, saturasi, rotasi, dan balik, ekspor WebM. Di browser."
+    },
+    "/image-editor": {
+      "title": "Editor gambar",
+      "description": "Potong, ubah ukuran, putar, dan sesuaikan warna, lalu ekspor PNG atau JPEG. Di browser."
+    },
+    "/qr": {
+      "title": "Pembuat kode QR",
+      "description": "Buat QR untuk URL, teks, email, telepon, dan Wi-Fi. Gratis di browser."
+    },
+    "/api-client": {
+      "title": "Klien API – penguji permintaan HTTP",
+      "description": "Kirim GET, POST, PUT, PATCH, dan DELETE, sunting params, header, dan body, lihat respons, salin sebagai cURL."
+    },
+    "/signature": {
+      "title": "Tanda tangan digital – tandatangani dan verifikasi berkas",
+      "description": "Buat pasangan kunci, tandatangani teks atau berkas, verifikasi dengan ECDSA, Ed25519, atau RSA-PSS (Web Crypto)."
+    },
+    "/ai-image-checker": {
+      "title": "Pemeriksa gambar AI – kredensial dan metadata",
+      "description": "Lihat apakah gambar punya metadata AI: C2PA, IPTC, dan parameter generator."
+    },
+    "/system-design": {
+      "title": "Desain sistem – pembuat diagram arsitektur",
+      "description": "Seret load balancer, layanan, basis data, cache, dan antrean, hubungkan, ekspor SVG."
+    },
+    "/docs": {
+      "title": "Dokumen API dan sistem",
+      "description": "Dokumentasi API teknis dan referensi arsitektur Web Utils."
+    },
+    "/about": {
+      "title": "Tentang",
+      "description": "Pelajari misi, fitur, dan arsitektur yang mengutamakan privasi dari Web Utils."
+    },
+    "/faq": {
+      "title": "Pertanyaan umum",
+      "description": "Jawaban tentang cara kerja Web Utils, privasi, dan alat di browser."
+    },
+    "/contact": {
+      "title": "Kontak",
+      "description": "Hubungi tim Web Utils untuk dukungan, masukan, atau kerja sama."
+    },
+    "/privacy": {
+      "title": "Kebijakan privasi",
+      "description": "Cara Web Utils menangani data: alat berjalan di browser; analitik dan iklan hanya setelah cookie."
+    },
+    "/terms": {
+      "title": "Ketentuan layanan",
+      "description": "Baca ketentuan memakai rangkaian alat pengembang Web Utils."
+    }
+  }
+}

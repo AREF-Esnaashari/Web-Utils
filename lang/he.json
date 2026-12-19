@@ -1,0 +1,337 @@
+{
+  "messages": {
+    "nav": {
+      "search": "חיפוש כלים...",
+      "toggleTheme": "החלפת ערכת נושא",
+      "toggleSidebar": "הצגה או הסתרה של התפריט",
+      "language": "שפה",
+      "home": "דף הבית",
+      "github": "GitHub",
+      "star": "Star",
+      "discussions": "Discussions",
+      "contributors": "Contributors",
+      "favorite": "מועדף",
+      "unfavorite": "הסר ממועדפים",
+      "favorites": "מועדפים",
+      "languageSearch": "חיפוש שפות"
+    },
+    "sidebar": {
+      "tools": "כלים",
+      "filter": "סינון כלים...",
+      "noMatch": "אין כלים שתואמים ל-“{query}”.",
+      "docs": "תיעוד",
+      "settings": "הגדרות",
+      "close": "סגירת סרגל הצד",
+      "open": "פתיחת סרגל הצד"
+    },
+    "command": {
+      "title": "חיפוש כלים",
+      "description": "מעבר לכלי של Web Utils",
+      "empty": "לא נמצאו כלים.",
+      "pages": "עמודים"
+    },
+    "category": {
+      "core": "סביבת עבודה",
+      "formats": "פורמטי מסמכים",
+      "time": "תאריך ושעה",
+      "crypto": "קריפטוגרפיה",
+      "media": "מדיה וקבצים",
+      "utilities": "כלי עזר",
+      "pdf": "PDF ומסמכים",
+      "images": "תמונות",
+      "audio": "שמע ווידאו",
+      "developer": "פיתוח",
+      "data": "נתונים וגיליונות",
+      "text": "טקסט וכתיבה",
+      "design": "עיצוב וצבע",
+      "calc": "מחשבונים",
+      "security": "אבטחה ופרטיות",
+      "business": "עסקים ופיננסים",
+      "social": "חברתי ושיווק",
+      "files": "קבצים וארכיונים"
+    },
+    "footer": {
+      "docs": "מסמכים",
+      "faq": "שאלות",
+      "about": "אודות",
+      "contact": "יצירת קשר",
+      "privacy": "פרטיות",
+      "terms": "תנאים",
+      "cookies": "הגדרות עוגיות"
+    },
+    "settings": {
+      "languageTitle": "שפה",
+      "title": "הגדרות",
+      "description": "נהלו העדפות, סביבת עבודה וערכות נושא.",
+      "appearance": "מראה",
+      "appearanceDescription": "התאימו את המראה של Web Utils.",
+      "light": "בהיר",
+      "dark": "כהה",
+      "system": "מערכת",
+      "editor": "עורך",
+      "editorDescription": "ברירות מחדל לסביבות Monaco.",
+      "fontSize": "גודל גופן",
+      "tabSize": "גודל טאב",
+      "time": "תאריך ושעה",
+      "timeDescription": "העדפות epoch ותצוגת שעה.",
+      "timeZone": "אזור זמן",
+      "localTime": "שעה מקומית",
+      "epochFormat": "תבנית epoch",
+      "seconds": "שניות (10 ספרות)",
+      "millis": "מילישניות (13 ספרות)",
+      "clockFormat": "תבנית שעון",
+      "hour12": "12 שעות",
+      "hour24": "24 שעות",
+      "data": "הנתונים שלך",
+      "dataDescription": "ייצאו או ייבאו הכול בדפדפן הזה: מועדפים, שפה, ערכת נושא, עורך ונתוני כלים. שום דבר לא מועלה.",
+      "export": "ייצוא כל הנתונים",
+      "import": "ייבוא כל הנתונים",
+      "reset": "איפוס כל הנתונים",
+      "resetConfirm": "למחוק את כל נתוני Web Utils בדפדפן הזה? הדף ייטען מחדש.",
+      "exported": "הנתונים המקומיים יוצאו.",
+      "imported": "הנתונים המקומיים יובאו.",
+      "importError": "הקובץ הזה אינו גיבוי תקין של Web Utils.",
+      "languageDescription": "בחרו את שפת כל האתר: תפריטים, כלים ודפים."
+    },
+    "home": {
+      "title": "כלים חינמיים בדפדפן.",
+      "subtitle": "PDF, תמונות, קוד ונתונים. אופליין, בלי העלאות.",
+      "all": "הכול",
+      "ready": "מוכן",
+      "toolCount": "{count} כלים",
+      "noMatch": "אין כלים שתואמים לחיפוש הזה.",
+      "tryDifferent": "נסו מילה אחרת או אפסו את המסננים.",
+      "clearFilters": "נקה מסננים",
+      "favoritesHint": "כלים ששמרתם. הם נשארים במכשיר הזה.",
+      "listed": "ברשימה",
+      "adsTitle": "רוב הכלים רצים בדפדפן",
+      "adsDescription": "בלי חשבון. Web Utils מעבד את הנתונים מקומית במקום לשלוח לשרת.",
+      "adsCta": "קראו את הגישה שלנו",
+      "cookieBanner": "הכלים רצים בדפדפן הזה. אנחנו משתמשים בעוגיות לניתוח ולפרסומות.",
+      "cookiePrivacy": "מדיניות פרטיות",
+      "cookieDecline": "דחייה",
+      "cookieAccept": "אישור",
+      "copyEpoch": "Copy Unix epoch",
+      "copiedEpoch": "Copied epoch"
+    },
+    "status": {
+      "available": "זמין",
+      "comingSoon": "בקרוב",
+      "beta": "בטא"
+    },
+    "catalog": {
+      "generic": "{name} רץ בדפדפן. הקבצים נשארים במכשיר הזה.",
+      "dropFiles": "שחררו קבצים",
+      "dropHint": "מעובד בדפדפן הזה. שום דבר לא מועלה.",
+      "run": "הרצה",
+      "working": "בעבודה…",
+      "done": "בוצע.",
+      "error": "משהו השתבש.",
+      "input": "קלט",
+      "result": "תוצאה",
+      "optionalText": "טקסט אופציונלי",
+      "filesSelected": "{count} קבצים",
+      "chooseFile": "בחירת קובץ"
+    },
+    "categoryDesc": {
+      "core": "סביבות עיקריות לכתיבת קוד ותצוגה מקדימה",
+      "formats": "מציגים ל-HTML, XML, CSV ועוד",
+      "time": "Epoch, אזורי זמן ומשכי זמן",
+      "crypto": "גיבוב, הצפנה וטקסט מאובטח",
+      "media": "ממירים ועורכים לתמונות ווידאו",
+      "utilities": "מחוללים וכלי עזר יומיומיים",
+      "pdf": "מזגו, פצלו, סובבו והמירו PDF בכרטיסייה הזו",
+      "images": "שנו גודל, המירו וערכו תמונות במכשיר",
+      "audio": "חתכו והמירו שמע ווידאו במכשיר הזה",
+      "developer": "מקודדים, גיבובים ומפרמטים",
+      "data": "CSV, JSON וטבלאות שלא עוזבים את הדפדפן",
+      "text": "ספרו, שנו רישיות וצרו טקסט מקומית",
+      "design": "לוחות צבעים, ניגודיות ועזרים חזותיים",
+      "calc": "מחשבוני יחידות, כספים ושימוש יומיומי",
+      "security": "גיבוב, קידוד ופרטיות במכשיר הזה",
+      "business": "חשבוניות, ריבית, שכר ועזרי משרד",
+      "social": "כרטיסי תצוגה, קישורי UTM ותמונות חברתיות",
+      "files": "דחסו וחלצו קבצים בלי להעלות"
+    }
+  },
+  "toolNames": {},
+  "toolWords": {
+    "to": "אל",
+    "generator": "מחולל",
+    "calculator": "מחשבון",
+    "converter": "ממיר",
+    "text": "טקסט",
+    "viewer": "מציג",
+    "editor": "עורך",
+    "formatter": "מעצב",
+    "extract": "חלץ",
+    "maker": "יוצר",
+    "counter": "מונה",
+    "checker": "בודק",
+    "split": "פצל",
+    "merge": "מזג",
+    "rotate": "סובב",
+    "remove": "הסר",
+    "image": "תמונה",
+    "images": "תמונות",
+    "video": "וידאו",
+    "audio": "שמע",
+    "file": "קובץ",
+    "color": "צבע",
+    "add": "הוסף",
+    "random": "אקראי",
+    "code": "קוד",
+    "table": "טבלה",
+    "password": "סיסמה",
+    "word": "מילה",
+    "page": "עמוד",
+    "date": "תאריך",
+    "time": "זמן",
+    "invoice": "חשבונית",
+    "tool": "כלי",
+    "and": "ו",
+    "from": "מ",
+    "photo": "תמונה",
+    "email": "אימייל",
+    "size": "גודל",
+    "encrypt": "הצפן"
+  },
+  "pages": {
+    "/": {
+      "title": "Web Utils | תצוגת קוד וכלי פיתוח",
+      "description": "עיצוב, המרה, תצוגה מקדימה ויצירה בדפדפן. בחינם, בלי חשבון, בלי העלאות."
+    },
+    "/editor": {
+      "title": "עורך ומעצב קוד",
+      "description": "עורך בדפדפן עם הדגשת תחביר ל-JSON, YAML, HTML, JavaScript, TypeScript, SQL, Markdown ועוד."
+    },
+    "/json-formatter": {
+      "title": "מעצב ובודק JSON",
+      "description": "עיצוב, אימות ותיקון JSON, ואז עיון כעץ או טבלה. JSON לא עוזב את הדפדפן."
+    },
+    "/html-preview": {
+      "title": "מציג ותצוגה חיה של HTML",
+      "description": "תצוגת HTML בזמן כתיבה, עם Bootstrap 5 ו-Tailwind CSS, ופתיחה במסך מלא. בחינם בדפדפן."
+    },
+    "/yaml-formatter": {
+      "title": "מעצב ובודק YAML",
+      "description": "אימות והזחה של YAML עם הדגשת תחביר. בחינם בדפדפן."
+    },
+    "/react-preview": {
+      "title": "מציג ומעצב React JSX",
+      "description": "הצגה ועיצוב של רכיבי React JSX/TSX. בחינם בדפדפן."
+    },
+    "/markdown-preview": {
+      "title": "תצוגת Markdown",
+      "description": "כתבו Markdown וראו תצוגה חיה בסגנון GitHub. בחינם בדפדפן."
+    },
+    "/xml-formatter": {
+      "title": "מעצב ומציג XML",
+      "description": "עיצוב XML ובדיקה עם הדגשת תחביר. בחינם בדפדפן."
+    },
+    "/svg-viewer": {
+      "title": "מציג ועורך SVG",
+      "description": "הדביקו קוד SVG, צפו בגרפיקה והורידו. בחינם בדפדפן."
+    },
+    "/csv-viewer": {
+      "title": "מציג ועורך CSV",
+      "description": "פתחו CSV כטבלה למיון ועריכה, העתיקו או הורידו. בחינם בדפדפן."
+    },
+    "/android-xml-viewer": {
+      "title": "מציג פריסות Android XML",
+      "description": "תצוגת פריסות Android XML עם הדגשת מאפיינים. בחינם בדפדפן."
+    },
+    "/draw": {
+      "title": "כלי תרשימים וציור",
+      "description": "שרטטו תרשימים, וויירפריימים ורעיונות ביד חופשית. בדפדפן."
+    },
+    "/time": {
+      "title": "ממיר epoch",
+      "description": "המירו חותמות Unix ותאריכים קריאים בדפדפן."
+    },
+    "/crypto": {
+      "title": "מחולל UUID",
+      "description": "צרו UUID v4 ליישומים ולבדיקות. בצד הלקוח בלבד."
+    },
+    "/password": {
+      "title": "מחולל ובודק סיסמאות",
+      "description": "צרו סיסמאות חזקות ובדקו אותן ב-WebAssembly. דבר לא מועלה."
+    },
+    "/dummy": {
+      "title": "מחולל קבצי דמה",
+      "description": "צרו קבצי בדיקה בכל גודל או סוג. בדפדפן."
+    },
+    "/sql-visualization": {
+      "title": "מציג SQL",
+      "description": "הפכו CREATE TABLE לתרשימי ER ו-SELECT לצינורות ביצוע קריאים."
+    },
+    "/uml": {
+      "title": "עורך תרשימי UML",
+      "description": "כתבו תרשימי מחלקה, רצף, פעילות, מצב ותרחיש כטקסט, צפו וייצאו SVG או PNG."
+    },
+    "/circuit": {
+      "title": "סימולטור מעגלים",
+      "description": "חברו סוללות, נגדים, נורות, LED, מתגים וקבלים וראו מתחים וזרמים בשידור חי."
+    },
+    "/code-video": {
+      "title": "מחולל וידאו הקלדת קוד",
+      "description": "הפכו קטע קוד לווידאו הקלדה וייצאו MP4 או PNG. בדפדפן."
+    },
+    "/code-visualizer": {
+      "title": "מציג קוד — מנפה שגיאות צעד-אחר-צעד",
+      "description": "הריצו JavaScript או Python שורה-שורה וראו משתנים, מחסנית וערימה בשידור חי."
+    },
+    "/video-editor": {
+      "title": "עורך וידאו",
+      "description": "חיתוך וידאו, בהירות, ניגודיות, רוויה, סיבוב והיפוך, ייצוא WebM. בדפדפן."
+    },
+    "/image-editor": {
+      "title": "עורך תמונות",
+      "description": "חיתוך, שינוי גודל, סיבוב וכוונון צבע, ייצוא PNG או JPEG. בדפדפן."
+    },
+    "/qr": {
+      "title": "מחולל קוד QR",
+      "description": "צרו QR לכתובת, טקסט, דוא״ל, טלפון ו-Wi-Fi. בחינם בדפדפן."
+    },
+    "/api-client": {
+      "title": "לקוח API – בודק בקשות HTTP",
+      "description": "שלחו GET, POST, PUT, PATCH ו-DELETE, ערכו params, כותרות וגוף, בדקו את התשובה והעתיקו כ-cURL."
+    },
+    "/signature": {
+      "title": "חתימה דיגיטלית – חתימה ואימות קבצים",
+      "description": "צרו זוג מפתחות, חתמו על טקסט או קבצים ואמתו ב-ECDSA, Ed25519 או RSA-PSS (Web Crypto)."
+    },
+    "/ai-image-checker": {
+      "title": "בודק תמונות AI – אישורים ומטא-נתונים",
+      "description": "בדקו אם לתמונה יש מטא-נתוני AI: C2PA, IPTC ופרמטרי מחולל."
+    },
+    "/system-design": {
+      "title": "עיצוב מערכות – כלי תרשימי ארכיטקטורה",
+      "description": "גררו מאזני עומס, שירותים, מסדי נתונים, מטמונים ותורים, חברו וייצאו SVG."
+    },
+    "/docs": {
+      "title": "מסמכי API ומערכת",
+      "description": "תיעוד API טכני והפניות ארכיטקטורה של Web Utils."
+    },
+    "/about": {
+      "title": "אודות",
+      "description": "הכירו את הייעוד, התכונות והארכיטקטורה שמעמידה פרטיות ראשונה של Web Utils."
+    },
+    "/faq": {
+      "title": "שאלות נפוצות",
+      "description": "תשובות על איך Web Utils עובד, פרטיות והכלים בדפדפן."
+    },
+    "/contact": {
+      "title": "יצירת קשר",
+      "description": "פנו לצוות Web Utils בנושא תמיכה, משוב או שיתוף פעולה."
+    },
+    "/privacy": {
+      "title": "מדיניות פרטיות",
+      "description": "איך Web Utils מטפל בנתונים: הכלים רצים בדפדפן; ניתוח ומודעות רק אחרי עוגיות."
+    },
+    "/terms": {
+      "title": "תנאי שימוש",
+      "description": "קראו את תנאי השימוש בערכת כלי הפיתוח של Web Utils."
+    }
+  }
+}

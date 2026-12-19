@@ -76,9 +76,10 @@ Web-Utils/
 │   ├── editor/  workspace/  format-tool/  preview-pane/  json/   # Features shared by several routes
 │   └── ui/                     # Radix & Tailwind UI primitives
 ├── hooks/                      # Shared React hooks
+├── lang/                       # One JSON file per language: en.json, fr.json, … (UI text, tool names, page titles)
 ├── lib/                        # Framework-free logic
 │   ├── catalog/                # Catalog registry (index.ts) and per-domain handlers
-│   ├── i18n/  seo/  og/        # Locales and translated SEO, tool metadata, OG cards
+│   ├── i18n/  seo/  og/        # Locale logic (loads lang/*.json), tool metadata, OG cards
 │   ├── workers/                # Typed worker protocol, client and handlers
 │   ├── image/  password/  video-to-mp3/   # Worker-backed processing (*.worker.ts)
 │   ├── constants/              # Tool registry (tools.ts), formats, GitHub links

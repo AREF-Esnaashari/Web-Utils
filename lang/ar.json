@@ -1,0 +1,373 @@
+{
+  "messages": {
+    "nav": {
+      "search": "ابحث عن الأدوات...",
+      "toggleTheme": "تبديل المظهر",
+      "toggleSidebar": "إظهار أو إخفاء الشريط الجانبي",
+      "language": "اللغة",
+      "home": "الرئيسية",
+      "github": "GitHub",
+      "star": "Star",
+      "discussions": "Discussions",
+      "contributors": "Contributors",
+      "favorite": "مفضلة",
+      "unfavorite": "إزالة من المفضلة",
+      "favorites": "المفضلة",
+      "languageSearch": "ابحث عن لغة"
+    },
+    "sidebar": {
+      "tools": "الأدوات",
+      "filter": "تصفية الأدوات...",
+      "noMatch": "لا توجد أدوات تطابق “{query}”.",
+      "docs": "التوثيق",
+      "settings": "الإعدادات",
+      "close": "إغلاق الشريط الجانبي",
+      "open": "فتح الشريط الجانبي"
+    },
+    "command": {
+      "title": "ابحث عن الأدوات",
+      "description": "الانتقال إلى أداة في Web Utils",
+      "empty": "لم يتم العثور على أدوات.",
+      "pages": "الصفحات"
+    },
+    "category": {
+      "core": "مساحة العمل",
+      "formats": "تنسيقات المستندات",
+      "time": "الوقت والتاريخ",
+      "crypto": "التشفير",
+      "media": "الوسائط والملفات",
+      "utilities": "أدوات مساعدة",
+      "pdf": "PDF والمستندات",
+      "images": "الصور",
+      "audio": "الصوت والفيديو",
+      "developer": "المطوّر",
+      "data": "البيانات والجداول",
+      "text": "النص والكتابة",
+      "design": "التصميم واللون",
+      "calc": "الحاسبات",
+      "security": "الأمان والخصوصية",
+      "business": "الأعمال والمالية",
+      "social": "التواصل والتسويق",
+      "files": "الملفات والأرشيف"
+    },
+    "footer": {
+      "docs": "المستندات",
+      "faq": "أسئلة",
+      "about": "حول",
+      "contact": "تواصل",
+      "privacy": "الخصوصية",
+      "terms": "الشروط",
+      "cookies": "إعدادات ملفات تعريف الارتباط"
+    },
+    "settings": {
+      "languageTitle": "اللغة",
+      "title": "الإعدادات",
+      "description": "أدر التفضيلات ومساحة العمل والسمات.",
+      "appearance": "المظهر",
+      "appearanceDescription": "خصّص شكل Web Utils.",
+      "light": "فاتح",
+      "dark": "داكن",
+      "system": "النظام",
+      "editor": "المحرر",
+      "editorDescription": "الإعدادات الافتراضية لمساحات Monaco.",
+      "fontSize": "حجم الخط",
+      "tabSize": "عرض الجدولة",
+      "time": "التاريخ والوقت",
+      "timeDescription": "تفضيلات التحويل الزمني وعرض الساعة.",
+      "timeZone": "المنطقة الزمنية",
+      "localTime": "التوقيت المحلي",
+      "epochFormat": "تنسيق العصر",
+      "seconds": "ثوانٍ (10 أرقام)",
+      "millis": "ملّي ثانية (13 رقمًا)",
+      "clockFormat": "تنسيق الساعة",
+      "hour12": "12 ساعة",
+      "hour24": "24 ساعة",
+      "data": "بياناتك",
+      "dataDescription": "صدّر أو استورد كل ما هو مخزّن في هذا المتصفح: المفضلة واللغة والسمة والمحرر وبيانات الأدوات. لا يُرفع شيء.",
+      "export": "تصدير كل البيانات",
+      "import": "استيراد كل البيانات",
+      "reset": "إعادة ضبط كل البيانات",
+      "resetConfirm": "مسح كل بيانات Web Utils في هذا المتصفح؟ ستُعاد تحميل الصفحة.",
+      "exported": "تم تصدير البيانات المحلية.",
+      "imported": "تم استيراد البيانات المحلية.",
+      "importError": "هذا الملف ليس نسخة احتياطية صالحة لـ Web Utils.",
+      "languageDescription": "اختر لغة الموقع بالكامل: القوائم والأدوات والصفحات."
+    },
+    "home": {
+      "title": "أدوات مجانية في المتصفح.",
+      "subtitle": "PDF وصور ورمز وبيانات. دون اتصال، دون رفع.",
+      "all": "الكل",
+      "ready": "جاهز",
+      "toolCount": "{count} أداة",
+      "noMatch": "لا توجد أدوات تطابق هذا البحث.",
+      "tryDifferent": "جرّب كلمة أخرى أو أعد ضبط عوامل التصفية.",
+      "clearFilters": "مسح التصفية",
+      "favoritesHint": "الأدوات التي ثبّتها. تبقى على هذا الجهاز.",
+      "listed": "مدرج",
+      "adsTitle": "معظم الأدوات تعمل بالكامل في المتصفح",
+      "adsDescription": "بدون تسجيل. يعالج Web Utils بياناتك محليًا بدل إرسالها إلى خادم.",
+      "adsCta": "اقرأ نهجنا",
+      "cookieBanner": "تعمل الأدوات في هذا المتصفح. نستخدم ملفات تعريف الارتباط للتحليلات والإعلانات.",
+      "cookiePrivacy": "سياسة الخصوصية",
+      "cookieDecline": "رفض",
+      "cookieAccept": "قبول",
+      "copyEpoch": "نسخ Unix epoch",
+      "copiedEpoch": "تم النسخ"
+    },
+    "status": {
+      "available": "متاح",
+      "comingSoon": "قريبًا",
+      "beta": "تجريبي"
+    },
+    "catalog": {
+      "generic": "{name} يعمل في متصفحك. تبقى الملفات على هذا الجهاز.",
+      "dropFiles": "أفلت الملفات",
+      "dropHint": "تُعالَج في هذا المتصفح. لا يُرفع شيء.",
+      "run": "تشغيل",
+      "working": "جارٍ العمل…",
+      "done": "تم.",
+      "error": "حدث خطأ.",
+      "input": "إدخال",
+      "result": "النتيجة",
+      "optionalText": "نص اختياري",
+      "filesSelected": "{count} ملفات",
+      "chooseFile": "اختر ملفًا"
+    },
+    "categoryDesc": {
+      "core": "بيئات رئيسية للبرمجة والمعاينة",
+      "formats": "عارضات HTML وXML وCSV والمزيد",
+      "time": "العصر الزمني والمناطق والمدة",
+      "crypto": "التجزئة والتشفير والنص الآمن",
+      "media": "محوّلات ومحررات للصور والفيديو",
+      "utilities": "مولّدات وأدوات يومية",
+      "pdf": "ادمج وقسّم وأدر وحوّل PDF في هذا التبويب",
+      "images": "غيّر الحجم وحوّل وعدّل الصور محليًا",
+      "audio": "اقطع وحوّل الصوت والفيديو على هذا الجهاز",
+      "developer": "ترميز وتجزئة وتنسيق",
+      "data": "CSV وJSON وجداول لا تغادر المتصفح",
+      "text": "عدّ وغيّر الحالة وأنشئ نصًا محليًا",
+      "design": "لوحات ألوان وتباين ومساعدات بصرية",
+      "calc": "حاسبات الوحدات والمالية والاستخدام اليومي",
+      "security": "تجزئة وترميز وفحوصات خصوصية على هذا الجهاز",
+      "business": "فواتير وفائدة ومساعدات مكتبية",
+      "social": "بطاقات وروابط UTM وصور اجتماعية",
+      "files": "اضغط وافحص دون رفع"
+    }
+  },
+  "toolNames": {
+    "Quick Draw": "رسم سريع",
+    "Text Editor": "محرر النصوص",
+    "Epoch Converter": "محوّل العصر",
+    "Password Generator & Checker": "مولّد ومدقّق كلمات المرور",
+    "UUID Generator": "مولّد UUID",
+    "Dummy File Generator": "مولّد ملفات تجريبية",
+    "SQL Visualizer": "عارض SQL",
+    "Code Typing Video": "فيديو كتابة الشيفرة",
+    "UML Diagram Editor": "محرر مخططات UML",
+    "Circuit Simulator": "محاكي الدوائر",
+    "Code Visualizer": "عارض الشيفرة",
+    "Video Editor": "محرر الفيديو",
+    "Image Editor": "محرر الصور",
+    "QR Code Generator": "مولّد رمز QR",
+    "API Client": "عميل API",
+    "Digital Signature": "التوقيع الرقمي",
+    "AI Image Checker": "فاحص صور الذكاء الاصطناعي",
+    "System Design": "تصميم الأنظمة",
+    "HTML Viewer & Live Preview": "عارض HTML",
+    "JSON Formatter & Validator": "منسّق JSON",
+    "YAML Formatter & Validator": "منسّق YAML",
+    "React JSX Viewer & Formatter": "عارض React JSX",
+    "Markdown Previewer": "معاينة Markdown",
+    "XML Formatter & Viewer": "منسّق XML",
+    "SVG Viewer & Editor": "عارض SVG",
+    "CSV Viewer & Editor": "عارض CSV",
+    "Android XML Layout Viewer": "عارض تخطيط Android XML"
+  },
+  "toolWords": {
+    "to": "إلى",
+    "generator": "مولّد",
+    "calculator": "حاسبة",
+    "converter": "محوّل",
+    "text": "نص",
+    "viewer": "عارض",
+    "editor": "محرر",
+    "formatter": "منسّق",
+    "extractor": "مستخرج",
+    "extract": "استخراج",
+    "maker": "منشئ",
+    "counter": "عداد",
+    "checker": "فاحص",
+    "analyzer": "محلل",
+    "splitter": "قاسم",
+    "split": "تقسيم",
+    "merge": "دمج",
+    "rotate": "تدوير",
+    "remove": "إزالة",
+    "image": "صورة",
+    "images": "صور",
+    "video": "فيديو",
+    "audio": "صوت",
+    "file": "ملف",
+    "color": "لون",
+    "add": "إضافة",
+    "random": "عشوائي",
+    "code": "شيفرة",
+    "table": "جدول",
+    "password": "كلمة المرور",
+    "watermark": "علامة مائية",
+    "word": "كلمات",
+    "page": "صفحة",
+    "date": "تاريخ",
+    "time": "وقت",
+    "invoice": "فاتورة",
+    "tool": "أداة",
+    "and": "و",
+    "from": "من",
+    "photo": "صورة",
+    "email": "بريد",
+    "size": "حجم",
+    "encrypt": "تشفير"
+  },
+  "pages": {
+    "/": {
+      "title": "Web Utils | معاينة الشيفرة وأدوات المطوّرين",
+      "description": "نسّق وحوّل ومعاينة وأنشئ في المتصفح. أدوات مجانية بلا حساب ولا رفع لأي ملف."
+    },
+    "/editor": {
+      "title": "محرر نصوص على الإنترنت بعلامات تبويب",
+      "description": "محرر نصوص في المتصفح على طريقة Notepad++: علامات تبويب وتلوين الصيغة لـ Markdown وJSON وHTML وJavaScript وSQL وPython والمزيد، مع حفظ تلقائي."
+    },
+    "/json-formatter": {
+      "title": "منسّق ومدقّق JSON",
+      "description": "نسّق JSON وتحقق منه وأصلحه ثم استعرضه كشجرة أو جدول. مجاني وخاص: لا يغادر JSON المتصفح."
+    },
+    "/html-preview": {
+      "title": "عارض ومعاينة HTML",
+      "description": "عاين HTML أثناء الكتابة مع Bootstrap 5 وTailwind CSS ثم افتح النتيجة بصفحة كاملة. عارض مجاني في المتصفح."
+    },
+    "/yaml-formatter": {
+      "title": "منسّق ومدقّق YAML",
+      "description": "تحقق من YAML وأعد محاذاته مع تلوين الصيغة. منسّق YAML مجاني في المتصفح."
+    },
+    "/react-preview": {
+      "title": "عارض ومنسّق React JSX",
+      "description": "اعرض ونسّق مكوّنات React JSX/TSX مع تلوين الصيغة. منسّق مجاني في المتصفح."
+    },
+    "/markdown-preview": {
+      "title": "معاينة Markdown",
+      "description": "اكتب Markdown وشاهد معاينة بأسلوب GitHub مع الجداول والقوائم وكتل الشيفرة. مجاني في المتصفح."
+    },
+    "/xml-formatter": {
+      "title": "منسّق وعارض XML",
+      "description": "جمّل XML وافحصه مع تلوين الصيغة. منسّق XML مجاني في المتصفح."
+    },
+    "/svg-viewer": {
+      "title": "عارض ومحرر SVG",
+      "description": "الصق شيفرة SVG وعاين الرسم بجانب التعليمات ثم نزّله. عارض SVG مجاني في المتصفح."
+    },
+    "/csv-viewer": {
+      "title": "عارض ومحرر CSV",
+      "description": "افتح CSV كجدول قابل للفرز والتحرير ثم انسخ أو نزّل. عارض CSV مجاني في المتصفح."
+    },
+    "/android-xml-viewer": {
+      "title": "عارض تخطيط Android XML",
+      "description": "عاين ملفات تخطيط Android XML مع تلوين السمات. مجاني في المتصفح."
+    },
+    "/draw": {
+      "title": "أداة الرسوم والمخططات",
+      "description": "ارسم المخططات والإطارات السلكية والأفكار يدوياً. يعمل بالكامل في المتصفح."
+    },
+    "/time": {
+      "title": "محوّل Epoch",
+      "description": "حوّل بين طوابع Unix والتواريخ المقروءة في المتصفح."
+    },
+    "/crypto": {
+      "title": "مولّد UUID",
+      "description": "أنشئ UUID الإصدار 4 لتطبيقاتك واختباراتك. على العميل فقط."
+    },
+    "/password": {
+      "title": "مولّد ومدقّق كلمات المرور",
+      "description": "أنشئ كلمات مرور قوية وافحص قوتها عبر WebAssembly. لا يُرفع شيء."
+    },
+    "/dummy": {
+      "title": "مولّد ملفات تجريبية",
+      "description": "أنشئ ملفات اختبار بأي حجم أو نوع. تُنشأ في المتصفح."
+    },
+    "/sql-visualization": {
+      "title": "عارض SQL",
+      "description": "حوّل CREATE TABLE إلى مخططات ER واستعلامات SELECT إلى أنابيب تنفيذ واضحة."
+    },
+    "/uml": {
+      "title": "محرر مخططات UML",
+      "description": "اكتب مخططات الصنف والتسلسل والنشاط والحالة وحالات الاستخدام كنص، عاينها وصدّر SVG أو PNG."
+    },
+    "/circuit": {
+      "title": "محاكي الدوائر",
+      "description": "وصّل البطاريات والمقاومات والمصابيح والLED والمفاتيح والمكثفات وشاهد الجهد والتيار مباشرة."
+    },
+    "/code-video": {
+      "title": "مولّد فيديو كتابة الشيفرة",
+      "description": "حوّل مقتطف شيفرة إلى فيديو كتابة ثم صدّر MP4 أو PNG. في المتصفح."
+    },
+    "/code-visualizer": {
+      "title": "عارض الشيفرة — منقّح خطوة بخطوة",
+      "description": "تنقّل في JavaScript أو Python سطراً بسطر وشاهد المتغيرات والمكدس والكومة مباشرة."
+    },
+    "/video-editor": {
+      "title": "محرر الفيديو",
+      "description": "قص فيديو واضبط السطوع والتباين والتشبع والدوران والقلب ثم صدّر WebM. في المتصفح."
+    },
+    "/image-editor": {
+      "title": "محرر الصور",
+      "description": "اقتص وغيّر الحجم ودُر واضبط الألوان ثم صدّر PNG أو JPEG. في المتصفح."
+    },
+    "/qr": {
+      "title": "مولّد رمز QR",
+      "description": "أنشئ رموز QR للروابط والنص والبريد والهاتف وWi-Fi. مجاني في المتصفح."
+    },
+    "/api-client": {
+      "title": "عميل API – مختبر طلبات HTTP",
+      "description": "أرسل GET وPOST وPUT وPATCH وDELETE، عدّل المعاملات والترويسات والجسم، افحص الرد وانسخه كـ cURL."
+    },
+    "/signature": {
+      "title": "التوقيع الرقمي – وقّع وتحقق من الملفات",
+      "description": "أنشئ زوج مفاتيح، وقّع نصاً أو ملفات وتحقق بـ ECDSA أو Ed25519 أو RSA-PSS عبر Web Crypto."
+    },
+    "/ai-image-checker": {
+      "title": "فاحص صور الذكاء الاصطناعي – بيانات الاعتماد والبيانات الوصفية",
+      "description": "اعرف إن كانت الصورة تحمل بيانات توليد ذكاء اصطناعي: C2PA وIPTC ومعلمات المولّد."
+    },
+    "/system-design": {
+      "title": "تصميم الأنظمة – صانع مخططات المعمارية",
+      "description": "اسحب موازنات التحميل والخدمات وقواعد البيانات والذاكرة المؤقتة والطوابير، وصّلها وصدّر SVG."
+    },
+    "/docs": {
+      "title": "وثائق API والنظام",
+      "description": "توثيق تقني لواجهة API ومراجع معمارية لمنظومة Web Utils."
+    },
+    "/about": {
+      "title": "حول",
+      "description": "مهمة Web Utils وميزاته وهندسته التي تقدّم الخصوصية أولاً."
+    },
+    "/contributors": {
+      "title": "المساهمون",
+      "description": "الأشخاص الذين يبنون Web Utils: الإيداعات وطلبات الدمج المدمجة وإحصاءات المستودع والنشاط الأسبوعي على GitHub."
+    },
+    "/faq": {
+      "title": "الأسئلة الشائعة",
+      "description": "إجابات عن استخدام الأدوات والخصوصية وتخزين البيانات."
+    },
+    "/contact": {
+      "title": "تواصل معنا",
+      "description": "تواصل مع فريق Web Utils للدعم أو الملاحظات أو الاستفسارات التجارية."
+    },
+    "/privacy": {
+      "title": "سياسة الخصوصية",
+      "description": "كيف تتعامل Web Utils مع بياناتك: الأدوات تعمل في المتصفح، والتحليلات والإعلانات بعد الموافقة على ملفات الارتباط."
+    },
+    "/terms": {
+      "title": "شروط الخدمة",
+      "description": "اقرأ شروط استخدام مجموعة أدوات المطوّرين في Web Utils."
+    }
+  }
+}

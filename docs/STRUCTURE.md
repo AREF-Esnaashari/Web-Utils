@@ -13,6 +13,7 @@ Background: Next.js is unopinionated about layout and lists three strategies (co
 | `hooks/` | React hooks shared by two or more places | Hooks used by one tool (colocate them) |
 | `lib/` | Framework-free TypeScript: tool logic, registries, i18n, SEO helpers, workers | `react`, `react-dom`, `@/components`, `@/hooks`, `@/app` (except `lib/seo/tool-seo.tsx`) |
 | `data/` | Static data files (`.json`, large content tables) | Code with behaviour |
+| `lang/` | One JSON file per language (`en.json`, `fr.json`, …): UI text (`messages`), tool names (`toolNames`, `toolWords`) and page titles (`pages`), loaded by `lib/i18n/lang.ts` | Code; strings shared across languages |
 | `types/` | Global ambient declarations (`*.d.ts`) | Types that belong to one module (export them from that module) |
 | `tests/unit/` | Vitest tests, one file per module under test | Test helpers shared by nothing |
 | `tests/e2e/` | Playwright specs, if browser tests are added again | |

@@ -1,0 +1,388 @@
+{
+  "messages": {
+    "nav": {
+      "search": "ツールを検索...",
+      "toggleTheme": "テーマを切り替え",
+      "toggleSidebar": "サイドバーを開閉",
+      "language": "言語",
+      "home": "ホーム",
+      "github": "GitHub",
+      "star": "Star",
+      "discussions": "Discussions",
+      "contributors": "Contributors",
+      "favorite": "お気に入り",
+      "unfavorite": "お気に入りを解除",
+      "favorites": "お気に入り",
+      "languageSearch": "言語を検索"
+    },
+    "sidebar": {
+      "tools": "ツール",
+      "filter": "ツールを絞り込む...",
+      "noMatch": "「{query}」に一致するツールはありません。",
+      "docs": "ドキュメント",
+      "settings": "設定",
+      "close": "サイドバーを閉じる",
+      "open": "サイドバーを開く"
+    },
+    "command": {
+      "title": "ツールを検索",
+      "description": "Web Utils のツールへ移動",
+      "empty": "ツールが見つかりません。",
+      "pages": "ページ"
+    },
+    "category": {
+      "core": "メインワークスペース",
+      "formats": "ドキュメント形式",
+      "time": "日付と時刻",
+      "crypto": "暗号",
+      "media": "メディアとファイル",
+      "utilities": "ユーティリティ",
+      "pdf": "PDF・文書",
+      "images": "画像",
+      "audio": "音声・動画",
+      "developer": "開発",
+      "data": "データ・表",
+      "text": "テキスト",
+      "design": "デザイン・色",
+      "calc": "電卓",
+      "security": "セキュリティ",
+      "business": "ビジネス・財務",
+      "social": "ソーシャル",
+      "files": "ファイル・圧縮"
+    },
+    "footer": {
+      "docs": "ドキュメント",
+      "faq": "FAQ",
+      "about": "概要",
+      "contact": "お問い合わせ",
+      "privacy": "プライバシー",
+      "terms": "利用規約",
+      "cookies": "Cookie 設定"
+    },
+    "settings": {
+      "languageTitle": "言語",
+      "title": "設定",
+      "description": "設定、ワークスペース、テーマを管理します。",
+      "appearance": "外観",
+      "appearanceDescription": "Web Utils の見た目を変更します。",
+      "light": "ライト",
+      "dark": "ダーク",
+      "system": "システム",
+      "editor": "エディタ",
+      "editorDescription": "Monaco ワークスペースの初期設定。",
+      "fontSize": "フォントサイズ",
+      "tabSize": "タブ幅",
+      "time": "日付と時刻",
+      "timeDescription": "エポック変換と時刻表示の初期値。",
+      "timeZone": "タイムゾーン",
+      "localTime": "ローカル時刻",
+      "epochFormat": "エポック形式",
+      "seconds": "秒（10桁）",
+      "millis": "ミリ秒（13桁）",
+      "clockFormat": "時計の形式",
+      "hour12": "12時間",
+      "hour24": "24時間",
+      "data": "あなたのデータ",
+      "dataDescription": "このブラウザに保存したすべてを書き出し／読み込みます。お気に入り、言語、テーマ、エディタ、ツールデータ。アップロードはしません。",
+      "export": "すべてのデータを書き出す",
+      "import": "すべてのデータを読み込む",
+      "reset": "すべてのデータをリセット",
+      "resetConfirm": "このブラウザの Web Utils データをすべて削除しますか？ページが再読み込みされます。",
+      "exported": "ローカルデータを書き出しました。",
+      "imported": "ローカルデータを読み込みました。",
+      "importError": "このファイルは有効な Web Utils バックアップではありません。",
+      "languageDescription": "サイト全体の言語：メニュー、ツール、ページ。"
+    },
+    "home": {
+      "title": "無料のブラウザツール。",
+      "subtitle": "PDF、画像、コード、データ。オフライン、アップロードなし。",
+      "all": "すべて",
+      "ready": "利用可",
+      "toolCount": "{count} 個のツール",
+      "noMatch": "検索に一致するツールはありません。",
+      "tryDifferent": "別のキーワードを試すか、フィルターをリセットしてください。",
+      "clearFilters": "フィルターをクリア",
+      "favoritesHint": "ピン留めしたツール。この端末に保存されます。",
+      "listed": "掲載",
+      "adsTitle": "ほとんどのツールはブラウザ内だけで動きます",
+      "adsDescription": "登録不要。Web Utils はサーバーへ送らず、端末上で処理します。",
+      "adsCta": "考え方を読む",
+      "cookieBanner": "ツールはこのブラウザで動作します。分析と広告にCookieを使います。",
+      "cookiePrivacy": "プライバシーポリシー",
+      "cookieDecline": "拒否",
+      "cookieAccept": "同意する",
+      "copyEpoch": "Unix epoch をコピー",
+      "copiedEpoch": "コピーしました"
+    },
+    "status": {
+      "available": "利用可",
+      "comingSoon": "近日公開",
+      "beta": "ベータ"
+    },
+    "catalog": {
+      "generic": "{name} はブラウザ内で動作します。ファイルはこの端末に残ります。",
+      "dropFiles": "ファイルをドロップ",
+      "dropHint": "このブラウザで処理します。アップロードしません。",
+      "run": "実行",
+      "working": "処理中…",
+      "done": "完了。",
+      "error": "エラーが発生しました。",
+      "input": "入力",
+      "result": "結果",
+      "optionalText": "任意のテキスト",
+      "filesSelected": "{count} 個のファイル",
+      "chooseFile": "ファイルを選択"
+    },
+    "categoryDesc": {
+      "core": "コーディングとプレビューのメイン環境",
+      "formats": "HTML、XML、CSV などのビューア",
+      "time": "エポック、タイムゾーン、期間",
+      "crypto": "ハッシュ、暗号化、安全なテキスト",
+      "media": "画像・動画の変換と編集",
+      "utilities": "ジェネレーターと日常ツール",
+      "pdf": "このタブで PDF を結合・分割・回転・変換",
+      "images": "画像を端末上でリサイズ・変換・編集",
+      "audio": "この端末で音声と動画をトリム・変換",
+      "developer": "エンコード、ハッシュ、フォーマッタ",
+      "data": "ブラウザから出ない CSV、JSON、表",
+      "text": "カウント、大文字小文字、テキスト生成",
+      "design": "パレット、コントラスト、ビジュアル補助",
+      "calc": "単位・金融・日常の電卓",
+      "security": "この端末でのハッシュとプライバシー確認",
+      "business": "請求、利息、オフィス補助",
+      "social": "カード、UTM、ソーシャル画像",
+      "files": "アップロードせずに zip の作成と確認"
+    }
+  },
+  "toolNames": {
+    "Quick Draw": "クイック描画",
+    "Text Editor": "テキストエディター",
+    "Epoch Converter": "エポック変換",
+    "Password Generator & Checker": "パスワード生成と判定",
+    "UUID Generator": "UUID ジェネレーター",
+    "Dummy File Generator": "ダミーファイル生成",
+    "SQL Visualizer": "SQL ビジュアライザー",
+    "Code Typing Video": "コードタイピング動画",
+    "UML Diagram Editor": "UML 図エディター",
+    "Circuit Simulator": "回路シミュレーター",
+    "Code Visualizer": "コードビジュアライザー",
+    "Video Editor": "動画エディター",
+    "Image Editor": "画像エディター",
+    "QR Code Generator": "QR コード生成",
+    "API Client": "API クライアント",
+    "Digital Signature": "デジタル署名",
+    "AI Image Checker": "AI 画像チェッカー",
+    "System Design": "システムデザイン",
+    "HTML Viewer & Live Preview": "HTML ビューア",
+    "JSON Formatter & Validator": "JSON フォーマッター",
+    "YAML Formatter & Validator": "YAML フォーマッター",
+    "React JSX Viewer & Formatter": "React JSX ビューア",
+    "Markdown Previewer": "Markdown プレビュー",
+    "XML Formatter & Viewer": "XML フォーマッター",
+    "SVG Viewer & Editor": "SVG ビューア",
+    "CSV Viewer & Editor": "CSV ビューア",
+    "Android XML Layout Viewer": "Android XML レイアウト"
+  },
+  "toolWords": {
+    "to": "→",
+    "generator": "ジェネレーター",
+    "calculator": "電卓",
+    "converter": "変換",
+    "text": "テキスト",
+    "viewer": "ビューア",
+    "editor": "エディター",
+    "formatter": "フォーマッター",
+    "extractor": "抽出",
+    "extract": "抽出",
+    "maker": "メーカー",
+    "counter": "カウンター",
+    "checker": "チェッカー",
+    "analyzer": "アナライザー",
+    "splitter": "分割",
+    "split": "分割",
+    "merge": "結合",
+    "rotate": "回転",
+    "remove": "削除",
+    "image": "画像",
+    "images": "画像",
+    "video": "動画",
+    "audio": "音声",
+    "file": "ファイル",
+    "color": "カラー",
+    "add": "追加",
+    "random": "ランダム",
+    "code": "コード",
+    "table": "表",
+    "validator": "バリデーター",
+    "decoder": "デコーダー",
+    "encoder": "エンコーダー",
+    "compress": "圧縮",
+    "resize": "リサイズ",
+    "crop": "切り抜き",
+    "reverse": "反転",
+    "preview": "プレビュー",
+    "password": "パスワード",
+    "watermark": "透かし",
+    "word": "単語",
+    "page": "ページ",
+    "pages": "ページ",
+    "date": "日付",
+    "time": "時間",
+    "signature": "署名",
+    "invoice": "請求書",
+    "tool": "ツール",
+    "and": "と",
+    "from": "から",
+    "photo": "写真",
+    "email": "メール",
+    "character": "文字",
+    "line": "行",
+    "lines": "行",
+    "size": "サイズ",
+    "encrypt": "暗号化",
+    "percentage": "パーセント",
+    "unit": "単位"
+  },
+  "pages": {
+    "/": {
+      "title": "Web Utils | コードプレビューと開発者ツール",
+      "description": "ブラウザ内で整形・変換・プレビュー・生成。無料、登録不要、アップロードなし。"
+    },
+    "/editor": {
+      "title": "タブ付きオンラインテキストエディター",
+      "description": "Notepad++ のようなブラウザ内テキストエディター。タブ、Markdown・JSON・HTML・JavaScript・SQL・Python などのハイライト、自動保存に対応。"
+    },
+    "/json-formatter": {
+      "title": "JSON フォーマッターとバリデーター",
+      "description": "JSON を整形・検証・修復し、ツリーや表で確認。無料でプライベート。JSON はブラウザから出ません。"
+    },
+    "/html-preview": {
+      "title": "HTML ビューアーとライブプレビュー",
+      "description": "入力しながら HTML をプレビュー。Bootstrap 5 と Tailwind CSS に対応し、全画面でも表示。ブラウザ内の無料ビューアー。"
+    },
+    "/yaml-formatter": {
+      "title": "YAML フォーマッターとバリデーター",
+      "description": "YAML を検証してインデントし直し、シンタックスハイライト付きで表示。ブラウザ内の無料フォーマッター。"
+    },
+    "/react-preview": {
+      "title": "React JSX ビューアーとフォーマッター",
+      "description": "React の JSX/TSX コンポーネントを表示・整形。ブラウザ内の無料フォーマッター。"
+    },
+    "/markdown-preview": {
+      "title": "Markdown プレビューアー",
+      "description": "Markdown を書いて GitHub 風のライブプレビューを表示。表、タスク、コードブロック対応。ブラウザ内で無料。"
+    },
+    "/xml-formatter": {
+      "title": "XML フォーマッターとビューアー",
+      "description": "XML を整形し、シンタックスハイライトで確認。ブラウザ内の無料フォーマッター。"
+    },
+    "/svg-viewer": {
+      "title": "SVG ビューアーとエディター",
+      "description": "SVG コードを貼ってグラフィックをすぐプレビューし、ダウンロード。ブラウザ内の無料ビューアー。"
+    },
+    "/csv-viewer": {
+      "title": "CSV ビューアーとエディター",
+      "description": "CSV を並べ替え・編集できる表で開き、コピーまたはダウンロード。ブラウザ内で無料。"
+    },
+    "/android-xml-viewer": {
+      "title": "Android XML レイアウトビューアー",
+      "description": "Android の XML レイアウトを属性ハイライト付きでプレビュー。ブラウザ内で無料。"
+    },
+    "/draw": {
+      "title": "図と描画ツール",
+      "description": "フリーハンドのキャンバスで図、ワイヤーフレーム、アイデアをスケッチ。すべてブラウザ内。"
+    },
+    "/time": {
+      "title": "Epoch コンバーター",
+      "description": "Unix タイムスタンプと読みやすい日付をブラウザで変換。"
+    },
+    "/crypto": {
+      "title": "UUID ジェネレーター",
+      "description": "アプリとテスト用に UUID v4 を生成。すべてクライアント側。"
+    },
+    "/password": {
+      "title": "パスワード生成と強度チェック",
+      "description": "強いパスワードを生成し、WebAssembly で漏洩データベースと照合。アップロードなし。"
+    },
+    "/dummy": {
+      "title": "ダミーファイル生成",
+      "description": "テスト用に任意のサイズ・種類のプレースホルダーファイルをブラウザで生成。"
+    },
+    "/sql-visualization": {
+      "title": "SQL ビジュアライザー",
+      "description": "CREATE TABLE を ER 図に、SELECT を読みやすい実行パイプラインに変換。"
+    },
+    "/uml": {
+      "title": "UML 図エディター",
+      "description": "クラス、シーケンス、アクティビティ、状態、ユースケースをテキストで書き、ライブプレビューして SVG または PNG で書き出し。"
+    },
+    "/circuit": {
+      "title": "回路シミュレーター",
+      "description": "電池、抵抗、電球、LED、スイッチ、コンデンサを配線し、電圧と電流をライブで確認。"
+    },
+    "/code-video": {
+      "title": "コードタイピング動画ジェネレーター",
+      "description": "コード断片をタイピング動画にして MP4 または PNG で書き出し。ブラウザ内。"
+    },
+    "/code-visualizer": {
+      "title": "コードビジュアライザー — ステップ実行デバッガー",
+      "description": "JavaScript または Python を 1 行ずつ実行し、変数・コールスタック・ヒープをライブ表示。"
+    },
+    "/video-editor": {
+      "title": "動画エディター",
+      "description": "動画をトリムし、明るさ・コントラスト・彩度・回転・反転を調整して WebM 書き出し。ブラウザ内。"
+    },
+    "/image-editor": {
+      "title": "画像エディター",
+      "description": "切り抜き、リサイズ、回転、色調整のあと PNG または JPEG で書き出し。ブラウザ内。"
+    },
+    "/qr": {
+      "title": "QR コードジェネレーター",
+      "description": "URL、テキスト、メール、電話、Wi-Fi 用の QR を生成。ブラウザ内で無料。"
+    },
+    "/api-client": {
+      "title": "API クライアント – HTTP リクエストテスター",
+      "description": "GET / POST / PUT / PATCH / DELETE を送り、パラメータ・ヘッダー・本文を編集し、応答を確認して cURL でコピー。"
+    },
+    "/signature": {
+      "title": "デジタル署名 – ファイルの署名と検証",
+      "description": "鍵ペアを作り、テキストやファイルに署名し、ECDSA / Ed25519 / RSA-PSS（Web Crypto）で検証。"
+    },
+    "/ai-image-checker": {
+      "title": "AI 画像チェッカー – Content Credentials とメタデータ",
+      "description": "画像に AI 生成メタデータがあるか確認。C2PA、IPTC、生成パラメータ。"
+    },
+    "/system-design": {
+      "title": "システム設計 – アーキテクチャ図メーカー",
+      "description": "ロードバランサー、サービス、DB、キャッシュ、キューを配置してつなぎ、SVG で書き出し。"
+    },
+    "/docs": {
+      "title": "API とシステムドキュメント",
+      "description": "Web Utils の技術 API ドキュメントとアーキテクチャ資料。"
+    },
+    "/about": {
+      "title": "概要",
+      "description": "Web Utils のミッション、機能、プライバシー優先のアーキテクチャ。"
+    },
+    "/contributors": {
+      "title": "コントリビューター",
+      "description": "Web Utils を作る人たち：GitHub のコミット、マージされたプルリクエスト、リポジトリの統計、週ごとの活動。"
+    },
+    "/faq": {
+      "title": "よくある質問",
+      "description": "ツールの使い方、プライバシー、データの保存についてのよくある質問。"
+    },
+    "/contact": {
+      "title": "お問い合わせ",
+      "description": "サポート、フィードバック、ビジネスのご相談は Web Utils チームへ。"
+    },
+    "/privacy": {
+      "title": "プライバシーポリシー",
+      "description": "データの扱い：ツールはブラウザ内で処理。分析と広告は Cookie 同意後のみ。"
+    },
+    "/terms": {
+      "title": "利用規約",
+      "description": "Web Utils の開発者向けツールを使うための利用規約。"
+    }
+  }
+}

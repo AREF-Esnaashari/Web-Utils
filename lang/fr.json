@@ -1,0 +1,388 @@
+{
+  "messages": {
+    "nav": {
+      "search": "Rechercher des outils...",
+      "toggleTheme": "Changer de thème",
+      "toggleSidebar": "Afficher ou masquer le menu",
+      "language": "Langue",
+      "home": "Accueil",
+      "github": "GitHub",
+      "star": "Star",
+      "discussions": "Discussions",
+      "contributors": "Contributors",
+      "favorite": "Favori",
+      "unfavorite": "Retirer des favoris",
+      "favorites": "Favoris",
+      "languageSearch": "Rechercher une langue"
+    },
+    "sidebar": {
+      "tools": "Outils",
+      "filter": "Filtrer les outils...",
+      "noMatch": "Aucun outil ne correspond à « {query} ».",
+      "docs": "Documentation",
+      "settings": "Paramètres",
+      "close": "Fermer le menu",
+      "open": "Ouvrir le menu"
+    },
+    "command": {
+      "title": "Rechercher des outils",
+      "description": "Aller vers un outil Web Utils",
+      "empty": "Aucun outil trouvé.",
+      "pages": "Pages"
+    },
+    "category": {
+      "core": "Espace de travail",
+      "formats": "Formats de documents",
+      "time": "Date et heure",
+      "crypto": "Cryptographie",
+      "media": "Médias et fichiers",
+      "utilities": "Utilitaires",
+      "pdf": "PDF et documents",
+      "images": "Images",
+      "audio": "Audio et vidéo",
+      "developer": "Développement",
+      "data": "Données et tableurs",
+      "text": "Texte et écriture",
+      "design": "Design et couleur",
+      "calc": "Calculateurs",
+      "security": "Sécurité et confidentialité",
+      "business": "Business et finance",
+      "social": "Social et marketing",
+      "files": "Fichiers et archives"
+    },
+    "footer": {
+      "docs": "Docs",
+      "faq": "FAQ",
+      "about": "À propos",
+      "contact": "Contact",
+      "privacy": "Confidentialité",
+      "terms": "Conditions",
+      "cookies": "Paramètres des cookies"
+    },
+    "settings": {
+      "languageTitle": "Langue",
+      "title": "Paramètres",
+      "description": "Gérez préférences, espace de travail et thèmes.",
+      "appearance": "Apparence",
+      "appearanceDescription": "Personnalisez l’apparence de Web Utils.",
+      "light": "Clair",
+      "dark": "Sombre",
+      "system": "Système",
+      "editor": "Éditeur",
+      "editorDescription": "Réglages par défaut des espaces Monaco.",
+      "fontSize": "Taille de police",
+      "tabSize": "Taille de tabulation",
+      "time": "Date et heure",
+      "timeDescription": "Préférences d’epoch et d’affichage de l’heure.",
+      "timeZone": "Fuseau horaire",
+      "localTime": "Heure locale",
+      "epochFormat": "Format d’epoch",
+      "seconds": "Secondes (10 chiffres)",
+      "millis": "Millisecondes (13 chiffres)",
+      "clockFormat": "Format de l’horloge",
+      "hour12": "12 heures",
+      "hour24": "24 heures",
+      "data": "Vos données",
+      "dataDescription": "Exportez ou importez tout ce qui est stocké dans ce navigateur : favoris, langue, thème, éditeur et données d’outils. Rien n’est envoyé.",
+      "export": "Exporter toutes les données",
+      "import": "Importer toutes les données",
+      "reset": "Réinitialiser toutes les données",
+      "resetConfirm": "Effacer toutes les données Web Utils de ce navigateur ? La page va se recharger.",
+      "exported": "Données locales exportées.",
+      "imported": "Données locales importées.",
+      "importError": "Ce fichier n’est pas une sauvegarde Web Utils valide.",
+      "languageDescription": "Choisissez la langue de tout le site : menus, outils et pages."
+    },
+    "home": {
+      "title": "Outils gratuits dans le navigateur.",
+      "subtitle": "PDF, images, code et données. Hors ligne, sans envoi.",
+      "all": "Tous",
+      "ready": "Prêts",
+      "toolCount": "{count} outils",
+      "noMatch": "Aucun outil ne correspond à cette recherche.",
+      "tryDifferent": "Essayez un autre mot, ou réinitialisez les filtres.",
+      "clearFilters": "Effacer les filtres",
+      "favoritesHint": "Outils que vous avez épinglés. Ils restent sur cet appareil.",
+      "listed": "Listé",
+      "adsTitle": "La plupart des outils s’exécutent dans votre navigateur",
+      "adsDescription": "Sans inscription. Web Utils traite vos données en local au lieu de les envoyer à un serveur.",
+      "adsCta": "Notre approche",
+      "cookieBanner": "Les outils s’exécutent dans ce navigateur. Nous utilisons des cookies pour l’analyse et la publicité.",
+      "cookiePrivacy": "Politique de confidentialité",
+      "cookieDecline": "Refuser",
+      "cookieAccept": "Accepter",
+      "copyEpoch": "Copier l’epoch Unix",
+      "copiedEpoch": "Epoch copié"
+    },
+    "status": {
+      "available": "Disponible",
+      "comingSoon": "Bientôt",
+      "beta": "Bêta"
+    },
+    "catalog": {
+      "generic": "{name} s’exécute dans votre navigateur. Les fichiers restent sur cet appareil.",
+      "dropFiles": "Déposez des fichiers",
+      "dropHint": "Traitement dans ce navigateur. Rien n’est envoyé.",
+      "run": "Lancer",
+      "working": "Traitement…",
+      "done": "Terminé.",
+      "error": "Une erreur s’est produite.",
+      "input": "Entrée",
+      "result": "Résultat",
+      "optionalText": "Texte facultatif",
+      "filesSelected": "{count} fichiers",
+      "chooseFile": "Choisir un fichier"
+    },
+    "categoryDesc": {
+      "core": "Espaces principaux pour coder et prévisualiser",
+      "formats": "Visionneuses HTML, XML, CSV et plus",
+      "time": "Epoch, fuseaux et durées",
+      "crypto": "Hachage, chiffrement et texte sûr",
+      "media": "Convertisseurs et éditeurs image/vidéo",
+      "utilities": "Générateurs et utilitaires du quotidien",
+      "pdf": "Fusionner, découper, pivoter et convertir des PDF ici",
+      "images": "Redimensionner, convertir et retoucher en local",
+      "audio": "Couper et convertir audio et vidéo sur cet appareil",
+      "developer": "Encodeurs, hashers et formateurs",
+      "data": "CSV, JSON et tableaux qui ne quittent pas le navigateur",
+      "text": "Compter, changer la casse et générer du texte en local",
+      "design": "Palettes, contraste et aides visuelles",
+      "calc": "Calculateurs d’unités, finance et quotidien",
+      "security": "Hachage, encodage et confidentialité sur cet appareil",
+      "business": "Factures, intérêts et aides de bureau",
+      "social": "Cartes, liens UTM et images sociales",
+      "files": "Zipper et inspecter sans envoyer"
+    }
+  },
+  "toolNames": {
+    "Quick Draw": "Dessin rapide",
+    "Text Editor": "Éditeur de texte",
+    "Epoch Converter": "Convertisseur d’epoch",
+    "Password Generator & Checker": "Générateur et vérificateur de mots de passe",
+    "UUID Generator": "Générateur d’UUID",
+    "Dummy File Generator": "Générateur de fichiers factices",
+    "SQL Visualizer": "Visualiseur SQL",
+    "Code Typing Video": "Vidéo de frappe de code",
+    "UML Diagram Editor": "Éditeur de diagrammes UML",
+    "Circuit Simulator": "Simulateur de circuits",
+    "Code Visualizer": "Visualiseur de code",
+    "Video Editor": "Éditeur vidéo",
+    "Image Editor": "Éditeur d’images",
+    "QR Code Generator": "Générateur de QR code",
+    "API Client": "Client API",
+    "Digital Signature": "Signature numérique",
+    "AI Image Checker": "Vérificateur d’image IA",
+    "System Design": "Conception de systèmes",
+    "HTML Viewer & Live Preview": "Visionneuse HTML en direct",
+    "JSON Formatter & Validator": "Formateur et validateur JSON",
+    "YAML Formatter & Validator": "Formateur et validateur YAML",
+    "React JSX Viewer & Formatter": "Visionneuse React JSX",
+    "Markdown Previewer": "Aperçu Markdown",
+    "XML Formatter & Viewer": "Formateur et visionneuse XML",
+    "SVG Viewer & Editor": "Visionneuse et éditeur SVG",
+    "CSV Viewer & Editor": "Visionneuse et éditeur CSV",
+    "Android XML Layout Viewer": "Visionneuse de layouts Android XML"
+  },
+  "toolWords": {
+    "to": "vers",
+    "generator": "générateur",
+    "calculator": "calculatrice",
+    "converter": "convertisseur",
+    "text": "texte",
+    "viewer": "visionneuse",
+    "editor": "éditeur",
+    "formatter": "formateur",
+    "extractor": "extracteur",
+    "extract": "extraire",
+    "maker": "créateur",
+    "counter": "compteur",
+    "checker": "vérificateur",
+    "analyzer": "analyseur",
+    "splitter": "diviseur",
+    "split": "diviser",
+    "merge": "fusionner",
+    "rotate": "pivoter",
+    "remove": "retirer",
+    "image": "image",
+    "images": "images",
+    "video": "vidéo",
+    "audio": "audio",
+    "file": "fichier",
+    "color": "couleur",
+    "add": "ajouter",
+    "random": "aléatoire",
+    "code": "code",
+    "table": "tableau",
+    "validator": "validateur",
+    "decoder": "décodeur",
+    "encoder": "encodeur",
+    "compress": "compresser",
+    "resize": "redimensionner",
+    "crop": "rognage",
+    "reverse": "inverser",
+    "preview": "aperçu",
+    "password": "mot de passe",
+    "watermark": "filigrane",
+    "word": "mots",
+    "page": "page",
+    "pages": "pages",
+    "date": "date",
+    "time": "temps",
+    "signature": "signature",
+    "invoice": "facture",
+    "tool": "outil",
+    "and": "et",
+    "from": "depuis",
+    "photo": "photo",
+    "email": "e-mail",
+    "character": "caractères",
+    "line": "ligne",
+    "lines": "lignes",
+    "size": "taille",
+    "encrypt": "chiffrer",
+    "percentage": "pourcentage",
+    "unit": "unité"
+  },
+  "pages": {
+    "/": {
+      "title": "Web Utils | Aperçu de code et outils pour développeurs",
+      "description": "Formatez, convertissez, prévisualisez et générez dans le navigateur. Gratuit, sans compte, rien n’est envoyé."
+    },
+    "/editor": {
+      "title": "Éditeur de texte en ligne avec onglets",
+      "description": "Éditeur de texte dans le navigateur façon Notepad++ : onglets, coloration syntaxique pour Markdown, JSON, HTML, JavaScript, SQL, Python et plus, avec sauvegarde automatique."
+    },
+    "/json-formatter": {
+      "title": "Formateur et validateur JSON",
+      "description": "Formatez, validez et réparez du JSON, puis explorez-le en arbre ou en tableau. Gratuit et privé : le JSON reste dans le navigateur."
+    },
+    "/html-preview": {
+      "title": "Visionneuse et aperçu HTML",
+      "description": "Prévisualisez le HTML en tapant, avec Bootstrap 5 et Tailwind CSS, puis ouvrez le résultat en pleine page. Gratuit dans le navigateur."
+    },
+    "/yaml-formatter": {
+      "title": "Formateur et validateur YAML",
+      "description": "Validez et réindentez du YAML avec coloration syntaxique. Formateur YAML gratuit dans le navigateur."
+    },
+    "/react-preview": {
+      "title": "Visionneuse et formateur React JSX",
+      "description": "Affichez et formatez des composants React JSX/TSX avec coloration. Formateur gratuit dans le navigateur."
+    },
+    "/markdown-preview": {
+      "title": "Aperçu Markdown",
+      "description": "Écrivez du Markdown et voyez un aperçu GitHub avec tableaux, listes de tâches et blocs de code. Gratuit dans le navigateur."
+    },
+    "/xml-formatter": {
+      "title": "Formateur et visionneuse XML",
+      "description": "Mettez le XML en forme et inspectez-le avec coloration. Formateur XML gratuit dans le navigateur."
+    },
+    "/svg-viewer": {
+      "title": "Visionneuse et éditeur SVG",
+      "description": "Collez du SVG, prévisualisez le graphique à côté du code, puis téléchargez. Visionneuse SVG gratuite dans le navigateur."
+    },
+    "/csv-viewer": {
+      "title": "Visionneuse et éditeur CSV",
+      "description": "Ouvrez un CSV en tableau triable et modifiable, puis copiez ou téléchargez. Gratuit dans le navigateur."
+    },
+    "/android-xml-viewer": {
+      "title": "Visionneuse de layouts XML Android",
+      "description": "Prévisualisez des layouts XML Android avec coloration des attributs. Gratuit dans le navigateur."
+    },
+    "/draw": {
+      "title": "Outil de diagrammes et de dessin",
+      "description": "Esquissez diagrammes, wireframes et idées à main levée. Entièrement dans le navigateur."
+    },
+    "/time": {
+      "title": "Convertisseur epoch",
+      "description": "Convertissez horodatages Unix et dates lisibles dans le navigateur."
+    },
+    "/crypto": {
+      "title": "Générateur d’UUID",
+      "description": "Générez des UUID v4 pour vos applications et tests. Uniquement côté client."
+    },
+    "/password": {
+      "title": "Générateur et vérificateur de mots de passe",
+      "description": "Générez des mots de passe forts et vérifiez-les avec WebAssembly. Rien n’est envoyé."
+    },
+    "/dummy": {
+      "title": "Générateur de fichiers factices",
+      "description": "Créez des fichiers de test de n’importe quelle taille ou type. Générés dans le navigateur."
+    },
+    "/sql-visualization": {
+      "title": "Visualiseur SQL",
+      "description": "Transformez CREATE TABLE en diagrammes ER et SELECT en pipelines d’exécution lisibles."
+    },
+    "/uml": {
+      "title": "Éditeur de diagrammes UML",
+      "description": "Écrivez classes, séquences, activités, états et cas d’usage en texte, prévisualisez et exportez en SVG ou PNG."
+    },
+    "/circuit": {
+      "title": "Simulateur de circuits",
+      "description": "Branchez piles, résistances, ampoules, LED, interrupteurs et condensateurs et voyez tensions et courants en direct."
+    },
+    "/code-video": {
+      "title": "Générateur de vidéo de frappe de code",
+      "description": "Transformez un extrait en vidéo de frappe, exportez en MP4 ou PNG. Dans le navigateur."
+    },
+    "/code-visualizer": {
+      "title": "Visualiseur de code — débogueur pas à pas",
+      "description": "Parcourez JavaScript ou Python ligne par ligne et voyez variables, pile et tas en direct."
+    },
+    "/video-editor": {
+      "title": "Éditeur vidéo",
+      "description": "Rognez une vidéo, ajustez luminosité, contraste, saturation, rotation et retournement, exportez en WebM. Dans le navigateur."
+    },
+    "/image-editor": {
+      "title": "Éditeur d’images",
+      "description": "Rognez, redimensionnez, faites pivoter et ajustez les couleurs, puis exportez en PNG ou JPEG. Dans le navigateur."
+    },
+    "/qr": {
+      "title": "Générateur de codes QR",
+      "description": "Générez des QR pour URL, texte, e-mail, téléphone et Wi-Fi. Gratuit dans le navigateur."
+    },
+    "/api-client": {
+      "title": "Client API – testeur de requêtes HTTP",
+      "description": "Envoyez GET, POST, PUT, PATCH et DELETE, modifiez params, en-têtes et corps, inspectez la réponse, copiez en cURL."
+    },
+    "/signature": {
+      "title": "Signature numérique – signer et vérifier",
+      "description": "Générez une paire de clés, signez texte ou fichiers, vérifiez avec ECDSA, Ed25519 ou RSA-PSS (Web Crypto)."
+    },
+    "/ai-image-checker": {
+      "title": "Vérificateur d’images IA – identifiants et métadonnées",
+      "description": "Voyez si une image porte des métadonnées d’IA : C2PA, IPTC et paramètres du générateur."
+    },
+    "/system-design": {
+      "title": "Conception système – créateur de diagrammes d’architecture",
+      "description": "Glissez équilibreurs, services, bases, caches et files, reliez-les et exportez en SVG."
+    },
+    "/docs": {
+      "title": "Docs API et système",
+      "description": "Documentation technique de l’API et références d’architecture de Web Utils."
+    },
+    "/about": {
+      "title": "À propos",
+      "description": "La mission, les fonctions et l’architecture axée sur la vie privée de Web Utils."
+    },
+    "/contributors": {
+      "title": "Contributeurs",
+      "description": "Les personnes qui créent Web Utils : commits, pull requests fusionnées, statistiques du dépôt et activité hebdomadaire sur GitHub."
+    },
+    "/faq": {
+      "title": "Questions fréquentes",
+      "description": "Réponses sur l’utilisation des outils, la confidentialité et le stockage des données."
+    },
+    "/contact": {
+      "title": "Contact",
+      "description": "Contactez l’équipe Web Utils pour le support, les retours ou les demandes professionnelles."
+    },
+    "/privacy": {
+      "title": "Politique de confidentialité",
+      "description": "Traitement des données : les outils s’exécutent dans le navigateur ; analytics et pubs uniquement après les cookies."
+    },
+    "/terms": {
+      "title": "Conditions d’utilisation",
+      "description": "Lisez les conditions d’utilisation de la suite d’outils Web Utils."
+    }
+  }
+}

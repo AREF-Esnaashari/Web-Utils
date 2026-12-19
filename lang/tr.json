@@ -1,0 +1,297 @@
+{
+  "messages": {
+    "nav": {
+      "search": "Araç ara...",
+      "toggleTheme": "Temayı değiştir",
+      "toggleSidebar": "Kenar çubuğunu aç veya kapat",
+      "language": "Dil",
+      "home": "Ana sayfa",
+      "github": "GitHub",
+      "star": "Star",
+      "discussions": "Discussions",
+      "contributors": "Contributors",
+      "favorite": "Favori",
+      "unfavorite": "Favoriden çıkar",
+      "favorites": "Favoriler",
+      "languageSearch": "Dil ara"
+    },
+    "sidebar": {
+      "tools": "Araçlar",
+      "filter": "Araçları süz...",
+      "noMatch": "“{query}” ile eşleşen araç yok.",
+      "docs": "Belgeler",
+      "settings": "Ayarlar",
+      "close": "Kenar çubuğunu kapat",
+      "open": "Kenar çubuğunu aç"
+    },
+    "command": {
+      "title": "Araç ara",
+      "description": "Bir Web Utils aracına git",
+      "empty": "Araç bulunamadı.",
+      "pages": "Sayfalar"
+    },
+    "category": {
+      "core": "Çalışma alanı",
+      "formats": "Belge biçimleri",
+      "time": "Tarih ve saat",
+      "crypto": "Kriptografi",
+      "media": "Medya ve dosyalar",
+      "utilities": "Yardımcı araçlar",
+      "pdf": "PDF ve belgeler",
+      "images": "Görseller",
+      "audio": "Ses ve video",
+      "developer": "Geliştirici",
+      "data": "Veri ve tablolar",
+      "text": "Metin ve yazım",
+      "design": "Tasarım ve renk",
+      "calc": "Hesaplayıcılar",
+      "security": "Güvenlik ve gizlilik",
+      "business": "İş ve finans",
+      "social": "Sosyal ve pazarlama",
+      "files": "Dosyalar ve arşivler"
+    },
+    "footer": {
+      "docs": "Belgeler",
+      "faq": "SSS",
+      "about": "Hakkında",
+      "contact": "İletişim",
+      "privacy": "Gizlilik",
+      "terms": "Şartlar",
+      "cookies": "Çerez ayarları"
+    },
+    "settings": {
+      "languageTitle": "Dil",
+      "title": "Ayarlar",
+      "description": "Tercihleri, çalışma alanını ve temaları yönetin.",
+      "appearance": "Görünüm",
+      "appearanceDescription": "Web Utils görünümünü özelleştirin.",
+      "light": "Açık",
+      "dark": "Koyu",
+      "system": "Sistem",
+      "editor": "Düzenleyici",
+      "editorDescription": "Monaco çalışma alanlarının varsayılanları.",
+      "fontSize": "Yazı tipi boyutu",
+      "tabSize": "Sekme boyutu",
+      "time": "Tarih ve saat",
+      "timeDescription": "Epoch ve saat gösterimi tercihleri.",
+      "timeZone": "Saat dilimi",
+      "localTime": "Yerel saat",
+      "epochFormat": "Epoch biçimi",
+      "seconds": "Saniye (10 basamak)",
+      "millis": "Milisaniye (13 basamak)",
+      "clockFormat": "Saat biçimi",
+      "hour12": "12 saat",
+      "hour24": "24 saat",
+      "data": "Verileriniz",
+      "dataDescription": "Bu tarayıcıdaki her şeyi dışa veya içe aktarın: favoriler, dil, tema, düzenleyici ve araç verileri. Hiçbir şey yüklenmez.",
+      "export": "Tüm verileri dışa aktar",
+      "import": "Tüm verileri içe aktar",
+      "reset": "Tüm verileri sıfırla",
+      "resetConfirm": "Bu tarayıcıdaki tüm Web Utils verileri silinsin mi? Sayfa yeniden yüklenir.",
+      "exported": "Yerel veriler dışa aktarıldı.",
+      "imported": "Yerel veriler içe aktarıldı.",
+      "importError": "Bu dosya geçerli bir Web Utils yedeği değil.",
+      "languageDescription": "Tüm sitenin dilini seçin: menüler, araçlar ve sayfalar."
+    },
+    "home": {
+      "title": "Ücretsiz tarayıcı araçları.",
+      "subtitle": "PDF, görseller, kod ve veri. Çevrimdışı, yükleme yok.",
+      "all": "Tümü",
+      "ready": "Hazır",
+      "toolCount": "{count} araç",
+      "noMatch": "Bu aramayla eşleşen araç yok.",
+      "tryDifferent": "Başka bir sözcük deneyin veya süzgeçleri sıfırlayın.",
+      "clearFilters": "Filtreleri temizle",
+      "favoritesHint": "Sabitlediğiniz araçlar. Bu cihazda kalır.",
+      "listed": "Listelendi",
+      "adsTitle": "Araçların çoğu tarayıcınızda çalışır",
+      "adsDescription": "Hesap gerekmez. Web Utils verilerinizi sunucuya göndermeden yerelde işler.",
+      "adsCta": "Yaklaşımımızı okuyun",
+      "cookieBanner": "Araçlar bu tarayıcıda çalışır. Analiz ve reklamlar için çerez kullanırız.",
+      "cookiePrivacy": "Gizlilik politikası",
+      "cookieDecline": "Reddet",
+      "cookieAccept": "Kabul et",
+      "copyEpoch": "Copy Unix epoch",
+      "copiedEpoch": "Copied epoch"
+    },
+    "status": {
+      "available": "Kullanılabilir",
+      "comingSoon": "Yakında",
+      "beta": "Beta"
+    },
+    "catalog": {
+      "generic": "{name} tarayıcınızda çalışır. Dosyalar bu cihazda kalır.",
+      "dropFiles": "Dosyaları bırakın",
+      "dropHint": "Bu tarayıcıda işlenir. Hiçbir şey yüklenmez.",
+      "run": "Çalıştır",
+      "working": "Çalışıyor…",
+      "done": "Bitti.",
+      "error": "Bir şeyler ters gitti.",
+      "input": "Girdi",
+      "result": "Sonuç",
+      "optionalText": "İsteğe bağlı metin",
+      "filesSelected": "{count} dosya",
+      "chooseFile": "Dosya seç"
+    },
+    "categoryDesc": {
+      "core": "Kodlama ve önizleme için ana ortamlar",
+      "formats": "HTML, XML, CSV ve diğer biçimler için görüntüleyiciler",
+      "time": "Epoch, saat dilimleri ve süreler",
+      "crypto": "Hash, şifreleme ve güvenli metin",
+      "media": "Görüntü ve video dönüştürücüler ve düzenleyiciler",
+      "utilities": "Üreteçler ve günlük yardımcılar",
+      "pdf": "Bu sekmede PDF birleştirin, bölün, döndürün ve dönüştürün",
+      "images": "Fotoğrafları yerelde yeniden boyutlandırın, dönüştürün ve düzenleyin",
+      "audio": "Bu cihazda ses ve videoyu kırpın ve dönüştürün",
+      "developer": "Kodlayıcılar, hash'ler ve biçimleyiciler",
+      "data": "Tarayıcıdan çıkmayan CSV, JSON ve tablolar",
+      "text": "Metni yerelde sayın, büyük/küçük harf değiştirin ve üretin",
+      "design": "Paletler, karşıtlık ve görsel yardımcılar",
+      "calc": "Birim, finans ve günlük hesap makineleri",
+      "security": "Bu cihazda hash, kodlama ve gizlilik",
+      "business": "Faturalar, faiz, maaş ve ofis yardımcıları",
+      "social": "Önizleme kartları, UTM bağlantıları ve sosyal görseller",
+      "files": "Yüklemeden dosyaları zipleyin ve açın"
+    }
+  },
+  "toolNames": {},
+  "toolWords": {},
+  "pages": {
+    "/": {
+      "title": "Web Utils | Kod önizleme ve geliştirici araçları",
+      "description": "Tarayıcıda biçimlendirin, dönüştürün, önizleyin ve üretin. Ücretsiz, hesap yok, hiçbir şey yüklenmez."
+    },
+    "/editor": {
+      "title": "Kod düzenleyici ve biçimlendirici",
+      "description": "JSON, YAML, HTML, JavaScript, TypeScript, SQL, Markdown ve daha fazlası için tarayıcı içi sözdizimi vurgulamalı düzenleyici."
+    },
+    "/json-formatter": {
+      "title": "JSON biçimlendirici ve doğrulayıcı",
+      "description": "JSON’u biçimlendirin, doğrulayın, onarın; ağaç veya tablo olarak bakın. JSON tarayıcıdan çıkmaz."
+    },
+    "/html-preview": {
+      "title": "HTML görüntüleyici ve canlı önizleme",
+      "description": "Yazarken HTML önizleyin, Bootstrap 5 ve Tailwind CSS ile, tam sayfa açın. Tarayıcıda ücretsiz."
+    },
+    "/yaml-formatter": {
+      "title": "YAML biçimlendirici ve doğrulayıcı",
+      "description": "YAML’i doğrulayın ve girintileyin, sözdizimi vurgusuyla. Tarayıcıda ücretsiz."
+    },
+    "/react-preview": {
+      "title": "React JSX görüntüleyici ve biçimlendirici",
+      "description": "React JSX/TSX bileşenlerini görüntüleyin ve biçimlendirin. Tarayıcıda ücretsiz."
+    },
+    "/markdown-preview": {
+      "title": "Markdown önizleme",
+      "description": "Markdown yazın, GitHub tarzı canlı önizleme görün. Tarayıcıda ücretsiz."
+    },
+    "/xml-formatter": {
+      "title": "XML biçimlendirici ve görüntüleyici",
+      "description": "XML’i güzelleştirin ve sözdizimi vurgusuyla inceleyin. Tarayıcıda ücretsiz."
+    },
+    "/svg-viewer": {
+      "title": "SVG görüntüleyici ve düzenleyici",
+      "description": "SVG kodu yapıştırın, grafiği önizleyin ve indirin. Tarayıcıda ücretsiz."
+    },
+    "/csv-viewer": {
+      "title": "CSV görüntüleyici ve düzenleyici",
+      "description": "CSV’yi sıralanabilir, düzenlenebilir tablo olarak açın, kopyalayın veya indirin. Tarayıcıda ücretsiz."
+    },
+    "/android-xml-viewer": {
+      "title": "Android XML yerleşim görüntüleyici",
+      "description": "Android XML yerleşimlerini öznitelik vurgusuyla önizleyin. Tarayıcıda ücretsiz."
+    },
+    "/draw": {
+      "title": "Diyagram ve çizim aracı",
+      "description": "Diyagram, tel kafes ve fikirleri serbest elle çizin. Tarayıcıda."
+    },
+    "/time": {
+      "title": "Epoch dönüştürücü",
+      "description": "Unix zaman damgaları ve okunabilir tarihleri tarayıcıda dönüştürün."
+    },
+    "/crypto": {
+      "title": "UUID üreteci",
+      "description": "Uygulama ve testler için UUID v4 üretin. Yalnızca istemcide."
+    },
+    "/password": {
+      "title": "Parola üreteci ve denetleyici",
+      "description": "Güçlü parolalar üretin, WebAssembly ile kontrol edin. Hiçbir şey yüklenmez."
+    },
+    "/dummy": {
+      "title": "Sahte dosya üreteci",
+      "description": "Her boyutta veya türde test dosyası oluşturun. Tarayıcıda üretilir."
+    },
+    "/sql-visualization": {
+      "title": "SQL görselleştirici",
+      "description": "CREATE TABLE’ı ER diyagramına, SELECT’i okunabilir yürütme hattına çevirin."
+    },
+    "/uml": {
+      "title": "UML diyagram düzenleyici",
+      "description": "Sınıf, sıra, etkinlik, durum ve kullanım senaryolarını metinle yazın, önizleyin, SVG veya PNG dışa aktarın."
+    },
+    "/circuit": {
+      "title": "Devre simülatörü",
+      "description": "Pil, direnç, ampul, LED, anahtar ve kondansatör bağlayın, gerilim ve akımı canlı izleyin."
+    },
+    "/code-video": {
+      "title": "Kod yazma videosu üreteci",
+      "description": "Kod parçasını yazma videosuna çevirin, MP4 veya PNG dışa aktarın. Tarayıcıda."
+    },
+    "/code-visualizer": {
+      "title": "Kod görselleştirici — adım adım hata ayıklayıcı",
+      "description": "JavaScript veya Python’u satır satır çalıştırın, değişkenleri, yığını ve yığını canlı görün."
+    },
+    "/video-editor": {
+      "title": "Video düzenleyici",
+      "description": "Videoyu kırpın, parlaklık, karşıtlık, doygunluk, döndürme ve çevirmeyi ayarlayın, WebM dışa aktarın. Tarayıcıda."
+    },
+    "/image-editor": {
+      "title": "Görüntü düzenleyici",
+      "description": "Kırpın, boyutlandırın, döndürün ve renk ayarlayın, PNG veya JPEG dışa aktarın. Tarayıcıda."
+    },
+    "/qr": {
+      "title": "QR kod üreteci",
+      "description": "URL, metin, e-posta, telefon ve Wi-Fi için QR üretin. Tarayıcıda ücretsiz."
+    },
+    "/api-client": {
+      "title": "API istemcisi – HTTP istek sınayıcı",
+      "description": "GET, POST, PUT, PATCH ve DELETE gönderin, params, başlık ve gövdeyi düzenleyin, yanıtı inceleyin, cURL olarak kopyalayın."
+    },
+    "/signature": {
+      "title": "Dijital imza – dosya imzala ve doğrula",
+      "description": "Anahtar çifti üretin, metin veya dosya imzalayın, ECDSA, Ed25519 veya RSA-PSS (Web Crypto) ile doğrulayın."
+    },
+    "/ai-image-checker": {
+      "title": "Yapay zekâ görüntü denetleyici – kimlik ve üstveri",
+      "description": "Görüntüde yapay zekâ üstverisi var mı bakın: C2PA, IPTC ve üretici parametreleri."
+    },
+    "/system-design": {
+      "title": "Sistem tasarımı – mimari diyagram aracı",
+      "description": "Yük dengeleyici, servis, veritabanı, önbellek ve kuyrukları sürükleyin, bağlayın, SVG dışa aktarın."
+    },
+    "/docs": {
+      "title": "API ve sistem belgeleri",
+      "description": "Web Utils için teknik API belgesi ve mimari referanslar."
+    },
+    "/about": {
+      "title": "Hakkında",
+      "description": "Web Utils’in misyonunu, özelliklerini ve gizlilik odaklı mimarisini öğrenin."
+    },
+    "/faq": {
+      "title": "Sık sorulan sorular",
+      "description": "Web Utils’in işleyişi, gizlilik ve tarayıcı araçları hakkında yanıtlar."
+    },
+    "/contact": {
+      "title": "İletişim",
+      "description": "Destek, geri bildirim veya iş birliği için Web Utils ekibiyle iletişime geçin."
+    },
+    "/privacy": {
+      "title": "Gizlilik politikası",
+      "description": "Web Utils verileri nasıl işler: araçlar tarayıcıda çalışır; analiz ve reklamlar ancak çerezlerden sonra."
+    },
+    "/terms": {
+      "title": "Hizmet şartları",
+      "description": "Web Utils geliştirici araçlarını kullanmak için şartları okuyun."
+    }
+  }
+}

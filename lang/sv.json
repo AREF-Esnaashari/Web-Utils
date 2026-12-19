@@ -1,0 +1,297 @@
+{
+  "messages": {
+    "nav": {
+      "search": "Sök verktyg...",
+      "toggleTheme": "Växla tema",
+      "toggleSidebar": "Visa eller dölj menyn",
+      "language": "Språk",
+      "home": "Hem",
+      "github": "GitHub",
+      "star": "Star",
+      "discussions": "Discussions",
+      "contributors": "Contributors",
+      "favorite": "Favorit",
+      "unfavorite": "Ta bort favorit",
+      "favorites": "Favoriter",
+      "languageSearch": "Sök språk"
+    },
+    "sidebar": {
+      "tools": "Verktyg",
+      "filter": "Filtrera verktyg...",
+      "noMatch": "Inga verktyg matchar “{query}”.",
+      "docs": "Dokumentation",
+      "settings": "Inställningar",
+      "close": "Stäng sidofältet",
+      "open": "Öppna sidofältet"
+    },
+    "command": {
+      "title": "Sök verktyg",
+      "description": "Gå till ett Web Utils-verktyg",
+      "empty": "Inga verktyg hittades.",
+      "pages": "Sidor"
+    },
+    "category": {
+      "core": "Arbetsyta",
+      "formats": "Dokumentformat",
+      "time": "Datum och tid",
+      "crypto": "Kryptografi",
+      "media": "Media och filer",
+      "utilities": "Verktyg",
+      "pdf": "PDF och dokument",
+      "images": "Bilder",
+      "audio": "Ljud och video",
+      "developer": "Utveckling",
+      "data": "Data och kalkylark",
+      "text": "Text och skrivande",
+      "design": "Design och färg",
+      "calc": "Kalkylatorer",
+      "security": "Säkerhet och integritet",
+      "business": "Företag och ekonomi",
+      "social": "Socialt och marknadsföring",
+      "files": "Filer och arkiv"
+    },
+    "footer": {
+      "docs": "Docs",
+      "faq": "FAQ",
+      "about": "Om",
+      "contact": "Kontakt",
+      "privacy": "Integritet",
+      "terms": "Villkor",
+      "cookies": "Cookieinställningar"
+    },
+    "settings": {
+      "languageTitle": "Språk",
+      "title": "Inställningar",
+      "description": "Hantera inställningar, arbetsyta och teman.",
+      "appearance": "Utseende",
+      "appearanceDescription": "Anpassa utseendet på Web Utils.",
+      "light": "Ljust",
+      "dark": "Mörkt",
+      "system": "System",
+      "editor": "Redigerare",
+      "editorDescription": "Standardinställningar för Monaco-ytor.",
+      "fontSize": "Teckenstorlek",
+      "tabSize": "Tabbstorlek",
+      "time": "Datum och tid",
+      "timeDescription": "Inställningar för epoch och tidsvisning.",
+      "timeZone": "Tidszon",
+      "localTime": "Lokal tid",
+      "epochFormat": "Epoch-format",
+      "seconds": "Sekunder (10 siffror)",
+      "millis": "Millisekunder (13 siffror)",
+      "clockFormat": "Klockformat",
+      "hour12": "12-timmar",
+      "hour24": "24-timmar",
+      "data": "Dina data",
+      "dataDescription": "Exportera eller importera allt i den här webbläsaren: favoriter, språk, tema, redigerare och verktygsdata. Inget laddas upp.",
+      "export": "Exportera all data",
+      "import": "Importera all data",
+      "reset": "Återställ all data",
+      "resetConfirm": "Rensa all Web Utils-data i den här webbläsaren? Sidan laddas om.",
+      "exported": "Lokal data exporterades.",
+      "imported": "Lokal data importerades.",
+      "importError": "Den filen är inte en giltig Web Utils-säkerhetskopia.",
+      "languageDescription": "Välj språk för hela sajten: menyer, verktyg och sidor."
+    },
+    "home": {
+      "title": "Gratis webbläsarverktyg.",
+      "subtitle": "PDF, bilder, kod och data. Offline, inga uppladdningar.",
+      "all": "Alla",
+      "ready": "Klara",
+      "toolCount": "{count} verktyg",
+      "noMatch": "Inga verktyg matchar den sökningen.",
+      "tryDifferent": "Prova ett annat ord eller återställ filtren.",
+      "clearFilters": "Rensa filter",
+      "favoritesHint": "Verktyg du fäste. De stannar på den här enheten.",
+      "listed": "Listad",
+      "adsTitle": "De flesta verktyg körs i webbläsaren",
+      "adsDescription": "Inget konto. Web Utils behandlar dina data lokalt i stället för att skicka dem till en server.",
+      "adsCta": "Läs vårt tillvägagångssätt",
+      "cookieBanner": "Verktygen körs i den här webbläsaren. Vi använder cookies för analys och annonser.",
+      "cookiePrivacy": "Integritetspolicy",
+      "cookieDecline": "Avvisa",
+      "cookieAccept": "Acceptera",
+      "copyEpoch": "Copy Unix epoch",
+      "copiedEpoch": "Copied epoch"
+    },
+    "status": {
+      "available": "Tillgänglig",
+      "comingSoon": "Kommer snart",
+      "beta": "Beta"
+    },
+    "catalog": {
+      "generic": "{name} körs i webbläsaren. Filer stannar på den här enheten.",
+      "dropFiles": "Släpp filer",
+      "dropHint": "Bearbetas i den här webbläsaren. Inget laddas upp.",
+      "run": "Kör",
+      "working": "Arbetar…",
+      "done": "Klart.",
+      "error": "Något gick fel.",
+      "input": "Indata",
+      "result": "Resultat",
+      "optionalText": "Valfri text",
+      "filesSelected": "{count} filer",
+      "chooseFile": "Välj fil"
+    },
+    "categoryDesc": {
+      "core": "Huvudmiljöer för kodning och förhandsvisning",
+      "formats": "Visare för HTML, XML, CSV och mer",
+      "time": "Epoch, tidszoner och varaktighet",
+      "crypto": "Hashning, kryptering och säker text",
+      "media": "Omvandlare och redigerare för bild och video",
+      "utilities": "Generatorer och vardagsverktyg",
+      "pdf": "Slå ihop, dela, rotera och konvertera PDF i den här fliken",
+      "images": "Ändra storlek, konvertera och redigera bilder lokalt",
+      "audio": "Klipp och konvertera ljud och video på den här enheten",
+      "developer": "Kodare, hashar och formaterare",
+      "data": "CSV, JSON och tabeller som inte lämnar webbläsaren",
+      "text": "Räkna, ändra skiftläge och skapa text lokalt",
+      "design": "Paletter, kontrast och visuella hjälpmedel",
+      "calc": "Enhets-, finans- och vardagskalkylatorer",
+      "security": "Hashar, kodning och integritet på den här enheten",
+      "business": "Fakturor, ränta, lön och kontorshjälp",
+      "social": "Förhandsvisningskort, UTM-länkar och sociala bilder",
+      "files": "Zippa och packa upp filer utan att ladda upp"
+    }
+  },
+  "toolNames": {},
+  "toolWords": {},
+  "pages": {
+    "/": {
+      "title": "Web Utils | Kodförhandsvisning och utvecklarverktyg",
+      "description": "Formatera, konvertera, förhandsgranska och generera i webbläsaren. Gratis, inget konto, inget laddas upp."
+    },
+    "/editor": {
+      "title": "Kodredigerare och formatterare",
+      "description": "Redigerare i webbläsaren med syntaxfärgning för JSON, YAML, HTML, JavaScript, TypeScript, SQL, Markdown med mera."
+    },
+    "/json-formatter": {
+      "title": "JSON-formatterare och validerare",
+      "description": "Formatera, validera och laga JSON, sedan utforska som träd eller tabell. JSON lämnar inte webbläsaren."
+    },
+    "/html-preview": {
+      "title": "HTML-visare och liveförhandsvisning",
+      "description": "Förhandsgranska HTML medan du skriver, med Bootstrap 5 och Tailwind CSS, öppna helsida. Gratis i webbläsaren."
+    },
+    "/yaml-formatter": {
+      "title": "YAML-formatterare och validerare",
+      "description": "Validera och indentera YAML med syntaxfärgning. Gratis i webbläsaren."
+    },
+    "/react-preview": {
+      "title": "React JSX-visare och formatterare",
+      "description": "Visa och formatera React JSX/TSX-komponenter. Gratis i webbläsaren."
+    },
+    "/markdown-preview": {
+      "title": "Markdown-förhandsvisning",
+      "description": "Skriv Markdown och se en liveförhandsvisning i GitHub-stil. Gratis i webbläsaren."
+    },
+    "/xml-formatter": {
+      "title": "XML-formatterare och visare",
+      "description": "Snygga till XML och granska med syntaxfärgning. Gratis i webbläsaren."
+    },
+    "/svg-viewer": {
+      "title": "SVG-visare och redigerare",
+      "description": "Klistra in SVG-kod, förhandsgranska grafiken och ladda ner. Gratis i webbläsaren."
+    },
+    "/csv-viewer": {
+      "title": "CSV-visare och redigerare",
+      "description": "Öppna CSV som en sorterbar, redigerbar tabell, kopiera eller ladda ner. Gratis i webbläsaren."
+    },
+    "/android-xml-viewer": {
+      "title": "Android XML-layoutvisare",
+      "description": "Förhandsgranska Android XML-layouter med attributfärgning. Gratis i webbläsaren."
+    },
+    "/draw": {
+      "title": "Diagram- och ritverktyg",
+      "description": "Skissa diagram, wireframes och idéer för hand. I webbläsaren."
+    },
+    "/time": {
+      "title": "Epoch-omvandlare",
+      "description": "Omvandla Unix-tidsstämplar och läsbara datum i webbläsaren."
+    },
+    "/crypto": {
+      "title": "UUID-generator",
+      "description": "Skapa UUID v4 för appar och tester. Endast på klientsidan."
+    },
+    "/password": {
+      "title": "Lösenordsgenerator och kontroll",
+      "description": "Skapa starka lösenord och kontrollera dem med WebAssembly. Ingenting laddas upp."
+    },
+    "/dummy": {
+      "title": "Generator för dummyfiler",
+      "description": "Skapa testfiler av valfri storlek eller typ. I webbläsaren."
+    },
+    "/sql-visualization": {
+      "title": "SQL-visualisering",
+      "description": "Gör CREATE TABLE till ER-diagram och SELECT till läsbara körningspipelines."
+    },
+    "/uml": {
+      "title": "UML-diagramredigerare",
+      "description": "Skriv klass-, sekvens-, aktivitets-, tillstånds- och användningsfallsdiagram som text, förhandsgranska, exportera SVG eller PNG."
+    },
+    "/circuit": {
+      "title": "Krets-simulator",
+      "description": "Koppla batterier, motstånd, lampor, lysdioder, strömbrytare och kondensatorer och se spänning och ström live."
+    },
+    "/code-video": {
+      "title": "Generator för kodskrivningsvideo",
+      "description": "Gör ett kodutdrag till en skrivvideo och exportera MP4 eller PNG. I webbläsaren."
+    },
+    "/code-visualizer": {
+      "title": "Kodvisualisering — stegfelsökare",
+      "description": "Kör JavaScript eller Python rad för rad och se variabler, stack och heap live."
+    },
+    "/video-editor": {
+      "title": "Videoredigerare",
+      "description": "Beskär en video, justera ljusstyrka, kontrast, mättnad, rotation och vändning, exportera WebM. I webbläsaren."
+    },
+    "/image-editor": {
+      "title": "Bildredigerare",
+      "description": "Beskär, ändra storlek, rotera och justera färg, exportera PNG eller JPEG. I webbläsaren."
+    },
+    "/qr": {
+      "title": "QR-kodgenerator",
+      "description": "Skapa QR-koder för URL, text, e-post, telefon och Wi-Fi. Gratis i webbläsaren."
+    },
+    "/api-client": {
+      "title": "API-klient – HTTP-förfrågningstest",
+      "description": "Skicka GET, POST, PUT, PATCH och DELETE, redigera params, headers och body, granska svaret, kopiera som cURL."
+    },
+    "/signature": {
+      "title": "Digital signatur – signera och verifiera filer",
+      "description": "Skapa ett nyckelpar, signera text eller filer och verifiera med ECDSA, Ed25519 eller RSA-PSS (Web Crypto)."
+    },
+    "/ai-image-checker": {
+      "title": "AI-bildkontroll – referenser och metadata",
+      "description": "Se om en bild bär AI-metadata: C2PA, IPTC och generatorparametrar."
+    },
+    "/system-design": {
+      "title": "Systemdesign – arkitekturdiagram",
+      "description": "Dra lastbalanserare, tjänster, databaser, cache och köer, koppla dem och exportera SVG."
+    },
+    "/docs": {
+      "title": "API- och systemdokumentation",
+      "description": "Teknisk API-dokumentation och arkitekturreferenser för Web Utils."
+    },
+    "/about": {
+      "title": "Om",
+      "description": "Lär känna uppdraget, funktionerna och den integritetsförst-arkitektur som Web Utils bygger på."
+    },
+    "/faq": {
+      "title": "Vanliga frågor",
+      "description": "Svar om hur Web Utils fungerar, integritet och verktygen i webbläsaren."
+    },
+    "/contact": {
+      "title": "Kontakt",
+      "description": "Kontakta Web Utils-teamet om support, feedback eller samarbete."
+    },
+    "/privacy": {
+      "title": "Integritetspolicy",
+      "description": "Hur Web Utils hanterar data: verktygen körs i webbläsaren; analys och annonser först efter cookies."
+    },
+    "/terms": {
+      "title": "Användarvillkor",
+      "description": "Läs villkoren för att använda Web Utils utvecklarverktyg."
+    }
+  }
+}

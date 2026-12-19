@@ -1,0 +1,297 @@
+{
+  "messages": {
+    "nav": {
+      "search": "Hledat nástroje...",
+      "toggleTheme": "Přepnout motiv",
+      "toggleSidebar": "Zobrazit nebo skrýt nabídku",
+      "language": "Jazyk",
+      "home": "Domů",
+      "github": "GitHub",
+      "star": "Star",
+      "discussions": "Discussions",
+      "contributors": "Contributors",
+      "favorite": "Oblíbené",
+      "unfavorite": "Odebrat z oblíbených",
+      "favorites": "Oblíbené",
+      "languageSearch": "Hledat jazyky"
+    },
+    "sidebar": {
+      "tools": "Nástroje",
+      "filter": "Filtrovat nástroje...",
+      "noMatch": "Žádné nástroje neodpovídají „{query}“.",
+      "docs": "Dokumentace",
+      "settings": "Nastavení",
+      "close": "Zavřít postranní panel",
+      "open": "Otevřít postranní panel"
+    },
+    "command": {
+      "title": "Hledat nástroje",
+      "description": "Přejít na nástroj Web Utils",
+      "empty": "Nebyly nalezeny žádné nástroje.",
+      "pages": "Stránky"
+    },
+    "category": {
+      "core": "Pracovní plocha",
+      "formats": "Formáty dokumentů",
+      "time": "Datum a čas",
+      "crypto": "Kryptografie",
+      "media": "Média a soubory",
+      "utilities": "Nástroje",
+      "pdf": "PDF a dokumenty",
+      "images": "Obrázky",
+      "audio": "Audio a video",
+      "developer": "Vývoj",
+      "data": "Data a tabulky",
+      "text": "Text a psaní",
+      "design": "Design a barva",
+      "calc": "Kalkulačky",
+      "security": "Zabezpečení a soukromí",
+      "business": "Byznys a finance",
+      "social": "Social a marketing",
+      "files": "Soubory a archivy"
+    },
+    "footer": {
+      "docs": "Docs",
+      "faq": "FAQ",
+      "about": "O nás",
+      "contact": "Kontakt",
+      "privacy": "Soukromí",
+      "terms": "Podmínky",
+      "cookies": "Nastavení cookies"
+    },
+    "settings": {
+      "languageTitle": "Jazyk",
+      "title": "Nastavení",
+      "description": "Spravujte předvolby, pracovní prostor a motivy.",
+      "appearance": "Vzhled",
+      "appearanceDescription": "Upravte vzhled Web Utils.",
+      "light": "Světlý",
+      "dark": "Tmavý",
+      "system": "Systém",
+      "editor": "Editor",
+      "editorDescription": "Výchozí nastavení prostor Monaco.",
+      "fontSize": "Velikost písma",
+      "tabSize": "Velikost tabulátoru",
+      "time": "Datum a čas",
+      "timeDescription": "Předvolby epochy a zobrazení času.",
+      "timeZone": "Časové pásmo",
+      "localTime": "Místní čas",
+      "epochFormat": "Formát epochy",
+      "seconds": "Sekundy (10 číslic)",
+      "millis": "Milisekundy (13 číslic)",
+      "clockFormat": "Formát hodin",
+      "hour12": "12 hodin",
+      "hour24": "24 hodin",
+      "data": "Vaše data",
+      "dataDescription": "Exportujte nebo importujte vše v tomto prohlížeči: oblíbené, jazyk, motiv, editor a data nástrojů. Nic se nenahrává.",
+      "export": "Exportovat všechna data",
+      "import": "Importovat všechna data",
+      "reset": "Resetovat všechna data",
+      "resetConfirm": "Vymazat všechna data Web Utils v tomto prohlížeči? Stránka se znovu načte.",
+      "exported": "Místní data byla exportována.",
+      "imported": "Místní data byla importována.",
+      "importError": "Tento soubor není platná záloha Web Utils.",
+      "languageDescription": "Vyberte jazyk celého webu: nabídky, nástroje a stránky."
+    },
+    "home": {
+      "title": "Bezplatné nástroje v prohlížeči.",
+      "subtitle": "PDF, obrázky, kód a data. Offline, bez nahrávání.",
+      "all": "Vše",
+      "ready": "Připravené",
+      "toolCount": "{count} nástrojů",
+      "noMatch": "Žádný nástroj tomu hledání neodpovídá.",
+      "tryDifferent": "Zkuste jiné slovo nebo resetujte filtry.",
+      "clearFilters": "Vymazat filtry",
+      "favoritesHint": "Nástroje, které jste připnuli. Zůstanou na tomto zařízení.",
+      "listed": "V seznamu",
+      "adsTitle": "Většina nástrojů běží ve vašem prohlížeči",
+      "adsDescription": "Bez účtu. Web Utils zpracovává data lokálně místo odesílání na server.",
+      "adsCta": "Přečtěte si náš přístup",
+      "cookieBanner": "Nástroje běží v tomto prohlížeči. Používáme cookies pro analytiku a reklamy.",
+      "cookiePrivacy": "Zásady ochrany soukromí",
+      "cookieDecline": "Odmítnout",
+      "cookieAccept": "Přijmout",
+      "copyEpoch": "Copy Unix epoch",
+      "copiedEpoch": "Copied epoch"
+    },
+    "status": {
+      "available": "Dostupné",
+      "comingSoon": "Již brzy",
+      "beta": "Beta"
+    },
+    "catalog": {
+      "generic": "{name} běží v prohlížeči. Soubory zůstanou na tomto zařízení.",
+      "dropFiles": "Přetáhněte soubory",
+      "dropHint": "Zpracování v tomto prohlížeči. Nic se neodesílá.",
+      "run": "Spustit",
+      "working": "Pracuji…",
+      "done": "Hotovo.",
+      "error": "Něco se pokazilo.",
+      "input": "Vstup",
+      "result": "Výsledek",
+      "optionalText": "Volitelný text",
+      "filesSelected": "{count} souborů",
+      "chooseFile": "Vybrat soubor"
+    },
+    "categoryDesc": {
+      "core": "Hlavní prostředí pro kódování a náhled",
+      "formats": "Prohlížeče HTML, XML, CSV a dalších formátů",
+      "time": "Unix epoch, časová pásma a doby",
+      "crypto": "Hashování, šifrování a bezpečný text",
+      "media": "Převodníky a editory obrázků a videa",
+      "utilities": "Generátory a každodenní nástroje",
+      "pdf": "Slučujte, rozdělujte, otáčejte a převádějte PDF na této kartě",
+      "images": "Měňte velikost, převádějte a upravujte fotky lokálně",
+      "audio": "Stříhejte a převádějte audio a video na tomto zařízení",
+      "developer": "Enkodéry, hashe a formátovače",
+      "data": "CSV, JSON a tabulky, které neopouštějí prohlížeč",
+      "text": "Počítejte, měňte velikost písmen a generujte text lokálně",
+      "design": "Palety, kontrast a vizuální pomůcky",
+      "calc": "Kalkulačky jednotek, financí a denního použití",
+      "security": "Hashe, kódování a soukromí na tomto zařízení",
+      "business": "Faktury, úroky, mzdy a kancelářské pomůcky",
+      "social": "Náhledové karty, odkazy UTM a sociální obrázky",
+      "files": "Zipujte a rozbalujte soubory bez nahrávání"
+    }
+  },
+  "toolNames": {},
+  "toolWords": {},
+  "pages": {
+    "/": {
+      "title": "Web Utils | Náhled kódu a nástroje pro vývojáře",
+      "description": "Formátujte, převádějte, prohlížejte a generujte v prohlížeči. Zdarma, bez účtu, nic se neodesílá."
+    },
+    "/editor": {
+      "title": "Editor a formátovač kódu",
+      "description": "Editor v prohlížeči se zvýrazněním syntaxe pro JSON, YAML, HTML, JavaScript, TypeScript, SQL, Markdown a další."
+    },
+    "/json-formatter": {
+      "title": "Formátovač a validátor JSON",
+      "description": "Formátujte, ověřujte a opravujte JSON, prohlížejte strom nebo tabulku. JSON neopouští prohlížeč."
+    },
+    "/html-preview": {
+      "title": "Prohlížeč a živý náhled HTML",
+      "description": "Náhled HTML při psaní, s Bootstrap 5 a Tailwind CSS, pak otevřít na celou stránku. Zdarma v prohlížeči."
+    },
+    "/yaml-formatter": {
+      "title": "Formátovač a validátor YAML",
+      "description": "Ověřte a znovu odsazujte YAML se zvýrazněním syntaxe. Zdarma v prohlížeči."
+    },
+    "/react-preview": {
+      "title": "Prohlížeč a formátovač React JSX",
+      "description": "Prohlížejte a formátujte komponenty React JSX/TSX. Zdarma v prohlížeči."
+    },
+    "/markdown-preview": {
+      "title": "Náhled Markdown",
+      "description": "Pište Markdown a sledujte živý náhled ve stylu GitHub. Zdarma v prohlížeči."
+    },
+    "/xml-formatter": {
+      "title": "Formátovač a prohlížeč XML",
+      "description": "Formátujte XML a prohlížejte se zvýrazněním syntaxe. Zdarma v prohlížeči."
+    },
+    "/svg-viewer": {
+      "title": "Prohlížeč a editor SVG",
+      "description": "Vložte kód SVG, zobrazte grafiku a stáhněte. Zdarma v prohlížeči."
+    },
+    "/csv-viewer": {
+      "title": "Prohlížeč a editor CSV",
+      "description": "Otevřete CSV jako řazitelnou, upravitelnou tabulku, zkopírujte nebo stáhněte. Zdarma v prohlížeči."
+    },
+    "/android-xml-viewer": {
+      "title": "Prohlížeč Android XML layoutů",
+      "description": "Náhled Android XML layoutů se zvýrazněním atributů. Zdarma v prohlížeči."
+    },
+    "/draw": {
+      "title": "Nástroj na diagramy a kreslení",
+      "description": "Načrtněte diagramy, wireframy a nápady od ruky. V prohlížeči."
+    },
+    "/time": {
+      "title": "Převodník epoch",
+      "description": "Převádějte Unix časová razítka a čitelná data v prohlížeči."
+    },
+    "/crypto": {
+      "title": "Generátor UUID",
+      "description": "Generujte UUID v4 pro aplikace a testy. Pouze na klientovi."
+    },
+    "/password": {
+      "title": "Generátor a kontrola hesel",
+      "description": "Generujte silná hesla a kontrolujte je přes WebAssembly. Nic se neodesílá."
+    },
+    "/dummy": {
+      "title": "Generátor fiktivních souborů",
+      "description": "Vytvořte testovací soubory libovolné velikosti a typu. V prohlížeči."
+    },
+    "/sql-visualization": {
+      "title": "Vizualizér SQL",
+      "description": "Převádějte CREATE TABLE na ER diagramy a SELECT na čitelné pipeline."
+    },
+    "/uml": {
+      "title": "Editor UML diagramů",
+      "description": "Pište diagramy tříd, sekvencí, aktivit, stavů a případů užití, živý náhled, export SVG nebo PNG."
+    },
+    "/circuit": {
+      "title": "Simulátor obvodů",
+      "description": "Zapojte baterie, odpory, žárovky, LED, spínače a kondenzátory a sledujte napětí a proudy živě."
+    },
+    "/code-video": {
+      "title": "Generátor videa psaní kódu",
+      "description": "Proměňte úryvek kódu na video psaní a exportujte MP4 nebo PNG. V prohlížeči."
+    },
+    "/code-visualizer": {
+      "title": "Vizualizér kódu — krokový debugger",
+      "description": "Provádějte JavaScript nebo Python řádek po řádku a sledujte proměnné, zásobník a hromadu živě."
+    },
+    "/video-editor": {
+      "title": "Editor videa",
+      "description": "Ořízněte video, upravte jas, kontrast, sytost, otočení a převrácení, exportujte WebM. V prohlížeči."
+    },
+    "/image-editor": {
+      "title": "Editor obrázků",
+      "description": "Ořízněte, změňte velikost, otočte a upravte barvy, exportujte PNG nebo JPEG. V prohlížeči."
+    },
+    "/qr": {
+      "title": "Generátor QR kódů",
+      "description": "Generujte QR pro URL, text, e-mail, telefon a Wi-Fi. Zdarma v prohlížeči."
+    },
+    "/api-client": {
+      "title": "API klient – tester HTTP požadavků",
+      "description": "Odesílejte GET, POST, PUT, PATCH a DELETE, upravujte params, hlavičky a tělo, prohlížejte odpověď, kopírujte jako cURL."
+    },
+    "/signature": {
+      "title": "Digitální podpis – podepište a ověřte soubory",
+      "description": "Vygenerujte pár klíčů, podepište text nebo soubory a ověřte ECDSA, Ed25519 nebo RSA-PSS (Web Crypto)."
+    },
+    "/ai-image-checker": {
+      "title": "Kontrola AI obrázků – pověření a metadata",
+      "description": "Zjistěte, zda obrázek nese AI metadata: C2PA, IPTC a parametry generátoru."
+    },
+    "/system-design": {
+      "title": "Návrh systémů – diagramy architektury",
+      "description": "Přetáhněte load balancery, služby, databáze, cache a fronty, propojte a exportujte SVG."
+    },
+    "/docs": {
+      "title": "Dokumentace API a systému",
+      "description": "Technická dokumentace API a odkazy na architekturu Web Utils."
+    },
+    "/about": {
+      "title": "O nás",
+      "description": "Poznejte poslání, funkce a architekturu Web Utils zaměřenou na soukromí."
+    },
+    "/faq": {
+      "title": "Časté otázky",
+      "description": "Odpovědi na to, jak Web Utils funguje, na soukromí a nástroje v prohlížeči."
+    },
+    "/contact": {
+      "title": "Kontakt",
+      "description": "Obraťte se na tým Web Utils kvůli podpoře, zpětné vazbě nebo spolupráci."
+    },
+    "/privacy": {
+      "title": "Zásady ochrany soukromí",
+      "description": "Jak Web Utils nakládá s daty: nástroje v prohlížeči; analytika a reklamy až po cookies."
+    },
+    "/terms": {
+      "title": "Podmínky služby",
+      "description": "Přečtěte si podmínky používání sady vývojářských nástrojů Web Utils."
+    }
+  }
+}
