@@ -3722,7 +3722,7 @@
   {
     "slug": "roman-numeral-converter",
     "name": "Roman Numeral Converter",
-    "description": "Roman Numeral Converter runs in your browser. Files stay on this device.",
+    "description": "Convert numbers from 1 to 3999 to Roman numerals and back, with strict checking. Runs in your browser.",
     "category": "calc"
   },
   {

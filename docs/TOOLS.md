@@ -328,6 +328,7 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Output**: Copy or download the normalized `Name: value` block. Everything runs in the tab.
 
 - **Hashtag Formatter** (/hashtag-formatter): Format hashtags, choose spaces or new lines, and optionally remove duplicates. Processing stays in the browser.
+- **Roman Numeral Converter** (/roman-numeral-converter): Convert numbers from 1 to 3999 to Roman numerals and back; non-standard forms such as IIII are rejected with the correct spelling. Processing stays in the browser.
 - **Fancy to Plain Text** (/fancy-to-plain-text): Normalize compatible styled Unicode text and optionally remove strike or underline overlays. Processing stays in the browser.
 - **Meta Tag Generator** (/meta-tag-generator): Generate escaped title, description, canonical URL and Open Graph tags. Processing stays in the browser.
 - **Split Bill Calculator** (/split-bill-calculator): Split a bill and optional tip evenly, distributing remainder cents exactly. Processing stays in the browser.

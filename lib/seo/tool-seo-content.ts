@@ -29,6 +29,29 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/roman-numeral-converter": {
+        toolName: "Roman Numeral Converter",
+        pagePath: "/roman-numeral-converter",
+        what: "Roman Numeral Converter turns numbers from 1 to 3999 into Roman numerals and Roman numerals back into numbers. Type either one and it works out the direction. It only accepts correctly formed numerals, so a non-standard spelling such as IIII is rejected with the correct form (IV) instead of being guessed at. Everything runs in your browser.",
+        steps: [
+            "Type a whole number from 1 to 3999, such as 2024, or a Roman numeral, such as MCMXCIV. Upper or lower case both work.",
+            "Read the result as you type. The label shows which way it converted.",
+            "Click Copy result, or Convert back to check the conversion in the other direction.",
+        ],
+        errors: [
+            { title: "Outside 1 to 3999", description: "Standard Roman numerals have no zero, no negatives and nothing above MMMCMXCIX (3999). Enter a number in that range." },
+            { title: "Not a valid Roman numeral", description: "The letters are right but the form is not standard, such as IIII, VV or IC. The message shows the correct spelling when there is one." },
+            { title: "Not a Roman numeral letter", description: "Only I, V, X, L, C, D and M are Roman numerals. Remove any other letters or symbols." },
+            { title: "Enter a whole number", description: "Roman numerals have no fractions. Use a whole number, such as 12 instead of 12.5." },
+        ],
+        faqs: [
+            { question: "What is the largest Roman numeral?", answer: "In the standard form it is MMMCMXCIX, which is 3999. Larger numbers used special overline marks that are not part of the standard letters." },
+            { question: "Why is IIII rejected when some clocks use it?", answer: "Clock faces often use IIII for decoration, but the standard form of 4 is IV. This tool checks numerals strictly, so it tells you the standard spelling." },
+            { question: "How do I write a year in Roman numerals?", answer: "Type the year, for example 2024, and read MMXXIV. Type a numeral from a film or building, such as MCMXCIV, to get the year back (1994)." },
+            { question: "Is anything uploaded?", answer: "No. The conversion runs in your browser." },
+        ],
+        relatedHrefs: ["/unit-converter", "/case-converter", "/time-calculator"],
+    },
     "/split-bill-calculator": {
         toolName: "Split Bill Calculator",
         pagePath: "/split-bill-calculator",
