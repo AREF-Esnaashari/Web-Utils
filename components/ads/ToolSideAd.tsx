@@ -43,7 +43,7 @@ function SideAdCard() {
             aria-label="Advertisement"
             aria-hidden={!visible}
             className={cn(
-                "fixed bottom-2 right-4 z-40 flex overflow-hidden rounded-xl border bg-card shadow-2xl",
+                "fixed bottom-0 right-4 z-40 flex overflow-hidden rounded-t-xl border border-b-0 bg-card shadow-2xl",
                 "transition-[translate,opacity] duration-500 ease-out motion-reduce:transition-none",
                 visible ? "translate-x-0 opacity-100" : "pointer-events-none translate-x-[calc(100%+2rem)] opacity-0",
             )}
