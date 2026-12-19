@@ -29,6 +29,15 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/fancy-to-plain-text": {
+        toolName: "Fancy to Plain Text",
+        pagePath: "/fancy-to-plain-text",
+        what: "Normalize compatible Unicode styles into ordinary characters using Unicode compatibility normalization. Optional overlay removal strips common strike and underline marks.",
+        steps: ["Paste styled text into the input.","Optionally remove common overlays.","Review the normalized result.","Copy the result or clear the input."],
+        errors: [{ title: "Check your input", description: "Some decorative characters have no compatibility equivalent and remain unchanged." }],
+        faqs: [{ question: "Does normalization change anything else?", answer: "It can change ligatures and full-width characters as well as supported styled text." }, { question: "Does my data leave my device?", answer: "No. Processing happens locally in your browser." }],
+        relatedHrefs: ["/word-counter", "/case-converter"],
+    },
     "/hashtag-formatter": {
         toolName: "Hashtag Formatter",
         pagePath: "/hashtag-formatter",

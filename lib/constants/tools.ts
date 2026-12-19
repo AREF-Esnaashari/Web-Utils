@@ -187,6 +187,7 @@ const CATALOG_ICONS: Record<CatalogCategoryId, LucideIcon> = {
 /** Dedicated OfflineToolPage slugs that actually run. The rest of the catalog is Coming Soon. */
 export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "hashtag-formatter",
+    "fancy-to-plain-text",
     "fetch-code-generator",
     "html-to-jsx",
     "braille-translator",

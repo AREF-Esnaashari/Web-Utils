@@ -1,37 +1,5 @@
 import type { Metadata } from "next";
 import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-seo";
-
-const SPEC: ToolSeoSpec = {
-    path: "/fancy-to-plain-text",
-    title: "Fancy To Plain Text",
-    description: "Fancy To Plain Text runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
-    keywords: [
-        "fancy to plain text",
-        "fancy",
-        "to",
-        "plain",
-        "text",
-        "social media tool",
-        "marketing utility",
-        "link generator",
-        "free online tool",
-        "client-side",
-        "privacy first",
-        "no signup",
-        "web utils",
-    ],
-    applicationCategory: "UtilitiesApplication",
-    featureList: [
-        "Build social and marketing assets with Fancy To Plain Text",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
-    ],
-};
-
+const SPEC: ToolSeoSpec = { path: "/fancy-to-plain-text", title: "Fancy to Plain Text", description: "Normalize compatible styled Unicode text to plain text in your browser.", keywords: ["fancy to plain text", "unicode normalization", "remove fancy text"], applicationCategory: "UtilitiesApplication", featureList: ["Normalize styled Unicode text", "Optionally remove strike and underline overlays", "Copy plain text", "Runs locally in your browser"] };
 export const metadata: Metadata = toolMetadata(SPEC);
-
-export default function Layout({ children }: { children: React.ReactNode }) {
-    return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>;
-}
+export default function Layout({ children }: { children: React.ReactNode }) { return <ToolSeoLayout spec={SPEC}>{children}</ToolSeoLayout>; }

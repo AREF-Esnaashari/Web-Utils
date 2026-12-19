@@ -29,6 +29,7 @@ The full list of tools is in [docs/TOOLS.md](docs/TOOLS.md).
 | Tool | Description |
 | :--- | :--- |
 | [Hashtag Formatter](/hashtag-formatter) | Format hashtags, choose spaces or new lines, and optionally remove duplicates. |
+| [Fancy to Plain Text](/fancy-to-plain-text) | Normalize compatible styled Unicode text and optionally remove strike or underline overlays. |
 
 ## MCP server
 

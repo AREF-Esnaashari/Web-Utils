@@ -328,3 +328,4 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Output**: Copy or download the normalized `Name: value` block. Everything runs in the tab.
 
 - **Hashtag Formatter** (/hashtag-formatter): Format hashtags, choose spaces or new lines, and optionally remove duplicates. Processing stays in the browser.
+- **Fancy to Plain Text** (/fancy-to-plain-text): Normalize compatible styled Unicode text and optionally remove strike or underline overlays. Processing stays in the browser.
