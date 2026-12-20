@@ -98,11 +98,16 @@ export function SitemapXmlGeneratorPage() {
                         />
                     </div>
                 </div>
-                <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground" aria-live="polite">
-                    <span>{result.validCount} valid URL{result.validCount === 1 ? "" : "s"}</span>
-                    {result.invalidLines.length > 0 && (
-                        <span className="text-destructive">· {result.invalidLines.length} invalid line{result.invalidLines.length === 1 ? "" : "s"} skipped</span>
-                    )}
+                <div className="space-y-1 text-sm text-muted-foreground" aria-live="polite">
+                    <div className="flex flex-wrap items-center gap-2">
+                        <span>{result.validCount} valid URL{result.validCount === 1 ? "" : "s"}</span>
+                        {result.invalidLines.length > 0 && (
+                            <span className="text-destructive">· {result.invalidLines.length} invalid line{result.invalidLines.length === 1 ? "" : "s"} skipped</span>
+                        )}
+                    </div>
+                    {result.warnings.map((warning) => (
+                        <p key={warning} role="alert" className="text-destructive">{warning}</p>
+                    ))}
                 </div>
                 <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
