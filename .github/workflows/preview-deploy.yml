@@ -1,0 +1,141 @@
+name: PR Preview deploy
+
+# Publishes what preview.yml built to https://preview<PR number>.webutils.site on
+# GitHub Pages. GitHub Pages allows one custom domain per repository, so each PR
+# gets its own public repository, nishanth-kj/web-utils-pr-<number>, whose
+# `main` branch holds the built site and is served by Pages. The link is
+# commented on the pull request; when the PR closes, the repository is deleted.
+# Only the built static files are published: no code from the pull request runs
+# here, so the token is safe even for PRs from forks.
+#
+# Needs the repository secret PREVIEW_PAGES_TOKEN and a one-time DNS setup
+# (docs/DEPLOYMENT.md, "PR previews"). Without the secret it does nothing.
+
+on:
+  workflow_run:
+    workflows: [PR Preview]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: write
+
+env:
+  OWNER: nishanth-kj
+  DOMAIN: webutils.site
+
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: preview-deploy-${{ github.event.workflow_run.head_branch }}
+      cancel-in-progress: false
+    env:
+      TOKEN: ${{ secrets.PREVIEW_PAGES_TOKEN }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: preview
+          path: preview
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Read the pull request
+        id: pr
+        run: |
+          number=$(tr -dc '0-9' < preview/number)
+          action=$(tr -dc 'a-z_' < preview/action)
+          sha=$(tr -dc '0-9a-f' < preview/sha)
+          if [ -z "$number" ]; then echo "::error::No pull request number in the artifact."; exit 1; fi
+          {
+            echo "number=$number"
+            echo "action=$action"
+            echo "sha=$sha"
+            echo "repo=web-utils-pr-$number"
+            echo "host=preview$number.$DOMAIN"
+          } >> "$GITHUB_OUTPUT"
+          if [ -z "$TOKEN" ]; then
+            echo "::notice::No PREVIEW_PAGES_TOKEN secret, so no preview for #$number. See docs/DEPLOYMENT.md, PR previews."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create the preview repository
+        if: steps.pr.outputs.run == 'true' && steps.pr.outputs.action != 'closed'
+        env:
+          GH_TOKEN: ${{ secrets.PREVIEW_PAGES_TOKEN }}
+          REPO: ${{ steps.pr.outputs.repo }}
+          NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          if ! gh api "repos/$OWNER/$REPO" >/dev/null 2>&1; then
+            gh api -X POST user/repos \
+              -f name="$REPO" \
+              -f description="Preview of nishanth-kj/Web-Utils#$NUMBER (deleted when the PR closes)" \
+              -F private=false -F has_issues=false -F has_projects=false -F has_wiki=false >/dev/null
+            echo "Created $OWNER/$REPO"
+          fi
+
+      - name: Publish the site
+        if: steps.pr.outputs.run == 'true' && steps.pr.outputs.action != 'closed'
+        env:
+          REPO: ${{ steps.pr.outputs.repo }}
+          HOST: ${{ steps.pr.outputs.host }}
+          SHA: ${{ steps.pr.outputs.sha }}
+        run: |
+          cd preview/site
+          echo "$HOST" > CNAME
+          touch .nojekyll
+          git init -q -b main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Preview build of ${SHA:0:7}"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/$OWNER/$REPO.git" main
+
+      - name: Serve it with GitHub Pages on its subdomain
+        if: steps.pr.outputs.run == 'true' && steps.pr.outputs.action != 'closed'
+        env:
+          GH_TOKEN: ${{ secrets.PREVIEW_PAGES_TOKEN }}
+          REPO: ${{ steps.pr.outputs.repo }}
+          HOST: ${{ steps.pr.outputs.host }}
+        run: |
+          if ! gh api "repos/$OWNER/$REPO/pages" >/dev/null 2>&1; then
+            gh api -X POST "repos/$OWNER/$REPO/pages" --input - >/dev/null <<EOF
+          { "build_type": "legacy", "source": { "branch": "main", "path": "/" } }
+          EOF
+          fi
+          gh api -X PUT "repos/$OWNER/$REPO/pages" -f cname="$HOST" >/dev/null
+          # HTTPS can only be enforced once GitHub has issued the certificate (a few minutes for a new subdomain).
+          gh api -X PUT "repos/$OWNER/$REPO/pages" -F https_enforced=true >/dev/null 2>&1 || echo "HTTPS certificate not issued yet; it will be enforced on the next push."
+
+      - name: Delete the preview
+        if: steps.pr.outputs.run == 'true' && steps.pr.outputs.action == 'closed'
+        env:
+          GH_TOKEN: ${{ secrets.PREVIEW_PAGES_TOKEN }}
+          REPO: ${{ steps.pr.outputs.repo }}
+        run: gh api -X DELETE "repos/$OWNER/$REPO" >/dev/null 2>&1 && echo "Deleted $OWNER/$REPO" || echo "No preview repository to delete."
+
+      - name: Comment the preview link
+        if: steps.pr.outputs.run == 'true'
+        uses: actions/github-script@v7
+        env:
+          NUMBER: ${{ steps.pr.outputs.number }}
+          ACTION: ${{ steps.pr.outputs.action }}
+          SHA: ${{ steps.pr.outputs.sha }}
+          HOST: ${{ steps.pr.outputs.host }}
+        with:
+          script: |
+            const marker = "<!-- pr-preview -->";
+            const number = Number(process.env.NUMBER);
+            const body = process.env.ACTION === "closed"
+              ? `${marker}\n**Preview:** removed (PR closed).`
+              : `${marker}\n**Preview:** https://${process.env.HOST}\n\nBuilt from ${process.env.SHA.slice(0, 7)} and served by GitHub Pages. Updated on every push and removed when this PR closes. A brand-new preview can take a few minutes before it opens over HTTPS.`;
+            const { owner, repo } = context.repo;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: number });
+            const mine = comments.find((c) => c.body?.includes(marker));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else if (process.env.ACTION !== "closed") await github.rest.issues.createComment({ owner, repo, issue_number: number, body });

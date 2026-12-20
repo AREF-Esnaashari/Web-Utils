@@ -94,20 +94,22 @@ npx wrangler dev               # local preview of the Worker copy, including /mc
 npx wrangler deploy            # manual production deploy (needs npx wrangler login)
 ```
 
-### PR previews (GitHub only)
+### PR previews (GitHub Pages)
 
-Every pull request gets its own preview at `https://preview.webutils.site/pr-<number>/`, built and hosted with GitHub Actions and GitHub Pages (`.github/workflows/preview.yml`). A comment on the PR links to it; it updates on every push and is deleted when the PR closes. Previews never load ads or analytics (`NEXT_PUBLIC_DEPLOY_ENV=preview`), and the previews site's `robots.txt` blocks all crawling.
+Every pull request gets its own preview at **`https://preview<PR number>.webutils.site`** (for example `preview1312.webutils.site`), served by **GitHub Pages**. A comment on the PR links to it; it updates on every push and is removed when the PR closes. Previews never load ads or analytics (`NEXT_PUBLIC_DEPLOY_ENV=preview`), and their `robots.txt` blocks all crawling.
 
-Previews are built with `NEXT_PUBLIC_BASE_PATH=/pr-<number>`. `next/link`, the router and `/_next` assets pick that up automatically; any other root-relative URL in code (a `fetch("/…")`, a wasm path) must go through `withBasePath()` from `lib/base-path.ts`.
+GitHub Pages allows one custom domain per repository, so each PR gets its own public repository, `nishanth-kj/web-utils-pr-<number>`, deleted when the PR closes. It takes two workflows, so the token never meets pull request code, even from forks:
 
-One-time setup:
+1. `preview.yml` (`pull_request`, no secrets) builds the PR and uploads the static site as an artifact.
+2. `preview-deploy.yml` (`workflow_run`, with the token) creates the repository if needed, pushes only those static files (with a `CNAME` file) to its `main` branch, turns on Pages with the custom domain, comments the link, and deletes the repository when the PR closes. It never checks out or runs PR code.
 
-1. Create an empty public repository `nishanth-kj/Web-Utils-previews` (another name works: set it as the repository variable `PREVIEWS_REPO`).
-2. Make an SSH key pair (`ssh-keygen -t ed25519 -f previews -N ""`). Add `previews.pub` to the previews repository as a **deploy key with write access**, and `previews` (the private key) to this repository as the secret `PREVIEWS_DEPLOY_KEY`.
-3. Open any PR once, so the workflow creates the `gh-pages` branch. Then, in the previews repository, set **Settings → Pages → Source:** Deploy from a branch, `gh-pages`, `/ (root)`, and custom domain `preview.webutils.site` (the workflow also writes the `CNAME` file).
-4. In Cloudflare DNS add `CNAME preview → nishanth-kj.github.io`, **DNS only** until GitHub issues the certificate, then proxied if you like. Verify `preview.webutils.site` in your GitHub Pages domain settings too.
+**One-time setup** (until the secret exists, previews are skipped with a notice):
 
-Pull requests from forks get no preview, because GitHub doesn't give their workflows the deploy key. GitHub Pages sites are limited to 1 GB, so keep an eye on the previews repo if many PRs are open at once.
+1. **Verify the domain** so no one else can claim a `webutils.site` subdomain on GitHub Pages: GitHub → Settings (your account) → Pages → **Add a domain** → `webutils.site`. Add the TXT record it shows in DNS, then click **Verify**.
+2. **Wildcard DNS:** in Cloudflare DNS add `CNAME * → nishanth-kj.github.io`, **DNS only** (grey cloud). Explicit records such as `dev` and the Workers domains for `webutils.site`/`www` still take priority.
+3. **Token:** GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate, with the scopes **`public_repo`** and **`delete_repo`**. Save it in this repository as the Actions secret **`PREVIEW_PAGES_TOKEN`**.
+
+A new preview subdomain needs a few minutes for GitHub to issue its HTTPS certificate; HTTPS is enforced on the next push after that.
 
 ### Ads and consent
 

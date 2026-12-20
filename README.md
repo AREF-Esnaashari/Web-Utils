@@ -29,6 +29,7 @@ The full list of tools is in [docs/TOOLS.md](docs/TOOLS.md).
 | Tool | Description |
 | :--- | :--- |
 | [Hashtag Formatter](/hashtag-formatter) | Format hashtags, choose spaces or new lines, and optionally remove duplicates. |
+| [Roman Numeral Converter](/roman-numeral-converter) | Convert numbers to Roman numerals and back (1 to 3999), with strict validation. |
 | [Fancy to Plain Text](/fancy-to-plain-text) | Normalize compatible styled Unicode text and optionally remove strike or underline overlays. |
 | [Meta Tag Generator](/meta-tag-generator) | Generate escaped title, description, canonical URL and Open Graph tags. |
 | [Split Bill Calculator](/split-bill-calculator) | Split a bill and tip evenly with accurate cent rounding. |
