@@ -46,6 +46,8 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
         relatedHrefs: ["/fancy-to-plain-text", "/social-character-counter"],
+    },
+
     "/markup-calculator": {
         toolName: "Markup Calculator",
         pagePath: "/markup-calculator",
