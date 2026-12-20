@@ -149,6 +149,8 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "headline-analyzer")) {
         const res = analyzeHeadline(text);
         return `Score: ${res.score}/100 (${res.grade})\nWords: ${res.wordCount} | Characters: ${res.charCount}\n${res.suggestions.join("\n")}`;
+    }
+
     if (has(slug, "keyword-density")) {
         const report = analyzeKeywordDensity(text, { targetKeyword: fields.target });
         const top = report.topWords.slice(0, 10).map((e) => `${e.term}: ${e.count} (${e.density}%)`).join("\n");
@@ -159,7 +161,6 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     }
 
     if (has(slug, "word-counter", "character-counter", "line-counter", "sentence-counter", "paragraph-counter", "reading-time", "text-analyzer", "keyword-density", "email-subject", "typing-speed", "token-counter")) {
-    if (has(slug, "word-counter", "character-counter", "line-counter", "sentence-counter", "paragraph-counter", "reading-time", "text-analyzer", "headline-analyzer", "email-subject", "typing-speed", "token-counter")) {
         const counts = countText(text);
         return Object.entries(counts).map(([key, value]) => `${key}: ${value}`).join("\n");
     }
