@@ -33,6 +33,7 @@ The full list of tools is in [docs/TOOLS.md](docs/TOOLS.md).
 | [Fancy to Plain Text](/fancy-to-plain-text) | Normalize compatible styled Unicode text and optionally remove strike or underline overlays. |
 | [Meta Tag Generator](/meta-tag-generator) | Generate escaped title, description, canonical URL and Open Graph tags. |
 | [Split Bill Calculator](/split-bill-calculator) | Split a bill and tip evenly with accurate cent rounding. |
+| [URL Parser](/url-parser) | Parse URLs into protocol, host, port, path segments, decoded query parameters, and hash fragment. |
 
 ## MCP server
 
