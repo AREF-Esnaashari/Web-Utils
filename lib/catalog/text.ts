@@ -12,6 +12,7 @@ import { generateRobotsTxt } from "@/lib/robots-txt";
 import { youtubeChaptersToText } from "@/lib/youtube-chapters-formatter";
 import { socialCharacterSummaryToText } from "@/lib/social-character-counter";
 import { threadSplitterToText } from "@/lib/thread-splitter";
+import { buildSitemapXml, type ChangeFreq } from "@/lib/sitemap-xml-generator";
 import { analyzeKeywordDensity } from "@/lib/keyword-density-checker";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
