@@ -12,7 +12,7 @@
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/github/license/nishanth-kj/Web-Utils" /></a>
 </p>
 
-[Website](https://webutils.site) · [All tools](docs/TOOLS.md) · [Docs](docs/README.md) · [Contributors](https://webutils.site/contributors) · [Report a bug](https://github.com/nishanth-kj/Web-Utils/issues)
+[Website](https://webutils.site) · [All tools](docs/TOOLS.md) · [Docs](docs/README.md) · [Report a bug](https://github.com/nishanth-kj/Web-Utils/issues)
 
 </div>
 
@@ -25,14 +25,6 @@ Web Utils is a collection of small tools for PDFs, images, video, audio, text, c
 - **Open source** — MIT licensed and built in the open.
 
 The full list of tools is in [docs/TOOLS.md](docs/TOOLS.md).
-
-| Tool | Description |
-| :--- | :--- |
-| [Hashtag Formatter](/hashtag-formatter) | Format hashtags, choose spaces or new lines, and optionally remove duplicates. |
-| [Roman Numeral Converter](/roman-numeral-converter) | Convert numbers to Roman numerals and back (1 to 3999), with strict validation. |
-| [Fancy to Plain Text](/fancy-to-plain-text) | Normalize compatible styled Unicode text and optionally remove strike or underline overlays. |
-| [Meta Tag Generator](/meta-tag-generator) | Generate escaped title, description, canonical URL and Open Graph tags. |
-| [Split Bill Calculator](/split-bill-calculator) | Split a bill and tip evenly with accurate cent rounding. |
 
 ## MCP server
 
@@ -61,7 +53,6 @@ Then open <http://localhost:3000>.
 | `npm run build` | Build the static site into `out/` |
 | `npm run lint` / `npm run typecheck` | Check code style and types |
 | `npm test` | Run the unit tests |
-| `npm run test:e2e` | Run the browser smoke tests (after a build) |
 
 ## Contributing
 
