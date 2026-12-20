@@ -332,3 +332,4 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Fancy to Plain Text** (/fancy-to-plain-text): Normalize compatible styled Unicode text and optionally remove strike or underline overlays. Processing stays in the browser.
 - **Meta Tag Generator** (/meta-tag-generator): Generate escaped title, description, canonical URL and Open Graph tags. Processing stays in the browser.
 - **Split Bill Calculator** (/split-bill-calculator): Split a bill and optional tip evenly, distributing remainder cents exactly. Processing stays in the browser.
+- **Triangle Calculator** (/triangle-calculator): Calculate the area of a triangle from three side lengths using Heron's formula. Processing stays in the browser.

@@ -33,6 +33,7 @@ The full list of tools is in [docs/TOOLS.md](docs/TOOLS.md).
 | [Fancy to Plain Text](/fancy-to-plain-text) | Normalize compatible styled Unicode text and optionally remove strike or underline overlays. |
 | [Meta Tag Generator](/meta-tag-generator) | Generate escaped title, description, canonical URL and Open Graph tags. |
 | [Split Bill Calculator](/split-bill-calculator) | Split a bill and tip evenly with accurate cent rounding. |
+| [Triangle Calculator](/triangle-calculator) | Calculate the area of a triangle from three side lengths using Heron's formula. |
 
 ## MCP server
 
