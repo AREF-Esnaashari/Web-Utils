@@ -13,6 +13,7 @@ import { youtubeChaptersToText } from "@/lib/youtube-chapters-formatter";
 import { socialCharacterSummaryToText } from "@/lib/social-character-counter";
 import { threadSplitterToText } from "@/lib/thread-splitter";
 import { buildSitemapXml, type ChangeFreq } from "@/lib/sitemap-xml-generator";
+import { analyzeKeywordDensity } from "@/lib/keyword-density-checker";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
 
@@ -143,11 +144,16 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "blank-character")) return "\u200B";
     if (has(slug, "emoji-picker")) return "😀 😁 😂 🤣 😊 😍 🤔 🙌 ✅ ❌ 🔥 ⭐ 💡 📌 🚀";
 
+    if (has(slug, "keyword-density")) {
+        const report = analyzeKeywordDensity(text, { targetKeyword: fields.target });
+        const top = report.topWords.slice(0, 10).map((e) => `${e.term}: ${e.count} (${e.density}%)`).join("\n");
+        return `Total words: ${report.totalWords}\nUnique words: ${report.uniqueWords}${top ? `\n${top}` : ""}`;
+    }
     if (has(slug, "social-character")) {
         return socialCharacterSummaryToText(text);
     }
 
-    if (has(slug, "word-counter", "character-counter", "line-counter", "sentence-counter", "paragraph-counter", "reading-time", "text-analyzer", "headline-analyzer", "keyword-density", "email-subject", "typing-speed", "token-counter")) {
+    if (has(slug, "word-counter", "character-counter", "line-counter", "sentence-counter", "paragraph-counter", "reading-time", "text-analyzer", "headline-analyzer", "email-subject", "typing-speed", "token-counter")) {
         const counts = countText(text);
         return Object.entries(counts).map(([key, value]) => `${key}: ${value}`).join("\n");
     }
