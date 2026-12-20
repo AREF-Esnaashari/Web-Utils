@@ -23,6 +23,7 @@ import {
     encodeHtmlEntities,
 } from "@/lib/html-entities";
 import { parseMultipleJson } from "@/lib/json-parser";
+import { URL_SCHEME_MODES, formatParsedUrlJson, parseUrl } from "@/lib/url-parser";
 import { findXmlError, formatXml } from "@/lib/xml";
 
 export const MCP_PROTOCOL_VERSION = "2025-06-18";
@@ -418,6 +419,27 @@ export const TOOLS: ToolDef[] = [
             }),
     },
     {
+        name: "parse_url",
+        title: "Parse a URL",
+        description: "Parse a URL into scheme, origin, host, hostname, port, path segments, query parameters, and hash fragment.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                url: { type: "string" },
+                defaultScheme: { type: "string", enum: [...URL_SCHEME_MODES], default: "https" },
+                sortParams: { type: "boolean", default: false },
+            },
+            required: ["url"],
+        },
+        run: (a) =>
+            formatParsedUrlJson(
+                parseUrl(str(a, "url"), {
+                    defaultScheme: oneOf(a, "defaultScheme", URL_SCHEME_MODES, "https"),
+                    sortParams: bool(a, "sortParams", false),
+                }),
+            ),
+    },
+    {
         name: "decode_jwt",
         title: "Decode a JWT",
         description: "Decode a JSON Web Token's header and payload and report its expiry. Does NOT verify the signature.",
@@ -460,7 +482,7 @@ export type RpcResponse =
 const rpcError = (id: RpcRequest["id"], code: number, message: string): RpcResponse => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
 export const SERVER_INSTRUCTIONS =
-    "Web Utils developer utilities: base64, hashing, UUIDs, JSON/XML formatting, ASCII table lookup, .gitignore generation, HTML entity encoding, JSON/YAML/CSV conversion, URL encoding, Unix timestamps, text case and counts, cursive text conversion, email extraction, and JWT decoding. Inputs are processed and discarded; nothing is stored.";
+    "Web Utils developer utilities: base64, hashing, UUIDs, JSON/XML formatting, ASCII table lookup, .gitignore generation, HTML entity encoding, URL parsing and encoding, JSON/YAML/CSV conversion, Unix timestamps, text case and counts, cursive text conversion, email extraction, and JWT decoding. Inputs are processed and discarded; nothing is stored.";
 
 /** Handles one JSON-RPC message. Returns null for notifications (no reply). */
 export async function handleMcpMessage(message: unknown): Promise<RpcResponse | null> {

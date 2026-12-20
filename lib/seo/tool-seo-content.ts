@@ -1751,6 +1751,29 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/git-command-reference", "/url-encoder", "/gitignore-generator"],
     },
 
+    "/url-parser": {
+        toolName: "URL Parser",
+        pagePath: "/url-parser",
+        what: "URL Parser breaks any URL into its constituent components — scheme/protocol, origin, host, hostname, explicit or effective default port, path segments, file extension, decoded query parameters, and hash fragment. It handles URLs with or without an explicit https:// prefix, protocol-relative URLs, IPv6 host literals, duplicate query parameters, and embedded userinfo, letting you copy fields or export structured JSON.",
+        steps: [
+            "Paste a URL into the input box or pick one of the built-in examples.",
+            "Choose whether to assume https:// when no scheme is provided, or require an explicit scheme in Strict mode.",
+            "Optionally enable Sort query parameters by key to normalize parameter ordering.",
+            "Inspect the component cards, path segments, and query parameter table, or remove query parameters to rebuild the URL.",
+            "Copy individual values, copy the full breakdown, or download parsed-url.json.",
+        ],
+        errors: [
+            { title: "URL must include a scheme such as https://", description: "Strict mode requires an explicit scheme like https:// or mailto:. Switch Scheme handling to Assume https:// or prepend https:// to the URL." },
+            { title: "URLs cannot contain spaces or line breaks", description: "Unencoded spaces or newlines are invalid in URLs. Replace spaces with %20 or trim pasted text." },
+        ],
+        faqs: [
+            { question: "Does URL Parser handle duplicate query parameters?", answer: "Yes. Repeated keys such as ?tag=web&tag=dev stay listed in their original order instead of overwriting earlier values." },
+            { question: "Does it support URLs without https://?", answer: "Yes. By default Scheme handling assumes https:// when a domain or host:port omits the scheme, and notes that https:// was added." },
+            { question: "Is my URL sent anywhere to be parsed?", answer: "No. All parsing and decoding run locally in your browser using the standard WHATWG URL parser." },
+        ],
+        relatedHrefs: ["/url-encoder", "/github-url-parser", "/json-formatter"],
+    },
+
     "/html-formatter": {
         toolName: "HTML Formatter",
         pagePath: "/html-formatter",

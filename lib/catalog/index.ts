@@ -80,6 +80,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "youtube-chapters-formatter",
     "social-character-counter",
     "thread-splitter",
+    "url-parser",
 ]);
 
 const TAKEN_SLUGS = new Set([

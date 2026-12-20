@@ -275,6 +275,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "youtube-chapters-formatter",
     "social-character-counter",
     "thread-splitter",
+    "url-parser",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;
