@@ -46,6 +46,79 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Does my data leave my device?", answer: "No. Scoring runs locally in your browser." },
         ],
         relatedHrefs: ["/keyword-density-checker", "/meta-tag-generator"],
+    "/blank-character-copier": {
+        toolName: "Blank Character Copier",
+        pagePath: "/blank-character-copier",
+        what: "Copy invisible Unicode characters such as Hangul Filler (U+3164), Braille Pattern Blank (U+2800), and Zero Width Space (U+200B).",
+        steps: [
+            "Choose an invisible Unicode character and repeat count.",
+            "Click Copy Blank Text (or Copy 1 on any character row).",
+            "Paste where needed.",
+        ],
+        errors: [
+            { title: "Clipboard blocked", description: "If clipboard access is restricted, check browser permissions and try again." },
+        ],
+        faqs: [
+            { question: "Which blank character works best for bios or captions?", answer: "Hangul Filler (U+3164) and Braille Pattern Blank (U+2800) are widely preserved on social platforms." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/fancy-to-plain-text", "/social-character-counter"],
+    },
+
+    "/sitemap-xml-generator": {
+        toolName: "Sitemap XML Generator",
+        pagePath: "/sitemap-xml-generator",
+        what: "Build a valid sitemap.xml file from a list of HTTP or HTTPS URLs with optional lastmod, changefreq, and priority tags.",
+        steps: [
+            "Paste one URL per line into the input box.",
+            "Optionally set lastmod (YYYY-MM-DD), changefreq, and priority (0.0 to 1.0).",
+            "Copy or download the generated sitemap.xml file.",
+        ],
+        errors: [
+            { title: "Invalid URLs skipped", description: "Only valid http:// and https:// URLs without embedded credentials are included." },
+        ],
+        faqs: [
+            { question: "Are duplicate URLs removed?", answer: "Yes. Duplicate URLs are automatically deduplicated while preserving order." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/robots-txt-generator", "/meta-tag-generator"],
+    },
+    "/markup-calculator": {
+        toolName: "Markup Calculator",
+        pagePath: "/markup-calculator",
+        what: "Compute selling price, profit, markup percentage, and gross margin percentage from cost and either markup % or selling price.",
+        steps: [
+            "Choose whether to enter Cost + Markup % or Cost + Selling Price.",
+            "Enter your values.",
+            "Review Selling Price, Profit, Markup %, and Gross Margin %.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter valid non-negative numbers for cost and selling price." },
+        ],
+        faqs: [
+            { question: "What is the difference between markup and gross margin?", answer: "Markup is profit divided by cost; gross margin is profit divided by selling price." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/split-bill-calculator", "/triangle-calculator"],
+    },
+
+    "/keyword-density-checker": {
+        toolName: "Keyword Density Checker",
+        pagePath: "/keyword-density-checker",
+        what: "Measure word counts, top single words, 2-word phrases, and target keyword density percentages for any draft.",
+        steps: [
+            "Paste your article or page copy into the text box.",
+            "Optionally enter a target keyword or phrase to measure.",
+            "Review word frequency and density percentages.",
+        ],
+        errors: [
+            { title: "Empty text", description: "Paste at least one word to calculate keyword counts and density." },
+        ],
+        faqs: [
+            { question: "Can I include common stopwords?", answer: "Yes. Uncheck 'Ignore common stopwords' to include words like 'the' and 'and' in the top list." },
+            { question: "Does my data leave my device?", answer: "No. Analysis happens locally in your browser." },
+        ],
+        relatedHrefs: ["/word-counter", "/headline-analyzer"],
     },
     "/triangle-calculator": {
         toolName: "Triangle Calculator",

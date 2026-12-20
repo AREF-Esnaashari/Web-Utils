@@ -13,6 +13,9 @@ import { youtubeChaptersToText } from "@/lib/youtube-chapters-formatter";
 import { socialCharacterSummaryToText } from "@/lib/social-character-counter";
 import { threadSplitterToText } from "@/lib/thread-splitter";
 import { analyzeHeadline } from "@/lib/headline-analyzer";
+import { generateBlankText } from "@/lib/blank-character-copier";
+import { buildSitemapXml, type ChangeFreq } from "@/lib/sitemap-xml-generator";
+import { analyzeKeywordDensity } from "@/lib/keyword-density-checker";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
 
@@ -140,18 +143,23 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
         const sample = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
         return Array.from({ length: 5 }, () => sample).join("\n\n");
     }
-    if (has(slug, "blank-character")) return "\u200B";
+    if (has(slug, "blank-character")) return generateBlankText(fields.id ?? "hangul-filler", Number(fields.count ?? 1));
     if (has(slug, "emoji-picker")) return "😀 😁 😂 🤣 😊 😍 🤔 🙌 ✅ ❌ 🔥 ⭐ 💡 📌 🚀";
 
     if (has(slug, "headline-analyzer")) {
         const res = analyzeHeadline(text);
         return `Score: ${res.score}/100 (${res.grade})\nWords: ${res.wordCount} | Characters: ${res.charCount}\n${res.suggestions.join("\n")}`;
+    if (has(slug, "keyword-density")) {
+        const report = analyzeKeywordDensity(text, { targetKeyword: fields.target });
+        const top = report.topWords.slice(0, 10).map((e) => `${e.term}: ${e.count} (${e.density}%)`).join("\n");
+        return `Total words: ${report.totalWords}\nUnique words: ${report.uniqueWords}${top ? `\n${top}` : ""}`;
     }
     if (has(slug, "social-character")) {
         return socialCharacterSummaryToText(text);
     }
 
     if (has(slug, "word-counter", "character-counter", "line-counter", "sentence-counter", "paragraph-counter", "reading-time", "text-analyzer", "keyword-density", "email-subject", "typing-speed", "token-counter")) {
+    if (has(slug, "word-counter", "character-counter", "line-counter", "sentence-counter", "paragraph-counter", "reading-time", "text-analyzer", "headline-analyzer", "email-subject", "typing-speed", "token-counter")) {
         const counts = countText(text);
         return Object.entries(counts).map(([key, value]) => `${key}: ${value}`).join("\n");
     }

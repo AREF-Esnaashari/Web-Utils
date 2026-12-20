@@ -2,6 +2,7 @@ import { calculateTimeCardFromFields } from "@/lib/time-card-calculator";
 import { runStopwatchAction } from "@/lib/stopwatch";
 import { runTimeCalculator } from "@/lib/time-calculator";
 import { convertAll } from "@/lib/unit-convert";
+import { formatMarkupResult } from "@/lib/markup-calculator";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
 
@@ -112,7 +113,10 @@ export function runCatalogCalc(slug: string, fields: Record<string, string>): st
     if (has(slug, "percentage")) {
         return `${((num(fields, "a") * num(fields, "b")) / 100).toFixed(4)}`;
     }
-    if (has(slug, "tip", "vat", "discount", "markup")) {
+    if (has(slug, "markup")) {
+        return formatMarkupResult(fields);
+    }
+    if (has(slug, "tip", "vat", "discount")) {
         const signed = has(slug, "discount") ? -num(fields, "b") : num(fields, "b");
         return (num(fields, "a") * (1 + signed / 100)).toFixed(2);
     }
