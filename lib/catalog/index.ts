@@ -89,6 +89,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "social-character-counter",
     "thread-splitter",
     "url-parser",
+    "subtitle-converter",
 ]);
 
 const TAKEN_SLUGS = new Set([
