@@ -2126,7 +2126,7 @@
   {
     "slug": "url-parser",
     "name": "URL Parser",
-    "description": "URL Parser runs in your browser. Files stay on this device.",
+    "description": "Break any URL into protocol, host, port, path segments, decoded query parameters, and fragment locally in your browser — stays on this device.",
     "category": "developer"
   },
   {

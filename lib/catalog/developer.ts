@@ -16,6 +16,7 @@ import { generateGitignore, parseGitignoreArgs } from "@/lib/gitignore";
 import { formatHeaderBlock } from "@/lib/http-headers";
 import { formatIpv6Report } from "@/lib/ipv6";
 import { has } from "@/lib/catalog/shared";
+import { formatParsedUrlReport, parseUrl, parseUrlOptionsFromFields } from "@/lib/url-parser";
 /** A single-quoted JavaScript string literal for any text (quotes, backslashes and line breaks escaped). */
 function jsString(value: string): string {
     const escaped = value
@@ -183,12 +184,7 @@ export async function runDeveloper(slug: string, text: string, fields: Record<st
         return result.join("\n");
     }
     if (has(slug, "url-parser")) {
-        try {
-            const url = new URL(text.includes("://") ? text : `https://example.com/${text.replace(/^\//, "")}`);
-            return [`href: ${url.href}`, `host: ${url.host}`, `path: ${url.pathname}`, `query: ${url.search}`, `hash: ${url.hash}`].join("\n");
-        } catch {
-            throw new Error("Paste a URL.");
-        }
+        return formatParsedUrlReport(parseUrl(text, parseUrlOptionsFromFields(fields)));
     }
     if (has(slug, "query-string-builder") || has(slug, "utm-link")) {
         const params = new URLSearchParams();
