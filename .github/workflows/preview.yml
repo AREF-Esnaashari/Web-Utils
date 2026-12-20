@@ -27,15 +27,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - if: github.event.action != 'closed'
+        uses: actions/checkout@v4
+
       - name: Record the pull request
         run: |
           mkdir -p meta
           echo "${{ github.event.pull_request.number }}" > meta/number
           echo "${{ github.event.pull_request.head.sha }}" > meta/sha
           echo "${{ github.event.action }}" > meta/action
-
-      - if: github.event.action != 'closed'
-        uses: actions/checkout@v4
 
       - if: github.event.action != 'closed'
         uses: actions/setup-node@v4
