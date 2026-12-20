@@ -1,15 +1,14 @@
 name: PR Preview deploy
 
-# Publishes what preview.yml built to https://preview<PR number>.webutils.site on
-# GitHub Pages. GitHub Pages allows one custom domain per repository, so each PR
-# gets its own public repository, nishanth-kj/web-utils-pr-<number>, whose
-# `main` branch holds the built site and is served by Pages. The link is
-# commented on the pull request; when the PR closes, the repository is deleted.
-# Only the built static files are published: no code from the pull request runs
-# here, so the token is safe even for PRs from forks.
+# Publishes what preview.yml built to https://dev.webutils.site/pr-<PR number>/.
+# The site goes into the folder pr-<number>/ of this repository's gh-pages
+# branch, next to staging at its root, and publish-pages.yml serves the branch
+# with GitHub Pages. The link is commented on the pull request; when the PR
+# closes, its folder is removed. No other repository is created.
 #
-# Needs the repository secret PREVIEW_PAGES_TOKEN and a one-time DNS setup
-# (docs/DEPLOYMENT.md, "PR previews"). Without the secret it does nothing.
+# Only the built static files are copied: no code from the pull request runs
+# here (the checkout is this repository's default branch), so the write token
+# is safe even for PRs from forks.
 
 on:
   workflow_run:
@@ -18,122 +17,109 @@ on:
 
 permissions:
   contents: read
-  actions: read
-  pull-requests: write
-
-env:
-  OWNER: nishanth-kj
-  DOMAIN: webutils.site
 
 jobs:
-  publish:
+  update:
     if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    concurrency:
-      group: preview-deploy-${{ github.event.workflow_run.head_branch }}
-      cancel-in-progress: false
-    env:
-      TOKEN: ${{ secrets.PREVIEW_PAGES_TOKEN }}
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+    outputs:
+      number: ${{ steps.pr.outputs.number }}
+      action: ${{ steps.pr.outputs.action }}
+      sha: ${{ steps.pr.outputs.sha }}
+      publish: ${{ steps.pr.outputs.publish }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+
       - uses: actions/download-artifact@v4
         with:
           name: preview
-          path: preview
+          path: ${{ runner.temp }}/preview
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
 
       - name: Read the pull request
         id: pr
+        env:
+          PREVIEW: ${{ runner.temp }}/preview
+          GH_TOKEN: ${{ github.token }}
         run: |
-          number=$(tr -dc '0-9' < preview/number)
-          action=$(tr -dc 'a-z_' < preview/action)
-          sha=$(tr -dc '0-9a-f' < preview/sha)
+          number=$(tr -dc '0-9' < "$PREVIEW/number")
+          action=$(tr -dc 'a-z_' < "$PREVIEW/action")
+          sha=$(tr -dc '0-9a-f' < "$PREVIEW/sha")
           if [ -z "$number" ]; then echo "::error::No pull request number in the artifact."; exit 1; fi
+          # The artifact comes from PR code, so check that it really belongs to PR #number:
+          # the head commit that preview.yml built must be that PR's head commit.
+          head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$number" -q .head.sha)
+          if [ "$sha" != "${{ github.event.workflow_run.head_sha }}" ]; then
+            echo "::error::The artifact does not match the commit preview.yml built."
+            exit 1
+          fi
+          if [ "$head" != "$sha" ]; then
+            # Either #number has had a newer push (its own run will publish it),
+            # or the artifact claims a pull request it does not belong to.
+            echo "::warning::#$number is now at ${head:0:7}, not ${sha:0:7}, so this build is not published."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
           {
             echo "number=$number"
             echo "action=$action"
             echo "sha=$sha"
-            echo "repo=web-utils-pr-$number"
-            echo "host=preview$number.$DOMAIN"
           } >> "$GITHUB_OUTPUT"
-          if [ -z "$TOKEN" ]; then
-            echo "::notice::No PREVIEW_PAGES_TOKEN secret, so no preview for #$number. See docs/DEPLOYMENT.md, PR previews."
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          fi
 
-      - name: Create the preview repository
-        if: steps.pr.outputs.run == 'true' && steps.pr.outputs.action != 'closed'
+      - name: Put the preview on the gh-pages branch
+        if: steps.pr.outputs.publish == 'true' && steps.pr.outputs.action != 'closed'
         env:
-          GH_TOKEN: ${{ secrets.PREVIEW_PAGES_TOKEN }}
-          REPO: ${{ steps.pr.outputs.repo }}
-          NUMBER: ${{ steps.pr.outputs.number }}
-        run: |
-          if ! gh api "repos/$OWNER/$REPO" >/dev/null 2>&1; then
-            gh api -X POST user/repos \
-              -f name="$REPO" \
-              -f description="Preview of nishanth-kj/Web-Utils#$NUMBER (deleted when the PR closes)" \
-              -F private=false -F has_issues=false -F has_projects=false -F has_wiki=false >/dev/null
-            echo "Created $OWNER/$REPO"
-          fi
+          GITHUB_TOKEN: ${{ github.token }}
+          MESSAGE: "Preview of #${{ steps.pr.outputs.number }} at ${{ steps.pr.outputs.sha }}"
+        run: bash .github/scripts/update-gh-pages.sh preview "${{ steps.pr.outputs.number }}" "${{ runner.temp }}/preview/site"
 
-      - name: Publish the site
-        if: steps.pr.outputs.run == 'true' && steps.pr.outputs.action != 'closed'
+      - name: Remove the preview from the gh-pages branch
+        if: steps.pr.outputs.publish == 'true' && steps.pr.outputs.action == 'closed'
         env:
-          REPO: ${{ steps.pr.outputs.repo }}
-          HOST: ${{ steps.pr.outputs.host }}
-          SHA: ${{ steps.pr.outputs.sha }}
-        run: |
-          cd preview/site
-          echo "$HOST" > CNAME
-          touch .nojekyll
-          git init -q -b main
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Preview build of ${SHA:0:7}"
-          git push -q --force "https://x-access-token:${TOKEN}@github.com/$OWNER/$REPO.git" main
+          GITHUB_TOKEN: ${{ github.token }}
+          MESSAGE: "Remove the preview of #${{ steps.pr.outputs.number }} (closed)"
+        run: bash .github/scripts/update-gh-pages.sh remove "${{ steps.pr.outputs.number }}"
 
-      - name: Serve it with GitHub Pages on its subdomain
-        if: steps.pr.outputs.run == 'true' && steps.pr.outputs.action != 'closed'
-        env:
-          GH_TOKEN: ${{ secrets.PREVIEW_PAGES_TOKEN }}
-          REPO: ${{ steps.pr.outputs.repo }}
-          HOST: ${{ steps.pr.outputs.host }}
-        run: |
-          if ! gh api "repos/$OWNER/$REPO/pages" >/dev/null 2>&1; then
-            gh api -X POST "repos/$OWNER/$REPO/pages" --input - >/dev/null <<EOF
-          { "build_type": "legacy", "source": { "branch": "main", "path": "/" } }
-          EOF
-          fi
-          gh api -X PUT "repos/$OWNER/$REPO/pages" -f cname="$HOST" >/dev/null
-          # HTTPS can only be enforced once GitHub has issued the certificate (a few minutes for a new subdomain).
-          gh api -X PUT "repos/$OWNER/$REPO/pages" -F https_enforced=true >/dev/null 2>&1 || echo "HTTPS certificate not issued yet; it will be enforced on the next push."
+  publish:
+    needs: update
+    if: needs.update.outputs.publish == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publish-pages.yml
 
-      - name: Delete the preview
-        if: steps.pr.outputs.run == 'true' && steps.pr.outputs.action == 'closed'
-        env:
-          GH_TOKEN: ${{ secrets.PREVIEW_PAGES_TOKEN }}
-          REPO: ${{ steps.pr.outputs.repo }}
-        run: gh api -X DELETE "repos/$OWNER/$REPO" >/dev/null 2>&1 && echo "Deleted $OWNER/$REPO" || echo "No preview repository to delete."
-
+  comment:
+    needs: [update, publish]
+    if: needs.update.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
       - name: Comment the preview link
-        if: steps.pr.outputs.run == 'true'
         uses: actions/github-script@v7
         env:
-          NUMBER: ${{ steps.pr.outputs.number }}
-          ACTION: ${{ steps.pr.outputs.action }}
-          SHA: ${{ steps.pr.outputs.sha }}
-          HOST: ${{ steps.pr.outputs.host }}
+          NUMBER: ${{ needs.update.outputs.number }}
+          ACTION: ${{ needs.update.outputs.action }}
+          SHA: ${{ needs.update.outputs.sha }}
         with:
           script: |
             const marker = "<!-- pr-preview -->";
             const number = Number(process.env.NUMBER);
+            const url = `https://dev.webutils.site/pr-${number}/`;
             const body = process.env.ACTION === "closed"
               ? `${marker}\n**Preview:** removed (PR closed).`
-              : `${marker}\n**Preview:** https://${process.env.HOST}\n\nBuilt from ${process.env.SHA.slice(0, 7)} and served by GitHub Pages. Updated on every push and removed when this PR closes. A brand-new preview can take a few minutes before it opens over HTTPS.`;
+              : `${marker}\n**Preview:** ${url}\n\nBuilt from ${process.env.SHA.slice(0, 7)} and served by GitHub Pages next to staging. Updated on every push and removed when this PR closes.`;
             const { owner, repo } = context.repo;
             const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: number });
             const mine = comments.find((c) => c.body?.includes(marker));

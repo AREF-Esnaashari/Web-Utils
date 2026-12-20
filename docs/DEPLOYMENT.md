@@ -96,20 +96,18 @@ npx wrangler deploy            # manual production deploy (needs npx wrangler lo
 
 ### PR previews (GitHub Pages)
 
-Every pull request gets its own preview at **`https://preview<PR number>.webutils.site`** (for example `preview1312.webutils.site`), served by **GitHub Pages**. A comment on the PR links to it; it updates on every push and is removed when the PR closes. Previews never load ads or analytics (`NEXT_PUBLIC_DEPLOY_ENV=preview`), and their `robots.txt` blocks all crawling.
+Every pull request gets its own preview at **`https://dev.webutils.site/pr-<PR number>/`** (for example `dev.webutils.site/pr-1312/`), next to staging on this repository's **GitHub Pages**. A comment on the PR links to it; it updates on every push and is removed when the PR closes. Previews never load ads or analytics (`NEXT_PUBLIC_DEPLOY_ENV=preview`), are built with the base path `/pr-<number>` (`NEXT_PUBLIC_BASE_PATH`, see `lib/base-path.ts`), and are covered by staging's `robots.txt`, which blocks all crawling. No other repository, secret or DNS record is involved.
 
-GitHub Pages allows one custom domain per repository, so each PR gets its own public repository, `nishanth-kj/web-utils-pr-<number>`, deleted when the PR closes. It takes two workflows, so the token never meets pull request code, even from forks:
+Staging and previews share the **`gh-pages` branch**: staging at its root, each open PR in a folder `pr-<number>/`. `.github/scripts/update-gh-pages.sh` changes the branch and pushes it as a single commit with no history, so old builds don't pile up. `publish-pages.yml` then serves the branch with GitHub Pages; it runs after every change and always publishes the branch as it is.
 
-1. `preview.yml` (`pull_request`, no secrets) builds the PR and uploads the static site as an artifact.
-2. `preview-deploy.yml` (`workflow_run`, with the token) creates the repository if needed, pushes only those static files (with a `CNAME` file) to its `main` branch, turns on Pages with the custom domain, comments the link, and deletes the repository when the PR closes. It never checks out or runs PR code.
+Previews take two workflows, so write access never meets pull request code, even from forks:
 
-**One-time setup** (until the secret exists, previews are skipped with a notice):
+1. `preview.yml` (`pull_request`, read-only token) builds the PR and uploads the static site as an artifact.
+2. `preview-deploy.yml` (`workflow_run`) checks that the artifact belongs to the PR's current head commit, copies only those static files into `pr-<number>/` on `gh-pages` (or removes the folder when the PR closes), publishes, and comments the link. It never checks out or runs PR code.
 
-1. **Verify the domain** so no one else can claim a `webutils.site` subdomain on GitHub Pages: GitHub → Settings (your account) → Pages → **Add a domain** → `webutils.site`. Add the TXT record it shows in DNS, then click **Verify**.
-2. **Wildcard DNS:** in Cloudflare DNS add `CNAME * → nishanth-kj.github.io`, **DNS only** (grey cloud). Explicit records such as `dev` and the Workers domains for `webutils.site`/`www` still take priority.
-3. **Token:** GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate, with the scopes **`public_repo`** and **`delete_repo`**. Save it in this repository as the Actions secret **`PREVIEW_PAGES_TOKEN`**.
+Because previews share the `dev.webutils.site` origin with staging, a preview's scripts can read staging's local storage. Staging holds no accounts or secrets, so this is acceptable; don't add any there.
 
-A new preview subdomain needs a few minutes for GitHub to issue its HTTPS certificate; HTTPS is enforced on the next push after that.
+**First run:** the branch has to start with staging at its root, so after this change reaches `development`, run **Deploy staging** once (it runs on every push to `development` anyway). Until then, `publish-pages.yml` refuses to publish a branch without staging.
 
 ### Ads and consent
 

@@ -1,14 +1,14 @@
 name: PR Preview
 
-# Every pull request gets its own preview at https://preview<PR number>.webutils.site
-# (for example preview1312.webutils.site), on GitHub Pages, updated on every push
-# and removed when the PR closes.
+# Every pull request gets its own preview at https://dev.webutils.site/pr-<PR number>/
+# (for example dev.webutils.site/pr-1312/), next to staging on GitHub Pages,
+# updated on every push and removed when the PR closes.
 #
-# Two workflows keep the token away from pull request code, including PRs from forks:
-# 1. This one builds the PR with no secrets and uploads the static site.
-# 2. preview-deploy.yml runs after it with the PREVIEW_PAGES_TOKEN secret and only
-#    publishes those static files to the repository web-utils-pr-<number>, served by
-#    GitHub Pages. It never runs code from the pull request.
+# Two workflows keep write access away from pull request code, including PRs from forks:
+# 1. This one builds the PR with no secrets and a read-only token, under the
+#    base path /pr-<number>, and uploads the static site.
+# 2. preview-deploy.yml runs after it and only copies those static files into the
+#    gh-pages branch of this repository. It never runs code from the pull request.
 # Previews never load ads or analytics and are kept out of search engines.
 
 on:
@@ -59,13 +59,15 @@ jobs:
         name: Build preview
         env:
           NEXT_PUBLIC_DEPLOY_ENV: preview
+          NEXT_PUBLIC_BASE_PATH: /pr-${{ github.event.pull_request.number }}
         run: npm run build
 
+      # Search engines read only the root robots.txt, which staging already
+      # sets to disallow everything; the sitemap would list wrong URLs.
       - if: github.event.action != 'closed'
-        name: Keep the preview out of search engines
+        name: Package the preview
         run: |
-          printf 'User-agent: *\nDisallow: /\n' > out/robots.txt
-          rm -f out/sitemap.xml
+          rm -f out/sitemap.xml out/robots.txt
           mv out meta/site
 
       - uses: actions/upload-artifact@v4
