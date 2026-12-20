@@ -250,6 +250,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
 
     "image-color-blindness-preview",
 
+    "subtitle-converter",
     "subtitle-sync-shifter",
 
     "tap-tempo",

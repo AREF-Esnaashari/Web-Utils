@@ -180,6 +180,13 @@ Line subtitle timings up with a video without leaving the tab.
 - **Edge handling**: Optionally clamp cues at 0:00, or get an error when an offset would push cues before the start. Cues that end before 0:00 are removed and reported.
 - **Output**: Preview the shifted subtitles and download them in the same format.
 
+### 📝 Subtitle Converter (`/subtitle-converter`)
+Convert subtitle files and pasted cues between SRT, WebVTT (`.vtt`), ASS/SSA, YouTube SBV, and plain-text transcripts without leaving the tab.
+
+- **Auto-detect or override**: Detects SRT, WebVTT, ASS/SSA, and SBV automatically or accepts an explicit input format.
+- **Cross-format conversion**: Preserves multiline cues cleanly (translating ASS `\N` line breaks), optionally strips inline ASS `{...}` and HTML/VTT styling tags, and supports optional timestamps in `.txt` transcripts.
+- **Output**: Preview the converted cues, copy to clipboard, or download with the target extension.
+
 ---
 
 ## 3. PDF, text, encoding and files

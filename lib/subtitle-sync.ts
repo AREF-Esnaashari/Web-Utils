@@ -96,7 +96,7 @@ export function formatAssTime(ms: number): string {
     return `${hours}:${pad(minutes)}:${pad(seconds)}.${pad(centiseconds)}`;
 }
 
-function parseTimecode(value: string, label: string): number {
+export function parseTimecode(value: string, label: string): number {
     const match = TIMECODE.exec(value.trim());
     if (!match) {
         throw new SubtitleSyncError(

@@ -2399,4 +2399,27 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         ],
         relatedHrefs: ["/image-color-picker", "/image-editor", "/halftone-effect"],
     },
+
+    "/subtitle-converter": {
+        toolName: "Subtitle Converter",
+        pagePath: "/subtitle-converter",
+        what: "Subtitle Converter translates subtitle files and pasted caption cues between SRT, WebVTT (.vtt), ASS/SSA, YouTube SBV, and plain-text transcripts directly in your browser. It auto-detects the input format (or accepts an explicit override), translates ASS \\N line breaks across formats, optionally strips ASS {...} override blocks and inline HTML/WebVTT styling tags, and lets you copy or download the converted file locally.",
+        steps: [
+            "Drop an .srt, .vtt, .ass, .ssa, or .sbv file onto the page or paste subtitle text into the editor.",
+            "Keep Auto-detect selected or choose the exact input format if needed.",
+            "Pick your target output format (SRT, WebVTT, ASS/SSA, SBV, or Plain Text).",
+            "Optionally strip inline styling tags or include timestamps when exporting Plain Text.",
+            "Click Convert, inspect the cue preview, then copy to clipboard or download the converted file.",
+        ],
+        errors: [
+            { title: "Unsupported subtitle format", description: "Raised when the pasted text lacks SRT/VTT arrow timings (-->), ASS [Events] Dialogue lines, or SBV comma-separated timestamps. Choose the input format explicitly or check that timings match a supported layout." },
+            { title: "Cue ends before it starts", description: "Raised when a cue's end timestamp is earlier than its start timestamp, or when minutes/seconds exceed 59. Fix the offending cue timing and convert again." },
+        ],
+        faqs: [
+            { question: "Which subtitle formats can I convert between?", answer: "SubRip (.srt), WebVTT (.vtt), SubStation Alpha (.ass / .ssa), YouTube SubViewer (.sbv), and Plain Text (.txt) transcripts." },
+            { question: "Does it strip ASS styling blocks like {\\pos(...)} or italic tags?", answer: "Yes. Check 'Strip styling tags' to remove ASS {...} override tags as well as inline HTML/WebVTT tags such as <i>, <b>, and <c>." },
+            { question: "Are my subtitle files uploaded to a server?", answer: "No. Parsing, conversion, and file export all run inside your browser tab with zero network uploads." },
+        ],
+        relatedHrefs: ["/subtitle-sync-shifter", "/youtube-chapters-formatter", "/video-to-mp3"],
+    },
 };

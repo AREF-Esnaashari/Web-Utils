@@ -4,14 +4,14 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/subtitle-converter",
     title: "Subtitle Converter",
-    description: "Subtitle Converter runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Convert subtitles between SRT, WebVTT (.vtt), ASS/SSA, YouTube SBV, and plain-text transcripts directly in your browser. Files never leave your device.",
     keywords: [
         "subtitle converter",
-        "subtitle",
-        "converter",
-        "audio video tool",
-        "online media converter",
-        "browser media editor",
+        "srt to vtt",
+        "vtt to srt",
+        "ass to srt",
+        "sbv converter",
+        "subtitle format converter",
         "free online tool",
         "client-side",
         "privacy first",
@@ -20,11 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "MultimediaApplication",
     featureList: [
-        "Process audio or video with Subtitle Converter",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Convert between SRT, WebVTT, ASS/SSA, YouTube SBV, and plain text",
+        "Auto-detect input format or override manually",
+        "Strip ASS override blocks and inline HTML/WebVTT cue tags",
+        "Runs entirely in your browser with zero uploads",
+        "Copy output or download in the target subtitle format",
     ],
 };
 

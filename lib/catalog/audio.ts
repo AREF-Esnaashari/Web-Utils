@@ -2,6 +2,39 @@ import { computeTapTempo, formatTapTempoReport, parseTapTimestamps } from "@/lib
 import { stereoToMonoWav } from "@/lib/audio-ops";
 import { CatalogRunInput, CatalogRunResult, bytesOf, has } from "@/lib/catalog/shared";
 export async function runAudio(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
+    if (slug === "subtitle-converter") {
+        const {
+            buildConvertedSubtitleFilename,
+            convertSubtitles,
+            SUBTITLE_OUTPUT_FORMATS,
+            SUBTITLE_OUTPUT_MIME,
+        } = await import("@/lib/subtitle-converter");
+        const rawSource = input.text.trim()
+            ? input.text
+            : input.files.length
+                ? await input.files[0].text()
+                : "";
+        const requestedTarget = (input.fields.targetFormat || input.fields.format || "vtt").toLowerCase();
+        const targetFormat = (SUBTITLE_OUTPUT_FORMATS as readonly string[]).includes(requestedTarget)
+            ? (requestedTarget as (typeof SUBTITLE_OUTPUT_FORMATS)[number])
+            : "vtt";
+        const converted = convertSubtitles(rawSource, {
+            targetFormat,
+            stripTags: input.fields.stripTags === "true",
+            includeTxtTimestamps: input.fields.includeTxtTimestamps === "true",
+        });
+        const name = buildConvertedSubtitleFilename(input.files[0]?.name ?? "subtitles", converted.targetFormat);
+        return {
+            text: converted.text,
+            files: [
+                {
+                    name,
+                    bytes: new TextEncoder().encode(converted.text),
+                    mime: SUBTITLE_OUTPUT_MIME[converted.targetFormat],
+                },
+            ],
+        };
+    }
     if (slug === "tap-tempo") {
         const source = input.text.trim() ? input.text : input.fields.timestamps ?? "";
         if (!source.trim()) {
