@@ -18,6 +18,12 @@ module.exports = async function previewComment({ github, context, number, state,
     };
     const body = `${MARKER}\n${lines[state]}`;
     const { owner, repo } = context.repo;
+    // A run for an older commit must not overwrite the comment of a newer push
+    // (for example its "building" status) with a stale link or result.
+    if (sha && state !== "removed") {
+        const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: number });
+        if (pr.head.sha !== sha) return;
+    }
     const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: number, per_page: 100 });
     const mine = comments.filter((c) => c.body?.includes(MARKER));
     // A new push starts a fresh comment at the bottom of the PR: delete the old ones.
