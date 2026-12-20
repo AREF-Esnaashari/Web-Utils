@@ -3,8 +3,14 @@ name: PR Preview deploy
 # Publishes what preview.yml built to https://dev.webutils.site/pr-<PR number>/.
 # The site goes into the folder pr-<number>/ of this repository's gh-pages
 # branch, next to staging at its root, and publish-pages.yml serves the branch
-# with GitHub Pages. The link is commented on the pull request; when the PR
-# closes, its folder is removed. No other repository is created.
+# with GitHub Pages. When the PR closes, its folder is removed. No other
+# repository is created.
+#
+# One comment on the PR tracks the preview, so there is feedback at once:
+#   building    as soon as preview.yml starts (the build takes a few minutes)
+#   publishing  with the link, as soon as the files are on gh-pages
+#   live        once GitHub Pages serves them
+#   failed      if the build fails; removed when the PR closes
 #
 # Only the built static files are copied: no code from the pull request runs
 # here (the checkout is this repository's default branch), so the write token
@@ -13,20 +19,57 @@ name: PR Preview deploy
 on:
   workflow_run:
     workflows: [PR Preview]
-    types: [completed]
+    types: [requested, completed]
 
 permissions:
   contents: read
 
 jobs:
+  building:
+    if: github.event.action == 'requested'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Comment that the preview is building
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const previewComment = require("./.github/scripts/preview-comment.js");
+            const number = await previewComment.findOpenPr({ github, context });
+            if (number) await previewComment({ github, context, number, state: "building", sha: context.payload.workflow_run.head_sha });
+
+  failed:
+    if: github.event.action == 'completed' && github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Comment that the build failed
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const previewComment = require("./.github/scripts/preview-comment.js");
+            const run = context.payload.workflow_run;
+            const number = await previewComment.findOpenPr({ github, context });
+            if (number) await previewComment({ github, context, number, state: "failed", sha: run.head_sha, runUrl: run.html_url });
+
   update:
-    if: github.event.workflow_run.conclusion == 'success'
+    if: github.event.action == 'completed' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: write
       actions: read
-      pull-requests: read
+      pull-requests: write
     outputs:
       number: ${{ steps.pr.outputs.number }}
       action: ${{ steps.pr.outputs.action }}
@@ -89,6 +132,16 @@ jobs:
           MESSAGE: "Remove the preview of #${{ steps.pr.outputs.number }} (closed)"
         run: bash .github/scripts/update-gh-pages.sh remove "${{ steps.pr.outputs.number }}"
 
+      - name: Comment the preview link
+        if: steps.pr.outputs.publish == 'true' && steps.pr.outputs.action != 'closed'
+        uses: actions/github-script@v7
+        env:
+          NUMBER: ${{ steps.pr.outputs.number }}
+          SHA: ${{ steps.pr.outputs.sha }}
+        with:
+          script: |
+            await require("./.github/scripts/preview-comment.js")({ github, context, number: Number(process.env.NUMBER), state: "publishing", sha: process.env.SHA });
+
   publish:
     needs: update
     if: needs.update.outputs.publish == 'true'
@@ -106,7 +159,10 @@ jobs:
     permissions:
       pull-requests: write
     steps:
-      - name: Comment the preview link
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Comment that the preview is live
         uses: actions/github-script@v7
         env:
           NUMBER: ${{ needs.update.outputs.number }}
@@ -114,14 +170,5 @@ jobs:
           SHA: ${{ needs.update.outputs.sha }}
         with:
           script: |
-            const marker = "<!-- pr-preview -->";
-            const number = Number(process.env.NUMBER);
-            const url = `https://dev.webutils.site/pr-${number}/`;
-            const body = process.env.ACTION === "closed"
-              ? `${marker}\n**Preview:** removed (PR closed).`
-              : `${marker}\n**Preview:** ${url}\n\nBuilt from ${process.env.SHA.slice(0, 7)} and served by GitHub Pages next to staging. Updated on every push and removed when this PR closes.`;
-            const { owner, repo } = context.repo;
-            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: number });
-            const mine = comments.find((c) => c.body?.includes(marker));
-            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
-            else if (process.env.ACTION !== "closed") await github.rest.issues.createComment({ owner, repo, issue_number: number, body });
+            const state = process.env.ACTION === "closed" ? "removed" : "live";
+            await require("./.github/scripts/preview-comment.js")({ github, context, number: Number(process.env.NUMBER), state, sha: process.env.SHA });

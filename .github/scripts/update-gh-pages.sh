@@ -8,9 +8,12 @@
 #   update-gh-pages.sh remove <number>              delete pr-<number>/
 #
 # The branch is pushed as one commit with no history, so old builds never pile
-# up in the repository. If another run pushed in between, it starts again from
-# the new tip. Needs GITHUB_TOKEN (contents: write) and GITHUB_REPOSITORY;
-# MESSAGE sets the commit message.
+# up in the repository. It is fast because it never downloads the site: it
+# fetches only the branch's folder listings (no file contents), builds the new
+# top-level folder listing from them, and uploads only the new files. If
+# another run pushed in between, it starts again from the new tip. Needs
+# GITHUB_TOKEN (contents: write) and GITHUB_REPOSITORY; MESSAGE sets the commit
+# message.
 set -euo pipefail
 
 mode=${1:-}
@@ -32,41 +35,50 @@ message=${MESSAGE:-"Update $mode"}
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
+git init -q --bare "$work/repo.git"
+export GIT_DIR="$work/repo.git"
+git config user.name "github-actions[bot]"
+git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+git remote add origin "$remote"
+
+# The tree of a folder on disk (its files are written into the local repository).
+tree_of() {
+  GIT_INDEX_FILE="$work/index" git --work-tree="$1" add -A .
+  GIT_INDEX_FILE="$work/index" git write-tree
+  rm -f "$work/index"
+}
+
+site_tree=""
+[ -n "$site" ] && site_tree=$(tree_of "$site")
+
 for attempt in 1 2 3 4 5; do
-  cd "$work"
-  rm -rf pages
-  if git ls-remote --exit-code --heads "$remote" gh-pages >/dev/null 2>&1; then
-    git clone -q --depth 1 --branch gh-pages "$remote" pages
-    lease="refs/heads/gh-pages:$(git -C pages rev-parse HEAD)"
+  if git fetch -q --depth 1 --filter=blob:none origin "+refs/heads/gh-pages:refs/remotes/origin/gh-pages" 2>/dev/null; then
+    base=$(git rev-parse refs/remotes/origin/gh-pages)
+    lease="refs/heads/gh-pages:$base"
+    entries=$(git ls-tree "$base^{tree}")
   else
-    git init -q -b gh-pages pages
+    base=""
     lease="refs/heads/gh-pages:"
+    entries=""
   fi
-  cd pages
+  others() { printf '%s\n' "$entries" | grep -v -P "$1" | grep -v '^$' || true; }
 
   case "$mode" in
-    staging)
-      find . -mindepth 1 -maxdepth 1 ! -name .git ! -name 'pr-[0-9]*' -exec rm -rf {} +
-      cp -a "$site/." .
-      ;;
-    preview)
-      rm -rf "pr-$number"
-      cp -a "$site" "pr-$number"
-      ;;
-    remove)
-      rm -rf "pr-$number"
-      ;;
+    staging) listing=$({ git ls-tree "$site_tree" | grep -v -P '\tpr-[0-9]+$' || true; printf '%s\n' "$entries" | grep -P '\tpr-[0-9]+$' || true; }) ;;
+    preview) listing=$({ others "\tpr-$number\$"; printf '040000 tree %s\tpr-%s\n' "$site_tree" "$number"; }) ;;
+    remove) listing=$(others "\tpr-$number\$") ;;
   esac
-
-  git add -A
-  if git diff --cached --quiet; then
+  if [ -z "$base" ] && [ -z "$listing" ]; then
     echo "gh-pages already up to date."
     exit 0
   fi
-  tree=$(git write-tree)
-  commit=$(git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-    commit-tree "$tree" -m "$message")
-  if git push -q --force-with-lease="$lease" "$remote" "$commit:refs/heads/gh-pages"; then
+  tree=$({ printf '%s\n' "$listing" | grep -v '^$' || true; } | git mktree --missing)
+  if [ -n "$base" ] && [ "$tree" = "$(git rev-parse "$base^{tree}")" ]; then
+    echo "gh-pages already up to date."
+    exit 0
+  fi
+  commit=$(git commit-tree "$tree" -m "$message")
+  if git push -q --force-with-lease="$lease" origin "$commit:refs/heads/gh-pages"; then
     echo "Pushed gh-pages: $message"
     exit 0
   fi
