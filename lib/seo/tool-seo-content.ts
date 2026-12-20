@@ -46,6 +46,8 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
         ],
         relatedHrefs: ["/split-bill-calculator", "/triangle-calculator"],
+    },
+
     "/keyword-density-checker": {
         toolName: "Keyword Density Checker",
         pagePath: "/keyword-density-checker",
