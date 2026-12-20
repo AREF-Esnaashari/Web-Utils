@@ -339,3 +339,4 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Sitemap XML Generator** (/sitemap-xml-generator): Generate a valid sitemap.xml file from HTTP/HTTPS URLs with optional lastmod, changefreq, and priority. Processing stays in the browser.
 - **Markup Calculator** (/markup-calculator): Calculate selling price, profit, markup percentage, and gross margin. Processing stays in the browser.
 - **Keyword Density Checker** (/keyword-density-checker): Measure word frequency, 2-word phrase density, and target keyword usage. Processing stays in the browser.
+- **Social Image Size Guide** (/social-image-size-guide): Recommended image sizes and aspect ratios for Instagram, Facebook, X, LinkedIn, YouTube, Pinterest, TikTok and Threads, filterable by platform, plus a check of how a given width × height (typed or read from a local image) fits each placement and what to crop. Processing stays in the browser.
