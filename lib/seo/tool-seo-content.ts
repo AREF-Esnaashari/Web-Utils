@@ -29,6 +29,24 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/keyword-density-checker": {
+        toolName: "Keyword Density Checker",
+        pagePath: "/keyword-density-checker",
+        what: "Measure word counts, top single words, 2-word phrases, and target keyword density percentages for any draft.",
+        steps: [
+            "Paste your article or page copy into the text box.",
+            "Optionally enter a target keyword or phrase to measure.",
+            "Review word frequency and density percentages.",
+        ],
+        errors: [
+            { title: "Empty text", description: "Paste at least one word to calculate keyword counts and density." },
+        ],
+        faqs: [
+            { question: "Can I include common stopwords?", answer: "Yes. Uncheck 'Ignore common stopwords' to include words like 'the' and 'and' in the top list." },
+            { question: "Does my data leave my device?", answer: "No. Analysis happens locally in your browser." },
+        ],
+        relatedHrefs: ["/word-counter", "/headline-analyzer"],
+    },
     "/triangle-calculator": {
         toolName: "Triangle Calculator",
         pagePath: "/triangle-calculator",
