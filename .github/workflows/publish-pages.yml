@@ -1,0 +1,46 @@
+name: Publish GitHub Pages
+
+# Serves the `gh-pages` branch at https://dev.webutils.site. That branch holds
+# staging at its root (deploy-staging.yml) and one folder per open pull
+# request, pr-<number>/ (preview-deploy.yml). Both workflows update the branch
+# and then call this one, which always publishes the branch as it is now, so a
+# newer publish simply replaces an older one that is still waiting.
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: publish-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: https://dev.webutils.site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+
+      - name: Check that staging is on the branch
+        run: |
+          if [ ! -f index.html ]; then
+            echo "::error::gh-pages has no staging site at its root yet. Run the Deploy staging workflow first."
+            exit 1
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - uses: actions/deploy-pages@v4
