@@ -63,9 +63,10 @@ Every tool has its own **Implement &lt;Tool&gt;** issue (label `new-tool`). Pick
 | Give it back | `/unassign` (or `/drop`, `/release`) |
 
 - You're assigned automatically, and the reply gives the branch and PR names to use. If someone else already has the issue, the reply says who.
-- You can hold **2 open issues** at a time. Finish or release one before claiming another.
+- You can hold **10 open issues** at a time. Finish or release one before claiming another.
 - **Open a pull request within 7 days.** A draft PR is fine, as long as its description says `Closes #<issue>`. With no PR after 7 days you get one reminder, and 3 days after that the issue is unassigned so someone else can take it. You're welcome to claim it again later.
 - Maintainers are not limited and their claims don't expire.
+- Once assigned, move the issue's status on the GitHub Project board to **In Progress** before starting work (and to **Done** when completed/merged).
 
 ### Naming
 

@@ -4,7 +4,7 @@ name: Issue self-assign
 # asking ("can I work on this?", "I'd like to work on this", "assign me").
 # "/unassign" (or /drop, /release) gives it back. Quoted text, code, "can
 # someone work on this?", pull requests, closed issues and bots are ignored.
-# Outside contributors can hold 2 open issues; maintainers have no limit.
+# Outside contributors can hold 10 open issues; maintainers have no limit.
 # Stale claims are released by issue-claim-expiry.yml.
 
 on:
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/github-script@v7
         with:
           script: |
-            const MAX_OPEN_CLAIMS = 2;
+            const MAX_OPEN_CLAIMS = 10;
             const MAINTAINER_ROLES = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
             const CLAIM_PATTERNS = [
               /^\/(assign|take|claim)\b(?!\s*@)/m,

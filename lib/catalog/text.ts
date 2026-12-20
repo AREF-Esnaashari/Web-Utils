@@ -12,6 +12,10 @@ import { generateRobotsTxt } from "@/lib/robots-txt";
 import { youtubeChaptersToText } from "@/lib/youtube-chapters-formatter";
 import { socialCharacterSummaryToText } from "@/lib/social-character-counter";
 import { threadSplitterToText } from "@/lib/thread-splitter";
+import { buildSitemapXml, type ChangeFreq } from "@/lib/sitemap-xml-generator";
+import { analyzeKeywordDensity } from "@/lib/keyword-density-checker";
+import { analyzeHeadline } from "@/lib/headline-analyzer";
+import { generateBlankText } from "@/lib/blank-character-copier";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
 
@@ -139,14 +143,24 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
         const sample = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
         return Array.from({ length: 5 }, () => sample).join("\n\n");
     }
-    if (has(slug, "blank-character")) return "\u200B";
+    if (has(slug, "blank-character")) return generateBlankText(fields.id ?? "hangul-filler", Number(fields.count ?? 1));
     if (has(slug, "emoji-picker")) return "😀 😁 😂 🤣 😊 😍 🤔 🙌 ✅ ❌ 🔥 ⭐ 💡 📌 🚀";
+
+    if (has(slug, "keyword-density")) {
+        const report = analyzeKeywordDensity(text, { targetKeyword: fields.target });
+        const top = report.topWords.slice(0, 10).map((e) => `${e.term}: ${e.count} (${e.density}%)`).join("\n");
+        return `Total words: ${report.totalWords}\nUnique words: ${report.uniqueWords}${top ? `\n${top}` : ""}`;
+    }
+    if (has(slug, "headline-analyzer")) {
+        const res = analyzeHeadline(text);
+        return `Score: ${res.score}/100 (${res.grade})\nWords: ${res.wordCount} | Characters: ${res.charCount}\n${res.suggestions.join("\n")}`;
+    }
 
     if (has(slug, "social-character")) {
         return socialCharacterSummaryToText(text);
     }
 
-    if (has(slug, "word-counter", "character-counter", "line-counter", "sentence-counter", "paragraph-counter", "reading-time", "text-analyzer", "headline-analyzer", "keyword-density", "email-subject", "typing-speed", "token-counter")) {
+    if (has(slug, "word-counter", "character-counter", "line-counter", "sentence-counter", "paragraph-counter", "reading-time", "text-analyzer", "email-subject", "typing-speed", "token-counter")) {
         const counts = countText(text);
         return Object.entries(counts).map(([key, value]) => `${key}: ${value}`).join("\n");
     }
@@ -329,10 +343,16 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
             sitemap: fields.sitemap ?? "",
         });
     }
-    if (has(slug, "meta-tag") || has(slug, "schema-markup") || has(slug, "sitemap-xml") || has(slug, "serp-snippet") || has(slug, "open-graph-preview") || has(slug, "link-in-bio")) {
+    if (has(slug, "sitemap-xml")) {
+        return buildSitemapXml(text, {
+            lastmod: fields.lastmod,
+            changefreq: (fields.changefreq ?? "") as ChangeFreq,
+            priority: fields.priority,
+        }).xml;
+    }
+    if (has(slug, "meta-tag") || has(slug, "schema-markup") || has(slug, "serp-snippet") || has(slug, "open-graph-preview") || has(slug, "link-in-bio")) {
         const title = (fields.a || text.split(/\r?\n/)[0] || "Web Utils").slice(0, 70);
         const desc = (fields.b || text).slice(0, 160);
-        if (has(slug, "sitemap")) return `<?xml version="1.0"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://webutils.site/</loc></url>\n</urlset>`;
         if (has(slug, "schema")) {
             return JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", name: title, description: desc }, null, 2);
         }
