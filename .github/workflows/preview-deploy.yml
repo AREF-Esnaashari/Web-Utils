@@ -6,11 +6,10 @@ name: PR Preview deploy
 # with GitHub Pages. When the PR closes, its folder is removed. No other
 # repository is created.
 #
-# One comment on the PR tracks the preview, so there is feedback at once:
-#   building    as soon as preview.yml starts (the build takes a few minutes)
-#   publishing  with the link, as soon as the files are on gh-pages
-#   live        once GitHub Pages serves them
-#   failed      if the build fails; removed when the PR closes
+# One comment on the PR links the preview, posted only after a successful build.
+# Each successful run deletes the old comment and posts a fresh one at the
+# bottom of the PR ("publishing"), then marks it live once GitHub Pages serves
+# it. When the PR closes, the comment says the preview was removed.
 #
 # Only the built static files are copied: no code from the pull request runs
 # here (the checkout is this repository's default branch), so the write token
@@ -19,51 +18,14 @@ name: PR Preview deploy
 on:
   workflow_run:
     workflows: [PR Preview]
-    types: [requested, completed]
+    types: [completed]
 
 permissions:
   contents: read
 
 jobs:
-  building:
-    if: github.event.action == 'requested'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: .github/scripts
-      - name: Comment that the preview is building
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const previewComment = require("./.github/scripts/preview-comment.js");
-            const number = await previewComment.findOpenPr({ github, context });
-            if (number) await previewComment({ github, context, number, state: "building", sha: context.payload.workflow_run.head_sha });
-
-  failed:
-    if: github.event.action == 'completed' && github.event.workflow_run.conclusion == 'failure'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: .github/scripts
-      - name: Comment that the build failed
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const previewComment = require("./.github/scripts/preview-comment.js");
-            const run = context.payload.workflow_run;
-            const number = await previewComment.findOpenPr({ github, context });
-            if (number) await previewComment({ github, context, number, state: "failed", sha: run.head_sha, runUrl: run.html_url });
-
   update:
-    if: github.event.action == 'completed' && github.event.workflow_run.conclusion == 'success'
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
