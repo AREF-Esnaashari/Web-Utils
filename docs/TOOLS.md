@@ -334,3 +334,4 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Meta Tag Generator** (/meta-tag-generator): Generate escaped title, description, canonical URL and Open Graph tags. Processing stays in the browser.
 - **Split Bill Calculator** (/split-bill-calculator): Split a bill and optional tip evenly, distributing remainder cents exactly. Processing stays in the browser.
 - **Triangle Calculator** (/triangle-calculator): Calculate the area of a triangle from three side lengths using Heron's formula. Processing stays in the browser.
+- **Headline Analyzer** (/headline-analyzer): Score headline length, clarity, and engagement signals with actionable suggestions. Processing stays in the browser.
