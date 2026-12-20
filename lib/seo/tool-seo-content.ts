@@ -29,6 +29,25 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/headline-analyzer": {
+        toolName: "Headline Analyzer",
+        pagePath: "/headline-analyzer",
+        what: "Score a headline from 0 to 100 based on word count, character length, value words, and reader engagement signals.",
+        steps: [
+            "Type or paste your headline.",
+            "Check the score, grade, word count, and character count.",
+            "Apply the suggestions to tighten length or clarity.",
+        ],
+        errors: [
+            { title: "No headline entered", description: "Enter a headline to generate a score and suggestions." },
+        ],
+        faqs: [
+            { question: "What is an ideal headline length?", answer: "Generally 6–12 words and 40–65 characters so it reads quickly without truncating in search results." },
+            { question: "Does my data leave my device?", answer: "No. Scoring runs locally in your browser." },
+        ],
+        relatedHrefs: ["/keyword-density-checker", "/meta-tag-generator"],
+    },
+
     "/blank-character-copier": {
         toolName: "Blank Character Copier",
         pagePath: "/blank-character-copier",
