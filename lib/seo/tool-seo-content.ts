@@ -46,6 +46,42 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
         ],
         relatedHrefs: ["/fancy-to-plain-text", "/social-character-counter"],
+    "/markup-calculator": {
+        toolName: "Markup Calculator",
+        pagePath: "/markup-calculator",
+        what: "Compute selling price, profit, markup percentage, and gross margin percentage from cost and either markup % or selling price.",
+        steps: [
+            "Choose whether to enter Cost + Markup % or Cost + Selling Price.",
+            "Enter your values.",
+            "Review Selling Price, Profit, Markup %, and Gross Margin %.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter valid non-negative numbers for cost and selling price." },
+        ],
+        faqs: [
+            { question: "What is the difference between markup and gross margin?", answer: "Markup is profit divided by cost; gross margin is profit divided by selling price." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/split-bill-calculator", "/triangle-calculator"],
+    },
+
+    "/keyword-density-checker": {
+        toolName: "Keyword Density Checker",
+        pagePath: "/keyword-density-checker",
+        what: "Measure word counts, top single words, 2-word phrases, and target keyword density percentages for any draft.",
+        steps: [
+            "Paste your article or page copy into the text box.",
+            "Optionally enter a target keyword or phrase to measure.",
+            "Review word frequency and density percentages.",
+        ],
+        errors: [
+            { title: "Empty text", description: "Paste at least one word to calculate keyword counts and density." },
+        ],
+        faqs: [
+            { question: "Can I include common stopwords?", answer: "Yes. Uncheck 'Ignore common stopwords' to include words like 'the' and 'and' in the top list." },
+            { question: "Does my data leave my device?", answer: "No. Analysis happens locally in your browser." },
+        ],
+        relatedHrefs: ["/word-counter", "/headline-analyzer"],
     },
     "/triangle-calculator": {
         toolName: "Triangle Calculator",
