@@ -7,7 +7,6 @@ A detailed user and developer reference for every tool available in **Web Utils*
 ## 1. Code & Database Visualizers
 
 ### 🐛 Code Visualizer (`/code-visualizer`)
-
 Step through code line-by-line in a sandboxed runtime to understand how your program executes in memory (similar to Python Tutor).
 
 - **Supported Languages**: JavaScript and Python.
@@ -17,7 +16,6 @@ Step through code line-by-line in a sandboxed runtime to understand how your pro
 - **Debugger Controls**: First Step, Previous Step, Next Step, Last Step, Auto-Play with configurable speed slider, and an interactive scrubber bar.
 
 ### 🗄️ SQL Visualizer (`/sql-visualization`)
-
 Transform raw database SQL queries and schema definitions into visual artifacts.
 
 - **ER Diagram Generator**: Parses SQL `CREATE TABLE` statements into interactive entity-relationship cards displaying column types, primary keys, and foreign key relations.
@@ -26,7 +24,6 @@ Transform raw database SQL queries and schema definitions into visual artifacts.
 - **Export**: Download generated diagrams as high-resolution PNG images.
 
 ### 🏗️ System Design (`/system-design`)
-
 Drag-and-drop architecture and system-design diagrams.
 
 - **Components**: 22 building blocks in five groups (clients & edge, compute, data, messaging, platform), each with its own icon.
@@ -35,7 +32,6 @@ Drag-and-drop architecture and system-design diagrams.
 - **Files**: Autosaves in `localStorage`, saves and opens JSON, and exports a standalone SVG in the current light or dark theme.
 
 ### 💻 Code Editor (`/editor`)
-
 Full-featured in-browser code editor powered by Monaco Editor. Source only — live previews live on the format pages (`/html-preview`, `/markdown-preview`, …).
 
 - **Syntax Support**: JavaScript, TypeScript, HTML, CSS, JSON, Python, Markdown, SQL, and more.
@@ -44,14 +40,12 @@ Full-featured in-browser code editor powered by Monaco Editor. Source only — l
 - **Copy**: Copies a markdown fenced code block (pretty-printed when the file is JSON) so pasting in Telegram and other chats shows as code.
 
 ### 🎬 Code Typing Video (`/code-video`)
-
 Turn code snippets into animated typing recordings.
 
 - **Customization**: Select programming languages, syntax highlighting themes, typing speed, and background styles.
 - **Export Options**: Export as high-resolution MP4 video (up to 4K / 120 FPS) or take high-DPI PNG snapshots.
 
 ### 🧾 Fetch Code Generator (`/fetch-code-generator`)
-
 Turn an HTTP request into a ready-to-paste JavaScript `fetch()` call.
 
 - **Request**: URL plus GET, POST, PUT, PATCH or DELETE.
@@ -59,7 +53,6 @@ Turn an HTTP request into a ready-to-paste JavaScript `fetch()` call.
 - **Output**: Copy the snippet or download it as `fetch-code.js`; invalid input shows a clear error instead of broken code.
 
 ### 🔀 API Client (`/api-client`)
-
 Send HTTP requests straight from the browser and inspect the response.
 
 - **Requests**: GET, POST, PUT, PATCH, DELETE, HEAD and OPTIONS with query-param and header editors; pasting a URL with a query string splits it into params.
@@ -69,7 +62,6 @@ Send HTTP requests straight from the browser and inspect the response.
 - **Limits**: Requests go directly from the browser with no proxy, so the target server must allow CORS.
 
 ### 🔢 HTTP Status Codes (`/http-status-codes`)
-
 Look up HTTP status codes and browse the full 1xx to 5xx reference.
 
 - **Lookup**: Enter a code such as `200`, `404` or `500` to see its description and category.
@@ -84,7 +76,6 @@ Look up HTTP status codes and browse the full 1xx to 5xx reference.
 ## 2. Creative & Media Tools
 
 ### 🖼️ Image Editor (`/image-editor`)
-
 Comprehensive in-browser photo and image manipulator.
 
 - **Crop**: Interactive draggable crop handles with freeform or fixed aspect ratio constraints.
@@ -96,7 +87,6 @@ Comprehensive in-browser photo and image manipulator.
 - **Files**: Drag-and-drop shows name, type and size, and warns when a file is large enough to strain the tab.
 
 ### 🎯 Sprite Sheet Generator (`/sprite-sheet-generator`)
-
 Generate a sprite sheet from multiple images.
 
 - **Input**: Multiple image files (PNG, JPEG, WebP)
@@ -107,7 +97,6 @@ Generate a sprite sheet from multiple images.
 - **Export**: Download the generated sprite sheet as a PNG file
 
 ### 🧩 Image Combiner (`/image-combiner`)
-
 Join two images into one picture for before/after shots and diptychs.
 
 - **Input**: Exactly two images (PNG, JPEG, WebP, …), picked from disk or dragged onto the page. Use **Swap order** to change which comes first.
@@ -116,7 +105,6 @@ Join two images into one picture for before/after shots and diptychs.
 - **Privacy**: Combined on a canvas in your browser; the files never leave your device.
 
 ### 🎥 Video Editor (`/video-editor`)
-
 Client-side video trimmer and filter processor.
 
 - **Timeline Scrubber**: Drag dual in/out trim handles to select the exact clip to keep.
@@ -125,19 +113,14 @@ Client-side video trimmer and filter processor.
 - **WebM Export**: Direct browser-based clip encoding via `MediaRecorder` without uploading large files. Progress, elapsed time and a remaining-time estimate (once the rate is stable) sit in the shared operation status control; cancel stops the recorder. Export stays on the window thread because it needs `HTMLVideoElement` and `captureStream`.
 
 ### 📹 Screen Recorder (`/screen-recorder`)
-
 Screen Recorder captures your screen directly in the browser. Files stay on this device.
-
 - **Input**: The screen, window or tab chosen in the browser capture picker; any audio the browser shares with the capture is included
 - **Output**: WebM video file downloadable to the local device
 - **Features**: Start and stop recording manually, automatic stop after 60 seconds, preview of the finished clip with its size and file name
 - **Export**: Download the recorded clip as a WebM file
 - **Privacy**: 100% client-side; no files uploaded, no server interaction
-
 ### 🎞️ Video Converter (`/video-converter`)
-
 Re-encode a video in the browser or pull its audio track out as WAV.
-
 - **Inputs**: Any video or audio file the browser can decode (MP4, WebM, MOV, MP3, WAV and similar), up to 2 GB. Empty, unsupported and oversized files are rejected with a message that says what to do next.
 - **Video outputs**: WebM (VP9 or VP8 with Opus) and MP4 (H.264 with AAC) when this browser's `MediaRecorder` supports them. Formats the browser cannot record are hidden instead of failing silently.
 - **Options**: Resolution cap (original, 1080p, 720p, 480p), frame rate (30, 24, 15 fps), quality preset and a keep-audio switch. Every option changes the encoded output.
@@ -145,7 +128,6 @@ Re-encode a video in the browser or pull its audio track out as WAV.
 - **Limits**: Video re-encoding records in real time through `canvas.captureStream()` and `MediaRecorder`, so a long clip takes about as long as it plays; keep the tab visible. Progress can be cancelled, and the result is previewed and downloaded as `name.<ext>` before starting over.
 
 ### 🎞️ Video To GIF (`/video-to-gif`)
-
 Turn a clip from a video into an animated GIF without leaving the tab.
 
 - **Input**: MP4, WebM, MOV or OGV video. The file is read locally and never uploaded.
@@ -154,16 +136,13 @@ Turn a clip from a video into an animated GIF without leaving the tab.
 - **Limits**: Clips up to 60 seconds and 300 frames. Long or wide selections automatically reduce the output width to keep memory in check. GIF has a 256 colour palette per file, so gradients may show slight banding.
 
 ### 🎵 Video To MP3 (`/video-to-mp3`)
-
 Extract the audio track from a video or audio file and encode a real `.mp3` file locally in your browser.
-
 - **Inputs**: MP4, WebM, MOV, MKV, M4V, OGV, WAV, M4A, OGG, FLAC, and MP3 files up to 2 GB that your browser can decode. Nothing is uploaded.
 - **Encoding options**: Constant bitrates of `64`, `96`, `128`, `192` (default), `256`, or `320` kbps; Auto, Stereo (2 ch), or Mono (1 ch) mixdown; optional start/end trim timestamps in seconds; and optional `-1 dBFS` peak normalization.
 - **Worker pipeline**: Decodes audio locally with Web Audio and encodes MP3 frames in a Web Worker (`@breezystack/lamejs`) with live progress and cancellation support.
 - **Output**: In-page `<audio>` preview with bitrate, channels, sample rate, duration, and file size before downloading `<name>.mp3`.
 
 ### 🔍 AI Image Checker (`/ai-image-checker`)
-
 Shows whether an image carries AI-generation or provenance metadata.
 
 - **C2PA**: Detects Content Credentials manifests in JPEG (APP11), PNG (`caBX`) and WebP (`C2PA`) and reads their AI labels and generator names. It does not validate the signature.
@@ -172,7 +151,6 @@ Shows whether an image carries AI-generation or provenance metadata.
 - **Limits**: Metadata only. Invisible pixel watermarks can't be read, and stripped metadata proves nothing either way.
 
 ### 👁️ Image Color Blindness Preview (`/image-color-blindness-preview`)
-
 Preview an image as it may appear with a colour-vision deficiency, without uploading it.
 
 - **Modes**: Deuteranopia (green-blind, the default), protanopia (red-blind) and tritanopia (blue-blind), selected with the Color Blindness Mode field.
@@ -180,7 +158,6 @@ Preview an image as it may appear with a colour-vision deficiency, without uploa
 - **Privacy**: The image stays on this device; nothing is uploaded.
 
 ### ✏️ Quick Draw (`/draw`)
-
 A lightweight, high-performance canvas sketching tool.
 
 - **Tools**: Freehand drawing brush, eraser, stroke color picker, and brush width slider.
@@ -188,7 +165,6 @@ A lightweight, high-performance canvas sketching tool.
 - **Export**: Export sketches directly to PNG.
 
 ### 🔘 Halftone Effect (`/halftone-effect`)
-
 Turn an image into a printable halftone dot screen.
 
 - **Dot size**: Adjust the spacing of the dot grid in pixels.
@@ -196,7 +172,6 @@ Turn an image into a printable halftone dot screen.
 - **Output**: Preview the result and download it as a PNG. Images stay in the tab.
 
 ### 🔄 Subtitle Sync Shifter (`/subtitle-sync-shifter`)
-
 Line subtitle timings up with a video without leaving the tab.
 
 - **Formats**: SRT, VTT, ASS and SSA, detected from the file contents.
@@ -219,7 +194,7 @@ These tools run in the tab. Files are not uploaded.
 - **PDF Page Counter** (`/pdf-page-counter`): Drop one or more PDFs to see each file's page count and size, with combined totals for several files and a copyable result. Files stay in the tab.
 - **Word Counter** (`/word-counter`): Words, characters, lines, sentences, paragraphs and reading time.
 - **Email List Cleaner** (`/email-list-cleaner`): Extract and validate addresses from pasted text, remove duplicates and invalid entries, optionally drop role inboxes such as info@ or support@, lowercase, sort, then copy or download the cleaned list.
-- **Join Split Lines** (`/join-split-lines`): Text with several lines is joined into one line using the separator (default ", "), skipping empty lines; a single line is split on the separator into one item per line. Windows and mixed line endings are handled. Text stays in the tab.
+- **Join Split Lines** (`/join-split-lines`): Text with several lines is joined into one line using the separator (default `, `), skipping empty lines; a single line is split on the separator into one item per line. Windows and mixed line endings are handled. Text stays in the tab.
 - **Braille Translator** (`/braille-translator`): Text to uncontracted (Grade 1) Unified English Braille and back. Capitals use ⠠ (⠠⠠ for an all-capitals word), numbers start with ⠼ (with ⠰ before a following letter a–j), decimals and thousands separators stay inside numbers, and common punctuation is translated. Characters without a braille equivalent are listed and kept as is. Grade 2 contractions are not used. Text stays in the tab.
 - **Find And Replace** (`/find-and-replace`): Paste text, enter what to find and the replacement; the result and replacement count update as you type. Options: match case, whole words (Unicode-aware), regular expressions (with `$1`, `$<name>`, `$&` and `$$` in the replacement) and replace all or first only. Plain mode matches and inserts text literally, backslashes included. Invalid regular expressions are reported. Text stays in the tab.
 - **Case Converter** (`/case-converter`): Upper, lower, title, sentence, camel, pascal, snake, kebab and constant case.
@@ -245,11 +220,8 @@ These tools run in the tab. Files are not uploaded.
 - **Facebook Cover Image** (`/facebook-cover-image`): Crop, zoom, pan, or design Facebook Profile/Page (`851 × 315`), Page HD (`1640 × 624`), Group (`1640 × 856`), and Event (`1920 × 1005`) cover banners with preview-only mobile safe-zone and profile-avatar guides, custom gradient/solid themes, text overlays, and PNG/JPEG/WebP export (`1×` or `2×`). Images stay in the tab.
 - **TOTP Generator** (`/totp-generator`): Generate RFC 6238 time-based one-time passwords (6–10 digits, SHA-1/SHA-256/SHA-512, configurable period) with live countdown, previous/next window preview, random Base32 secret generation, and `otpauth://` URI + QR code generation. Secrets stay in the tab.
 - **Stereo Mono Converter** (`/stereo-mono-converter`): Mix a stereo or multi-channel WAV file down to mono while keeping its sample rate and 8/16/24/32-bit PCM depth. Audio stays in the tab.
-
 ### 📝 PDF to Text (`/pdf-to-text`)
-
 Extract the embedded text from a PDF in this tab, then copy it or download it as a `.txt` file.
-
 - **Extract**: Choose one PDF; the text of every page is extracted in reading order and shown in a preview.
 - **Copy / download**: Copy the extracted text to the clipboard or save it as a `.txt` file named after the PDF.
 - **Scanned PDFs**: Image-only or scanned PDFs have no embedded text, so the tool says so instead of returning empty output.
@@ -288,7 +260,6 @@ The homepage lists the tools in these categories. Entries that are not built yet
 ## 4. Document Formats & Previewers
 
 ### 👁️ Format Previewers (one tool per format)
-
 Unified live rendering workspace with multi-format tabs.
 
 - **HTML & Bootstrap (`/html-preview`)**: Sandboxed iframe preview with Bootstrap 5.3 CDN integration.
@@ -303,7 +274,6 @@ Unified live rendering workspace with multi-format tabs.
 ## 5. Security, Time & Utilities
 
 ### 🔑 Password Generator & Checker (`/password`)
-
 A complete password security workspace.
 
 - **Generator**: Configurable length and character sets (uppercase, lowercase, numbers, symbols) using the lazy-loaded Rust WASM module.
@@ -311,7 +281,6 @@ A complete password security workspace.
 - **Offline cracker**: Dictionary and brute-force attacks run in a Web Worker so the tab stays interactive; cancel aborts the job.
 
 ### 🛡️ Crypto & UUID Utilities (`/crypto`)
-
 Cryptographic hashing and unique identifier generators.
 
 - **UUID Generator**: RFC 4122 compliant UUID v4 batch generator.
@@ -319,7 +288,6 @@ Cryptographic hashing and unique identifier generators.
 - **AES Encryption**: Client-side symmetric encryption and decryption with custom passphrases.
 
 ### ✍️ Digital Signature (`/signature`)
-
 Sign and verify text or files with the browser's Web Crypto API.
 
 - **Algorithms**: ECDSA P-256 / SHA-256, ECDSA P-384 / SHA-384, Ed25519 and RSA-PSS 2048 / SHA-256. Options the browser lacks are disabled.
@@ -328,14 +296,12 @@ Sign and verify text or files with the browser's Web Crypto API.
 - **Privacy**: Keys and files are processed only in the page; nothing is uploaded or stored.
 
 ### ⏰ Epoch & Time Converter (`/time`)
-
 Comprehensive timestamp and timezone utility.
 
 - **Conversion**: Two-way translation between Unix timestamps (seconds & milliseconds) and human-readable UTC/local times.
 - **Live Clock**: Precision real-time digital clock with timezone offsets and epoch counters.
 
 ### 📦 Dummy File Generator (`/dummy`)
-
 Generate mock files for upload limit testing and stress tests.
 
 - **Custom Sizes**: Generate files ranging from 1 KB up to multiple gigabytes directly in browser memory.
@@ -356,7 +322,6 @@ Build an expense report from line items and get the amount to reimburse.
 ## 6. Developer Utilities
 
 ### 🧾 HTTP Headers Reference (`/http-headers-reference`)
-
 Searchable HTTP header reference with an inspector for pasted header blocks.
 
 - **Reference**: Filter common request and response headers by name, description or direction, with an explanation and example for each.
@@ -369,8 +334,3 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Meta Tag Generator** (/meta-tag-generator): Generate escaped title, description, canonical URL and Open Graph tags. Processing stays in the browser.
 - **Split Bill Calculator** (/split-bill-calculator): Split a bill and optional tip evenly, distributing remainder cents exactly. Processing stays in the browser.
 - **Triangle Calculator** (/triangle-calculator): Calculate the area of a triangle from three side lengths using Heron's formula. Processing stays in the browser.
-- **Sitemap XML Generator** (/sitemap-xml-generator): Generate a valid sitemap.xml file from HTTP/HTTPS URLs with optional lastmod, changefreq, and priority. Processing stays in the browser.
-- **Keyword Density Checker** (/keyword-density-checker): Measure word frequency, 2-word phrase density, and target keyword usage. Processing stays in the browser.
-- **Headline Analyzer** (/headline-analyzer): Score headline length, clarity, and engagement signals with actionable suggestions. Processing stays in the browser.
-- **Blank Character Copier** (/blank-character-copier): Copy invisible Unicode characters (Hangul Filler, Braille Blank, Zero Width Space, and more). Processing stays in the browser.
-- **Markup Calculator** (/markup-calculator): Calculate selling price, profit, markup percentage, and gross margin. Processing stays in the browser.
