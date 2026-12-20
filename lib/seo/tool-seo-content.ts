@@ -46,6 +46,8 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Does my data leave my device?", answer: "No. Scoring runs locally in your browser." },
         ],
         relatedHrefs: ["/keyword-density-checker", "/meta-tag-generator"],
+    },
+
     "/blank-character-copier": {
         toolName: "Blank Character Copier",
         pagePath: "/blank-character-copier",
