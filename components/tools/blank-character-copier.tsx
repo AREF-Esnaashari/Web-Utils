@@ -10,17 +10,23 @@ export function BlankCharacterCopierPage() {
     const [selectedId, setSelectedId] = useState(BLANK_CHARACTERS[0].id);
     const [count, setCount] = useState("1");
     const [copiedId, setCopiedId] = useState<string | null>(null);
+    const [copyError, setCopyError] = useState("");
 
     const parsedCount = Number(count);
     const previewText = generateBlankText(selectedId, parsedCount);
 
     const copyText = async (value: string, id: string) => {
+        setCopyError("");
         try {
+            if (!navigator.clipboard?.writeText) {
+                throw new Error("Clipboard API unavailable.");
+            }
             await navigator.clipboard.writeText(value);
             setCopiedId(id);
             setTimeout(() => setCopiedId(null), 1500);
         } catch {
-            // Clipboard unavailable in restricted contexts.
+            setCopiedId(null);
+            setCopyError("Could not copy to clipboard. Check browser clipboard permissions and try again.");
         }
     };
 
@@ -67,6 +73,9 @@ export function BlankCharacterCopierPage() {
                         {copiedId === "custom" ? "Copied" : "Copy Blank Text"}
                     </Button>
                 </div>
+                {copyError && (
+                    <p role="alert" className="text-sm text-destructive">{copyError}</p>
+                )}
                 <div className="space-y-2">
                     {BLANK_CHARACTERS.map((spec) => (
                         <div key={spec.id} className="flex flex-wrap items-center justify-between gap-2 rounded-md border p-3 text-sm">
