@@ -13,6 +13,7 @@ import { youtubeChaptersToText } from "@/lib/youtube-chapters-formatter";
 import { socialCharacterSummaryToText } from "@/lib/social-character-counter";
 import { threadSplitterToText } from "@/lib/thread-splitter";
 import { generateBlankText } from "@/lib/blank-character-copier";
+import { buildSitemapXml, type ChangeFreq } from "@/lib/sitemap-xml-generator";
 import { analyzeKeywordDensity } from "@/lib/keyword-density-checker";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));

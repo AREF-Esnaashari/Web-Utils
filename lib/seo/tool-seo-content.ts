@@ -48,6 +48,24 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/fancy-to-plain-text", "/social-character-counter"],
     },
 
+    "/sitemap-xml-generator": {
+        toolName: "Sitemap XML Generator",
+        pagePath: "/sitemap-xml-generator",
+        what: "Build a valid sitemap.xml file from a list of HTTP or HTTPS URLs with optional lastmod, changefreq, and priority tags.",
+        steps: [
+            "Paste one URL per line into the input box.",
+            "Optionally set lastmod (YYYY-MM-DD), changefreq, and priority (0.0 to 1.0).",
+            "Copy or download the generated sitemap.xml file.",
+        ],
+        errors: [
+            { title: "Invalid URLs skipped", description: "Only valid http:// and https:// URLs without embedded credentials are included." },
+        ],
+        faqs: [
+            { question: "Are duplicate URLs removed?", answer: "Yes. Duplicate URLs are automatically deduplicated while preserving order." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/robots-txt-generator", "/meta-tag-generator"],
+    },
     "/markup-calculator": {
         toolName: "Markup Calculator",
         pagePath: "/markup-calculator",
