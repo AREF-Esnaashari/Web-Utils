@@ -29,6 +29,24 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/triangle-calculator": {
+        toolName: "Triangle Calculator",
+        pagePath: "/triangle-calculator",
+        what: "Calculate the area of any valid triangle from its three side lengths using Heron's formula, directly in your browser.",
+        steps: [
+            "Enter the lengths of Side a, Side b, and Side c.",
+            "Ensure all three sides are positive numbers that satisfy the triangle inequality.",
+            "Read the calculated triangle area immediately.",
+        ],
+        errors: [
+            { title: "Check your input", description: "All three sides must be positive numbers, and the sum of any two sides must be greater than the third side." },
+        ],
+        faqs: [
+            { question: "How is the triangle area calculated?", answer: "It uses Heron's formula from the semiperimeter s = (a + b + c) / 2 and area = sqrt(s(s - a)(s - b)(s - c))." },
+            { question: "Does my data leave my device?", answer: "No. Everything is calculated locally in your browser." },
+        ],
+        relatedHrefs: ["/split-bill-calculator", "/time-card-calculator"],
+    },
     "/roman-numeral-converter": {
         toolName: "Roman Numeral Converter",
         pagePath: "/roman-numeral-converter",
