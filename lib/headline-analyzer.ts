@@ -42,7 +42,7 @@ export function analyzeHeadline(raw: string): HeadlineAnalysis {
 
     const words = headline.toLowerCase().match(/[\p{L}\p{N}-]+/gu) ?? [];
     const wordCount = words.length;
-    const charCount = headline.length;
+    const charCount = [...headline].length;
     const hasNumber = /\d/.test(headline);
     const isQuestion = headline.endsWith("?") || /^(how|what|why|when|where|who|which|can|do|does|is|are)\b/i.test(headline);
 

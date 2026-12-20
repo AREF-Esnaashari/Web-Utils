@@ -16,4 +16,9 @@ describe("analyzeHeadline", () => {
         expect(res.grade).toBe("Weak");
         expect(res.wordCount).toBe(0);
     });
+
+    it("counts Unicode code points consistently for non-BMP emoji", () => {
+        const res = analyzeHeadline("🚀 Fast Guide");
+        expect(res.charCount).toBe(12);
+    });
 });
