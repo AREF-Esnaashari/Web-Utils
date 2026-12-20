@@ -16,6 +16,7 @@ import { analyzeHeadline } from "@/lib/headline-analyzer";
 import { generateBlankText } from "@/lib/blank-character-copier";
 import { buildSitemapXml, type ChangeFreq } from "@/lib/sitemap-xml-generator";
 import { analyzeKeywordDensity } from "@/lib/keyword-density-checker";
+import { formatSizeGuide } from "@/lib/social-image-size-guide";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
 
@@ -146,6 +147,7 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
     if (has(slug, "blank-character")) return generateBlankText(fields.id ?? "hangul-filler", Number(fields.count ?? 1));
     if (has(slug, "emoji-picker")) return "😀 😁 😂 🤣 😊 😍 🤔 🙌 ✅ ❌ 🔥 ⭐ 💡 📌 🚀";
 
+    if (slug === "social-image-size-guide") return formatSizeGuide(text, fields.platform ?? "all");
     if (has(slug, "headline-analyzer")) {
         const res = analyzeHeadline(text);
         return `Score: ${res.score}/100 (${res.grade})\nWords: ${res.wordCount} | Characters: ${res.charCount}\n${res.suggestions.join("\n")}`;

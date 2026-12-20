@@ -11,6 +11,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "headline-analyzer",
     "blank-character-copier",
     "sitemap-xml-generator",
+    "social-image-size-guide",
     "markup-calculator",
     "keyword-density-checker",
     "triangle-calculator",
