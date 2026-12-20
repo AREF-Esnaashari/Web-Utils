@@ -484,10 +484,6 @@ export function socialImageResizer(files: File[], fields: Record<string, string>
     return runCatalogTool("social-image-resizer", { files, fields, text });
 }
 
-export function socialImageSizeGuide(files: File[], fields: Record<string, string>, text: string) {
-    return runCatalogTool("social-image-size-guide", { files, fields, text });
-}
-
 export function facebookCoverImage(files: File[], fields: Record<string, string>, text: string) {
     return runCatalogTool("facebook-cover-image", { files, fields, text });
 }

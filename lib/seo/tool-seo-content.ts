@@ -29,6 +29,30 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/social-image-size-guide": {
+        toolName: "Social Image Size Guide",
+        pagePath: "/social-image-size-guide",
+        what: "Social Image Size Guide lists the recommended image sizes and aspect ratios for posts, stories, covers, banners, thumbnails and profile pictures on Instagram, Facebook, X, LinkedIn, YouTube, Pinterest, TikTok and Threads. Enter your image's width and height, or drop an image, to see which placements it already fits, which need a larger image, and the exact crop for the rest. Only the image's size is read, in your browser.",
+        steps: [
+            "Pick a platform or search for a placement such as story, banner or 1080x1920.",
+            "Read the recommended size and aspect ratio in the table.",
+            "Type your image size, for example 1080x1350, or drop an image to read its size.",
+            "Check each placement: Ready, Too small, or Crop needed with the crop size.",
+        ],
+        errors: [
+            { title: "That is not a size", description: "Enter width and height in whole pixels, separated by x, ×, a comma or a space, for example 1080x1350." },
+            { title: "Could not read the image", description: "The file is not an image the browser can open. Use a PNG, JPEG, WebP, GIF or AVIF file." },
+            { title: "Too small", description: "The aspect ratio matches but the image has fewer pixels than recommended, so the platform will scale it up and it may look soft." },
+        ],
+        faqs: [
+            { question: "What does Crop needed mean?", answer: "Your image has a different aspect ratio. The tool shows the largest centred crop with the right ratio; after cropping, resize it to the recommended size." },
+            { question: "How close does the aspect ratio have to be?", answer: "Within 2%, so sizes such as 1200 × 630 and 1200 × 627 count as the same shape." },
+            { question: "Is my image uploaded?", answer: "No. Only its width and height are read, in this tab." },
+            { question: "Do these sizes change?", answer: "Platforms update them from time to time. These are the commonly recommended sizes; check the platform's help pages for anything critical." },
+        ],
+        relatedHrefs: ["/social-image-resizer", "/image-resizer", "/aspect-ratio-calculator"],
+    },
+
     "/headline-analyzer": {
         toolName: "Headline Analyzer",
         pagePath: "/headline-analyzer",

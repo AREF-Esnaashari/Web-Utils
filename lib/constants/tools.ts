@@ -189,6 +189,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "headline-analyzer",
     "blank-character-copier",
     "sitemap-xml-generator",
+    "social-image-size-guide",
     "markup-calculator",
     "keyword-density-checker",
     "triangle-calculator",
