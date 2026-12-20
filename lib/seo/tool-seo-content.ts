@@ -29,6 +29,25 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/blank-character-copier": {
+        toolName: "Blank Character Copier",
+        pagePath: "/blank-character-copier",
+        what: "Copy invisible Unicode characters such as Hangul Filler (U+3164), Braille Pattern Blank (U+2800), and Zero Width Space (U+200B).",
+        steps: [
+            "Choose an invisible Unicode character and repeat count.",
+            "Click Copy Blank Text (or Copy 1 on any character row).",
+            "Paste where needed.",
+        ],
+        errors: [
+            { title: "Clipboard blocked", description: "If clipboard access is restricted, check browser permissions and try again." },
+        ],
+        faqs: [
+            { question: "Which blank character works best for bios or captions?", answer: "Hangul Filler (U+3164) and Braille Pattern Blank (U+2800) are widely preserved on social platforms." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/fancy-to-plain-text", "/social-character-counter"],
+    },
+
     "/sitemap-xml-generator": {
         toolName: "Sitemap XML Generator",
         pagePath: "/sitemap-xml-generator",
