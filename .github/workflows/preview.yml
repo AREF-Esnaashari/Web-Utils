@@ -47,6 +47,15 @@ jobs:
         run: npm ci
 
       - if: github.event.action != 'closed'
+        name: Cache Next.js build
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.next/cache
+          key: ${{ runner.os }}-nextjs-preview-${{ hashFiles('**/package-lock.json') }}-${{ hashFiles('**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-preview-${{ hashFiles('**/package-lock.json') }}-
+
+      - if: github.event.action != 'closed'
         name: Build preview
         env:
           NEXT_PUBLIC_DEPLOY_ENV: preview
