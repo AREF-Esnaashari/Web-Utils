@@ -12,6 +12,7 @@ import { generateRobotsTxt } from "@/lib/robots-txt";
 import { youtubeChaptersToText } from "@/lib/youtube-chapters-formatter";
 import { socialCharacterSummaryToText } from "@/lib/social-character-counter";
 import { threadSplitterToText } from "@/lib/thread-splitter";
+import { generateBlankText } from "@/lib/blank-character-copier";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
 
@@ -139,7 +140,7 @@ export function runCatalogText(slug: string, text: string, fields: Record<string
         const sample = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
         return Array.from({ length: 5 }, () => sample).join("\n\n");
     }
-    if (has(slug, "blank-character")) return "\u200B";
+    if (has(slug, "blank-character")) return generateBlankText(fields.id ?? "hangul-filler", Number(fields.count ?? 1));
     if (has(slug, "emoji-picker")) return "😀 😁 😂 🤣 😊 😍 🤔 🙌 ✅ ❌ 🔥 ⭐ 💡 📌 🚀";
 
     if (has(slug, "social-character")) {
