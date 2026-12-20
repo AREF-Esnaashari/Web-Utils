@@ -23,6 +23,16 @@ describe("calculateMarkup", () => {
         }
     });
 
+    it("reports null markup when cost is zero in cost-and-price mode", () => {
+        const res = calculateMarkup("cost-and-price", "0", "100");
+        expect(res.ok).toBe(true);
+        if (res.ok) {
+            expect(res.data.profit).toBe(100);
+            expect(res.data.markupPercent).toBeNull();
+            expect(res.data.marginPercent).toBe(100);
+        }
+    });
+
     it("rejects empty, non-finite, and negative inputs", () => {
         expect(calculateMarkup("cost-and-markup", "", "25").ok).toBe(false);
         expect(calculateMarkup("cost-and-markup", "-10", "25").ok).toBe(false);

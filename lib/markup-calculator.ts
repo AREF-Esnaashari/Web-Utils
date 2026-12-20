@@ -4,7 +4,7 @@ export interface MarkupCalculation {
     cost: number;
     sellingPrice: number;
     profit: number;
-    markupPercent: number;
+    markupPercent: number | null;
     marginPercent: number;
 }
 
@@ -41,7 +41,7 @@ export function calculateMarkup(
         return { ok: false, error: "Selling price cannot be negative." };
     }
     const profit = sellingPrice - cost;
-    const markupPercent = cost > 0 ? (profit / cost) * 100 : 0;
+    const markupPercent = cost > 0 ? (profit / cost) * 100 : null;
     const marginPercent = sellingPrice > 0 ? (profit / sellingPrice) * 100 : 0;
     return {
         ok: true,
@@ -59,7 +59,7 @@ export function formatMarkupResult(fields: Record<string, string>): string {
         `Cost: ${d.cost.toFixed(2)}`,
         `Selling Price: ${d.sellingPrice.toFixed(2)}`,
         `Profit: ${d.profit.toFixed(2)}`,
-        `Markup: ${d.markupPercent.toFixed(2)}%`,
+        `Markup: ${d.markupPercent === null ? "N/A" : `${d.markupPercent.toFixed(2)}%`}`,
         `Gross Margin: ${d.marginPercent.toFixed(2)}%`,
     ].join("\n");
 }

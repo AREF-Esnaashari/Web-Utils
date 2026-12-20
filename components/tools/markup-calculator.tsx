@@ -70,7 +70,9 @@ export function MarkupCalculatorPage() {
                         </div>
                         <div>
                             <div className="text-xs text-muted-foreground">Markup</div>
-                            <div className="text-lg font-semibold">{result.data.markupPercent.toFixed(2)}%</div>
+                            <div className="text-lg font-semibold">
+                                {result.data.markupPercent === null ? "N/A" : `${result.data.markupPercent.toFixed(2)}%`}
+                            </div>
                         </div>
                         <div>
                             <div className="text-xs text-muted-foreground">Gross Margin</div>
