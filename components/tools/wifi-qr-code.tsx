@@ -1,6 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { useMemo, useState } from "react";
 import {
     Check,
@@ -13,9 +12,7 @@ import {
     ShieldCheck,
     Wifi,
 } from "lucide-react";
-import { ToolAdRail } from "@/components/ads/tool-ad-rail";
-import { ToolColumnAd } from "@/components/ads/tool-column-ad";
-import { useI18n } from "@/components/layout/locale-provider";
+import { ToolFrame } from "@/components/tool-kit/frame";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -154,12 +151,7 @@ async function renderWifiCardPngBytes(params: {
     return new Uint8Array(await blob.arrayBuffer());
 }
 
-const TOOL_NAME = "WIFI QR Code";
-const TOOL_DESCRIPTION =
-    "Create a scannable Wi-Fi QR code and printable guest sign card in your browser. Network credentials never leave this device.";
-
-export function WifiQrCodePage({ help }: { help?: ReactNode }) {
-    const { toolName, toolDescription } = useI18n();
+export function WifiQrCodePage() {
     const [ssid, setSsid] = useState("Studio-Guest");
     const [password, setPassword] = useState("coffee-time-2026");
     const [encryption, setEncryption] = useState<WifiEncryptionType>("WPA");
@@ -251,22 +243,14 @@ export function WifiQrCodePage({ help }: { help?: ReactNode }) {
     const previewResult = computed.result;
 
     return (
-        <div className="h-full w-full overflow-y-auto bg-background custom-scrollbar">
-            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,56rem)_minmax(0,1fr)]">
-                <div className="col-start-2 row-start-1 flex min-w-0 w-full flex-col gap-6 p-4 sm:p-6 md:p-8">
-                    <header className="space-y-2">
-                        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                            {toolName({ name: TOOL_NAME })}
-                        </h1>
-                        <p className="text-sm text-muted-foreground">
-                            {toolDescription({ name: TOOL_NAME, description: TOOL_DESCRIPTION })}
-                        </p>
-                    </header>
-
-                    <div className="rounded-xl border bg-card p-4 shadow-sm sm:p-5 md:p-6">
-                        <div className="space-y-6">
-                            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
-                                <div className="min-w-0 space-y-5">
+        <ToolFrame
+            name="WIFI QR Code"
+            description="Create a scannable Wi-Fi QR code and printable guest sign card in your browser. Network credentials never leave this device."
+            gridClassName="grid-cols-[minmax(0,1fr)_minmax(0,56rem)_minmax(0,1fr)]"
+        >
+            <div className="space-y-6">
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
+                    <div className="min-w-0 space-y-5">
                         <div className="space-y-1.5">
                             <div className="flex items-center justify-between gap-2">
                                 <Label htmlFor="wifi-ssid">Network Name (SSID)</Label>
@@ -613,15 +597,7 @@ export function WifiQrCodePage({ help }: { help?: ReactNode }) {
                         </p>
                     </div>
                 )}
-                        </div>
-                    </div>
-
-                    <ToolColumnAd />
-                </div>
-                <ToolAdRail />
             </div>
-
-            {help}
-        </div>
+        </ToolFrame>
     );
 }

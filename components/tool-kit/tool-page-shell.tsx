@@ -3,9 +3,9 @@ import { cn } from "@/lib/utils";
 
 // Tool pages need to fill the viewport like an app (editor panes, canvases,
 // resizable splits) while still letting SEO/how-to content live below the
-// fold. The tool slot keeps a fixed, viewport-sized box (so nothing inside it
-// shrinks to fit extra content) and the outer wrapper owns the scrolling, so
-// scrolling past the tool reveals whatever is passed as `children`.
+// fold. Full-viewport tools keep a viewport-sized box so inner panes do not
+// shrink; flowing card tools marked with `data-tool-frame` expand naturally so
+// the outer wrapper owns the single page scrollbar alongside `children`.
 export function ToolPageShell({
     toolSlot,
     children,
@@ -17,7 +17,9 @@ export function ToolPageShell({
 }) {
     return (
         <div className={cn("flex h-full w-full flex-col overflow-y-auto custom-scrollbar", className)}>
-            <div className="relative h-full min-h-[560px] w-full shrink-0">{toolSlot}</div>
+            <div className="relative h-full min-h-[560px] w-full shrink-0 has-[[data-tool-frame]]:flex has-[[data-tool-frame]]:h-auto has-[[data-tool-frame]]:min-h-0 has-[[data-tool-frame]]:flex-col">
+                {toolSlot}
+            </div>
             {children}
         </div>
     );
