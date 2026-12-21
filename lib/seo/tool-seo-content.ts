@@ -2444,6 +2444,70 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/image-color-picker", "/image-editor", "/halftone-effect"],
     },
 
+    "/passphrase-generator": {
+        toolName: "Passphrase Generator",
+        pagePath: "/passphrase-generator",
+        what: "Passphrase Generator creates strong, memorable multi-word Diceware passphrases locally in your browser using Web Crypto (crypto.getRandomValues). It draws words with unbiased rejection sampling from a curated 512-word dictionary (9.0 bits per word), lets you customize word count (3 to 15), separators, word casing, unique-word sampling, numbers, and symbols, and exports batches to .txt, .csv, or .json.",
+        steps: [
+            "Pick a word count from 3 to 15 words using the slider, number box, or quick chips.",
+            "Choose a separator (hyphen, underscore, period, space, comma, or none) and word casing style.",
+            "Optionally enable No repeated words, Add 2-digit number, or Add symbol for stronger passphrase variety.",
+            "Click Generate for fresh passphrases, copy one or all, or download as .txt, .csv, or .json.",
+        ],
+        errors: [
+            { title: "Word count must be between 3 and 15", description: "Choose a whole number of words between 3 and 15 to balance memorability and security." },
+            { title: "Batch quantity must be between 1 and 50", description: "Generate between 1 and 50 passphrases in a single batch." },
+        ],
+        faqs: [
+            { question: "How many words should I use for high security?", answer: "At 9.0 bits per word on a 512-word list, 5 words gives 45 bits (good with rate limiting), 6 words gives 54 bits, and 7–8 words (63–72+ bits) or adding a number and symbol resists fast offline GPU attacks." },
+            { question: "Does Passphrase Generator upload generated passphrases?", answer: "No. Everything is sampled in memory via browser crypto.getRandomValues() and cleared when you close or reload the tab." },
+        ],
+        relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
+    },
+    "/password-strength-checker": {
+        toolName: "Password Strength Checker",
+        pagePath: "/password-strength-checker",
+        what: "Password Strength Checker evaluates password security in your browser without sending your password over a network. It measures character variety and raw pool entropy, detects predictable weaknesses — common breached passwords, leetspeak mutations, keyboard walks, character sequences, repeated blocks, calendar years, and personal context hints — and computes realistic effective entropy and brute-force crack times across four attacker tiers.",
+        steps: [
+            "Type or paste a password (or click a sample) to inspect its strength in real time.",
+            "Optionally enter username, email, or site hints so targeted reuse can be flagged.",
+            "Select the attack speed tier to highlight (from online rate-limited logins up to 10 GH/s offline GPU rigs).",
+            "Review detected weaknesses, follow recommendations, or copy a redacted audit report.",
+        ],
+        errors: [
+            { title: "Password exceeds 512-character inspection limit", description: "Keep input within 512 characters for instant client-side pattern scanning." },
+            { title: "Copied report hides the password", description: "By design, the audit summary omits the raw password text so findings can be documented safely." },
+        ],
+        faqs: [
+            { question: "Why is effective entropy lower than raw pool entropy?", answer: "Attackers do not search every combination equally; they test common words, leetspeak swaps (@ for a, 0 for o), keyboard walks (qwerty), and years first, drastically lowering real resistance." },
+            { question: "Is my password sent to any server or logged?", answer: "No. Pattern analysis and entropy scoring execute entirely in memory inside your browser tab." },
+        ],
+        relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
+    },
+
+    "/password-generator": {
+        toolName: "Password Generator",
+        pagePath: "/password-generator",
+        what: "Password Generator creates cryptographically strong random passwords and memorable Diceware passphrases directly in your browser using Web Crypto (crypto.getRandomValues). Configure length (4 to 128 characters), uppercase/lowercase/number/symbol pools, ambiguous-character exclusion (0/O/1/l/I), custom exclusions, and batch generation (up to 50 passwords) with real-time entropy estimation and local .txt, .csv, or .json downloads.",
+        steps: [
+            "Choose Random Characters mode (4–128 characters) or Memorable Passphrase mode (3–12 words).",
+            "Adjust character sets, ambiguous exclusion, separators, or custom excluded characters.",
+            "Click Generate for fresh Web Crypto output, toggle Reveal/Mask, and review the entropy and crack-time indicator.",
+            "Copy any generated password or export a batch as .txt, .csv, or .json.",
+        ],
+        errors: [
+            { title: "Select at least one character set", description: "Enable Uppercase, Lowercase, Numbers, or Symbols when generating in Random Characters mode." },
+            { title: "No characters remain after applying exclusions", description: "Your excluded characters removed every character from one or more enabled sets. Relax the exclusion filter or increase length." },
+            { title: "Length or quantity is out of range", description: "Use whole numbers from 4–128 characters, 3–12 passphrase words, and 1–50 passwords per batch." },
+        ],
+        faqs: [
+            { question: "Does Password Generator avoid modulo bias?", answer: "Yes. Every random character, word index, and Fisher-Yates shuffle index is sampled with rejection sampling over crypto.getRandomValues() bytes." },
+            { question: "Which characters are treated as ambiguous?", answer: "Look-alike characters 0, O, o, 1, l, and I are excluded when Exclude ambiguous characters is enabled." },
+            { question: "Are generated passwords uploaded or logged?", answer: "No. All generation and exports stay strictly in memory inside your browser tab." },
+        ],
+        relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
+    },
+
     "/wifi-qr-code": {
         toolName: "WIFI QR Code",
         pagePath: "/wifi-qr-code",

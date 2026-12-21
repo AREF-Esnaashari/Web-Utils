@@ -289,6 +289,9 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "barcode-generator",
     "secret-key-generator",
     "wifi-qr-code",
+    "passphrase-generator",
+    "password-strength-checker",
+    "password-generator",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

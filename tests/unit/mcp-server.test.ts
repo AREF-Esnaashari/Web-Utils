@@ -232,6 +232,37 @@ describe("tools", () => {
         expect((await tool("generate_wifi_qr", { ssid: "" })).isError).toBe(true);
     });
 
+    it("generates Diceware passphrases and rejects invalid counts", async () => {
+        const out = JSON.parse(
+            (await tool("generate_passphrase", {
+                wordCount: 5,
+                separator: "-",
+                caseMode: "title",
+                count: 2,
+            })).text,
+        );
+        expect(out.wordlistSize).toBe(512);
+        expect(out.passphrases).toHaveLength(2);
+        expect(out.passphrases[0].words).toHaveLength(5);
+        expect((await tool("generate_passphrase", { wordCount: 2 })).isError).toBe(true);
+    });
+
+    it("generates random passwords and passphrases and rejects bad options", async () => {
+        const out = JSON.parse(
+            (await tool("generate_password", { length: 20, count: 2, excludeAmbiguous: true })).text,
+        );
+        expect(out.mode).toBe("random");
+        expect(out.passwords).toHaveLength(2);
+        expect(out.passwords[0].value).toHaveLength(20);
+        expect(out.passwords[0].value).not.toMatch(/[0Oo1lI]/);
+
+        const phrase = JSON.parse(
+            (await tool("generate_password", { mode: "passphrase", wordCount: 4 })).text,
+        );
+        expect(phrase.passwords[0].value.split("-")).toHaveLength(4);
+        expect((await tool("generate_password", { length: 2 })).isError).toBe(true);
+    });
+
     it("decodes a JWT without claiming to verify it", async () => {
         const b64url = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
         const token = `${b64url({ alg: "HS256", typ: "JWT" })}.${b64url({ sub: "42", exp: 1 })}.sig`;

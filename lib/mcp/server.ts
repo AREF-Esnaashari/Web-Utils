@@ -25,6 +25,17 @@ import {
 } from "@/lib/html-entities";
 import { parseMultipleJson } from "@/lib/json-parser";
 import {
+    PASSPHRASE_CASE_MODES,
+    PASSPHRASE_SEPARATORS,
+    formatPassphrasesJson,
+    generatePassphrases,
+} from "@/lib/passphrase-generator";
+import {
+    PASSWORD_GENERATOR_MODES,
+    formatPasswordsJson,
+    generatePasswords,
+} from "@/lib/password-generator";
+import {
     SECRET_KEY_FORMATS,
     SECRET_KEY_SEPARATORS,
     formatSecretKeysJson,
@@ -586,6 +597,90 @@ export const TOOLS: ToolDef[] = [
                 );
             } catch (e) {
                 throw new ToolInputError(e instanceof Error ? e.message : "Invalid Wi-Fi QR options.");
+            }
+        },
+    },
+    {
+        name: "generate_passphrase",
+        title: "Generate Diceware passphrases",
+        description: "Generate cryptographically random multi-word Diceware passphrases from a 512-word list using Web Crypto, with configurable word count, separator, casing, numbers, and symbols.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                wordCount: { type: "integer", minimum: 3, maximum: 15, default: 5 },
+                separator: { type: "string", enum: [...PASSPHRASE_SEPARATORS], default: "-" },
+                caseMode: { type: "string", enum: [...PASSPHRASE_CASE_MODES], default: "title" },
+                uniqueWords: { type: "boolean", default: false },
+                includeNumber: { type: "boolean", default: false },
+                includeSymbol: { type: "boolean", default: false },
+                count: { type: "integer", minimum: 1, maximum: 50, default: 1 },
+            },
+        },
+        run: (a) => {
+            const num = (key: string): number | undefined => {
+                const v = a[key];
+                if (v === undefined) return undefined;
+                if (typeof v !== "number") throw new ToolInputError(`"${key}" must be a number.`);
+                return v;
+            };
+            try {
+                return formatPassphrasesJson(
+                    generatePassphrases({
+                        wordCount: num("wordCount"),
+                        separator: oneOf(a, "separator", PASSPHRASE_SEPARATORS, "-"),
+                        caseMode: oneOf(a, "caseMode", PASSPHRASE_CASE_MODES, "title"),
+                        uniqueWords: bool(a, "uniqueWords", false),
+                        includeNumber: bool(a, "includeNumber", false),
+                        includeSymbol: bool(a, "includeSymbol", false),
+                        count: num("count"),
+                    }),
+                );
+            } catch (e) {
+                throw new ToolInputError(e instanceof Error ? e.message : "Invalid passphrase options.");
+            }
+        },
+    },
+    {
+        name: "generate_password",
+        title: "Generate passwords or passphrases",
+        description: "Generate cryptographically random passwords (custom length, character sets, ambiguous exclusion) or Diceware passphrases using Web Crypto.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                mode: { type: "string", enum: [...PASSWORD_GENERATOR_MODES], default: "random" },
+                length: { type: "integer", minimum: 4, maximum: 128, default: 16 },
+                wordCount: { type: "integer", minimum: 3, maximum: 12, default: 5 },
+                uppercase: { type: "boolean", default: true },
+                lowercase: { type: "boolean", default: true },
+                numbers: { type: "boolean", default: true },
+                symbols: { type: "boolean", default: true },
+                excludeAmbiguous: { type: "boolean", default: false },
+                count: { type: "integer", minimum: 1, maximum: 50, default: 1 },
+            },
+        },
+        run: (a) => {
+            const num = (key: string): number | undefined => {
+                const v = a[key];
+                if (v === undefined) return undefined;
+                if (typeof v !== "number") throw new ToolInputError(`"${key}" must be a number.`);
+                return v;
+            };
+            try {
+                return formatPasswordsJson(
+                    generatePasswords({
+                        mode: oneOf(a, "mode", PASSWORD_GENERATOR_MODES, "random"),
+                        length: num("length"),
+                        wordCount: num("wordCount"),
+                        uppercase: bool(a, "uppercase", true),
+                        lowercase: bool(a, "lowercase", true),
+                        numbers: bool(a, "numbers", true),
+                        symbols: bool(a, "symbols", true),
+                        excludeAmbiguous: bool(a, "excludeAmbiguous", false),
+                        count: num("count"),
+                    }),
+                );
+            } catch (e) {
+                throw new ToolInputError(e instanceof Error ? e.message : "Invalid password options.");
             }
         },
     },

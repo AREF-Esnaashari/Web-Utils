@@ -62,11 +62,11 @@ function parseIpv4Dotted(raw: string): number {
     }
     let result = 0;
     for (const part of parts) {
+        if (part.length > 1 && part.startsWith("0") && /^\d+$/.test(part)) {
+            throw new Error(`Ambiguous leading zero in octet "${part}". Choose IPv4 octal mode if this is octal, or remove leading zeros for decimal.`);
+        }
         if (!/^\d{1,3}$/.test(part)) {
             throw new Error(`"${part}" is not a valid IPv4 octet. Use digits 0 to 255.`);
-        }
-        if (part.length > 1 && part.startsWith("0")) {
-            throw new Error(`Ambiguous leading zero in octet "${part}". Choose Octal mode if this is octal.`);
         }
         const n = Number(part);
         if (n < 0 || n > 255) {
@@ -340,7 +340,7 @@ export function convertIpAddress(input: string, mode: IpInputMode = "auto"): IpC
     }
     if (raw.includes(".")) {
         const parts = raw.split(".");
-        if (parts.length === 4 && parts.some((p) => /^0[0-7]{1,3}$/.test(p))) {
+        if (parts.length === 4 && parts.some((p) => /^0o/i.test(p))) {
             return ipv4Result(parseIpv4Octal(raw), "IPv4 dotted octal");
         }
         if (parts.length === 4 && parts.some((p) => /^0x/i.test(p) || /[a-f]/i.test(p))) {
