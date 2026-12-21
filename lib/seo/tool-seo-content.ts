@@ -2444,6 +2444,27 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/image-color-picker", "/image-editor", "/halftone-effect"],
     },
 
+    "/passphrase-generator": {
+        toolName: "Passphrase Generator",
+        pagePath: "/passphrase-generator",
+        what: "Passphrase Generator creates strong, memorable multi-word Diceware passphrases locally in your browser using Web Crypto (crypto.getRandomValues). It draws words with unbiased rejection sampling from a curated 512-word dictionary (9.0 bits per word), lets you customize word count (3 to 15), separators, word casing, unique-word sampling, numbers, and symbols, and exports batches to .txt, .csv, or .json.",
+        steps: [
+            "Pick a word count from 3 to 15 words using the slider, number box, or quick chips.",
+            "Choose a separator (hyphen, underscore, period, space, comma, or none) and word casing style.",
+            "Optionally enable No repeated words, Add 2-digit number, or Add symbol for stronger passphrase variety.",
+            "Click Generate for fresh passphrases, copy one or all, or download as .txt, .csv, or .json.",
+        ],
+        errors: [
+            { title: "Word count must be between 3 and 15", description: "Choose a whole number of words between 3 and 15 to balance memorability and security." },
+            { title: "Batch quantity must be between 1 and 50", description: "Generate between 1 and 50 passphrases in a single batch." },
+        ],
+        faqs: [
+            { question: "How many words should I use for high security?", answer: "At 9.0 bits per word on a 512-word list, 5 words gives 45 bits (good with rate limiting), 6 words gives 54 bits, and 7–8 words (63–72+ bits) or adding a number and symbol resists fast offline GPU attacks." },
+            { question: "Does Passphrase Generator upload generated passphrases?", answer: "No. Everything is sampled in memory via browser crypto.getRandomValues() and cleared when you close or reload the tab." },
+        ],
+        relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
+    },
+
     "/wifi-qr-code": {
         toolName: "WIFI QR Code",
         pagePath: "/wifi-qr-code",

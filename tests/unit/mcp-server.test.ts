@@ -232,6 +232,21 @@ describe("tools", () => {
         expect((await tool("generate_wifi_qr", { ssid: "" })).isError).toBe(true);
     });
 
+    it("generates Diceware passphrases and rejects invalid counts", async () => {
+        const out = JSON.parse(
+            (await tool("generate_passphrase", {
+                wordCount: 5,
+                separator: "-",
+                caseMode: "title",
+                count: 2,
+            })).text,
+        );
+        expect(out.wordlistSize).toBe(512);
+        expect(out.passphrases).toHaveLength(2);
+        expect(out.passphrases[0].words).toHaveLength(5);
+        expect((await tool("generate_passphrase", { wordCount: 2 })).isError).toBe(true);
+    });
+
     it("decodes a JWT without claiming to verify it", async () => {
         const b64url = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
         const token = `${b64url({ alg: "HS256", typ: "JWT" })}.${b64url({ sub: "42", exp: 1 })}.sig`;
