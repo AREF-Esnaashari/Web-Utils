@@ -242,6 +242,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "stereo-mono-converter",
     "screen-recorder",
     "video-converter",
+    "ip-address-converter",
     "ip-range-to-cidr",
     "join-split-lines",
     "classical-ciphers",
@@ -285,6 +286,14 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "social-character-counter",
     "thread-splitter",
     "url-parser",
+    "barcode-generator",
+    "secret-key-generator",
+    "wifi-qr-code",
+    "passphrase-generator",
+    "password-strength-checker",
+    "password-generator",
+    "mic-camera-test",
+    "webcam-photo",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

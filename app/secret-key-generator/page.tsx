@@ -1,8 +1,11 @@
 import { SecretKeyGeneratorPage } from "@/components/tools/secret-key-generator";
-import { catalogMetadata } from "@/lib/catalog";
-
-export const metadata = catalogMetadata("secret-key-generator");
+import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
+import { ToolHelp } from "@/components/tool-kit/tool-seo-section";
 
 export default function Page() {
-    return <SecretKeyGeneratorPage />;
+    return (
+        <ToolPageShell toolSlot={<SecretKeyGeneratorPage />}>
+            <ToolHelp path="/secret-key-generator" />
+        </ToolPageShell>
+    );
 }

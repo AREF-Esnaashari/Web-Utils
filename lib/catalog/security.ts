@@ -1,5 +1,25 @@
 import { base64ToUtf8, hashText, utf8ToBase64 } from "@/lib/encoding-ops";
 import { bytesOf, CatalogRunInput, CatalogRunResult, has } from "@/lib/catalog/shared";
+import {
+    formatSecretKeysReport,
+    generateSecretKeys,
+    parseSecretKeyOptionsFromFields,
+} from "@/lib/secret-key-generator";
+import {
+    formatPassphrasesReport,
+    generatePassphrases,
+    parsePassphraseOptionsFromFields,
+} from "@/lib/passphrase-generator";
+import {
+    analyzePasswordStrength,
+    formatPasswordStrengthReport,
+    type AttackProfileId,
+} from "@/lib/password-strength";
+import {
+    formatPasswordsReport,
+    generatePasswords,
+    parsePasswordGeneratorOptionsFromFields,
+} from "@/lib/password-generator";
 export async function runSecurity(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
     if (input.files.length) {
         const file = input.files[0];
@@ -9,6 +29,27 @@ export async function runSecurity(slug: string, input: CatalogRunInput): Promise
         return { text: `${file.name}\nSHA-256 ${hex}` };
     }
     const text = input.text;
+    if (slug === "secret-key-generator") {
+        const result = generateSecretKeys(parseSecretKeyOptionsFromFields(input.fields));
+        return { text: formatSecretKeysReport(result) };
+    }
+    if (slug === "passphrase-generator") {
+        const result = generatePassphrases(parsePassphraseOptionsFromFields(input.fields));
+        return { text: formatPassphrasesReport(result) };
+    }
+    if (slug === "password-strength-checker") {
+        const target = input.fields.password || text;
+        const contextHints = input.fields.context
+            ? input.fields.context.split(/[,\n]+/).map((s) => s.trim()).filter(Boolean)
+            : undefined;
+        const attackProfile = (input.fields.attackProfile?.trim() || undefined) as AttackProfileId | undefined;
+        const analysis = analyzePasswordStrength(target, { contextHints, attackProfile });
+        return { text: formatPasswordStrengthReport(analysis) };
+    }
+    if (slug === "password-generator") {
+        const result = generatePasswords(parsePasswordGeneratorOptionsFromFields(input.fields));
+        return { text: formatPasswordsReport(result) };
+    }
     if (has(slug, "base64") && has(slug, "decrypt", "decode")) return { text: base64ToUtf8(text) };
     if (has(slug, "hash", "checksum", "sha", "md5", "bcrypt", "argon")) return { text: await hashText(text || " ", "SHA-256") };
     if (has(slug, "password", "passphrase", "pin", "secret", "key", "backup-codes", "random")) {

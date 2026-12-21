@@ -1729,6 +1729,29 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/video-converter", "/video-to-gif", "/video-editor"],
     },
 
+    "/secret-key-generator": {
+        toolName: "Secret Key Generator",
+        pagePath: "/secret-key-generator",
+        what: "Secret Key Generator creates cryptographically random keys for JWT signing, AES encryption, webhooks, framework sessions, and API tokens using your browser's Web Crypto CSPRNG (crypto.getRandomValues). Choose presets or configure encoding, byte length, prefixes, grouping, and batch count, then copy or export to .env, .txt, or JSON locally without sending secrets over a network.",
+        steps: [
+            "Pick a preset (such as JWT HS256, AES-256, Webhook Secret, or API Key) or choose an encoding format and byte strength directly.",
+            "Optionally set a prefix (for example whsec_ or sk_live_), grouping separator, quantity (1 to 50), or .env variable name.",
+            "Click Generate New Key to draw fresh random bytes via Web Crypto, or toggle Mask to hide values on screen.",
+            "Copy an individual key, inspect the same secret in Hex/Base64/Base64URL/Base32, or export as .txt, .env, or .json.",
+        ],
+        errors: [
+            { title: "Byte length must be a whole number between 8 and 512", description: "Choose an integer byte count from 8 bytes (64 bits) up to 512 bytes (4096 bits), except UUID v4 which is fixed at 16 bytes." },
+            { title: "Prefix may only contain letters, digits, underscores, hyphens, and dots", description: "Spaces, quotes, equals signs, and newlines are rejected so prefixed tokens remain safe in URLs, headers, and .env files." },
+            { title: "Environment variable name is invalid", description: "Use a standard identifier starting with a letter or underscore followed by letters, digits, or underscores." },
+        ],
+        faqs: [
+            { question: "Where do the random bytes come from?", answer: "Every key is generated directly in your browser using crypto.getRandomValues(), with rejection sampling for Base62 and unambiguous alphabets so there is no modulo bias." },
+            { question: "Which format and length should I use for JWTs or AES-256?", answer: "Use 32 bytes (256 bits) in Base64URL for JWT HS256/session secrets, 32 bytes in Hex for raw AES-256 keys, and 64 bytes (512 bits) for HS512." },
+            { question: "Are generated keys uploaded or logged?", answer: "No. Everything is generated in memory inside your browser tab and discarded when you close or refresh the page." },
+        ],
+        relatedHrefs: ["/totp-generator", "/password", "/hash-generator"],
+    },
+
     "/stereo-mono-converter": {
         toolName: "Stereo to Mono Converter",
         pagePath: "/stereo-mono-converter",
@@ -2039,6 +2062,27 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Is my HTML uploaded?", answer: "No. It is converted in this tab only." },
         ],
         relatedHrefs: ["/react-preview", "/html-formatter", "/html-to-markdown"],
+    },
+
+    "/ip-address-converter": {
+        toolName: "IP Address Converter",
+        pagePath: "/ip-address-converter",
+        what: "IP Address Converter translates IPv4 and IPv6 addresses between dotted decimal, unsigned integer, hexadecimal, binary, octal, reverse DNS PTR and IPv4-mapped IPv6 forms. It auto-detects the input format and shows the address scope without uploading anything.",
+        steps: [
+            "Paste an IPv4 address, integer, hex, binary or octal value, or an IPv6 address.",
+            "Leave Input format on Auto-detect, or pick a specific format for ambiguous values like 0 or 0177.0.0.1.",
+            "Copy any converted row individually, or use Copy all or Download .txt.",
+        ],
+        errors: [
+            { title: "Ambiguous leading zero in octet", description: "Choose IPv4 octal mode for addresses like 0177.0.0.1, or remove leading zeros for decimal." },
+            { title: "IPv4 octet out of range", description: "Each dotted decimal octet must be a whole number from 0 to 255." },
+            { title: "Could not recognize format", description: "Check the spelling or select the input format manually from the dropdown." },
+        ],
+        faqs: [
+            { question: "Does it convert IPv4 to IPv6?", answer: "Yes. Every IPv4 input includes its IPv4-mapped IPv6 address (::ffff:...) and its 6to4 /48 prefix." },
+            { question: "Can it extract IPv4 from IPv6?", answer: "Yes. For IPv4-mapped (::ffff:0:0/96), NAT64 (64:ff9b::/96) and 6to4 (2002::/16) addresses, the embedded IPv4 value is shown automatically." },
+        ],
+        relatedHrefs: ["/ip-range-to-cidr", "/ipv6-calculator", "/http-headers-reference"],
     },
 
     "/ip-range-to-cidr": {
@@ -2398,6 +2442,159 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Is my image uploaded?", answer: "No. It is processed in this tab only." },
         ],
         relatedHrefs: ["/image-color-picker", "/image-editor", "/halftone-effect"],
+    },
+
+    "/passphrase-generator": {
+        toolName: "Passphrase Generator",
+        pagePath: "/passphrase-generator",
+        what: "Passphrase Generator creates strong, memorable multi-word Diceware passphrases locally in your browser using Web Crypto (crypto.getRandomValues). It draws words with unbiased rejection sampling from a curated 512-word dictionary (9.0 bits per word), lets you customize word count (3 to 15), separators, word casing, unique-word sampling, numbers, and symbols, and exports batches to .txt, .csv, or .json.",
+        steps: [
+            "Pick a word count from 3 to 15 words using the slider, number box, or quick chips.",
+            "Choose a separator (hyphen, underscore, period, space, comma, or none) and word casing style.",
+            "Optionally enable No repeated words, Add 2-digit number, or Add symbol for stronger passphrase variety.",
+            "Click Generate for fresh passphrases, copy one or all, or download as .txt, .csv, or .json.",
+        ],
+        errors: [
+            { title: "Word count must be between 3 and 15", description: "Choose a whole number of words between 3 and 15 to balance memorability and security." },
+            { title: "Batch quantity must be between 1 and 50", description: "Generate between 1 and 50 passphrases in a single batch." },
+        ],
+        faqs: [
+            { question: "How many words should I use for high security?", answer: "At 9.0 bits per word on a 512-word list, 5 words gives 45 bits (good with rate limiting), 6 words gives 54 bits, and 7–8 words (63–72+ bits) or adding a number and symbol resists fast offline GPU attacks." },
+            { question: "Does Passphrase Generator upload generated passphrases?", answer: "No. Everything is sampled in memory via browser crypto.getRandomValues() and cleared when you close or reload the tab." },
+        ],
+        relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
+    },
+    "/password-strength-checker": {
+        toolName: "Password Strength Checker",
+        pagePath: "/password-strength-checker",
+        what: "Password Strength Checker evaluates password security in your browser without sending your password over a network. It measures character variety and raw pool entropy, detects predictable weaknesses — common breached passwords, leetspeak mutations, keyboard walks, character sequences, repeated blocks, calendar years, and personal context hints — and computes realistic effective entropy and brute-force crack times across four attacker tiers.",
+        steps: [
+            "Type or paste a password (or click a sample) to inspect its strength in real time.",
+            "Optionally enter username, email, or site hints so targeted reuse can be flagged.",
+            "Select the attack speed tier to highlight (from online rate-limited logins up to 10 GH/s offline GPU rigs).",
+            "Review detected weaknesses, follow recommendations, or copy a redacted audit report.",
+        ],
+        errors: [
+            { title: "Password exceeds 512-character inspection limit", description: "Keep input within 512 characters for instant client-side pattern scanning." },
+            { title: "Copied report hides the password", description: "By design, the audit summary omits the raw password text so findings can be documented safely." },
+        ],
+        faqs: [
+            { question: "Why is effective entropy lower than raw pool entropy?", answer: "Attackers do not search every combination equally; they test common words, leetspeak swaps (@ for a, 0 for o), keyboard walks (qwerty), and years first, drastically lowering real resistance." },
+            { question: "Is my password sent to any server or logged?", answer: "No. Pattern analysis and entropy scoring execute entirely in memory inside your browser tab." },
+        ],
+        relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
+    },
+
+    "/password-generator": {
+        toolName: "Password Generator",
+        pagePath: "/password-generator",
+        what: "Password Generator creates cryptographically strong random passwords and memorable Diceware passphrases directly in your browser using Web Crypto (crypto.getRandomValues). Configure length (4 to 128 characters), uppercase/lowercase/number/symbol pools, ambiguous-character exclusion (0/O/1/l/I), custom exclusions, and batch generation (up to 50 passwords) with real-time entropy estimation and local .txt, .csv, or .json downloads.",
+        steps: [
+            "Choose Random Characters mode (4–128 characters) or Memorable Passphrase mode (3–12 words).",
+            "Adjust character sets, ambiguous exclusion, separators, or custom excluded characters.",
+            "Click Generate for fresh Web Crypto output, toggle Reveal/Mask, and review the entropy and crack-time indicator.",
+            "Copy any generated password or export a batch as .txt, .csv, or .json.",
+        ],
+        errors: [
+            { title: "Select at least one character set", description: "Enable Uppercase, Lowercase, Numbers, or Symbols when generating in Random Characters mode." },
+            { title: "No characters remain after applying exclusions", description: "Your excluded characters removed every character from one or more enabled sets. Relax the exclusion filter or increase length." },
+            { title: "Length or quantity is out of range", description: "Use whole numbers from 4–128 characters, 3–12 passphrase words, and 1–50 passwords per batch." },
+        ],
+        faqs: [
+            { question: "Does Password Generator avoid modulo bias?", answer: "Yes. Every random character, word index, and Fisher-Yates shuffle index is sampled with rejection sampling over crypto.getRandomValues() bytes." },
+            { question: "Which characters are treated as ambiguous?", answer: "Look-alike characters 0, O, o, 1, l, and I are excluded when Exclude ambiguous characters is enabled." },
+            { question: "Are generated passwords uploaded or logged?", answer: "No. All generation and exports stay strictly in memory inside your browser tab." },
+        ],
+        relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
+    },
+
+    "/webcam-photo": {
+        toolName: "Webcam Photo",
+        pagePath: "/webcam-photo",
+        what: "Webcam Photo lets you take pictures using any webcam connected to your device directly in the browser. Choose your camera, target resolution, aspect ratio crop, live filter, mirror toggle, and countdown timer, then copy or download the image as PNG, JPEG, or WebP without uploading anything.",
+        steps: [
+            "Click Start Camera and allow browser camera permission.",
+            "Choose a camera, resolution preset, aspect crop, filter, mirror setting, and optional timer.",
+            "Click Take Photo to capture a frame into your local gallery.",
+            "Download as PNG, JPEG, or WebP, or copy the image to your clipboard.",
+        ],
+        errors: [
+            { title: "Permission denied", description: "Allow camera access in your browser site settings and reload or click Start Camera again." },
+            { title: "Camera is busy", description: "Close other video apps or browser tabs currently holding your webcam." },
+        ],
+        faqs: [
+            { question: "Are photos stored or uploaded to a server?", answer: "No. Frames are rendered onto an in-memory HTML canvas inside your browser tab and stay strictly on your device." },
+            { question: "Can I crop to square or portrait ratios?", answer: "Yes. Pick 1:1 Square, 4:3, 16:9, or 3:4 Portrait under Aspect Crop before capturing." },
+        ],
+        relatedHrefs: ["/mic-camera-test", "/image-editor", "/screen-recorder"],
+    },
+
+    "/mic-camera-test": {
+        toolName: "Mic Camera Test",
+        pagePath: "/mic-camera-test",
+        what: "Mic Camera Test lets you verify every webcam and microphone connected to your computer or phone in one place. After granting browser permission, it displays each device's hardware name, tests live video resolution and frame rate, measures real-time microphone volume in dBFS, and lets you record a short playback check — all locally in your browser tab.",
+        steps: [
+            "Click Test Camera, Test Microphone, or Test Both and allow browser permission when prompted.",
+            "Review the All Detected Devices section to see every camera, microphone, and speaker name found on your system.",
+            "Switch cameras, microphones, or target resolutions (480p to 4K) to compare hardware settings.",
+            "Record a short microphone playback clip or copy/download the diagnostic report.",
+        ],
+        errors: [
+            { title: "Permission denied", description: "Click the lock or camera icon in your browser address bar, allow Camera and Microphone access, and retry." },
+            { title: "Camera or microphone is busy", description: "Close video call apps (Zoom, Meet, Teams) or other tabs holding exclusive hardware access." },
+            { title: "Device names show as Camera 1 / Microphone 1", description: "Browsers hide exact hardware labels until you grant permission at least once." },
+        ],
+        faqs: [
+            { question: "Are my video feed or mic recordings uploaded?", answer: "No. Everything runs locally via WebRTC getUserMedia, Web Audio API, and MediaRecorder inside your browser tab." },
+            { question: "Why does 4K or 1080p fall back to a lower resolution?", answer: "Browsers pick the closest resolution your webcam sensor and USB bandwidth actually support." },
+        ],
+        relatedHrefs: ["/screen-recorder", "/video-converter", "/stereo-mono-converter"],
+    },
+
+    "/wifi-qr-code": {
+        toolName: "WIFI QR Code",
+        pagePath: "/wifi-qr-code",
+        what: "WIFI QR Code creates standard scannable WIFI: QR codes that let phones and tablets join a wireless network with a single camera scan. Enter your SSID, security mode (WPA/WPA2/WPA3, WEP, or Open), optional hidden-network flag, and colors, then download SVG, PNG, or a printable guest Wi-Fi sign card — all generated in your browser without sending your password anywhere.",
+        steps: [
+            "Enter the exact Wi-Fi network name (SSID, up to 32 UTF-8 bytes).",
+            "Choose the security mode (WPA/WPA2/WPA3, WEP, or None) and enter the password if protected.",
+            "Toggle Hidden SSID if your router does not broadcast the network name, and customize colors or card heading.",
+            "Download the QR code as SVG, PNG (256–1024 px), or a printable Guest Wi-Fi Sign Card PNG.",
+        ],
+        errors: [
+            { title: "SSID exceeds 32 bytes or is empty", description: "IEEE 802.11 Wi-Fi network names are limited to 32 UTF-8 bytes and cannot be blank or contain line breaks." },
+            { title: "WPA/WPA2/WPA3 or WEP password length is invalid", description: "WPA passphrases require 8–63 characters (or 64 hex digits). WEP keys require 5 or 13 ASCII characters, or 10 or 26 hex digits." },
+            { title: "Foreground and background colors must differ", description: "Pick distinct 6-digit hex colors with strong contrast so camera apps can scan the code reliably." },
+        ],
+        faqs: [
+            { question: "Does the QR code work on both iOS and Android?", answer: "Yes. Both iOS Camera and Android follow the standard WIFI:T:<auth>;S:<ssid>;P:<password>;H:<hidden>;; URI format with backslash escaping." },
+            { question: "What if my SSID or password contains semicolons, colons, or backslashes?", answer: "Special characters (\\, ;, ,, :, and \") are escaped automatically with a backslash per the Wi-Fi QR specification." },
+            { question: "Is my Wi-Fi password uploaded anywhere?", answer: "No. QR matrix generation and PNG/SVG rendering happen entirely inside your browser tab." },
+        ],
+        relatedHrefs: ["/qr", "/barcode-generator", "/secret-key-generator"],
+    },
+
+    "/barcode-generator": {
+        toolName: "Barcode Generator",
+        pagePath: "/barcode-generator",
+        what: "Barcode Generator creates scannable 1D barcodes in Code 128, EAN-13, EAN-8, UPC-A, Code 39, and ITF-14 right in your browser. It validates characters and lengths per standard, automatically computes or verifies GS1 Mod-10 check digits (and optional Code 39 Mod-43), and exports sharp vector SVG plus 2x PNG and WebP images without uploading your product or asset data.",
+        steps: [
+            "Pick a symbology (Code 128, EAN-13, EAN-8, UPC-A, Code 39, or ITF-14) or click a format pill to load its sample.",
+            "Enter the text or digits to encode. For GS1 formats you can omit the final check digit and it is added automatically.",
+            "Adjust bar width, height, quiet zone, font size, colors, or transparent background.",
+            "Copy the SVG markup or download SVG, PNG (2x), or WebP (2x).",
+        ],
+        errors: [
+            { title: "Invalid check digit on EAN-13, EAN-8, UPC-A, or ITF-14", description: "When entering the full digit count (for example 13 digits for EAN-13), the final digit must match the GS1 Mod-10 check digit. Remove the last digit to calculate it automatically." },
+            { title: "Unsupported character for selected symbology", description: "EAN, UPC, and ITF-14 accept digits 0–9 only. Code 39 accepts uppercase A–Z, digits 0–9, space, and - . $ / + %. Use Code 128 for mixed-case ASCII text." },
+            { title: "Quiet zone or size out of range", description: "Use whole numbers within the shown bounds (bar width 1–6 px, height 30–240 px, quiet zone 0–20 modules, font size 10–28 px)." },
+        ],
+        faqs: [
+            { question: "Which barcode format should I choose for internal SKUs vs retail products?", answer: "Use Code 128 for internal SKUs, warehouse labels, and general ASCII codes. Use EAN-13, EAN-8, or UPC-A for retail point-of-sale GTINs, and ITF-14 for outer shipping cartons." },
+            { question: "Do I have to calculate the EAN or UPC check digit myself?", answer: "No. Enter 12 digits for EAN-13, 7 for EAN-8, 11 for UPC-A, or 13 for ITF-14 and the tool appends the valid GS1 check digit automatically." },
+            { question: "Is my product data uploaded?", answer: "No. Every bar pattern, SVG, and PNG/WebP raster image is generated in memory inside your browser tab." },
+        ],
+        relatedHrefs: ["/qr", "/time-card-calculator", "/expense-report"],
     },
 
     "/subtitle-converter": {

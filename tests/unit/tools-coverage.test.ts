@@ -80,6 +80,14 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-thread-splitter": "tests/unit/thread-splitter.test.ts",
     "catalog-url-parser": "tests/unit/url-parser.test.ts",
     "catalog-subtitle-converter": "tests/unit/subtitle-converter.test.ts",
+    "catalog-barcode-generator": "tests/unit/barcode-generator.test.ts",
+    "catalog-secret-key-generator": "tests/unit/secret-key-generator.test.ts",
+    "catalog-wifi-qr-code": "tests/unit/wifi-qr-code.test.ts",
+    "catalog-passphrase-generator": "tests/unit/passphrase-generator.test.ts",
+    "catalog-password-strength-checker": "tests/unit/password-strength-checker.test.ts",
+    "catalog-password-generator": "tests/unit/password-generator.test.ts",
+    "catalog-mic-camera-test": "tests/unit/mic-camera-test.test.ts",
+    "catalog-webcam-photo": "tests/unit/webcam-photo.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

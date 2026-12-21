@@ -4064,19 +4064,19 @@
   {
     "slug": "passphrase-generator",
     "name": "Passphrase Generator",
-    "description": "Passphrase Generator runs in your browser. Files stay on this device.",
+    "description": "Generate memorable Diceware passphrases from a 512-word list with Web Crypto CSPRNG in your browser.",
     "category": "security"
   },
   {
     "slug": "password-generator",
     "name": "Password Generator",
-    "description": "Password Generator runs in your browser. Files stay on this device.",
+    "description": "Generate unbiased CSPRNG random passwords and Diceware passphrases with entropy strength metrics in your browser.",
     "category": "security"
   },
   {
     "slug": "password-strength-checker",
     "name": "Password Strength Checker",
-    "description": "Password Strength Checker runs in your browser. Files stay on this device.",
+    "description": "Audit password entropy, leetspeak mutations, keyboard walks, and multi-tier crack times offline in your browser.",
     "category": "security"
   },
   {
@@ -4190,7 +4190,7 @@
   {
     "slug": "secret-key-generator",
     "name": "Secret Key Generator",
-    "description": "Secret Key Generator runs in your browser. Files stay on this device.",
+    "description": "Generate cryptographically random secret keys (Hex, Base64URL, Base62, Base32, UUID v4) with Web Crypto in your browser.",
     "category": "security"
   },
   {
@@ -4208,7 +4208,7 @@
   {
     "slug": "barcode-generator",
     "name": "Barcode Generator",
-    "description": "Barcode Generator runs in your browser. Files stay on this device.",
+    "description": "Generate Code 128, EAN-13, EAN-8, UPC-A, Code 39, and ITF-14 barcodes with GS1 check digits as SVG, PNG, or WebP in your browser.",
     "category": "business"
   },
   {
@@ -4502,7 +4502,7 @@
   {
     "slug": "wifi-qr-code",
     "name": "WIFI QR Code",
-    "description": "WIFI QR Code runs in your browser. Files stay on this device.",
+    "description": "Create scannable Wi-Fi QR codes and printable guest Wi-Fi cards for WPA/WPA2/WPA3, WEP, or open networks locally in your browser.",
     "category": "business"
   },
   {

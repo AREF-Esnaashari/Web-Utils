@@ -188,6 +188,81 @@ describe("tools", () => {
         expect((await tool("parse_url", { url: "" })).isError).toBe(true);
     });
 
+    it("generates barcodes as SVG and rejects invalid digits", async () => {
+        const out = JSON.parse(
+            (await tool("generate_barcode", { value: "400638133393", format: "ean13" })).text,
+        );
+        expect(out.normalizedValue).toBe("4006381333931");
+        expect(out.checkDigit).toBe("1");
+        expect(out.totalModules).toBe(95);
+        expect(out.svg).toContain("<svg");
+        expect((await tool("generate_barcode", { value: "abc", format: "ean13" })).isError).toBe(true);
+    });
+
+    it("generates secret keys and rejects invalid options", async () => {
+        const out = JSON.parse(
+            (await tool("generate_secret_key", {
+                format: "base64url",
+                byteLength: 32,
+                count: 2,
+                prefix: "sk_test_",
+            })).text,
+        );
+        expect(out.format).toBe("base64url");
+        expect(out.byteLength).toBe(32);
+        expect(out.bitLength).toBe(256);
+        expect(out.keys).toHaveLength(2);
+        expect(out.keys[0].key).toMatch(/^sk_test_[A-Za-z0-9_-]{43}$/);
+        expect((await tool("generate_secret_key", { byteLength: 4 })).isError).toBe(true);
+        expect((await tool("generate_secret_key", { format: "nope" })).isError).toBe(true);
+    });
+
+    it("generates Wi-Fi QR codes and validates credentials", async () => {
+        const out = JSON.parse(
+            (await tool("generate_wifi_qr", {
+                ssid: "CafeGuest",
+                password: "coffee-password",
+                encryption: "WPA",
+                hidden: true,
+            })).text,
+        );
+        expect(out.payload).toBe("WIFI:T:WPA;S:CafeGuest;P:coffee-password;H:true;;");
+        expect(out.svg).toContain("<svg");
+        expect((await tool("generate_wifi_qr", { ssid: "CafeGuest", password: "short" })).isError).toBe(true);
+        expect((await tool("generate_wifi_qr", { ssid: "" })).isError).toBe(true);
+    });
+
+    it("generates Diceware passphrases and rejects invalid counts", async () => {
+        const out = JSON.parse(
+            (await tool("generate_passphrase", {
+                wordCount: 5,
+                separator: "-",
+                caseMode: "title",
+                count: 2,
+            })).text,
+        );
+        expect(out.wordlistSize).toBe(512);
+        expect(out.passphrases).toHaveLength(2);
+        expect(out.passphrases[0].words).toHaveLength(5);
+        expect((await tool("generate_passphrase", { wordCount: 2 })).isError).toBe(true);
+    });
+
+    it("generates random passwords and passphrases and rejects bad options", async () => {
+        const out = JSON.parse(
+            (await tool("generate_password", { length: 20, count: 2, excludeAmbiguous: true })).text,
+        );
+        expect(out.mode).toBe("random");
+        expect(out.passwords).toHaveLength(2);
+        expect(out.passwords[0].value).toHaveLength(20);
+        expect(out.passwords[0].value).not.toMatch(/[0Oo1lI]/);
+
+        const phrase = JSON.parse(
+            (await tool("generate_password", { mode: "passphrase", wordCount: 4 })).text,
+        );
+        expect(phrase.passwords[0].value.split("-")).toHaveLength(4);
+        expect((await tool("generate_password", { length: 2 })).isError).toBe(true);
+    });
+
     it("decodes a JWT without claiming to verify it", async () => {
         const b64url = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
         const token = `${b64url({ alg: "HS256", typ: "JWT" })}.${b64url({ sub: "42", exp: 1 })}.sig`;

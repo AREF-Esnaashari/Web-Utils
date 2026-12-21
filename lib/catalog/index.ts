@@ -41,6 +41,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "html-to-jsx",
     "http-headers-reference",
     "http-status-codes",
+    "ip-address-converter",
     "ip-range-to-cidr",
     "ipv6-calculator",
     "braille-translator",
@@ -90,6 +91,14 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "thread-splitter",
     "url-parser",
     "subtitle-converter",
+    "barcode-generator",
+    "secret-key-generator",
+    "wifi-qr-code",
+    "passphrase-generator",
+    "password-strength-checker",
+    "password-generator",
+    "mic-camera-test",
+    "webcam-photo",
 ]);
 
 const TAKEN_SLUGS = new Set([

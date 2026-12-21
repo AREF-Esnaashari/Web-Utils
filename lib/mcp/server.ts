@@ -8,6 +8,7 @@
 
 import { csvToJson, jsonToCsv, jsonToYaml, yamlToJson } from "@/lib/convert";
 import { ASCII_CATEGORIES, runAsciiTableTool } from "@/lib/ascii-table";
+import { BARCODE_FORMATS, generateBarcode } from "@/lib/barcode";
 import {
     CURSIVE_CASE_MODES,
     CURSIVE_DIGIT_MODES,
@@ -23,7 +24,25 @@ import {
     encodeHtmlEntities,
 } from "@/lib/html-entities";
 import { parseMultipleJson } from "@/lib/json-parser";
+import {
+    PASSPHRASE_CASE_MODES,
+    PASSPHRASE_SEPARATORS,
+    formatPassphrasesJson,
+    generatePassphrases,
+} from "@/lib/passphrase-generator";
+import {
+    PASSWORD_GENERATOR_MODES,
+    formatPasswordsJson,
+    generatePasswords,
+} from "@/lib/password-generator";
+import {
+    SECRET_KEY_FORMATS,
+    SECRET_KEY_SEPARATORS,
+    formatSecretKeysJson,
+    generateSecretKeys,
+} from "@/lib/secret-key-generator";
 import { URL_SCHEME_MODES, formatParsedUrlJson, parseUrl } from "@/lib/url-parser";
+import { WIFI_ENCRYPTION_TYPES, generateWifiQrCode } from "@/lib/wifi-qr";
 import { findXmlError, formatXml } from "@/lib/xml";
 
 export const MCP_PROTOCOL_VERSION = "2025-06-18";
@@ -464,6 +483,207 @@ export const TOOLS: ToolDef[] = [
             );
         },
     },
+    {
+        name: "generate_barcode",
+        title: "Generate a barcode SVG",
+        description: "Generate a standard 1D barcode (Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF-14) as crisp vector SVG with check digit calculation and validation.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                value: { type: "string" },
+                format: { type: "string", enum: [...BARCODE_FORMATS], default: "code128" },
+                showText: { type: "boolean", default: true },
+                includeChecksum: { type: "boolean", default: false },
+            },
+            required: ["value"],
+        },
+        run: (a) => {
+            try {
+                const barcode = generateBarcode({
+                    value: str(a, "value"),
+                    format: oneOf(a, "format", BARCODE_FORMATS, "code128"),
+                    showText: bool(a, "showText", true),
+                    includeChecksum: bool(a, "includeChecksum", false),
+                });
+                return JSON.stringify(
+                    {
+                        format: barcode.options.format,
+                        normalizedValue: barcode.normalizedValue,
+                        checkDigit: barcode.checkDigit,
+                        totalModules: barcode.totalModules,
+                        svgWidth: barcode.svgWidth,
+                        svgHeight: barcode.svgHeight,
+                        svg: barcode.svg,
+                    },
+                    null,
+                    2,
+                );
+            } catch (e) {
+                throw new ToolInputError(e instanceof Error ? e.message : "Invalid barcode input.");
+            }
+        },
+    },
+    {
+        name: "generate_secret_key",
+        title: "Generate secret keys",
+        description: "Generate cryptographically random secret keys using Web Crypto in hex, Base64, Base64URL, Base32, Base62, unambiguous alphanumeric, or UUID v4 formats.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                format: { type: "string", enum: [...SECRET_KEY_FORMATS], default: "hex" },
+                byteLength: { type: "integer", minimum: 8, maximum: 512, default: 32 },
+                count: { type: "integer", minimum: 1, maximum: 50, default: 1 },
+                prefix: { type: "string", default: "" },
+                separator: { type: "string", enum: [...SECRET_KEY_SEPARATORS], default: "none" },
+                groupSize: { type: "integer", minimum: 4, maximum: 16, default: 4 },
+            },
+        },
+        run: (a) => {
+            const num = (key: string): number | undefined => {
+                const v = a[key];
+                if (v === undefined) return undefined;
+                if (typeof v !== "number") throw new ToolInputError(`"${key}" must be a number.`);
+                return v;
+            };
+            try {
+                return formatSecretKeysJson(
+                    generateSecretKeys({
+                        format: oneOf(a, "format", SECRET_KEY_FORMATS, "hex"),
+                        byteLength: num("byteLength"),
+                        count: num("count"),
+                        prefix: str(a, "prefix", { optional: true }),
+                        separator: oneOf(a, "separator", SECRET_KEY_SEPARATORS, "none"),
+                        groupSize: num("groupSize"),
+                    }),
+                );
+            } catch (e) {
+                throw new ToolInputError(e instanceof Error ? e.message : "Invalid secret key options.");
+            }
+        },
+    },
+    {
+        name: "generate_wifi_qr",
+        title: "Generate a Wi-Fi QR code",
+        description: "Generate a standard WIFI: QR code payload and vector SVG for joining a WPA/WPA2/WPA3, WEP, or open wireless network.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                ssid: { type: "string" },
+                password: { type: "string", default: "" },
+                encryption: { type: "string", enum: [...WIFI_ENCRYPTION_TYPES], default: "WPA" },
+                hidden: { type: "boolean", default: false },
+            },
+            required: ["ssid"],
+        },
+        run: (a) => {
+            try {
+                const res = generateWifiQrCode({
+                    ssid: str(a, "ssid"),
+                    password: str(a, "password", { optional: true }),
+                    encryption: oneOf(a, "encryption", WIFI_ENCRYPTION_TYPES, "WPA"),
+                    hidden: bool(a, "hidden", false),
+                });
+                return JSON.stringify(
+                    {
+                        ssid: res.options.ssid,
+                        encryption: res.options.encryption,
+                        hidden: res.options.hidden,
+                        payload: res.payload,
+                        moduleCount: res.moduleCount,
+                        svg: res.svg,
+                    },
+                    null,
+                    2,
+                );
+            } catch (e) {
+                throw new ToolInputError(e instanceof Error ? e.message : "Invalid Wi-Fi QR options.");
+            }
+        },
+    },
+    {
+        name: "generate_passphrase",
+        title: "Generate Diceware passphrases",
+        description: "Generate cryptographically random multi-word Diceware passphrases from a 512-word list using Web Crypto, with configurable word count, separator, casing, numbers, and symbols.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                wordCount: { type: "integer", minimum: 3, maximum: 15, default: 5 },
+                separator: { type: "string", enum: [...PASSPHRASE_SEPARATORS], default: "-" },
+                caseMode: { type: "string", enum: [...PASSPHRASE_CASE_MODES], default: "title" },
+                uniqueWords: { type: "boolean", default: false },
+                includeNumber: { type: "boolean", default: false },
+                includeSymbol: { type: "boolean", default: false },
+                count: { type: "integer", minimum: 1, maximum: 50, default: 1 },
+            },
+        },
+        run: (a) => {
+            const num = (key: string): number | undefined => {
+                const v = a[key];
+                if (v === undefined) return undefined;
+                if (typeof v !== "number") throw new ToolInputError(`"${key}" must be a number.`);
+                return v;
+            };
+            try {
+                return formatPassphrasesJson(
+                    generatePassphrases({
+                        wordCount: num("wordCount"),
+                        separator: oneOf(a, "separator", PASSPHRASE_SEPARATORS, "-"),
+                        caseMode: oneOf(a, "caseMode", PASSPHRASE_CASE_MODES, "title"),
+                        uniqueWords: bool(a, "uniqueWords", false),
+                        includeNumber: bool(a, "includeNumber", false),
+                        includeSymbol: bool(a, "includeSymbol", false),
+                        count: num("count"),
+                    }),
+                );
+            } catch (e) {
+                throw new ToolInputError(e instanceof Error ? e.message : "Invalid passphrase options.");
+            }
+        },
+    },
+    {
+        name: "generate_password",
+        title: "Generate passwords or passphrases",
+        description: "Generate cryptographically random passwords (custom length, character sets, ambiguous exclusion) or Diceware passphrases using Web Crypto.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                mode: { type: "string", enum: [...PASSWORD_GENERATOR_MODES], default: "random" },
+                length: { type: "integer", minimum: 4, maximum: 128, default: 16 },
+                wordCount: { type: "integer", minimum: 3, maximum: 12, default: 5 },
+                uppercase: { type: "boolean", default: true },
+                lowercase: { type: "boolean", default: true },
+                numbers: { type: "boolean", default: true },
+                symbols: { type: "boolean", default: true },
+                excludeAmbiguous: { type: "boolean", default: false },
+                count: { type: "integer", minimum: 1, maximum: 50, default: 1 },
+            },
+        },
+        run: (a) => {
+            const num = (key: string): number | undefined => {
+                const v = a[key];
+                if (v === undefined) return undefined;
+                if (typeof v !== "number") throw new ToolInputError(`"${key}" must be a number.`);
+                return v;
+            };
+            try {
+                return formatPasswordsJson(
+                    generatePasswords({
+                        mode: oneOf(a, "mode", PASSWORD_GENERATOR_MODES, "random"),
+                        length: num("length"),
+                        wordCount: num("wordCount"),
+                        uppercase: bool(a, "uppercase", true),
+                        lowercase: bool(a, "lowercase", true),
+                        numbers: bool(a, "numbers", true),
+                        symbols: bool(a, "symbols", true),
+                        excludeAmbiguous: bool(a, "excludeAmbiguous", false),
+                        count: num("count"),
+                    }),
+                );
+            } catch (e) {
+                throw new ToolInputError(e instanceof Error ? e.message : "Invalid password options.");
+            }
+        },
+    },
 ];
 
 // ---------------------------------------------------------------- JSON-RPC
@@ -482,7 +702,7 @@ export type RpcResponse =
 const rpcError = (id: RpcRequest["id"], code: number, message: string): RpcResponse => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
 export const SERVER_INSTRUCTIONS =
-    "Web Utils developer utilities: base64, hashing, UUIDs, JSON/XML formatting, ASCII table lookup, .gitignore generation, HTML entity encoding, URL parsing and encoding, JSON/YAML/CSV conversion, Unix timestamps, text case and counts, cursive text conversion, email extraction, and JWT decoding. Inputs are processed and discarded; nothing is stored.";
+    "Web Utils developer utilities: base64, hashing, UUIDs, secret key generation, JSON/XML formatting, ASCII table lookup, .gitignore generation, HTML entity encoding, URL parsing and encoding, JSON/YAML/CSV conversion, Unix timestamps, text case and counts, cursive text conversion, email extraction, and JWT decoding. Inputs are processed and discarded; nothing is stored.";
 
 /** Handles one JSON-RPC message. Returns null for notifications (no reply). */
 export async function handleMcpMessage(message: unknown): Promise<RpcResponse | null> {

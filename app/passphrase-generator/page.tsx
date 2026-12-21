@@ -1,8 +1,6 @@
 import { PassphraseGeneratorPage } from "@/components/tools/passphrase-generator";
-import { catalogMetadata } from "@/lib/catalog";
-
-export const metadata = catalogMetadata("passphrase-generator");
+import { ToolHelp } from "@/components/tool-kit/tool-seo-section";
 
 export default function Page() {
-    return <PassphraseGeneratorPage />;
+    return <PassphraseGeneratorPage help={<ToolHelp path="/passphrase-generator" />} />;
 }
