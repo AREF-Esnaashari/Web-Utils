@@ -100,6 +100,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "mic-camera-test",
     "webcam-photo",
     "voice-recorder",
+    "webcam-recorder",
 ]);
 
 const TAKEN_SLUGS = new Set([

@@ -4,27 +4,25 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/webcam-recorder",
     title: "Webcam Recorder",
-    description: "Webcam Recorder runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description:
+        "Record webcam video and microphone audio directly in your browser with device selection, resolution and bitrate presets, pause/resume, and local download. Nothing is uploaded.",
     keywords: [
         "webcam recorder",
-        "webcam",
-        "recorder",
-        "audio video tool",
-        "online media converter",
-        "browser media editor",
+        "record webcam online",
+        "camera video recorder",
+        "browser webcam recorder",
         "free online tool",
-        "client-side",
         "privacy first",
         "no signup",
         "web utils",
     ],
     applicationCategory: "MultimediaApplication",
     featureList: [
-        "Process audio or video with Webcam Recorder",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Select any connected camera and microphone by name, or record video-only",
+        "Target 480p, 720p, 1080p, or 4K resolution and Compact, Standard, or High Quality bitrate",
+        "Live camera preview with mirror toggle, audio input meter, pause/resume, and elapsed timer",
+        "Instant local video playback and timestamped WebM/MP4 download",
+        "Runs 100% locally in your browser — recordings never leave your device",
     ],
 };
 

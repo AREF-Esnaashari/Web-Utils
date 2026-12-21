@@ -2550,6 +2550,27 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/mic-camera-test", "/stereo-mono-converter", "/video-to-mp3"],
     },
 
+    "/webcam-recorder": {
+        toolName: "Webcam Recorder",
+        pagePath: "/webcam-recorder",
+        what: "Webcam Recorder records video and microphone audio directly from your camera inside your browser. Pick your camera and mic by name, select resolution and bitrate presets, pause and resume while recording, and play back or download finished clips locally without uploading anything.",
+        steps: [
+            "Pick your camera, microphone (or video-only), target resolution, and bitrate.",
+            "Click Preview Camera to check framing, or click Start Recording to start right away.",
+            "Pause and resume as needed, then click Stop & Save.",
+            "Watch your recording inline or click Download to save it to your device.",
+        ],
+        errors: [
+            { title: "Permission denied", description: "Allow camera and microphone permissions in your browser address bar and try again." },
+            { title: "Camera or microphone is busy", description: "Close other video conferencing apps or tabs holding exclusive device access." },
+        ],
+        faqs: [
+            { question: "Are webcam recordings uploaded anywhere?", answer: "No. Video encoding and file downloads happen completely inside your browser tab." },
+            { question: "Can I record video without audio?", answer: "Yes. Select No audio (video only) from the Microphone dropdown before recording." },
+        ],
+        relatedHrefs: ["/mic-camera-test", "/screen-recorder", "/video-converter"],
+    },
+
     "/mic-camera-test": {
         toolName: "Mic Camera Test",
         pagePath: "/mic-camera-test",
