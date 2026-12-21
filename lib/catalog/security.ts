@@ -5,6 +5,11 @@ import {
     generateSecretKeys,
     parseSecretKeyOptionsFromFields,
 } from "@/lib/secret-key-generator";
+import {
+    formatPasswordsReport,
+    generatePasswords,
+    parsePasswordGeneratorOptionsFromFields,
+} from "@/lib/password-generator";
 export async function runSecurity(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
     if (input.files.length) {
         const file = input.files[0];
@@ -17,6 +22,10 @@ export async function runSecurity(slug: string, input: CatalogRunInput): Promise
     if (slug === "secret-key-generator") {
         const result = generateSecretKeys(parseSecretKeyOptionsFromFields(input.fields));
         return { text: formatSecretKeysReport(result) };
+    }
+    if (slug === "password-generator") {
+        const result = generatePasswords(parsePasswordGeneratorOptionsFromFields(input.fields));
+        return { text: formatPasswordsReport(result) };
     }
     if (has(slug, "base64") && has(slug, "decrypt", "decode")) return { text: base64ToUtf8(text) };
     if (has(slug, "hash", "checksum", "sha", "md5", "bcrypt", "argon")) return { text: await hashText(text || " ", "SHA-256") };
