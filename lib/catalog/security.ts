@@ -9,6 +9,8 @@ import {
     analyzePasswordStrength,
     formatPasswordStrengthReport,
     type AttackProfileId,
+} from "@/lib/password-strength";
+import {
     formatPasswordsReport,
     generatePasswords,
     parsePasswordGeneratorOptionsFromFields,
@@ -34,6 +36,7 @@ export async function runSecurity(slug: string, input: CatalogRunInput): Promise
         const attackProfile = (input.fields.attackProfile?.trim() || undefined) as AttackProfileId | undefined;
         const analysis = analyzePasswordStrength(target, { contextHints, attackProfile });
         return { text: formatPasswordStrengthReport(analysis) };
+    }
     if (slug === "password-generator") {
         const result = generatePasswords(parsePasswordGeneratorOptionsFromFields(input.fields));
         return { text: formatPasswordsReport(result) };

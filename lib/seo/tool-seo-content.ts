@@ -2461,6 +2461,10 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         faqs: [
             { question: "Why is effective entropy lower than raw pool entropy?", answer: "Attackers do not search every combination equally; they test common words, leetspeak swaps (@ for a, 0 for o), keyboard walks (qwerty), and years first, drastically lowering real resistance." },
             { question: "Is my password sent to any server or logged?", answer: "No. Pattern analysis and entropy scoring execute entirely in memory inside your browser tab." },
+        ],
+        relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
+    },
+
     "/password-generator": {
         toolName: "Password Generator",
         pagePath: "/password-generator",
