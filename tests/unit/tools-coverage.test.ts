@@ -84,6 +84,7 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-secret-key-generator": "tests/unit/secret-key-generator.test.ts",
     "catalog-wifi-qr-code": "tests/unit/wifi-qr-code.test.ts",
     "catalog-password-strength-checker": "tests/unit/password-strength-checker.test.ts",
+    "catalog-password-generator": "tests/unit/password-generator.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

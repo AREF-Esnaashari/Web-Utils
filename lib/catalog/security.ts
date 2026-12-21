@@ -9,7 +9,10 @@ import {
     analyzePasswordStrength,
     formatPasswordStrengthReport,
     type AttackProfileId,
-} from "@/lib/password-strength";
+    formatPasswordsReport,
+    generatePasswords,
+    parsePasswordGeneratorOptionsFromFields,
+} from "@/lib/password-generator";
 export async function runSecurity(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
     if (input.files.length) {
         const file = input.files[0];
@@ -31,6 +34,9 @@ export async function runSecurity(slug: string, input: CatalogRunInput): Promise
         const attackProfile = (input.fields.attackProfile?.trim() || undefined) as AttackProfileId | undefined;
         const analysis = analyzePasswordStrength(target, { contextHints, attackProfile });
         return { text: formatPasswordStrengthReport(analysis) };
+    if (slug === "password-generator") {
+        const result = generatePasswords(parsePasswordGeneratorOptionsFromFields(input.fields));
+        return { text: formatPasswordsReport(result) };
     }
     if (has(slug, "base64") && has(slug, "decrypt", "decode")) return { text: base64ToUtf8(text) };
     if (has(slug, "hash", "checksum", "sha", "md5", "bcrypt", "argon")) return { text: await hashText(text || " ", "SHA-256") };
