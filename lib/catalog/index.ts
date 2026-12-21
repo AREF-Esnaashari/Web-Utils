@@ -94,6 +94,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "barcode-generator",
     "secret-key-generator",
     "wifi-qr-code",
+    "password-strength-checker",
 ]);
 
 const TAKEN_SLUGS = new Set([
