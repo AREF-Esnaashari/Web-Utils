@@ -292,6 +292,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "passphrase-generator",
     "password-strength-checker",
     "password-generator",
+    "mic-camera-test",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;
