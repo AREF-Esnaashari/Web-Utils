@@ -2064,6 +2064,27 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/react-preview", "/html-formatter", "/html-to-markdown"],
     },
 
+    "/ip-address-converter": {
+        toolName: "IP Address Converter",
+        pagePath: "/ip-address-converter",
+        what: "IP Address Converter translates IPv4 and IPv6 addresses between dotted decimal, unsigned integer, hexadecimal, binary, octal, reverse DNS PTR and IPv4-mapped IPv6 forms. It auto-detects the input format and shows the address scope without uploading anything.",
+        steps: [
+            "Paste an IPv4 address, integer, hex, binary or octal value, or an IPv6 address.",
+            "Leave Input format on Auto-detect, or pick a specific format for ambiguous values like 0 or 0177.0.0.1.",
+            "Copy any converted row individually, or use Copy all or Download .txt.",
+        ],
+        errors: [
+            { title: "Ambiguous leading zero in octet", description: "Choose IPv4 octal mode for addresses like 0177.0.0.1, or remove leading zeros for decimal." },
+            { title: "IPv4 octet out of range", description: "Each dotted decimal octet must be a whole number from 0 to 255." },
+            { title: "Could not recognize format", description: "Check the spelling or select the input format manually from the dropdown." },
+        ],
+        faqs: [
+            { question: "Does it convert IPv4 to IPv6?", answer: "Yes. Every IPv4 input includes its IPv4-mapped IPv6 address (::ffff:...) and its 6to4 /48 prefix." },
+            { question: "Can it extract IPv4 from IPv6?", answer: "Yes. For IPv4-mapped (::ffff:0:0/96), NAT64 (64:ff9b::/96) and 6to4 (2002::/16) addresses, the embedded IPv4 value is shown automatically." },
+        ],
+        relatedHrefs: ["/ip-range-to-cidr", "/ipv6-calculator", "/http-headers-reference"],
+    },
+
     "/ip-range-to-cidr": {
         toolName: "IP Range to CIDR",
         pagePath: "/ip-range-to-cidr",

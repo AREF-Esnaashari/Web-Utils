@@ -15,6 +15,7 @@ import { runAsciiTableTool } from "@/lib/ascii-table";
 import { generateGitignore, parseGitignoreArgs } from "@/lib/gitignore";
 import { formatHeaderBlock } from "@/lib/http-headers";
 import { formatIpv6Report } from "@/lib/ipv6";
+import { formatIpConversionReport } from "@/lib/ip-address-converter";
 import { has } from "@/lib/catalog/shared";
 import { formatParsedUrlReport, parseUrl, parseUrlOptionsFromFields } from "@/lib/url-parser";
 /** A single-quoted JavaScript string literal for any text (quotes, backslashes and line breaks escaped). */
@@ -84,6 +85,7 @@ export async function runDeveloper(slug: string, text: string, fields: Record<st
         return buildFetchCode(url, method, headers, body);
     }
 
+    if (has(slug, "ip-address-converter")) return formatIpConversionReport(text, fields.mode as Parameters<typeof formatIpConversionReport>[1]);
     if (has(slug, "ipv6")) return formatIpv6Report(text);
     if (has(slug, "uuid", "nanoid")) return crypto.randomUUID();
     if (has(slug, "url-encoder") || (has(slug, "url") && has(slug, "encode") && !has(slug, "decode"))) return encodeUrl(text, true);

@@ -237,6 +237,7 @@ Extract the embedded text from a PDF in this tab, then copy it or download it as
 - **Copy / download**: Copy the extracted text to the clipboard or save it as a `.txt` file named after the PDF.
 - **Scanned PDFs**: Image-only or scanned PDFs have no embedded text, so the tool says so instead of returning empty output.
 - **Privacy**: The file is processed locally in the browser and is never uploaded.
+- **IP Address Converter** (`/ip-address-converter`): Convert IPv4 and IPv6 addresses between dotted decimal, unsigned integer, hexadecimal, binary, octal, reverse DNS PTR and IPv4-mapped IPv6 forms with auto-detection, explicit input-format modes, embedded IPv4 extraction (mapped, NAT64, 6to4), copy buttons and `.txt` export. Addresses stay in the tab.
 - **IP Range To CIDR** (`/ip-range-to-cidr`): Enter an IPv4 start and end address to get the smallest set of CIDR blocks covering the range (for example `192.168.1.0`–`192.168.1.255` is `192.168.1.0/24`). Copy a block, copy all, or download them as text. Addresses stay in the tab.
 - **Classical Ciphers** (`/classical-ciphers`): Choose Caesar (any whole shift, negative or above 26 wraps), ROT13, Atbash or Vigenère (keyword letters only), then encrypt or decrypt; the result updates as you type and can be copied. Only A–Z letters change; case, digits, spaces and punctuation stay. For Caesar text with an unknown shift, list all 25 decryptions. Invalid shifts and keywords without letters get a clear error. Text stays in the tab.
 
