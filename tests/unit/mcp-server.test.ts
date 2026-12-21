@@ -188,6 +188,17 @@ describe("tools", () => {
         expect((await tool("parse_url", { url: "" })).isError).toBe(true);
     });
 
+    it("generates barcodes as SVG and rejects invalid digits", async () => {
+        const out = JSON.parse(
+            (await tool("generate_barcode", { value: "400638133393", format: "ean13" })).text,
+        );
+        expect(out.normalizedValue).toBe("4006381333931");
+        expect(out.checkDigit).toBe("1");
+        expect(out.totalModules).toBe(95);
+        expect(out.svg).toContain("<svg");
+        expect((await tool("generate_barcode", { value: "abc", format: "ean13" })).isError).toBe(true);
+    });
+
     it("decodes a JWT without claiming to verify it", async () => {
         const b64url = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
         const token = `${b64url({ alg: "HS256", typ: "JWT" })}.${b64url({ sub: "42", exp: 1 })}.sig`;

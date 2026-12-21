@@ -2400,6 +2400,29 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/image-color-picker", "/image-editor", "/halftone-effect"],
     },
 
+    "/barcode-generator": {
+        toolName: "Barcode Generator",
+        pagePath: "/barcode-generator",
+        what: "Barcode Generator creates scannable 1D barcodes in Code 128, EAN-13, EAN-8, UPC-A, Code 39, and ITF-14 right in your browser. It validates characters and lengths per standard, automatically computes or verifies GS1 Mod-10 check digits (and optional Code 39 Mod-43), and exports sharp vector SVG plus 2x PNG and WebP images without uploading your product or asset data.",
+        steps: [
+            "Pick a symbology (Code 128, EAN-13, EAN-8, UPC-A, Code 39, or ITF-14) or click a format pill to load its sample.",
+            "Enter the text or digits to encode. For GS1 formats you can omit the final check digit and it is added automatically.",
+            "Adjust bar width, height, quiet zone, font size, colors, or transparent background.",
+            "Copy the SVG markup or download SVG, PNG (2x), or WebP (2x).",
+        ],
+        errors: [
+            { title: "Invalid check digit on EAN-13, EAN-8, UPC-A, or ITF-14", description: "When entering the full digit count (for example 13 digits for EAN-13), the final digit must match the GS1 Mod-10 check digit. Remove the last digit to calculate it automatically." },
+            { title: "Unsupported character for selected symbology", description: "EAN, UPC, and ITF-14 accept digits 0–9 only. Code 39 accepts uppercase A–Z, digits 0–9, space, and - . $ / + %. Use Code 128 for mixed-case ASCII text." },
+            { title: "Quiet zone or size out of range", description: "Use whole numbers within the shown bounds (bar width 1–6 px, height 30–240 px, quiet zone 0–20 modules, font size 10–28 px)." },
+        ],
+        faqs: [
+            { question: "Which barcode format should I choose for internal SKUs vs retail products?", answer: "Use Code 128 for internal SKUs, warehouse labels, and general ASCII codes. Use EAN-13, EAN-8, or UPC-A for retail point-of-sale GTINs, and ITF-14 for outer shipping cartons." },
+            { question: "Do I have to calculate the EAN or UPC check digit myself?", answer: "No. Enter 12 digits for EAN-13, 7 for EAN-8, 11 for UPC-A, or 13 for ITF-14 and the tool appends the valid GS1 check digit automatically." },
+            { question: "Is my product data uploaded?", answer: "No. Every bar pattern, SVG, and PNG/WebP raster image is generated in memory inside your browser tab." },
+        ],
+        relatedHrefs: ["/qr", "/time-card-calculator", "/expense-report"],
+    },
+
     "/subtitle-converter": {
         toolName: "Subtitle Converter",
         pagePath: "/subtitle-converter",

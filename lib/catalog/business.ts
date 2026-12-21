@@ -1,7 +1,21 @@
 import { textFile } from "@/lib/zip-ops";
+import { generateBarcode, parseBarcodeOptionsFromFields } from "@/lib/barcode";
 import { catalogEntry } from "@/lib/catalog";
 import { CatalogRunInput, CatalogRunResult } from "@/lib/catalog/shared";
 export function runBusiness(slug: string, input: CatalogRunInput): CatalogRunResult {
+    if (slug === "barcode-generator") {
+        const result = generateBarcode(parseBarcodeOptionsFromFields(input.fields, input.text));
+        return {
+            text: result.svg,
+            files: [
+                {
+                    name: "barcode.svg",
+                    bytes: new TextEncoder().encode(result.svg),
+                    mime: "image/svg+xml",
+                },
+            ],
+        };
+    }
     const name = input.fields.a || "Client";
     const amount = input.fields.b || "0";
     const notes = input.fields.c || input.text || "";

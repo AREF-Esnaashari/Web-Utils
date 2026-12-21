@@ -8,6 +8,7 @@
 
 import { csvToJson, jsonToCsv, jsonToYaml, yamlToJson } from "@/lib/convert";
 import { ASCII_CATEGORIES, runAsciiTableTool } from "@/lib/ascii-table";
+import { BARCODE_FORMATS, generateBarcode } from "@/lib/barcode";
 import {
     CURSIVE_CASE_MODES,
     CURSIVE_DIGIT_MODES,
@@ -462,6 +463,46 @@ export const TOOLS: ToolDef[] = [
                 null,
                 2,
             );
+        },
+    },
+    {
+        name: "generate_barcode",
+        title: "Generate a barcode SVG",
+        description: "Generate a standard 1D barcode (Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF-14) as crisp vector SVG with check digit calculation and validation.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                value: { type: "string" },
+                format: { type: "string", enum: [...BARCODE_FORMATS], default: "code128" },
+                showText: { type: "boolean", default: true },
+                includeChecksum: { type: "boolean", default: false },
+            },
+            required: ["value"],
+        },
+        run: (a) => {
+            try {
+                const barcode = generateBarcode({
+                    value: str(a, "value"),
+                    format: oneOf(a, "format", BARCODE_FORMATS, "code128"),
+                    showText: bool(a, "showText", true),
+                    includeChecksum: bool(a, "includeChecksum", false),
+                });
+                return JSON.stringify(
+                    {
+                        format: barcode.options.format,
+                        normalizedValue: barcode.normalizedValue,
+                        checkDigit: barcode.checkDigit,
+                        totalModules: barcode.totalModules,
+                        svgWidth: barcode.svgWidth,
+                        svgHeight: barcode.svgHeight,
+                        svg: barcode.svg,
+                    },
+                    null,
+                    2,
+                );
+            } catch (e) {
+                throw new ToolInputError(e instanceof Error ? e.message : "Invalid barcode input.");
+            }
         },
     },
 ];

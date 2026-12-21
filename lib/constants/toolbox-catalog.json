@@ -4208,7 +4208,7 @@
   {
     "slug": "barcode-generator",
     "name": "Barcode Generator",
-    "description": "Barcode Generator runs in your browser. Files stay on this device.",
+    "description": "Generate Code 128, EAN-13, EAN-8, UPC-A, Code 39, and ITF-14 barcodes with GS1 check digits as SVG, PNG, or WebP in your browser.",
     "category": "business"
   },
   {
