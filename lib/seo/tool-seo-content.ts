@@ -2508,6 +2508,28 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
     },
 
+    "/mic-camera-test": {
+        toolName: "Mic Camera Test",
+        pagePath: "/mic-camera-test",
+        what: "Mic Camera Test lets you verify every webcam and microphone connected to your computer or phone in one place. After granting browser permission, it displays each device's hardware name, tests live video resolution and frame rate, measures real-time microphone volume in dBFS, and lets you record a short playback check — all locally in your browser tab.",
+        steps: [
+            "Click Test Camera, Test Microphone, or Test Both and allow browser permission when prompted.",
+            "Review the All Detected Devices section to see every camera, microphone, and speaker name found on your system.",
+            "Switch cameras, microphones, or target resolutions (480p to 4K) to compare hardware settings.",
+            "Record a short microphone playback clip or copy/download the diagnostic report.",
+        ],
+        errors: [
+            { title: "Permission denied", description: "Click the lock or camera icon in your browser address bar, allow Camera and Microphone access, and retry." },
+            { title: "Camera or microphone is busy", description: "Close video call apps (Zoom, Meet, Teams) or other tabs holding exclusive hardware access." },
+            { title: "Device names show as Camera 1 / Microphone 1", description: "Browsers hide exact hardware labels until you grant permission at least once." },
+        ],
+        faqs: [
+            { question: "Are my video feed or mic recordings uploaded?", answer: "No. Everything runs locally via WebRTC getUserMedia, Web Audio API, and MediaRecorder inside your browser tab." },
+            { question: "Why does 4K or 1080p fall back to a lower resolution?", answer: "Browsers pick the closest resolution your webcam sensor and USB bandwidth actually support." },
+        ],
+        relatedHrefs: ["/screen-recorder", "/video-converter", "/stereo-mono-converter"],
+    },
+
     "/wifi-qr-code": {
         toolName: "WIFI QR Code",
         pagePath: "/wifi-qr-code",

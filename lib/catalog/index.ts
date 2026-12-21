@@ -97,6 +97,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "passphrase-generator",
     "password-strength-checker",
     "password-generator",
+    "mic-camera-test",
 ]);
 
 const TAKEN_SLUGS = new Set([
