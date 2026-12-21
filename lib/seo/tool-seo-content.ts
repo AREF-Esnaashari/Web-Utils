@@ -2508,6 +2508,27 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
     },
 
+    "/webcam-photo": {
+        toolName: "Webcam Photo",
+        pagePath: "/webcam-photo",
+        what: "Webcam Photo lets you take pictures using any webcam connected to your device directly in the browser. Choose your camera, target resolution, aspect ratio crop, live filter, mirror toggle, and countdown timer, then copy or download the image as PNG, JPEG, or WebP without uploading anything.",
+        steps: [
+            "Click Start Camera and allow browser camera permission.",
+            "Choose a camera, resolution preset, aspect crop, filter, mirror setting, and optional timer.",
+            "Click Take Photo to capture a frame into your local gallery.",
+            "Download as PNG, JPEG, or WebP, or copy the image to your clipboard.",
+        ],
+        errors: [
+            { title: "Permission denied", description: "Allow camera access in your browser site settings and reload or click Start Camera again." },
+            { title: "Camera is busy", description: "Close other video apps or browser tabs currently holding your webcam." },
+        ],
+        faqs: [
+            { question: "Are photos stored or uploaded to a server?", answer: "No. Frames are rendered onto an in-memory HTML canvas inside your browser tab and stay strictly on your device." },
+            { question: "Can I crop to square or portrait ratios?", answer: "Yes. Pick 1:1 Square, 4:3, 16:9, or 3:4 Portrait under Aspect Crop before capturing." },
+        ],
+        relatedHrefs: ["/mic-camera-test", "/image-editor", "/screen-recorder"],
+    },
+
     "/mic-camera-test": {
         toolName: "Mic Camera Test",
         pagePath: "/mic-camera-test",
