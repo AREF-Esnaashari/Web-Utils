@@ -142,6 +142,9 @@ describe("media devices & mic-camera-test helpers", () => {
         expect(
             pickSupportedMime(["audio/webm;codecs=opus", "audio/mp4"], (m) => m === "audio/mp4"),
         ).toBe("audio/mp4");
+        expect(
+            pickSupportedMime(["audio/webm;codecs=opus", "audio/mp4"], () => false),
+        ).toBe("");
         expect(extensionForMediaMime("video/webm;codecs=vp9,opus")).toBe("webm");
         expect(extensionForMediaMime("audio/ogg;codecs=opus")).toBe("ogg");
         expect(formatDurationMs(65_000)).toBe("01:05");
