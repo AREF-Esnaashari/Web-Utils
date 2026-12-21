@@ -1,5 +1,7 @@
-// PR preview builds are served from a sub-folder (preview.webutils.site/pr-123)
-// and set NEXT_PUBLIC_BASE_PATH="/pr-123"; production leaves it empty.
+// Optional sub-folder for builds served under a path, set with
+// NEXT_PUBLIC_BASE_PATH. PR previews use it: they live at
+// dev.webutils.site/pr-<number>/ (base path "/pr-<number>"). Production and
+// staging are served from the root, so there it is empty.
 // next/link, the router and /_next assets get the prefix from Next.js itself.
 // Wrap any other root-relative URL (fetch, wasm, manifest) in withBasePath().
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "");

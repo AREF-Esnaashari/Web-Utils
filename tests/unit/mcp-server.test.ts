@@ -169,6 +169,25 @@ describe("tools", () => {
         expect((await tool("lookup_ascii", { category: "extended" })).isError).toBe(true);
     });
 
+    it("parses URLs into components and validates errors", async () => {
+        const parsed = JSON.parse(
+            (await tool("parse_url", { url: "https://example.com:8443/a/b?z=2&a=1#frag", sortParams: true })).text,
+        );
+        expect(parsed).toMatchObject({
+            scheme: "https",
+            hostname: "example.com",
+            port: "8443",
+            pathSegments: ["a", "b"],
+            fragment: "frag",
+        });
+        expect(parsed.queryParams).toEqual([
+            { key: "a", value: "1" },
+            { key: "z", value: "2" },
+        ]);
+        expect((await tool("parse_url", { url: "example.com/a", defaultScheme: "strict" })).isError).toBe(true);
+        expect((await tool("parse_url", { url: "" })).isError).toBe(true);
+    });
+
     it("decodes a JWT without claiming to verify it", async () => {
         const b64url = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
         const token = `${b64url({ alg: "HS256", typ: "JWT" })}.${b64url({ sub: "42", exp: 1 })}.sig`;

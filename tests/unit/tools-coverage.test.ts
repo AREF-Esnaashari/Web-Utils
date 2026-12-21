@@ -78,6 +78,8 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-youtube-chapters-formatter": "tests/unit/youtube-chapters-formatter.test.ts",
     "catalog-social-character-counter": "tests/unit/social-character-counter.test.ts",
     "catalog-thread-splitter": "tests/unit/thread-splitter.test.ts",
+    "catalog-url-parser": "tests/unit/url-parser.test.ts",
+    "catalog-subtitle-converter": "tests/unit/subtitle-converter.test.ts",
 };
 
 const FORMAT_TEST: Record<string, string> = {

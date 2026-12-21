@@ -8,6 +8,14 @@ const BY_SLUG = new Map(TOOLBOX_CATALOG.map((entry) => [entry.slug, entry]));
 
 
 const DEDICATED_CATALOG_PAGES = new Set([
+    "headline-analyzer",
+    "blank-character-copier",
+    "sitemap-xml-generator",
+    "social-image-size-guide",
+    "markup-calculator",
+    "keyword-density-checker",
+    "triangle-calculator",
+    "roman-numeral-converter",
     "hashtag-formatter",
     "fancy-to-plain-text",
     "meta-tag-generator",
@@ -80,6 +88,8 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "youtube-chapters-formatter",
     "social-character-counter",
     "thread-splitter",
+    "url-parser",
+    "subtitle-converter",
 ]);
 
 const TAKEN_SLUGS = new Set([

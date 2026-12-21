@@ -29,6 +29,164 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/social-image-size-guide": {
+        toolName: "Social Image Size Guide",
+        pagePath: "/social-image-size-guide",
+        what: "Social Image Size Guide lists the recommended image sizes and aspect ratios for posts, stories, covers, banners, thumbnails and profile pictures on Instagram, Facebook, X, LinkedIn, YouTube, Pinterest, TikTok and Threads. Enter your image's width and height, or drop an image, to see which placements it already fits, which need a larger image, and the exact crop for the rest. Only the image's size is read, in your browser.",
+        steps: [
+            "Pick a platform or search for a placement such as story, banner or 1080x1920.",
+            "Read the recommended size and aspect ratio in the table.",
+            "Type your image size, for example 1080x1350, or drop an image to read its size.",
+            "Check each placement: Ready, Too small, or Crop needed with the crop size.",
+        ],
+        errors: [
+            { title: "That is not a size", description: "Enter width and height in whole pixels, separated by x, ×, a comma or a space, for example 1080x1350." },
+            { title: "Could not read the image", description: "The file is not an image the browser can open. Use a PNG, JPEG, WebP, GIF or AVIF file." },
+            { title: "Too small", description: "The aspect ratio matches but the image has fewer pixels than recommended, so the platform will scale it up and it may look soft." },
+        ],
+        faqs: [
+            { question: "What does Crop needed mean?", answer: "Your image has a different aspect ratio. The tool shows the largest centred crop with the right ratio; after cropping, resize it to the recommended size." },
+            { question: "How close does the aspect ratio have to be?", answer: "Within 2%, so sizes such as 1200 × 630 and 1200 × 627 count as the same shape." },
+            { question: "Is my image uploaded?", answer: "No. Only its width and height are read, in this tab." },
+            { question: "Do these sizes change?", answer: "Platforms update them from time to time. These are the commonly recommended sizes; check the platform's help pages for anything critical." },
+        ],
+        relatedHrefs: ["/social-image-resizer", "/image-resizer", "/aspect-ratio-calculator"],
+    },
+
+    "/headline-analyzer": {
+        toolName: "Headline Analyzer",
+        pagePath: "/headline-analyzer",
+        what: "Score a headline from 0 to 100 based on word count, character length, value words, and reader engagement signals.",
+        steps: [
+            "Type or paste your headline.",
+            "Check the score, grade, word count, and character count.",
+            "Apply the suggestions to tighten length or clarity.",
+        ],
+        errors: [
+            { title: "No headline entered", description: "Enter a headline to generate a score and suggestions." },
+        ],
+        faqs: [
+            { question: "What is an ideal headline length?", answer: "Generally 6–12 words and 40–65 characters so it reads quickly without truncating in search results." },
+            { question: "Does my data leave my device?", answer: "No. Scoring runs locally in your browser." },
+        ],
+        relatedHrefs: ["/keyword-density-checker", "/meta-tag-generator"],
+    },
+
+    "/blank-character-copier": {
+        toolName: "Blank Character Copier",
+        pagePath: "/blank-character-copier",
+        what: "Copy invisible Unicode characters such as Hangul Filler (U+3164), Braille Pattern Blank (U+2800), and Zero Width Space (U+200B).",
+        steps: [
+            "Choose an invisible Unicode character and repeat count.",
+            "Click Copy Blank Text (or Copy 1 on any character row).",
+            "Paste where needed.",
+        ],
+        errors: [
+            { title: "Clipboard blocked", description: "If clipboard access is restricted, check browser permissions and try again." },
+        ],
+        faqs: [
+            { question: "Which blank character works best for bios or captions?", answer: "Hangul Filler (U+3164) and Braille Pattern Blank (U+2800) are widely preserved on social platforms." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/fancy-to-plain-text", "/social-character-counter"],
+    },
+
+    "/sitemap-xml-generator": {
+        toolName: "Sitemap XML Generator",
+        pagePath: "/sitemap-xml-generator",
+        what: "Build a valid sitemap.xml file from a list of HTTP or HTTPS URLs with optional lastmod, changefreq, and priority tags.",
+        steps: [
+            "Paste one URL per line into the input box.",
+            "Optionally set lastmod (YYYY-MM-DD), changefreq, and priority (0.0 to 1.0).",
+            "Copy or download the generated sitemap.xml file.",
+        ],
+        errors: [
+            { title: "Invalid URLs skipped", description: "Only valid http:// and https:// URLs without embedded credentials are included." },
+        ],
+        faqs: [
+            { question: "Are duplicate URLs removed?", answer: "Yes. Duplicate URLs are automatically deduplicated while preserving order." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/robots-txt-generator", "/meta-tag-generator"],
+    },
+    "/markup-calculator": {
+        toolName: "Markup Calculator",
+        pagePath: "/markup-calculator",
+        what: "Compute selling price, profit, markup percentage, and gross margin percentage from cost and either markup % or selling price.",
+        steps: [
+            "Choose whether to enter Cost + Markup % or Cost + Selling Price.",
+            "Enter your values.",
+            "Review Selling Price, Profit, Markup %, and Gross Margin %.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter valid non-negative numbers for cost and selling price." },
+        ],
+        faqs: [
+            { question: "What is the difference between markup and gross margin?", answer: "Markup is profit divided by cost; gross margin is profit divided by selling price." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/split-bill-calculator", "/triangle-calculator"],
+    },
+
+    "/keyword-density-checker": {
+        toolName: "Keyword Density Checker",
+        pagePath: "/keyword-density-checker",
+        what: "Measure word counts, top single words, 2-word phrases, and target keyword density percentages for any draft.",
+        steps: [
+            "Paste your article or page copy into the text box.",
+            "Optionally enter a target keyword or phrase to measure.",
+            "Review word frequency and density percentages.",
+        ],
+        errors: [
+            { title: "Empty text", description: "Paste at least one word to calculate keyword counts and density." },
+        ],
+        faqs: [
+            { question: "Can I include common stopwords?", answer: "Yes. Uncheck 'Ignore common stopwords' to include words like 'the' and 'and' in the top list." },
+            { question: "Does my data leave my device?", answer: "No. Analysis happens locally in your browser." },
+        ],
+        relatedHrefs: ["/word-counter", "/headline-analyzer"],
+    },
+    "/triangle-calculator": {
+        toolName: "Triangle Calculator",
+        pagePath: "/triangle-calculator",
+        what: "Calculate the area of any valid triangle from its three side lengths using Heron's formula, directly in your browser.",
+        steps: [
+            "Enter the lengths of Side a, Side b, and Side c.",
+            "Ensure all three sides are positive numbers that satisfy the triangle inequality.",
+            "Read the calculated triangle area immediately.",
+        ],
+        errors: [
+            { title: "Check your input", description: "All three sides must be positive numbers, and the sum of any two sides must be greater than the third side." },
+        ],
+        faqs: [
+            { question: "How is the triangle area calculated?", answer: "It uses Heron's formula from the semiperimeter s = (a + b + c) / 2 and area = sqrt(s(s - a)(s - b)(s - c))." },
+            { question: "Does my data leave my device?", answer: "No. Everything is calculated locally in your browser." },
+        ],
+        relatedHrefs: ["/split-bill-calculator", "/time-card-calculator"],
+    },
+    "/roman-numeral-converter": {
+        toolName: "Roman Numeral Converter",
+        pagePath: "/roman-numeral-converter",
+        what: "Roman Numeral Converter turns numbers from 1 to 3999 into Roman numerals and Roman numerals back into numbers. Type either one and it works out the direction. It only accepts correctly formed numerals, so a non-standard spelling such as IIII is rejected with the correct form (IV) instead of being guessed at. Everything runs in your browser.",
+        steps: [
+            "Type a whole number from 1 to 3999, such as 2024, or a Roman numeral, such as MCMXCIV. Upper or lower case both work.",
+            "Read the result as you type. The label shows which way it converted.",
+            "Click Copy result, or Convert back to check the conversion in the other direction.",
+        ],
+        errors: [
+            { title: "Outside 1 to 3999", description: "Standard Roman numerals have no zero, no negatives and nothing above MMMCMXCIX (3999). Enter a number in that range." },
+            { title: "Not a valid Roman numeral", description: "The letters are right but the form is not standard, such as IIII, VV or IC. The message shows the correct spelling when there is one." },
+            { title: "Not a Roman numeral letter", description: "Only I, V, X, L, C, D and M are Roman numerals. Remove any other letters or symbols." },
+            { title: "Enter a whole number", description: "Roman numerals have no fractions. Use a whole number, such as 12 instead of 12.5." },
+        ],
+        faqs: [
+            { question: "What is the largest Roman numeral?", answer: "In the standard form it is MMMCMXCIX, which is 3999. Larger numbers used special overline marks that are not part of the standard letters." },
+            { question: "Why is IIII rejected when some clocks use it?", answer: "Clock faces often use IIII for decoration, but the standard form of 4 is IV. This tool checks numerals strictly, so it tells you the standard spelling." },
+            { question: "How do I write a year in Roman numerals?", answer: "Type the year, for example 2024, and read MMXXIV. Type a numeral from a film or building, such as MCMXCIV, to get the year back (1994)." },
+            { question: "Is anything uploaded?", answer: "No. The conversion runs in your browser." },
+        ],
+        relatedHrefs: ["/unit-converter", "/case-converter", "/time-calculator"],
+    },
     "/split-bill-calculator": {
         toolName: "Split Bill Calculator",
         pagePath: "/split-bill-calculator",
@@ -1751,6 +1909,29 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/git-command-reference", "/url-encoder", "/gitignore-generator"],
     },
 
+    "/url-parser": {
+        toolName: "URL Parser",
+        pagePath: "/url-parser",
+        what: "URL Parser breaks any URL into its constituent components — scheme/protocol, origin, host, hostname, explicit or effective default port, path segments, file extension, decoded query parameters, and hash fragment. It handles URLs with or without an explicit https:// prefix, protocol-relative URLs, IPv6 host literals, duplicate query parameters, and embedded userinfo, letting you copy fields or export structured JSON.",
+        steps: [
+            "Paste a URL into the input box or pick one of the built-in examples.",
+            "Choose whether to assume https:// when no scheme is provided, or require an explicit scheme in Strict mode.",
+            "Optionally enable Sort query parameters by key to normalize parameter ordering.",
+            "Inspect the component cards, path segments, and query parameter table, or remove query parameters to rebuild the URL.",
+            "Copy individual values, copy the full breakdown, or download parsed-url.json.",
+        ],
+        errors: [
+            { title: "URL must include a scheme such as https://", description: "Strict mode requires an explicit scheme like https:// or mailto:. Switch Scheme handling to Assume https:// or prepend https:// to the URL." },
+            { title: "URLs cannot contain spaces or line breaks", description: "Unencoded spaces or newlines are invalid in URLs. Replace spaces with %20 or trim pasted text." },
+        ],
+        faqs: [
+            { question: "Does URL Parser handle duplicate query parameters?", answer: "Yes. Repeated keys such as ?tag=web&tag=dev stay listed in their original order instead of overwriting earlier values." },
+            { question: "Does it support URLs without https://?", answer: "Yes. By default Scheme handling assumes https:// when a domain or host:port omits the scheme, and notes that https:// was added." },
+            { question: "Is my URL sent anywhere to be parsed?", answer: "No. All parsing and decoding run locally in your browser using the standard WHATWG URL parser." },
+        ],
+        relatedHrefs: ["/url-encoder", "/github-url-parser", "/json-formatter"],
+    },
+
     "/html-formatter": {
         toolName: "HTML Formatter",
         pagePath: "/html-formatter",
@@ -2217,5 +2398,28 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Is my image uploaded?", answer: "No. It is processed in this tab only." },
         ],
         relatedHrefs: ["/image-color-picker", "/image-editor", "/halftone-effect"],
+    },
+
+    "/subtitle-converter": {
+        toolName: "Subtitle Converter",
+        pagePath: "/subtitle-converter",
+        what: "Subtitle Converter translates subtitle files and pasted caption cues between SRT, WebVTT (.vtt), ASS/SSA, YouTube SBV, and plain-text transcripts directly in your browser. It auto-detects the input format (or accepts an explicit override), translates ASS \\N line breaks across formats, optionally strips ASS {...} override blocks and inline HTML/WebVTT styling tags, and lets you copy or download the converted file locally.",
+        steps: [
+            "Drop an .srt, .vtt, .ass, .ssa, or .sbv file onto the page or paste subtitle text into the editor.",
+            "Keep Auto-detect selected or choose the exact input format if needed.",
+            "Pick your target output format (SRT, WebVTT, ASS/SSA, SBV, or Plain Text).",
+            "Optionally strip inline styling tags or include timestamps when exporting Plain Text.",
+            "Click Convert, inspect the cue preview, then copy to clipboard or download the converted file.",
+        ],
+        errors: [
+            { title: "Unsupported subtitle format", description: "Raised when the pasted text lacks SRT/VTT arrow timings (-->), ASS [Events] Dialogue lines, or SBV comma-separated timestamps. Choose the input format explicitly or check that timings match a supported layout." },
+            { title: "Cue ends before it starts", description: "Raised when a cue's end timestamp is earlier than its start timestamp, or when minutes/seconds exceed 59. Fix the offending cue timing and convert again." },
+        ],
+        faqs: [
+            { question: "Which subtitle formats can I convert between?", answer: "SubRip (.srt), WebVTT (.vtt), SubStation Alpha (.ass / .ssa), YouTube SubViewer (.sbv), and Plain Text (.txt) transcripts." },
+            { question: "Does it strip ASS styling blocks like {\\pos(...)} or italic tags?", answer: "Yes. Check 'Strip styling tags' to remove ASS {...} override tags as well as inline HTML/WebVTT tags such as <i>, <b>, and <c>." },
+            { question: "Are my subtitle files uploaded to a server?", answer: "No. Parsing, conversion, and file export all run inside your browser tab with zero network uploads." },
+        ],
+        relatedHrefs: ["/subtitle-sync-shifter", "/youtube-chapters-formatter", "/video-to-mp3"],
     },
 };

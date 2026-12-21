@@ -2,6 +2,7 @@ import { calculateTimeCardFromFields } from "@/lib/time-card-calculator";
 import { runStopwatchAction } from "@/lib/stopwatch";
 import { runTimeCalculator } from "@/lib/time-calculator";
 import { convertAll } from "@/lib/unit-convert";
+import { formatMarkupResult } from "@/lib/markup-calculator";
 
 const has = (slug: string, ...parts: string[]) => parts.some((part) => slug.includes(part));
 
@@ -112,7 +113,10 @@ export function runCatalogCalc(slug: string, fields: Record<string, string>): st
     if (has(slug, "percentage")) {
         return `${((num(fields, "a") * num(fields, "b")) / 100).toFixed(4)}`;
     }
-    if (has(slug, "tip", "vat", "discount", "markup")) {
+    if (has(slug, "markup")) {
+        return formatMarkupResult(fields);
+    }
+    if (has(slug, "tip", "vat", "discount")) {
         const signed = has(slug, "discount") ? -num(fields, "b") : num(fields, "b");
         return (num(fields, "a") * (1 + signed / 100)).toFixed(2);
     }
@@ -180,9 +184,27 @@ export function runCatalogCalc(slug: string, fields: Record<string, string>): st
         return `Area ${(Math.PI * r * r).toFixed(4)}\nCircumference ${(2 * Math.PI * r).toFixed(4)}`;
     }
     if (has(slug, "triangle")) {
-        const a = num(fields, "a");
-        const b = num(fields, "b");
-        return `Area ${((a * b) / 2).toFixed(4)}`;
+        const parseSide = (id: string): number | null => {
+            const raw = fields[id];
+            if (raw === undefined || raw.trim() === "") return null;
+            const value = Number(raw);
+            return Number.isFinite(value) ? value : null;
+        };
+        const a = parseSide("a");
+        const b = parseSide("b");
+        const c = parseSide("c");
+        if (a === null || b === null || c === null) {
+            return "Error: All sides must be valid numbers.";
+        }
+        if (a <= 0 || b <= 0 || c <= 0) {
+            return "Error: Sides must be positive numbers.";
+        }
+        if (a + b <= c || a + c <= b || b + c <= a) {
+            return "Error: Invalid triangle sides. The sum of any two sides must be greater than the third side.";
+        }
+        const s = (a + b + c) / 2;
+        const area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+        return `Area ${area.toFixed(4)}`;
     }
     if (has(slug, "aspect-ratio") || has(slug, "ratio") || has(slug, "proportion")) {
         const a = num(fields, "a");

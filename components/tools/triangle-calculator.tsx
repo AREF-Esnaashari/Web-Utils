@@ -7,8 +7,8 @@ export function TriangleCalculatorPage() {
     return (
         <FormTool
             name="Triangle Calculator"
-            description="Triangle Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
+            description="Triangle Calculator calculates the area of a triangle in this browser. Nothing is uploaded."
+            fields={[{"id":"a","label":"Side a","type":"number","placeholder":"3"},{"id":"b","label":"Side b","type":"number","placeholder":"4"},{"id":"c","label":"Side c","type":"number","placeholder":"5"}]}
             calculate={(fields) => triangleCalculator(fields)}
         />
     );

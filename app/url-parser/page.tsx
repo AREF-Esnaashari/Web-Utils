@@ -1,8 +1,11 @@
 import { UrlParserPage } from "@/components/tools/url-parser";
-import { catalogMetadata } from "@/lib/catalog";
-
-export const metadata = catalogMetadata("url-parser");
+import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
+import { ToolHelp } from "@/components/tool-kit/tool-seo-section";
 
 export default function Page() {
-    return <UrlParserPage />;
+    return (
+        <ToolPageShell toolSlot={<UrlParserPage />}>
+            <ToolHelp path="/url-parser" />
+        </ToolPageShell>
+    );
 }

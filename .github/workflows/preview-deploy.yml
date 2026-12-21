@@ -1,0 +1,136 @@
+name: PR Preview deploy
+
+# Publishes what preview.yml built to https://dev.webutils.site/pr-<PR number>/.
+# The site goes into the folder pr-<number>/ of this repository's gh-pages
+# branch, next to staging at its root, and publish-pages.yml serves the branch
+# with GitHub Pages. When the PR closes, its folder is removed. No other
+# repository is created.
+#
+# One comment on the PR links the preview, posted only after a successful build.
+# Each successful run deletes the old comment and posts a fresh one at the
+# bottom of the PR ("publishing"), then marks it live once GitHub Pages serves
+# it. When the PR closes, the comment says the preview was removed.
+#
+# Only the built static files are copied: no code from the pull request runs
+# here (the checkout is this repository's default branch), so the write token
+# is safe even for PRs from forks.
+
+on:
+  workflow_run:
+    workflows: [PR Preview]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: write
+    outputs:
+      number: ${{ steps.pr.outputs.number }}
+      action: ${{ steps.pr.outputs.action }}
+      sha: ${{ steps.pr.outputs.sha }}
+      publish: ${{ steps.pr.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: preview
+          path: ${{ runner.temp }}/preview
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Read the pull request
+        id: pr
+        env:
+          PREVIEW: ${{ runner.temp }}/preview
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(tr -dc '0-9' < "$PREVIEW/number")
+          action=$(tr -dc 'a-z_' < "$PREVIEW/action")
+          sha=$(tr -dc '0-9a-f' < "$PREVIEW/sha")
+          if [ -z "$number" ]; then echo "::error::No pull request number in the artifact."; exit 1; fi
+          # The artifact comes from PR code, so check that it really belongs to PR #number:
+          # the head commit that preview.yml built must be that PR's head commit.
+          head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$number" -q .head.sha)
+          if [ "$sha" != "${{ github.event.workflow_run.head_sha }}" ]; then
+            echo "::error::The artifact does not match the commit preview.yml built."
+            exit 1
+          fi
+          if [ "$head" != "$sha" ]; then
+            # Either #number has had a newer push (its own run will publish it),
+            # or the artifact claims a pull request it does not belong to.
+            echo "::warning::#$number is now at ${head:0:7}, not ${sha:0:7}, so this build is not published."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+          {
+            echo "number=$number"
+            echo "action=$action"
+            echo "sha=$sha"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Put the preview on the gh-pages branch
+        if: steps.pr.outputs.publish == 'true' && steps.pr.outputs.action != 'closed'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MESSAGE: "Preview of #${{ steps.pr.outputs.number }} at ${{ steps.pr.outputs.sha }}"
+        run: bash .github/scripts/update-gh-pages.sh preview "${{ steps.pr.outputs.number }}" "${{ runner.temp }}/preview/site"
+
+      - name: Remove the preview from the gh-pages branch
+        if: steps.pr.outputs.publish == 'true' && steps.pr.outputs.action == 'closed'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MESSAGE: "Remove the preview of #${{ steps.pr.outputs.number }} (closed)"
+        run: bash .github/scripts/update-gh-pages.sh remove "${{ steps.pr.outputs.number }}"
+
+      - name: Comment the preview link
+        if: steps.pr.outputs.publish == 'true' && steps.pr.outputs.action != 'closed'
+        uses: actions/github-script@v7
+        env:
+          NUMBER: ${{ steps.pr.outputs.number }}
+          SHA: ${{ steps.pr.outputs.sha }}
+        with:
+          script: |
+            await require("./.github/scripts/preview-comment.js")({ github, context, number: Number(process.env.NUMBER), state: "publishing", sha: process.env.SHA });
+
+  publish:
+    needs: update
+    if: needs.update.outputs.publish == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publish-pages.yml
+
+  comment:
+    needs: [update, publish]
+    if: needs.update.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Comment that the preview is live
+        uses: actions/github-script@v7
+        env:
+          NUMBER: ${{ needs.update.outputs.number }}
+          ACTION: ${{ needs.update.outputs.action }}
+          SHA: ${{ needs.update.outputs.sha }}
+        with:
+          script: |
+            const state = process.env.ACTION === "closed" ? "removed" : "live";
+            await require("./.github/scripts/preview-comment.js")({ github, context, number: Number(process.env.NUMBER), state, sha: process.env.SHA });

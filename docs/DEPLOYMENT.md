@@ -94,20 +94,20 @@ npx wrangler dev               # local preview of the Worker copy, including /mc
 npx wrangler deploy            # manual production deploy (needs npx wrangler login)
 ```
 
-### PR previews (GitHub only)
+### PR previews (GitHub Pages)
 
-Every pull request gets its own preview at `https://preview.webutils.site/pr-<number>/`, built and hosted with GitHub Actions and GitHub Pages (`.github/workflows/preview.yml`). A comment on the PR links to it; it updates on every push and is deleted when the PR closes. Previews never load ads or analytics (`NEXT_PUBLIC_DEPLOY_ENV=preview`), and the previews site's `robots.txt` blocks all crawling.
+Every pull request gets its own preview at **`https://dev.webutils.site/pr-<PR number>/`** (for example `dev.webutils.site/pr-1312/`), next to staging on this repository's **GitHub Pages**. A comment on the PR links to it; it updates on every push and is removed when the PR closes. Previews never load ads or analytics (`NEXT_PUBLIC_DEPLOY_ENV=preview`), are built with the base path `/pr-<number>` (`NEXT_PUBLIC_BASE_PATH`, see `lib/base-path.ts`), and are covered by staging's `robots.txt`, which blocks all crawling. No other repository, secret or DNS record is involved.
 
-Previews are built with `NEXT_PUBLIC_BASE_PATH=/pr-<number>`. `next/link`, the router and `/_next` assets pick that up automatically; any other root-relative URL in code (a `fetch("/…")`, a wasm path) must go through `withBasePath()` from `lib/base-path.ts`.
+Staging and previews share the **`gh-pages` branch**: staging at its root, each open PR in a folder `pr-<number>/`. `.github/scripts/update-gh-pages.sh` changes the branch and pushes it as a single commit with no history, so old builds don't pile up. `publish-pages.yml` then serves the branch with GitHub Pages; it runs after every change and always publishes the branch as it is.
 
-One-time setup:
+Previews take two workflows, so write access never meets pull request code, even from forks:
 
-1. Create an empty public repository `nishanth-kj/Web-Utils-previews` (another name works: set it as the repository variable `PREVIEWS_REPO`).
-2. Make an SSH key pair (`ssh-keygen -t ed25519 -f previews -N ""`). Add `previews.pub` to the previews repository as a **deploy key with write access**, and `previews` (the private key) to this repository as the secret `PREVIEWS_DEPLOY_KEY`.
-3. Open any PR once, so the workflow creates the `gh-pages` branch. Then, in the previews repository, set **Settings → Pages → Source:** Deploy from a branch, `gh-pages`, `/ (root)`, and custom domain `preview.webutils.site` (the workflow also writes the `CNAME` file).
-4. In Cloudflare DNS add `CNAME preview → nishanth-kj.github.io`, **DNS only** until GitHub issues the certificate, then proxied if you like. Verify `preview.webutils.site` in your GitHub Pages domain settings too.
+1. `preview.yml` (`pull_request`, read-only token) builds the PR and uploads the static site as an artifact.
+2. `preview-deploy.yml` (`workflow_run`) checks that the artifact belongs to the PR's current head commit, copies only those static files into `pr-<number>/` on `gh-pages` (or removes the folder when the PR closes), publishes, and comments the link. It never checks out or runs PR code.
 
-Pull requests from forks get no preview, because GitHub doesn't give their workflows the deploy key. GitHub Pages sites are limited to 1 GB, so keep an eye on the previews repo if many PRs are open at once.
+Because previews share the `dev.webutils.site` origin with staging, a preview's scripts can read staging's local storage. Staging holds no accounts or secrets, so this is acceptable; don't add any there.
+
+**First run:** the branch has to start with staging at its root, so after this change reaches `development`, run **Deploy staging** once (it runs on every push to `development` anyway). Until then, `publish-pages.yml` refuses to publish a branch without staging.
 
 ### Ads and consent
 

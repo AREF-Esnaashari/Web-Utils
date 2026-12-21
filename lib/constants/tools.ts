@@ -186,6 +186,14 @@ const CATALOG_ICONS: Record<CatalogCategoryId, LucideIcon> = {
 
 /** Dedicated OfflineToolPage slugs that actually run. The rest of the catalog is Coming Soon. */
 export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
+    "headline-analyzer",
+    "blank-character-copier",
+    "sitemap-xml-generator",
+    "social-image-size-guide",
+    "markup-calculator",
+    "keyword-density-checker",
+    "triangle-calculator",
+    "roman-numeral-converter",
     "hashtag-formatter",
     "fancy-to-plain-text",
     "meta-tag-generator",
@@ -242,6 +250,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
 
     "image-color-blindness-preview",
 
+    "subtitle-converter",
     "subtitle-sync-shifter",
 
     "tap-tempo",
@@ -275,6 +284,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "youtube-chapters-formatter",
     "social-character-counter",
     "thread-splitter",
+    "url-parser",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

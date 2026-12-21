@@ -180,6 +180,13 @@ Line subtitle timings up with a video without leaving the tab.
 - **Edge handling**: Optionally clamp cues at 0:00, or get an error when an offset would push cues before the start. Cues that end before 0:00 are removed and reported.
 - **Output**: Preview the shifted subtitles and download them in the same format.
 
+### 📝 Subtitle Converter (`/subtitle-converter`)
+Convert subtitle files and pasted cues between SRT, WebVTT (`.vtt`), ASS/SSA, YouTube SBV, and plain-text transcripts without leaving the tab.
+
+- **Auto-detect or override**: Detects SRT, WebVTT, ASS/SSA, and SBV automatically or accepts an explicit input format.
+- **Cross-format conversion**: Preserves multiline cues cleanly (translating ASS `\N` line breaks), optionally strips inline ASS `{...}` and HTML/VTT styling tags, and supports optional timestamps in `.txt` transcripts.
+- **Output**: Preview the converted cues, copy to clipboard, or download with the target extension.
+
 ---
 
 ## 3. PDF, text, encoding and files
@@ -207,6 +214,7 @@ These tools run in the tab. Files are not uploaded.
 - **HTML to JSX** (`/html-to-jsx`): Convert HTML markup to JSX, including `className` attributes and self-closing void elements.
 - **URL Encoder** (`/url-encoder`): Encode or decode URL components.
 - **Github URL Parser** (`/github-url-parser`): Split a GitHub URL into owner, repository and resource type — repository, issue, pull request, commit, release, tree or blob — with number, commit SHA, tag and path when present.
+- **URL Parser** (`/url-parser`): Break any URL into scheme/protocol, origin, host, hostname, port, path segments, ordered & decoded query parameters (with duplicate keys and interactive param removal), and hash fragment, plus JSON export. URLs stay in the tab.
 - **Zip Maker** (`/zip-maker`) / **Zip Extractor** (`/zip-extractor`): Pack and unpack archives with fflate.
 - **CSV to Excel** (`/csv-to-xlsx`), **Excel to CSV** (`/xlsx-to-csv`), **Excel Viewer** (`/excel-viewer`), **Excel to PDF** (`/excel-to-pdf`): Spreadsheet files stay in the tab. Drawing stays on `/draw`.
 - **HTML Formatter** (`/html-formatter`): Paste markup and get it indented (2 spaces, 4 spaces or tabs); text-only and inline elements stay on one line, and the result can be copied or downloaded. Markup stays in the tab.
@@ -328,6 +336,14 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Output**: Copy or download the normalized `Name: value` block. Everything runs in the tab.
 
 - **Hashtag Formatter** (/hashtag-formatter): Format hashtags, choose spaces or new lines, and optionally remove duplicates. Processing stays in the browser.
+- **Roman Numeral Converter** (/roman-numeral-converter): Convert numbers from 1 to 3999 to Roman numerals and back; non-standard forms such as IIII are rejected with the correct spelling. Processing stays in the browser.
 - **Fancy to Plain Text** (/fancy-to-plain-text): Normalize compatible styled Unicode text and optionally remove strike or underline overlays. Processing stays in the browser.
 - **Meta Tag Generator** (/meta-tag-generator): Generate escaped title, description, canonical URL and Open Graph tags. Processing stays in the browser.
 - **Split Bill Calculator** (/split-bill-calculator): Split a bill and optional tip evenly, distributing remainder cents exactly. Processing stays in the browser.
+- **Triangle Calculator** (/triangle-calculator): Calculate the area of a triangle from three side lengths using Heron's formula. Processing stays in the browser.
+- **Headline Analyzer** (/headline-analyzer): Score headline length, clarity, and engagement signals with actionable suggestions. Processing stays in the browser.
+- **Blank Character Copier** (/blank-character-copier): Copy invisible Unicode characters (Hangul Filler, Braille Blank, Zero Width Space, and more). Processing stays in the browser.
+- **Sitemap XML Generator** (/sitemap-xml-generator): Generate a valid sitemap.xml file from HTTP/HTTPS URLs with optional lastmod, changefreq, and priority. Processing stays in the browser.
+- **Markup Calculator** (/markup-calculator): Calculate selling price, profit, markup percentage, and gross margin. Processing stays in the browser.
+- **Keyword Density Checker** (/keyword-density-checker): Measure word frequency, 2-word phrase density, and target keyword usage. Processing stays in the browser.
+- **Social Image Size Guide** (/social-image-size-guide): Recommended image sizes and aspect ratios for Instagram, Facebook, X, LinkedIn, YouTube, Pinterest, TikTok and Threads, filterable by platform, plus a check of how a given width × height (typed or read from a local image) fits each placement and what to crop. Processing stays in the browser.
