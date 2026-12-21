@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useMemo, useState } from "react";
 import {
     Check,
@@ -12,7 +13,9 @@ import {
     ShieldCheck,
     Wifi,
 } from "lucide-react";
-import { ToolFrame } from "@/components/tool-kit/frame";
+import { ToolAdRail } from "@/components/ads/tool-ad-rail";
+import { ToolColumnAd } from "@/components/ads/tool-column-ad";
+import { useI18n } from "@/components/layout/locale-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -151,7 +154,12 @@ async function renderWifiCardPngBytes(params: {
     return new Uint8Array(await blob.arrayBuffer());
 }
 
-export function WifiQrCodePage() {
+const TOOL_NAME = "WIFI QR Code";
+const TOOL_DESCRIPTION =
+    "Create a scannable Wi-Fi QR code and printable guest sign card in your browser. Network credentials never leave this device.";
+
+export function WifiQrCodePage({ help }: { help?: ReactNode }) {
+    const { toolName, toolDescription } = useI18n();
     const [ssid, setSsid] = useState("Studio-Guest");
     const [password, setPassword] = useState("coffee-time-2026");
     const [encryption, setEncryption] = useState<WifiEncryptionType>("WPA");
@@ -243,13 +251,22 @@ export function WifiQrCodePage() {
     const previewResult = computed.result;
 
     return (
-        <ToolFrame
-            name="WIFI QR Code"
-            description="Create a scannable Wi-Fi QR code and printable guest sign card in your browser. Network credentials never leave this device."
-        >
-            <div className="space-y-6">
-                <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
-                    <div className="space-y-5">
+        <div className="h-full w-full overflow-y-auto bg-background custom-scrollbar">
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,56rem)_minmax(0,1fr)]">
+                <div className="col-start-2 row-start-1 flex min-w-0 w-full flex-col gap-6 p-4 sm:p-6 md:p-8">
+                    <header className="space-y-2">
+                        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                            {toolName({ name: TOOL_NAME })}
+                        </h1>
+                        <p className="text-sm text-muted-foreground">
+                            {toolDescription({ name: TOOL_NAME, description: TOOL_DESCRIPTION })}
+                        </p>
+                    </header>
+
+                    <div className="rounded-xl border bg-card p-4 shadow-sm sm:p-5 md:p-6">
+                        <div className="space-y-6">
+                            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
+                                <div className="min-w-0 space-y-5">
                         <div className="space-y-1.5">
                             <div className="flex items-center justify-between gap-2">
                                 <Label htmlFor="wifi-ssid">Network Name (SSID)</Label>
@@ -350,8 +367,8 @@ export function WifiQrCodePage() {
                             </span>
                         </div>
 
-                        <div className="grid gap-4 sm:grid-cols-3">
-                            <div className="space-y-1.5">
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                            <div className="min-w-0 space-y-1.5">
                                 <Label htmlFor="wifi-fg">Foreground Color</Label>
                                 <div className="flex items-center gap-2">
                                     <input
@@ -359,19 +376,19 @@ export function WifiQrCodePage() {
                                         aria-label="Pick foreground color"
                                         value={/^#[0-9a-fA-F]{6}$/.test(foregroundColor) ? foregroundColor : "#000000"}
                                         onChange={(e) => setForegroundColor(e.target.value)}
-                                        className="h-9 w-10 cursor-pointer rounded-md border bg-transparent p-1"
+                                        className="h-9 w-10 shrink-0 cursor-pointer rounded-md border bg-transparent p-1"
                                     />
                                     <Input
                                         id="wifi-fg"
                                         value={foregroundColor}
                                         maxLength={7}
                                         onChange={(e) => setForegroundColor(e.target.value)}
-                                        className="font-mono"
+                                        className="min-w-0 font-mono"
                                     />
                                 </div>
                             </div>
 
-                            <div className="space-y-1.5">
+                            <div className="min-w-0 space-y-1.5">
                                 <Label htmlFor="wifi-bg">Background Color</Label>
                                 <div className="flex items-center gap-2">
                                     <input
@@ -379,25 +396,25 @@ export function WifiQrCodePage() {
                                         aria-label="Pick background color"
                                         value={/^#[0-9a-fA-F]{6}$/.test(backgroundColor) ? backgroundColor : "#ffffff"}
                                         onChange={(e) => setBackgroundColor(e.target.value)}
-                                        className="h-9 w-10 cursor-pointer rounded-md border bg-transparent p-1"
+                                        className="h-9 w-10 shrink-0 cursor-pointer rounded-md border bg-transparent p-1"
                                     />
                                     <Input
                                         id="wifi-bg"
                                         value={backgroundColor}
                                         maxLength={7}
                                         onChange={(e) => setBackgroundColor(e.target.value)}
-                                        className="font-mono"
+                                        className="min-w-0 font-mono"
                                     />
                                 </div>
                             </div>
 
-                            <div className="space-y-1.5">
+                            <div className="min-w-0 space-y-1.5">
                                 <Label htmlFor="wifi-size">PNG Size</Label>
                                 <Select
                                     value={String(exportSize)}
                                     onValueChange={(value) => setExportSize(Number(value))}
                                 >
-                                    <SelectTrigger id="wifi-size" aria-label="PNG size">
+                                    <SelectTrigger id="wifi-size" aria-label="PNG size" className="w-full">
                                         <SelectValue />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -451,15 +468,16 @@ export function WifiQrCodePage() {
                         )}
                     </div>
 
-                    <div className="flex flex-col items-center gap-4 rounded-xl border bg-muted/20 p-5">
+                    <div className="flex min-w-0 flex-col items-center gap-4 rounded-xl border bg-muted/20 p-4 sm:p-5">
                         {previewResult ? (
                             <>
-                                <div className="rounded-xl border bg-white p-3 shadow-xs">
+                                <div className="w-full max-w-[244px] rounded-xl border bg-white p-3 shadow-xs">
                                     <svg
                                         data-testid="wifi-qr-preview-svg"
                                         xmlns="http://www.w3.org/2000/svg"
                                         width={220}
                                         height={220}
+                                        className="block h-auto w-full"
                                         viewBox={`0 0 ${previewResult.moduleCount + 8} ${previewResult.moduleCount + 8}`}
                                         shapeRendering="crispEdges"
                                         role="img"
@@ -561,7 +579,7 @@ export function WifiQrCodePage() {
                                 </div>
                             </>
                         ) : (
-                            <div className="flex h-56 w-56 flex-col items-center justify-center gap-2 rounded-xl border border-dashed text-center text-xs text-muted-foreground p-4">
+                            <div className="flex aspect-square w-full max-w-[224px] flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-4 text-center text-xs text-muted-foreground">
                                 <QrCode className="size-8 opacity-40" aria-hidden />
                                 <span>Fix the input above to generate the Wi-Fi QR code.</span>
                             </div>
@@ -595,7 +613,15 @@ export function WifiQrCodePage() {
                         </p>
                     </div>
                 )}
+                        </div>
+                    </div>
+
+                    <ToolColumnAd />
+                </div>
+                <ToolAdRail />
             </div>
-        </ToolFrame>
+
+            {help}
+        </div>
     );
 }
