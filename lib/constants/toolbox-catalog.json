@@ -4190,7 +4190,7 @@
   {
     "slug": "secret-key-generator",
     "name": "Secret Key Generator",
-    "description": "Secret Key Generator runs in your browser. Files stay on this device.",
+    "description": "Generate cryptographically random secret keys (Hex, Base64URL, Base62, Base32, UUID v4) with Web Crypto in your browser.",
     "category": "security"
   },
   {

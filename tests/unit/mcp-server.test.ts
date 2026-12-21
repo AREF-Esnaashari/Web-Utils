@@ -188,6 +188,24 @@ describe("tools", () => {
         expect((await tool("parse_url", { url: "" })).isError).toBe(true);
     });
 
+    it("generates secret keys and rejects invalid options", async () => {
+        const out = JSON.parse(
+            (await tool("generate_secret_key", {
+                format: "base64url",
+                byteLength: 32,
+                count: 2,
+                prefix: "sk_test_",
+            })).text,
+        );
+        expect(out.format).toBe("base64url");
+        expect(out.byteLength).toBe(32);
+        expect(out.bitLength).toBe(256);
+        expect(out.keys).toHaveLength(2);
+        expect(out.keys[0].key).toMatch(/^sk_test_[A-Za-z0-9_-]{43}$/);
+        expect((await tool("generate_secret_key", { byteLength: 4 })).isError).toBe(true);
+        expect((await tool("generate_secret_key", { format: "nope" })).isError).toBe(true);
+    });
+
     it("decodes a JWT without claiming to verify it", async () => {
         const b64url = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
         const token = `${b64url({ alg: "HS256", typ: "JWT" })}.${b64url({ sub: "42", exp: 1 })}.sig`;

@@ -1729,6 +1729,29 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/video-converter", "/video-to-gif", "/video-editor"],
     },
 
+    "/secret-key-generator": {
+        toolName: "Secret Key Generator",
+        pagePath: "/secret-key-generator",
+        what: "Secret Key Generator creates cryptographically random keys for JWT signing, AES encryption, webhooks, framework sessions, and API tokens using your browser's Web Crypto CSPRNG (crypto.getRandomValues). Choose presets or configure encoding, byte length, prefixes, grouping, and batch count, then copy or export to .env, .txt, or JSON locally without sending secrets over a network.",
+        steps: [
+            "Pick a preset (such as JWT HS256, AES-256, Webhook Secret, or API Key) or choose an encoding format and byte strength directly.",
+            "Optionally set a prefix (for example whsec_ or sk_live_), grouping separator, quantity (1 to 50), or .env variable name.",
+            "Click Generate New Key to draw fresh random bytes via Web Crypto, or toggle Mask to hide values on screen.",
+            "Copy an individual key, inspect the same secret in Hex/Base64/Base64URL/Base32, or export as .txt, .env, or .json.",
+        ],
+        errors: [
+            { title: "Byte length must be a whole number between 8 and 512", description: "Choose an integer byte count from 8 bytes (64 bits) up to 512 bytes (4096 bits), except UUID v4 which is fixed at 16 bytes." },
+            { title: "Prefix may only contain letters, digits, underscores, hyphens, and dots", description: "Spaces, quotes, equals signs, and newlines are rejected so prefixed tokens remain safe in URLs, headers, and .env files." },
+            { title: "Environment variable name is invalid", description: "Use a standard identifier starting with a letter or underscore followed by letters, digits, or underscores." },
+        ],
+        faqs: [
+            { question: "Where do the random bytes come from?", answer: "Every key is generated directly in your browser using crypto.getRandomValues(), with rejection sampling for Base62 and unambiguous alphabets so there is no modulo bias." },
+            { question: "Which format and length should I use for JWTs or AES-256?", answer: "Use 32 bytes (256 bits) in Base64URL for JWT HS256/session secrets, 32 bytes in Hex for raw AES-256 keys, and 64 bytes (512 bits) for HS512." },
+            { question: "Are generated keys uploaded or logged?", answer: "No. Everything is generated in memory inside your browser tab and discarded when you close or refresh the page." },
+        ],
+        relatedHrefs: ["/totp-generator", "/password", "/hash-generator"],
+    },
+
     "/stereo-mono-converter": {
         toolName: "Stereo to Mono Converter",
         pagePath: "/stereo-mono-converter",

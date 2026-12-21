@@ -90,6 +90,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "thread-splitter",
     "url-parser",
     "subtitle-converter",
+    "secret-key-generator",
 ]);
 
 const TAKEN_SLUGS = new Set([

@@ -23,6 +23,12 @@ import {
     encodeHtmlEntities,
 } from "@/lib/html-entities";
 import { parseMultipleJson } from "@/lib/json-parser";
+import {
+    SECRET_KEY_FORMATS,
+    SECRET_KEY_SEPARATORS,
+    formatSecretKeysJson,
+    generateSecretKeys,
+} from "@/lib/secret-key-generator";
 import { URL_SCHEME_MODES, formatParsedUrlJson, parseUrl } from "@/lib/url-parser";
 import { findXmlError, formatXml } from "@/lib/xml";
 
@@ -464,6 +470,44 @@ export const TOOLS: ToolDef[] = [
             );
         },
     },
+    {
+        name: "generate_secret_key",
+        title: "Generate secret keys",
+        description: "Generate cryptographically random secret keys using Web Crypto in hex, Base64, Base64URL, Base32, Base62, unambiguous alphanumeric, or UUID v4 formats.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                format: { type: "string", enum: [...SECRET_KEY_FORMATS], default: "hex" },
+                byteLength: { type: "integer", minimum: 8, maximum: 512, default: 32 },
+                count: { type: "integer", minimum: 1, maximum: 50, default: 1 },
+                prefix: { type: "string", default: "" },
+                separator: { type: "string", enum: [...SECRET_KEY_SEPARATORS], default: "none" },
+                groupSize: { type: "integer", minimum: 4, maximum: 16, default: 4 },
+            },
+        },
+        run: (a) => {
+            const num = (key: string): number | undefined => {
+                const v = a[key];
+                if (v === undefined) return undefined;
+                if (typeof v !== "number") throw new ToolInputError(`"${key}" must be a number.`);
+                return v;
+            };
+            try {
+                return formatSecretKeysJson(
+                    generateSecretKeys({
+                        format: oneOf(a, "format", SECRET_KEY_FORMATS, "hex"),
+                        byteLength: num("byteLength"),
+                        count: num("count"),
+                        prefix: str(a, "prefix", { optional: true }),
+                        separator: oneOf(a, "separator", SECRET_KEY_SEPARATORS, "none"),
+                        groupSize: num("groupSize"),
+                    }),
+                );
+            } catch (e) {
+                throw new ToolInputError(e instanceof Error ? e.message : "Invalid secret key options.");
+            }
+        },
+    },
 ];
 
 // ---------------------------------------------------------------- JSON-RPC
@@ -482,7 +526,7 @@ export type RpcResponse =
 const rpcError = (id: RpcRequest["id"], code: number, message: string): RpcResponse => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
 export const SERVER_INSTRUCTIONS =
-    "Web Utils developer utilities: base64, hashing, UUIDs, JSON/XML formatting, ASCII table lookup, .gitignore generation, HTML entity encoding, URL parsing and encoding, JSON/YAML/CSV conversion, Unix timestamps, text case and counts, cursive text conversion, email extraction, and JWT decoding. Inputs are processed and discarded; nothing is stored.";
+    "Web Utils developer utilities: base64, hashing, UUIDs, secret key generation, JSON/XML formatting, ASCII table lookup, .gitignore generation, HTML entity encoding, URL parsing and encoding, JSON/YAML/CSV conversion, Unix timestamps, text case and counts, cursive text conversion, email extraction, and JWT decoding. Inputs are processed and discarded; nothing is stored.";
 
 /** Handles one JSON-RPC message. Returns null for notifications (no reply). */
 export async function handleMcpMessage(message: unknown): Promise<RpcResponse | null> {
