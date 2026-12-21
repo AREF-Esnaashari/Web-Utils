@@ -4070,7 +4070,7 @@
   {
     "slug": "password-generator",
     "name": "Password Generator",
-    "description": "Password Generator runs in your browser. Files stay on this device.",
+    "description": "Generate unbiased CSPRNG random passwords and Diceware passphrases with entropy strength metrics in your browser.",
     "category": "security"
   },
   {
