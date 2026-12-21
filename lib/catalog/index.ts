@@ -99,6 +99,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "password-generator",
     "mic-camera-test",
     "webcam-photo",
+    "voice-recorder",
 ]);
 
 const TAKEN_SLUGS = new Set([

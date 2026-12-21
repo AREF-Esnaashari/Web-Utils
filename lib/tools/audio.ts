@@ -76,10 +76,6 @@ export function videoThumbnailGrid(files: File[], fields: Record<string, string>
     return runCatalogTool("video-thumbnail-grid", { files, fields, text });
 }
 
-export function voiceRecorder(files: File[], fields: Record<string, string>, text: string) {
-    return runCatalogTool("voice-recorder", { files, fields, text });
-}
-
 export function noiseGenerator(fields: Record<string, string>): Promise<string> {
     return runCatalogTool("noise-generator", { files: [], fields, text: "" }).then((result) => result.text ?? "Done");
 }

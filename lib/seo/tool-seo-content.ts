@@ -2529,6 +2529,27 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/mic-camera-test", "/image-editor", "/screen-recorder"],
     },
 
+    "/voice-recorder": {
+        toolName: "Voice Recorder",
+        pagePath: "/voice-recorder",
+        what: "Voice Recorder records audio directly from any microphone connected to your device inside your browser. Watch live input waveforms as you speak, pause and resume at any time, preview the finished waveform, and download as lossless 16-bit WAV or WebM/OGG without uploading anything.",
+        steps: [
+            "Choose your microphone, optional audio processing flags, and export format (WAV or Browser Native).",
+            "Click Start Recording and grant microphone access when prompted.",
+            "Use Pause / Resume as needed, then click Stop & Save.",
+            "Play back your clip and click Download to save it locally.",
+        ],
+        errors: [
+            { title: "Permission denied", description: "Allow microphone access in your browser site permissions and try again." },
+            { title: "Microphone is busy", description: "Close video conferencing apps or other browser tabs using your microphone." },
+        ],
+        faqs: [
+            { question: "Should I export as WAV or Browser Native?", answer: "Choose WAV for universal compatibility in audio editors and phones. Choose Browser Native (WebM/OGG Opus) for much smaller files on long recordings." },
+            { question: "Are voice recordings sent to any server?", answer: "No. Recording, waveform rendering, and WAV encoding run completely offline inside your browser tab." },
+        ],
+        relatedHrefs: ["/mic-camera-test", "/stereo-mono-converter", "/video-to-mp3"],
+    },
+
     "/mic-camera-test": {
         toolName: "Mic Camera Test",
         pagePath: "/mic-camera-test",
