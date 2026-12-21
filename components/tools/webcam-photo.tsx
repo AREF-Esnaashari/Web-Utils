@@ -88,6 +88,7 @@ export function WebcamPhotoPage() {
     const streamRef = useRef<MediaStream | null>(null);
     const countdownIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
     const photosRef = useRef<CapturedPhoto[]>([]);
+    const cameraRequestIdRef = useRef(0);
 
     useEffect(() => {
         photosRef.current = photos;
@@ -112,6 +113,7 @@ export function WebcamPhotoPage() {
     }, []);
 
     const stopCamera = useCallback(() => {
+        cameraRequestIdRef.current += 1;
         cancelCountdown();
         streamRef.current?.getTracks().forEach((track) => track.stop());
         streamRef.current = null;
@@ -148,6 +150,8 @@ export function WebcamPhotoPage() {
                 return;
             }
             stopCamera();
+            const requestId = cameraRequestIdRef.current + 1;
+            cameraRequestIdRef.current = requestId;
             const devId = overrideCameraId ?? selectedCameraId;
             const preset = overridePreset ?? resolutionPreset;
             let stream: MediaStream | null = null;
@@ -159,6 +163,10 @@ export function WebcamPhotoPage() {
                     }),
                     audio: false,
                 });
+                if (cameraRequestIdRef.current !== requestId) {
+                    stream.getTracks().forEach((track) => track.stop());
+                    return;
+                }
                 streamRef.current = stream;
                 const track = stream.getVideoTracks()[0];
                 if (!track) throw new Error("No video track was returned.");
@@ -170,11 +178,14 @@ export function WebcamPhotoPage() {
                     videoRef.current.srcObject = stream;
                     await videoRef.current.play().catch(() => undefined);
                 }
+                if (cameraRequestIdRef.current !== requestId) return;
                 void refreshDevices();
             } catch (err) {
                 stream?.getTracks().forEach((track) => track.stop());
                 if (streamRef.current === stream) streamRef.current = null;
-                setError(describeMediaError(err, "camera").description);
+                if (cameraRequestIdRef.current === requestId) {
+                    setError(describeMediaError(err, "camera").description);
+                }
             }
         },
         [refreshDevices, resolutionPreset, selectedCameraId, stopCamera],
