@@ -217,7 +217,7 @@ export function pickSupportedMime(
             // Treat throwing probe as unsupported.
         }
     }
-    return candidates[0] ?? "";
+    return "";
 }
 
 export function extensionForMediaMime(mimeType: string, fallback = "webm"): string {

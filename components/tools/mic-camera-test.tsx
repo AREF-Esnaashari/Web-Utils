@@ -84,7 +84,9 @@ export function MicCameraTestPage() {
     const [clipElapsedMs, setClipElapsedMs] = useState(0);
     const [clipUrl, setClipUrl] = useState<string | null>(null);
 
-    const [error, setError] = useState<string | null>(null);
+    const [cameraError, setCameraError] = useState<string | null>(null);
+    const [micError, setMicError] = useState<string | null>(null);
+    const [actionError, setActionError] = useState<string | null>(null);
     const [copiedReport, setCopiedReport] = useState(false);
 
     const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -97,6 +99,8 @@ export function MicCameraTestPage() {
     const clipTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const snapshotUrlRef = useRef<string | null>(null);
     const clipUrlRef = useRef<string | null>(null);
+    const cameraRequestIdRef = useRef(0);
+    const micRequestIdRef = useRef(0);
 
     const refreshDevices = useCallback(async () => {
         if (typeof navigator === "undefined" || !navigator.mediaDevices?.enumerateDevices) return;
@@ -125,6 +129,7 @@ export function MicCameraTestPage() {
     }, []);
 
     const stopCamera = useCallback(() => {
+        cameraRequestIdRef.current += 1;
         videoStreamRef.current?.getTracks().forEach((track) => track.stop());
         videoStreamRef.current = null;
         if (videoRef.current) {
@@ -135,6 +140,7 @@ export function MicCameraTestPage() {
     }, []);
 
     const stopMic = useCallback(() => {
+        micRequestIdRef.current += 1;
         stopClipRecorder();
         if (meterRafRef.current !== null) {
             cancelAnimationFrame(meterRafRef.current);
@@ -171,13 +177,15 @@ export function MicCameraTestPage() {
 
     const startCamera = useCallback(
         async (overrideDeviceId?: string, overridePreset?: VideoResolutionPresetId) => {
-            setError(null);
+            setCameraError(null);
             if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
                 const failure = describeMediaError({ name: "NotSupportedError" }, "camera");
-                setError(failure.description);
+                setCameraError(failure.description);
                 return;
             }
             stopCamera();
+            const requestId = cameraRequestIdRef.current + 1;
+            cameraRequestIdRef.current = requestId;
             const devId = overrideDeviceId ?? selectedCameraId;
             const preset = overridePreset ?? resolutionPreset;
             let stream: MediaStream | null = null;
@@ -189,6 +197,10 @@ export function MicCameraTestPage() {
                     }),
                     audio: false,
                 });
+                if (cameraRequestIdRef.current !== requestId) {
+                    stream.getTracks().forEach((track) => track.stop());
+                    return;
+                }
                 videoStreamRef.current = stream;
                 const track = stream.getVideoTracks()[0];
                 if (!track) {
@@ -201,6 +213,7 @@ export function MicCameraTestPage() {
                     videoRef.current.srcObject = stream;
                     await videoRef.current.play().catch(() => undefined);
                 }
+                if (cameraRequestIdRef.current !== requestId) return;
                 if (settings.deviceId) {
                     setSelectedCameraId(settings.deviceId);
                 }
@@ -208,7 +221,9 @@ export function MicCameraTestPage() {
             } catch (err) {
                 stream?.getTracks().forEach((track) => track.stop());
                 if (videoStreamRef.current === stream) videoStreamRef.current = null;
-                setError(describeMediaError(err, "camera").description);
+                if (cameraRequestIdRef.current === requestId) {
+                    setCameraError(describeMediaError(err, "camera").description);
+                }
             }
         },
         [refreshDevices, resolutionPreset, selectedCameraId, stopCamera],
@@ -216,13 +231,15 @@ export function MicCameraTestPage() {
 
     const startMic = useCallback(
         async (overrideDeviceId?: string) => {
-            setError(null);
+            setMicError(null);
             if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
                 const failure = describeMediaError({ name: "NotSupportedError" }, "microphone");
-                setError(failure.description);
+                setMicError(failure.description);
                 return;
             }
             stopMic();
+            const requestId = micRequestIdRef.current + 1;
+            micRequestIdRef.current = requestId;
             const devId = overrideDeviceId ?? selectedMicId;
             let stream: MediaStream | null = null;
             try {
@@ -235,6 +252,10 @@ export function MicCameraTestPage() {
                         autoGainControl,
                     }),
                 });
+                if (micRequestIdRef.current !== requestId) {
+                    stream.getTracks().forEach((track) => track.stop());
+                    return;
+                }
                 audioStreamRef.current = stream;
                 const track = stream.getAudioTracks()[0];
                 if (!track) {
@@ -258,7 +279,7 @@ export function MicCameraTestPage() {
                     const buffer = new Float32Array(analyser.fftSize);
 
                     const tick = () => {
-                        if (!audioStreamRef.current) return;
+                        if (!audioStreamRef.current || micRequestIdRef.current !== requestId) return;
                         analyser.getFloatTimeDomainData(buffer);
                         const stats = analyzeAudioSamples(buffer);
                         setMeter(stats);
@@ -274,7 +295,9 @@ export function MicCameraTestPage() {
             } catch (err) {
                 stream?.getTracks().forEach((track) => track.stop());
                 if (audioStreamRef.current === stream) audioStreamRef.current = null;
-                setError(describeMediaError(err, "microphone").description);
+                if (micRequestIdRef.current === requestId) {
+                    setMicError(describeMediaError(err, "microphone").description);
+                }
             }
         },
         [
@@ -288,8 +311,8 @@ export function MicCameraTestPage() {
     );
 
     const startBoth = async () => {
-        await startCamera();
-        await startMic();
+        setActionError(null);
+        await Promise.all([startCamera(), startMic()]);
     };
 
     const stopAll = () => {
@@ -326,7 +349,7 @@ export function MicCameraTestPage() {
         }
         const stream = audioStreamRef.current;
         if (!stream || typeof MediaRecorder === "undefined") {
-            setError("Start your microphone test first to record a playback check clip.");
+            setMicError("Start your microphone test first to record a playback check clip.");
             return;
         }
         const mimeType = pickSupportedMime(AUDIO_RECORDER_MIME_CANDIDATES, (candidate) =>
@@ -373,7 +396,7 @@ export function MicCameraTestPage() {
                 if (recorder.state !== "inactive") recorder.stop();
             }, MAX_TEST_CLIP_MS);
         } catch (err) {
-            setError(describeMediaError(err, "microphone").description);
+            setMicError(describeMediaError(err, "microphone").description);
         }
     };
 
@@ -395,7 +418,7 @@ export function MicCameraTestPage() {
             setCopiedReport(true);
             window.setTimeout(() => setCopiedReport(false), 1600);
         } catch {
-            setError("Clipboard access was blocked. Copy from the diagnostic summary instead.");
+            setActionError("Clipboard access was blocked. Copy from the diagnostic summary instead.");
         }
     };
 
@@ -406,7 +429,9 @@ export function MicCameraTestPage() {
 
     const resetAll = () => {
         stopAll();
-        setError(null);
+        setCameraError(null);
+        setMicError(null);
+        setActionError(null);
         setPeakHoldDb(null);
         if (snapshotUrlRef.current) {
             URL.revokeObjectURL(snapshotUrlRef.current);
@@ -473,12 +498,14 @@ export function MicCameraTestPage() {
                     </div>
                 </div>
 
-                {error && (
+                {(cameraError || micError || actionError) && (
                     <div
                         role="alert"
-                        className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+                        className="space-y-1 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
                     >
-                        {error}
+                        {cameraError && <p>Camera: {cameraError}</p>}
+                        {micError && <p>Microphone: {micError}</p>}
+                        {actionError && <p>{actionError}</p>}
                     </div>
                 )}
 
