@@ -197,6 +197,22 @@ describe("tools", () => {
         expect(out.totalModules).toBe(95);
         expect(out.svg).toContain("<svg");
         expect((await tool("generate_barcode", { value: "abc", format: "ean13" })).isError).toBe(true);
+    it("generates secret keys and rejects invalid options", async () => {
+        const out = JSON.parse(
+            (await tool("generate_secret_key", {
+                format: "base64url",
+                byteLength: 32,
+                count: 2,
+                prefix: "sk_test_",
+            })).text,
+        );
+        expect(out.format).toBe("base64url");
+        expect(out.byteLength).toBe(32);
+        expect(out.bitLength).toBe(256);
+        expect(out.keys).toHaveLength(2);
+        expect(out.keys[0].key).toMatch(/^sk_test_[A-Za-z0-9_-]{43}$/);
+        expect((await tool("generate_secret_key", { byteLength: 4 })).isError).toBe(true);
+        expect((await tool("generate_secret_key", { format: "nope" })).isError).toBe(true);
     });
 
     it("decodes a JWT without claiming to verify it", async () => {

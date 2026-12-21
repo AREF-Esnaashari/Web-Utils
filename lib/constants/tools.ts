@@ -286,6 +286,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "thread-splitter",
     "url-parser",
     "barcode-generator",
+    "secret-key-generator",
 ]);
 
 const FEATURED_CATALOG_SLUGS = IMPLEMENTED_CATALOG_SLUGS;

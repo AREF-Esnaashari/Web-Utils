@@ -91,6 +91,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "url-parser",
     "subtitle-converter",
     "barcode-generator",
+    "secret-key-generator",
 ]);
 
 const TAKEN_SLUGS = new Set([
