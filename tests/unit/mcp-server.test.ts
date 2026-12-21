@@ -197,6 +197,8 @@ describe("tools", () => {
         expect(out.totalModules).toBe(95);
         expect(out.svg).toContain("<svg");
         expect((await tool("generate_barcode", { value: "abc", format: "ean13" })).isError).toBe(true);
+    });
+
     it("generates secret keys and rejects invalid options", async () => {
         const out = JSON.parse(
             (await tool("generate_secret_key", {

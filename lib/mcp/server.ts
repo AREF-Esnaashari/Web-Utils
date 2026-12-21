@@ -508,6 +508,10 @@ export const TOOLS: ToolDef[] = [
                 );
             } catch (e) {
                 throw new ToolInputError(e instanceof Error ? e.message : "Invalid barcode input.");
+            }
+        },
+    },
+    {
         name: "generate_secret_key",
         title: "Generate secret keys",
         description: "Generate cryptographically random secret keys using Web Crypto in hex, Base64, Base64URL, Base32, Base62, unambiguous alphanumeric, or UUID v4 formats.",
