@@ -37,7 +37,7 @@ describe("convertIpAddress — IPv4", () => {
         expect(convertIpAddress("0b11000000101010000000000100000001").normalized).toBe("192.168.1.1");
         expect(convertIpAddress("11000000.10101000.00000001.00000001").normalized).toBe("192.168.1.1");
         expect(convertIpAddress("0o30052000401").normalized).toBe("192.168.1.1");
-        expect(convertIpAddress("0300.0250.0001.0001").normalized).toBe("192.168.1.1");
+        expect(convertIpAddress("0o300.0o250.0o001.0o001").normalized).toBe("192.168.1.1");
     });
 
     it("handles IPv4 boundaries 0.0.0.0 and 255.255.255.255", () => {
@@ -68,6 +68,7 @@ describe("convertIpAddress — IPv4", () => {
         expect(convertIpAddress("7f000001", "ipv4-hex").normalized).toBe("127.0.0.1");
         expect(convertIpAddress("1010", "ipv4-binary").normalized).toBe("0.0.0.10");
         expect(convertIpAddress("0177.0.0.1", "ipv4-octal").normalized).toBe("127.0.0.1");
+        expect(convertIpAddress("0300.0250.0001.0001", "ipv4-octal").normalized).toBe("192.168.1.1");
     });
 });
 
@@ -104,6 +105,8 @@ describe("convertIpAddress — validation and errors", () => {
         expect(() => convertIpAddress("999.1.1.1")).toThrow("out of range");
         expect(() => convertIpAddress("1.2.3")).toThrow("not a valid IPv4 address");
         expect(() => convertIpAddress("192.168.01.1", "ipv4-dotted")).toThrow("leading zero");
+        expect(() => convertIpAddress("192.168.010.1")).toThrow("leading zero");
+        expect(() => convertIpAddress("0300.0250.0001.0001")).toThrow("leading zero");
         expect(() => convertIpAddress("4294967296", "ipv4-decimal")).toThrow("4294967295");
         expect(() => convertIpAddress("340282366920938463463374607431768211456")).toThrow("128-bit IPv6 maximum");
         expect(() => convertIpAddress("not-an-ip")).toThrow("Could not recognize");
