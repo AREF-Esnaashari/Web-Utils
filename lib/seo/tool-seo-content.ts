@@ -2461,6 +2461,25 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         faqs: [
             { question: "How many words should I use for high security?", answer: "At 9.0 bits per word on a 512-word list, 5 words gives 45 bits (good with rate limiting), 6 words gives 54 bits, and 7–8 words (63–72+ bits) or adding a number and symbol resists fast offline GPU attacks." },
             { question: "Does Passphrase Generator upload generated passphrases?", answer: "No. Everything is sampled in memory via browser crypto.getRandomValues() and cleared when you close or reload the tab." },
+    "/password-generator": {
+        toolName: "Password Generator",
+        pagePath: "/password-generator",
+        what: "Password Generator creates cryptographically strong random passwords and memorable Diceware passphrases directly in your browser using Web Crypto (crypto.getRandomValues). Configure length (4 to 128 characters), uppercase/lowercase/number/symbol pools, ambiguous-character exclusion (0/O/1/l/I), custom exclusions, and batch generation (up to 50 passwords) with real-time entropy estimation and local .txt, .csv, or .json downloads.",
+        steps: [
+            "Choose Random Characters mode (4–128 characters) or Memorable Passphrase mode (3–12 words).",
+            "Adjust character sets, ambiguous exclusion, separators, or custom excluded characters.",
+            "Click Generate for fresh Web Crypto output, toggle Reveal/Mask, and review the entropy and crack-time indicator.",
+            "Copy any generated password or export a batch as .txt, .csv, or .json.",
+        ],
+        errors: [
+            { title: "Select at least one character set", description: "Enable Uppercase, Lowercase, Numbers, or Symbols when generating in Random Characters mode." },
+            { title: "No characters remain after applying exclusions", description: "Your excluded characters removed every character from one or more enabled sets. Relax the exclusion filter or increase length." },
+            { title: "Length or quantity is out of range", description: "Use whole numbers from 4–128 characters, 3–12 passphrase words, and 1–50 passwords per batch." },
+        ],
+        faqs: [
+            { question: "Does Password Generator avoid modulo bias?", answer: "Yes. Every random character, word index, and Fisher-Yates shuffle index is sampled with rejection sampling over crypto.getRandomValues() bytes." },
+            { question: "Which characters are treated as ambiguous?", answer: "Look-alike characters 0, O, o, 1, l, and I are excluded when Exclude ambiguous characters is enabled." },
+            { question: "Are generated passwords uploaded or logged?", answer: "No. All generation and exports stay strictly in memory inside your browser tab." },
         ],
         relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
     },

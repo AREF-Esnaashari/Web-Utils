@@ -245,6 +245,20 @@ describe("tools", () => {
         expect(out.passphrases).toHaveLength(2);
         expect(out.passphrases[0].words).toHaveLength(5);
         expect((await tool("generate_passphrase", { wordCount: 2 })).isError).toBe(true);
+    it("generates random passwords and passphrases and rejects bad options", async () => {
+        const out = JSON.parse(
+            (await tool("generate_password", { length: 20, count: 2, excludeAmbiguous: true })).text,
+        );
+        expect(out.mode).toBe("random");
+        expect(out.passwords).toHaveLength(2);
+        expect(out.passwords[0].value).toHaveLength(20);
+        expect(out.passwords[0].value).not.toMatch(/[0Oo1lI]/);
+
+        const phrase = JSON.parse(
+            (await tool("generate_password", { mode: "passphrase", wordCount: 4 })).text,
+        );
+        expect(phrase.passwords[0].value.split("-")).toHaveLength(4);
+        expect((await tool("generate_password", { length: 2 })).isError).toBe(true);
     });
 
     it("decodes a JWT without claiming to verify it", async () => {

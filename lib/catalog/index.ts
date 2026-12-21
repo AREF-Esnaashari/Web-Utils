@@ -95,6 +95,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "secret-key-generator",
     "wifi-qr-code",
     "passphrase-generator",
+    "password-generator",
 ]);
 
 const TAKEN_SLUGS = new Set([
