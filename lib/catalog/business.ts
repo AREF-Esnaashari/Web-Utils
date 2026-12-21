@@ -1,5 +1,6 @@
 import { textFile } from "@/lib/zip-ops";
 import { generateBarcode, parseBarcodeOptionsFromFields } from "@/lib/barcode";
+import { generateWifiQrCode, parseWifiQrOptionsFromFields } from "@/lib/wifi-qr";
 import { catalogEntry } from "@/lib/catalog";
 import { CatalogRunInput, CatalogRunResult } from "@/lib/catalog/shared";
 export function runBusiness(slug: string, input: CatalogRunInput): CatalogRunResult {
@@ -10,6 +11,19 @@ export function runBusiness(slug: string, input: CatalogRunInput): CatalogRunRes
             files: [
                 {
                     name: "barcode.svg",
+                    bytes: new TextEncoder().encode(result.svg),
+                    mime: "image/svg+xml",
+                },
+            ],
+        };
+    }
+    if (slug === "wifi-qr-code") {
+        const result = generateWifiQrCode(parseWifiQrOptionsFromFields(input.fields, input.text));
+        return {
+            text: `${result.payload}\n\n${result.svg}`,
+            files: [
+                {
+                    name: "wifi-qr-code.svg",
                     bytes: new TextEncoder().encode(result.svg),
                     mime: "image/svg+xml",
                 },

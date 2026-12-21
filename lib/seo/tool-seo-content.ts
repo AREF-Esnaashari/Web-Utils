@@ -2423,6 +2423,29 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/image-color-picker", "/image-editor", "/halftone-effect"],
     },
 
+    "/wifi-qr-code": {
+        toolName: "WIFI QR Code",
+        pagePath: "/wifi-qr-code",
+        what: "WIFI QR Code creates standard scannable WIFI: QR codes that let phones and tablets join a wireless network with a single camera scan. Enter your SSID, security mode (WPA/WPA2/WPA3, WEP, or Open), optional hidden-network flag, and colors, then download SVG, PNG, or a printable guest Wi-Fi sign card — all generated in your browser without sending your password anywhere.",
+        steps: [
+            "Enter the exact Wi-Fi network name (SSID, up to 32 UTF-8 bytes).",
+            "Choose the security mode (WPA/WPA2/WPA3, WEP, or None) and enter the password if protected.",
+            "Toggle Hidden SSID if your router does not broadcast the network name, and customize colors or card heading.",
+            "Download the QR code as SVG, PNG (256–1024 px), or a printable Guest Wi-Fi Sign Card PNG.",
+        ],
+        errors: [
+            { title: "SSID exceeds 32 bytes or is empty", description: "IEEE 802.11 Wi-Fi network names are limited to 32 UTF-8 bytes and cannot be blank or contain line breaks." },
+            { title: "WPA/WPA2/WPA3 or WEP password length is invalid", description: "WPA passphrases require 8–63 characters (or 64 hex digits). WEP keys require 5 or 13 ASCII characters, or 10 or 26 hex digits." },
+            { title: "Foreground and background colors must differ", description: "Pick distinct 6-digit hex colors with strong contrast so camera apps can scan the code reliably." },
+        ],
+        faqs: [
+            { question: "Does the QR code work on both iOS and Android?", answer: "Yes. Both iOS Camera and Android follow the standard WIFI:T:<auth>;S:<ssid>;P:<password>;H:<hidden>;; URI format with backslash escaping." },
+            { question: "What if my SSID or password contains semicolons, colons, or backslashes?", answer: "Special characters (\\, ;, ,, :, and \") are escaped automatically with a backslash per the Wi-Fi QR specification." },
+            { question: "Is my Wi-Fi password uploaded anywhere?", answer: "No. QR matrix generation and PNG/SVG rendering happen entirely inside your browser tab." },
+        ],
+        relatedHrefs: ["/qr", "/barcode-generator", "/secret-key-generator"],
+    },
+
     "/barcode-generator": {
         toolName: "Barcode Generator",
         pagePath: "/barcode-generator",

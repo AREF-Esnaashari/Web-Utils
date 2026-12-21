@@ -217,6 +217,21 @@ describe("tools", () => {
         expect((await tool("generate_secret_key", { format: "nope" })).isError).toBe(true);
     });
 
+    it("generates Wi-Fi QR codes and validates credentials", async () => {
+        const out = JSON.parse(
+            (await tool("generate_wifi_qr", {
+                ssid: "CafeGuest",
+                password: "coffee-password",
+                encryption: "WPA",
+                hidden: true,
+            })).text,
+        );
+        expect(out.payload).toBe("WIFI:T:WPA;S:CafeGuest;P:coffee-password;H:true;;");
+        expect(out.svg).toContain("<svg");
+        expect((await tool("generate_wifi_qr", { ssid: "CafeGuest", password: "short" })).isError).toBe(true);
+        expect((await tool("generate_wifi_qr", { ssid: "" })).isError).toBe(true);
+    });
+
     it("decodes a JWT without claiming to verify it", async () => {
         const b64url = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
         const token = `${b64url({ alg: "HS256", typ: "JWT" })}.${b64url({ sub: "42", exp: 1 })}.sig`;

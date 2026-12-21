@@ -31,6 +31,7 @@ import {
     generateSecretKeys,
 } from "@/lib/secret-key-generator";
 import { URL_SCHEME_MODES, formatParsedUrlJson, parseUrl } from "@/lib/url-parser";
+import { WIFI_ENCRYPTION_TYPES, generateWifiQrCode } from "@/lib/wifi-qr";
 import { findXmlError, formatXml } from "@/lib/xml";
 
 export const MCP_PROTOCOL_VERSION = "2025-06-18";
@@ -546,6 +547,45 @@ export const TOOLS: ToolDef[] = [
                 );
             } catch (e) {
                 throw new ToolInputError(e instanceof Error ? e.message : "Invalid secret key options.");
+            }
+        },
+    },
+    {
+        name: "generate_wifi_qr",
+        title: "Generate a Wi-Fi QR code",
+        description: "Generate a standard WIFI: QR code payload and vector SVG for joining a WPA/WPA2/WPA3, WEP, or open wireless network.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                ssid: { type: "string" },
+                password: { type: "string", default: "" },
+                encryption: { type: "string", enum: [...WIFI_ENCRYPTION_TYPES], default: "WPA" },
+                hidden: { type: "boolean", default: false },
+            },
+            required: ["ssid"],
+        },
+        run: (a) => {
+            try {
+                const res = generateWifiQrCode({
+                    ssid: str(a, "ssid"),
+                    password: str(a, "password", { optional: true }),
+                    encryption: oneOf(a, "encryption", WIFI_ENCRYPTION_TYPES, "WPA"),
+                    hidden: bool(a, "hidden", false),
+                });
+                return JSON.stringify(
+                    {
+                        ssid: res.options.ssid,
+                        encryption: res.options.encryption,
+                        hidden: res.options.hidden,
+                        payload: res.payload,
+                        moduleCount: res.moduleCount,
+                        svg: res.svg,
+                    },
+                    null,
+                    2,
+                );
+            } catch (e) {
+                throw new ToolInputError(e instanceof Error ? e.message : "Invalid Wi-Fi QR options.");
             }
         },
     },

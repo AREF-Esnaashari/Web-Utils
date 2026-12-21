@@ -4502,7 +4502,7 @@
   {
     "slug": "wifi-qr-code",
     "name": "WIFI QR Code",
-    "description": "WIFI QR Code runs in your browser. Files stay on this device.",
+    "description": "Create scannable Wi-Fi QR codes and printable guest Wi-Fi cards for WPA/WPA2/WPA3, WEP, or open networks locally in your browser.",
     "category": "business"
   },
   {
