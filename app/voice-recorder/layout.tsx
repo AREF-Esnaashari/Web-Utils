@@ -4,27 +4,25 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/voice-recorder",
     title: "Voice Recorder",
-    description: "Voice Recorder runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description:
+        "Record microphone audio directly in your browser with device selection, pause/resume, live waveform meter, and lossless 16-bit WAV or WebM/OGG export. Nothing is uploaded.",
     keywords: [
         "voice recorder",
-        "voice",
-        "recorder",
-        "audio video tool",
-        "online media converter",
-        "browser media editor",
+        "online audio recorder",
+        "record microphone in browser",
+        "wav voice recorder",
         "free online tool",
-        "client-side",
         "privacy first",
         "no signup",
         "web utils",
     ],
     applicationCategory: "MultimediaApplication",
     featureList: [
-        "Process audio or video with Voice Recorder",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Select any connected microphone by name with echo cancellation, noise suppression, and auto gain controls",
+        "Live input waveform visualization and dBFS level monitor during recording",
+        "Pause, resume, and stop with instant waveform preview and audio playback",
+        "Export recordings locally as lossless 16-bit PCM WAV or browser-native WebM/OGG",
+        "Runs 100% locally in your browser — audio never leaves your device",
     ],
 };
 
