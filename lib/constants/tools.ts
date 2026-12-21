@@ -242,6 +242,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "stereo-mono-converter",
     "screen-recorder",
     "video-converter",
+    "ip-address-converter",
     "ip-range-to-cidr",
     "join-split-lines",
     "classical-ciphers",

@@ -41,6 +41,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "html-to-jsx",
     "http-headers-reference",
     "http-status-codes",
+    "ip-address-converter",
     "ip-range-to-cidr",
     "ipv6-calculator",
     "braille-translator",
