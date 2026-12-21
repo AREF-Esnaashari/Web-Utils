@@ -4,15 +4,16 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/wifi-qr-code",
     title: "WIFI QR Code",
-    description: "WIFI QR Code runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description:
+        "Generate scannable Wi-Fi QR codes and printable guest Wi-Fi sign cards for WPA, WPA2, WPA3, WEP, and open networks in your browser. Credentials never leave your device.",
     keywords: [
         "wifi qr code",
-        "wifi",
-        "qr",
-        "code",
+        "wifi qr code generator",
+        "guest wifi qr sign",
+        "qr code for wifi password",
+        "wpa2 wifi qr",
+        "printable wifi card",
         "business tool",
-        "finance calculator",
-        "invoice helper",
         "free online tool",
         "client-side",
         "privacy first",
@@ -21,10 +22,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with WIFI QR Code",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Supports WPA/WPA2/WPA3, legacy WEP, Open (nopass), and Hidden SSIDs",
+        "Validates IEEE 802.11 32-byte SSID limits, passphrases, and special delimiter escaping",
+        "Live crisp vector SVG preview with SVG, PNG, and printable guest Wi-Fi card export",
+        "Runs 100% locally in your browser — Wi-Fi passwords never leave this tab",
         "Free, no signup",
     ],
 };

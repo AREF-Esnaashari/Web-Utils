@@ -93,6 +93,7 @@ const DEDICATED_CATALOG_PAGES = new Set([
     "subtitle-converter",
     "barcode-generator",
     "secret-key-generator",
+    "wifi-qr-code",
 ]);
 
 const TAKEN_SLUGS = new Set([
