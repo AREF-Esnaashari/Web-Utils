@@ -245,6 +245,8 @@ describe("tools", () => {
         expect(out.passphrases).toHaveLength(2);
         expect(out.passphrases[0].words).toHaveLength(5);
         expect((await tool("generate_passphrase", { wordCount: 2 })).isError).toBe(true);
+    });
+
     it("generates random passwords and passphrases and rejects bad options", async () => {
         const out = JSON.parse(
             (await tool("generate_password", { length: 20, count: 2, excludeAmbiguous: true })).text,

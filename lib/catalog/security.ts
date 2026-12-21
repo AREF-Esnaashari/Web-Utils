@@ -10,6 +10,12 @@ import {
     generatePassphrases,
     parsePassphraseOptionsFromFields,
 } from "@/lib/passphrase-generator";
+import {
+    analyzePasswordStrength,
+    formatPasswordStrengthReport,
+    type AttackProfileId,
+} from "@/lib/password-strength";
+import {
     formatPasswordsReport,
     generatePasswords,
     parsePasswordGeneratorOptionsFromFields,
@@ -30,6 +36,16 @@ export async function runSecurity(slug: string, input: CatalogRunInput): Promise
     if (slug === "passphrase-generator") {
         const result = generatePassphrases(parsePassphraseOptionsFromFields(input.fields));
         return { text: formatPassphrasesReport(result) };
+    }
+    if (slug === "password-strength-checker") {
+        const target = input.fields.password || text;
+        const contextHints = input.fields.context
+            ? input.fields.context.split(/[,\n]+/).map((s) => s.trim()).filter(Boolean)
+            : undefined;
+        const attackProfile = (input.fields.attackProfile?.trim() || undefined) as AttackProfileId | undefined;
+        const analysis = analyzePasswordStrength(target, { contextHints, attackProfile });
+        return { text: formatPasswordStrengthReport(analysis) };
+    }
     if (slug === "password-generator") {
         const result = generatePasswords(parsePasswordGeneratorOptionsFromFields(input.fields));
         return { text: formatPasswordsReport(result) };

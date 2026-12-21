@@ -2461,6 +2461,30 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         faqs: [
             { question: "How many words should I use for high security?", answer: "At 9.0 bits per word on a 512-word list, 5 words gives 45 bits (good with rate limiting), 6 words gives 54 bits, and 7–8 words (63–72+ bits) or adding a number and symbol resists fast offline GPU attacks." },
             { question: "Does Passphrase Generator upload generated passphrases?", answer: "No. Everything is sampled in memory via browser crypto.getRandomValues() and cleared when you close or reload the tab." },
+        ],
+        relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
+    },
+    "/password-strength-checker": {
+        toolName: "Password Strength Checker",
+        pagePath: "/password-strength-checker",
+        what: "Password Strength Checker evaluates password security in your browser without sending your password over a network. It measures character variety and raw pool entropy, detects predictable weaknesses — common breached passwords, leetspeak mutations, keyboard walks, character sequences, repeated blocks, calendar years, and personal context hints — and computes realistic effective entropy and brute-force crack times across four attacker tiers.",
+        steps: [
+            "Type or paste a password (or click a sample) to inspect its strength in real time.",
+            "Optionally enter username, email, or site hints so targeted reuse can be flagged.",
+            "Select the attack speed tier to highlight (from online rate-limited logins up to 10 GH/s offline GPU rigs).",
+            "Review detected weaknesses, follow recommendations, or copy a redacted audit report.",
+        ],
+        errors: [
+            { title: "Password exceeds 512-character inspection limit", description: "Keep input within 512 characters for instant client-side pattern scanning." },
+            { title: "Copied report hides the password", description: "By design, the audit summary omits the raw password text so findings can be documented safely." },
+        ],
+        faqs: [
+            { question: "Why is effective entropy lower than raw pool entropy?", answer: "Attackers do not search every combination equally; they test common words, leetspeak swaps (@ for a, 0 for o), keyboard walks (qwerty), and years first, drastically lowering real resistance." },
+            { question: "Is my password sent to any server or logged?", answer: "No. Pattern analysis and entropy scoring execute entirely in memory inside your browser tab." },
+        ],
+        relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
+    },
+
     "/password-generator": {
         toolName: "Password Generator",
         pagePath: "/password-generator",

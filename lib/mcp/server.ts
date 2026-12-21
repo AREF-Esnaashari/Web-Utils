@@ -30,6 +30,7 @@ import {
     formatPassphrasesJson,
     generatePassphrases,
 } from "@/lib/passphrase-generator";
+import {
     PASSWORD_GENERATOR_MODES,
     formatPasswordsJson,
     generatePasswords,
@@ -612,6 +613,34 @@ export const TOOLS: ToolDef[] = [
                 uniqueWords: { type: "boolean", default: false },
                 includeNumber: { type: "boolean", default: false },
                 includeSymbol: { type: "boolean", default: false },
+                count: { type: "integer", minimum: 1, maximum: 50, default: 1 },
+            },
+        },
+        run: (a) => {
+            const num = (key: string): number | undefined => {
+                const v = a[key];
+                if (v === undefined) return undefined;
+                if (typeof v !== "number") throw new ToolInputError(`"${key}" must be a number.`);
+                return v;
+            };
+            try {
+                return formatPassphrasesJson(
+                    generatePassphrases({
+                        wordCount: num("wordCount"),
+                        separator: oneOf(a, "separator", PASSPHRASE_SEPARATORS, "-"),
+                        caseMode: oneOf(a, "caseMode", PASSPHRASE_CASE_MODES, "title"),
+                        uniqueWords: bool(a, "uniqueWords", false),
+                        includeNumber: bool(a, "includeNumber", false),
+                        includeSymbol: bool(a, "includeSymbol", false),
+                        count: num("count"),
+                    }),
+                );
+            } catch (e) {
+                throw new ToolInputError(e instanceof Error ? e.message : "Invalid passphrase options.");
+            }
+        },
+    },
+    {
         name: "generate_password",
         title: "Generate passwords or passphrases",
         description: "Generate cryptographically random passwords (custom length, character sets, ambiguous exclusion) or Diceware passphrases using Web Crypto.",
@@ -637,14 +666,6 @@ export const TOOLS: ToolDef[] = [
                 return v;
             };
             try {
-                return formatPassphrasesJson(
-                    generatePassphrases({
-                        wordCount: num("wordCount"),
-                        separator: oneOf(a, "separator", PASSPHRASE_SEPARATORS, "-"),
-                        caseMode: oneOf(a, "caseMode", PASSPHRASE_CASE_MODES, "title"),
-                        uniqueWords: bool(a, "uniqueWords", false),
-                        includeNumber: bool(a, "includeNumber", false),
-                        includeSymbol: bool(a, "includeSymbol", false),
                 return formatPasswordsJson(
                     generatePasswords({
                         mode: oneOf(a, "mode", PASSWORD_GENERATOR_MODES, "random"),
@@ -659,7 +680,6 @@ export const TOOLS: ToolDef[] = [
                     }),
                 );
             } catch (e) {
-                throw new ToolInputError(e instanceof Error ? e.message : "Invalid passphrase options.");
                 throw new ToolInputError(e instanceof Error ? e.message : "Invalid password options.");
             }
         },

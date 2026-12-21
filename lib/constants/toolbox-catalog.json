@@ -4076,7 +4076,7 @@
   {
     "slug": "password-strength-checker",
     "name": "Password Strength Checker",
-    "description": "Password Strength Checker runs in your browser. Files stay on this device.",
+    "description": "Audit password entropy, leetspeak mutations, keyboard walks, and multi-tier crack times offline in your browser.",
     "category": "security"
   },
   {

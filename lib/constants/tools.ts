@@ -290,6 +290,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "secret-key-generator",
     "wifi-qr-code",
     "passphrase-generator",
+    "password-strength-checker",
     "password-generator",
 ]);
 
