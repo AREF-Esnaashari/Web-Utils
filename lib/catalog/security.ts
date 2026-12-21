@@ -6,6 +6,11 @@ import {
     parseSecretKeyOptionsFromFields,
 } from "@/lib/secret-key-generator";
 import {
+    formatPassphrasesReport,
+    generatePassphrases,
+    parsePassphraseOptionsFromFields,
+} from "@/lib/passphrase-generator";
+import {
     analyzePasswordStrength,
     formatPasswordStrengthReport,
     type AttackProfileId,
@@ -27,6 +32,10 @@ export async function runSecurity(slug: string, input: CatalogRunInput): Promise
     if (slug === "secret-key-generator") {
         const result = generateSecretKeys(parseSecretKeyOptionsFromFields(input.fields));
         return { text: formatSecretKeysReport(result) };
+    }
+    if (slug === "passphrase-generator") {
+        const result = generatePassphrases(parsePassphraseOptionsFromFields(input.fields));
+        return { text: formatPassphrasesReport(result) };
     }
     if (slug === "password-strength-checker") {
         const target = input.fields.password || text;

@@ -232,6 +232,21 @@ describe("tools", () => {
         expect((await tool("generate_wifi_qr", { ssid: "" })).isError).toBe(true);
     });
 
+    it("generates Diceware passphrases and rejects invalid counts", async () => {
+        const out = JSON.parse(
+            (await tool("generate_passphrase", {
+                wordCount: 5,
+                separator: "-",
+                caseMode: "title",
+                count: 2,
+            })).text,
+        );
+        expect(out.wordlistSize).toBe(512);
+        expect(out.passphrases).toHaveLength(2);
+        expect(out.passphrases[0].words).toHaveLength(5);
+        expect((await tool("generate_passphrase", { wordCount: 2 })).isError).toBe(true);
+    });
+
     it("generates random passwords and passphrases and rejects bad options", async () => {
         const out = JSON.parse(
             (await tool("generate_password", { length: 20, count: 2, excludeAmbiguous: true })).text,

@@ -25,6 +25,12 @@ import {
 } from "@/lib/html-entities";
 import { parseMultipleJson } from "@/lib/json-parser";
 import {
+    PASSPHRASE_CASE_MODES,
+    PASSPHRASE_SEPARATORS,
+    formatPassphrasesJson,
+    generatePassphrases,
+} from "@/lib/passphrase-generator";
+import {
     PASSWORD_GENERATOR_MODES,
     formatPasswordsJson,
     generatePasswords,
@@ -591,6 +597,46 @@ export const TOOLS: ToolDef[] = [
                 );
             } catch (e) {
                 throw new ToolInputError(e instanceof Error ? e.message : "Invalid Wi-Fi QR options.");
+            }
+        },
+    },
+    {
+        name: "generate_passphrase",
+        title: "Generate Diceware passphrases",
+        description: "Generate cryptographically random multi-word Diceware passphrases from a 512-word list using Web Crypto, with configurable word count, separator, casing, numbers, and symbols.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                wordCount: { type: "integer", minimum: 3, maximum: 15, default: 5 },
+                separator: { type: "string", enum: [...PASSPHRASE_SEPARATORS], default: "-" },
+                caseMode: { type: "string", enum: [...PASSPHRASE_CASE_MODES], default: "title" },
+                uniqueWords: { type: "boolean", default: false },
+                includeNumber: { type: "boolean", default: false },
+                includeSymbol: { type: "boolean", default: false },
+                count: { type: "integer", minimum: 1, maximum: 50, default: 1 },
+            },
+        },
+        run: (a) => {
+            const num = (key: string): number | undefined => {
+                const v = a[key];
+                if (v === undefined) return undefined;
+                if (typeof v !== "number") throw new ToolInputError(`"${key}" must be a number.`);
+                return v;
+            };
+            try {
+                return formatPassphrasesJson(
+                    generatePassphrases({
+                        wordCount: num("wordCount"),
+                        separator: oneOf(a, "separator", PASSPHRASE_SEPARATORS, "-"),
+                        caseMode: oneOf(a, "caseMode", PASSPHRASE_CASE_MODES, "title"),
+                        uniqueWords: bool(a, "uniqueWords", false),
+                        includeNumber: bool(a, "includeNumber", false),
+                        includeSymbol: bool(a, "includeSymbol", false),
+                        count: num("count"),
+                    }),
+                );
+            } catch (e) {
+                throw new ToolInputError(e instanceof Error ? e.message : "Invalid passphrase options.");
             }
         },
     },

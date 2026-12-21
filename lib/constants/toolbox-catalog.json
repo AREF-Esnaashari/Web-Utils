@@ -4064,7 +4064,7 @@
   {
     "slug": "passphrase-generator",
     "name": "Passphrase Generator",
-    "description": "Passphrase Generator runs in your browser. Files stay on this device.",
+    "description": "Generate memorable Diceware passphrases from a 512-word list with Web Crypto CSPRNG in your browser.",
     "category": "security"
   },
   {
