@@ -1,15 +1,27 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { ratioCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { ratioCalc } from "@/lib/math-solvers";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "ratio",
+        "label": "Ratio",
+        "defaultValue": "16:9",
+        "hint": "e.g. 16:9, 1.5:2 or 2:3:5"
+    },
+    {
+        "id": "amount",
+        "label": "Amount to split (optional)",
+        "defaultValue": ""
+    },
+    {
+        "id": "scaleTo",
+        "label": "Scale first part to (optional)",
+        "defaultValue": ""
+    }
+];
 
 export function RatioCalculatorPage() {
-    return (
-        <FormTool
-            name="Ratio Calculator"
-            description="Ratio Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => ratioCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Ratio Calculator" description="Simplify ratios, scale them and split an amount in a given ratio." fields={FIELDS} compute={ratioCalc} />;
 }

@@ -573,6 +573,14 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Scientific Calculator** (/scientific-calculator): Evaluate expressions with trig, logs, powers, roots, factorials and constants. Processing stays in the browser.
 - **Basic Calculator** (/basic-calculator): A simple calculator for everyday arithmetic, one expression per line. Processing stays in the browser.
 - **Transliterator** (/transliterator): Transliterate Cyrillic and Greek text to Latin letters. Processing stays in the browser.
+- **Ratio Calculator** (/ratio-calculator): Simplify ratios, scale them and split an amount in a given ratio. Processing stays in the browser.
+- **Proportion Calculator** (/proportion-calculator): Solve A/B = C/D for the missing value. Processing stays in the browser.
+- **Prime Checker** (/prime-checker): Check whether a number is prime and see its prime factors. Processing stays in the browser.
+- **Linear Equation Solver** (/linear-equation-solver): Solve linear equations in one variable, like 3x + 5 = 20. Processing stays in the browser.
+- **SWOT Analysis** (/swot-analysis): Build a SWOT analysis with TOWS strategy prompts, ready to copy as Markdown. Processing stays in the browser.
+- **Privacy Policy Generator** (/privacy-policy-generator): Generate a starter privacy policy for a website or app. Processing stays in the browser.
+- **NDA Generator** (/nda-generator): Generate a mutual or one-way non-disclosure agreement draft. Processing stays in the browser.
+- **Short Video Safe Zones** (/short-video-safe-zones): Find the safe area for text and faces in TikTok, Reels and Shorts videos. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.
