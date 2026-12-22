@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/percentage-change-calculator",
     title: "Percentage Change Calculator",
-    description: "Percentage Change Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Find the percentage increase or decrease between two values, plus the percentage difference. Free and runs in your browser.",
     keywords: [
         "percentage change calculator",
         "percentage",
@@ -21,10 +21,9 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Percentage Change Calculator",
+        "Find the percentage increase or decrease between two values, plus the percentage difference.",
+        "Updates as you type",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
         "Free, no signup",
     ],
 };

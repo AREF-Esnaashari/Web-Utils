@@ -1,15 +1,21 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { percentageChangeCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculatePercentageChange } from "@/lib/math-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "from",
+        label: "Original value",
+        defaultValue: "80"
+    },
+    {
+        id: "to",
+        label: "New value",
+        defaultValue: "100"
+    }
+];
 
 export function PercentageChangeCalculatorPage() {
-    return (
-        <FormTool
-            name="Percentage Change Calculator"
-            description="Percentage Change Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Start date","type":"text","placeholder":"2000-01-01"},{"id":"b","label":"End date or days","type":"text","placeholder":"2026-12-12"}]}
-            calculate={(fields) => percentageChangeCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Percentage Change Calculator" description="Find the percentage increase or decrease between two values, plus the percentage difference." fields={FIELDS} compute={calculatePercentageChange} />;
 }
