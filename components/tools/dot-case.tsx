@@ -1,14 +1,15 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { dotCase } from "@/lib/tools/text";
+import { CaseTool } from "@/components/tool-kit/case-tool";
 
 export function DotCasePage() {
     return (
-        <TextTool
+        <CaseTool
             name="Dot Case"
-            description="Dot Case transforms pasted text on this device."
-            transform={(text, fields) => dotCase(text, fields)}
+            description="Convert words or identifiers to dot.case, handy for config keys and translation keys."
+            mode="dot"
+            filename="dot-case.txt"
+            placeholder="Type phrases or identifiers, one per line"
         />
     );
 }

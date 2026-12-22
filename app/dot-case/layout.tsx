@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/dot-case",
-    title: "Dot Case",
-    description: "Dot Case runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "Dot Case Converter",
+    description: "Convert words or identifiers to dot.case, handy for config keys and translation keys. Free, private and runs entirely in your browser.",
     keywords: [
         "dot case",
         "dot",
@@ -20,11 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Dot Case",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Convert phrases and identifiers to dot.case",
+        "Splits words at spaces, punctuation, camelCase humps and acronyms",
+        "Converts one identifier per line with live output, copy and download",
+        "Unicode aware, with an option to remove accents",
+        "Runs entirely in your browser; text never leaves your device",
     ],
 };
 
