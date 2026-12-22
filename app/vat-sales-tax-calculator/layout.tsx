@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/vat-sales-tax-calculator",
-    title: "VAT Sales Tax Calculator",
-    description: "VAT Sales Tax Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "VAT and Sales Tax Calculator",
+    description: "Add VAT or sales tax to a net price, or remove it from a gross price. Free, private and runs in your browser with no signup.",
     keywords: [
         "vat sales tax calculator",
         "vat",
@@ -22,10 +22,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with VAT Sales Tax Calculator",
+        "Add or remove tax",
+        "Net, tax and gross amounts",
+        "Any tax rate",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

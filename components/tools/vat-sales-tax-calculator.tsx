@@ -1,15 +1,44 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { vatSalesTaxCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateVat } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "mode",
+        label: "Calculation",
+        defaultValue: "add",
+        kind: "select",
+        options: [
+            {
+                value: "add",
+                label: "Add tax to a net amount"
+            },
+            {
+                value: "remove",
+                label: "Remove tax from a gross amount"
+            }
+        ]
+    },
+    {
+        id: "amount",
+        label: "Amount",
+        defaultValue: "100"
+    },
+    {
+        id: "rate",
+        label: "Tax rate (%)",
+        defaultValue: "20"
+    }
+];
 
 export function VatSalesTaxCalculatorPage() {
     return (
-        <FormTool
-            name="VAT Sales Tax Calculator"
-            description="VAT Sales Tax Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => vatSalesTaxCalculator(fields)}
+        <CalculatorTool
+            name="VAT and Sales Tax Calculator"
+            description="Add VAT or sales tax to a net price, or remove it from a gross price."
+            fields={FIELDS}
+            compute={calculateVat}
         />
     );
 }
