@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/saas-metrics-calculator",
-    title: "Saas Metrics Calculator",
-    description: "Saas Metrics Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "SaaS Metrics Calculator",
+    description: "Calculate ARR, ARPU, churn, LTV, LTV:CAC and CAC payback for a subscription business. Free, private and runs in your browser with no signup.",
     keywords: [
         "saas metrics calculator",
         "saas",
@@ -21,10 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Saas Metrics Calculator",
+        "ARR and ARPU",
+        "Churn rate and lifetime",
+        "LTV, LTV:CAC and CAC payback",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };
