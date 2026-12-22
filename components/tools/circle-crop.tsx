@@ -1,16 +1,9 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { circleCrop } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [];
 
 export function CircleCropPage() {
-    return (
-        <FileTool
-            name="Circle Crop"
-            description="Circle Crop edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => circleCrop(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Circle Crop" description="Crop an image into a circle with a transparent background." controls={CONTROLS} filter="circle" defaultFormat="png" />;
 }

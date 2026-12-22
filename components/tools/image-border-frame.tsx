@@ -1,16 +1,32 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { imageBorderFrame } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "size",
+        "label": "Border size (%)",
+        "defaultValue": "4",
+        "kind": "range",
+        "min": 0,
+        "max": 30
+    },
+    {
+        "id": "color",
+        "label": "Colour",
+        "defaultValue": "#ffffff",
+        "kind": "color"
+    },
+    {
+        "id": "radius",
+        "label": "Corner radius (%)",
+        "defaultValue": "0",
+        "kind": "range",
+        "min": 0,
+        "max": 50
+    }
+];
 
 export function ImageBorderFramePage() {
-    return (
-        <FileTool
-            name="Image Border Frame"
-            description="Image Border Frame edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => imageBorderFrame(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Image Border Frame" description="Add a coloured border or frame around an image." controls={CONTROLS} filter="border" />;
 }

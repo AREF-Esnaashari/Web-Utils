@@ -1,16 +1,42 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { webImageOptimizer } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "mode",
+        "label": "Mode",
+        "defaultValue": "max",
+        "kind": "select",
+        "options": [
+            {
+                "value": "max",
+                "label": "Maximum side"
+            },
+            {
+                "value": "percent",
+                "label": "Percentage"
+            }
+        ]
+    },
+    {
+        "id": "maxSide",
+        "label": "Maximum side (px)",
+        "defaultValue": "1920",
+        "kind": "range",
+        "min": 16,
+        "max": 8000
+    },
+    {
+        "id": "percent",
+        "label": "Percent",
+        "defaultValue": "100",
+        "kind": "range",
+        "min": 1,
+        "max": 100
+    }
+];
 
 export function WebImageOptimizerPage() {
-    return (
-        <FileTool
-            name="Web Image Optimizer"
-            description="Web Image Optimizer edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => webImageOptimizer(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Web Image Optimizer" description="Resize and compress images for the web in one step." controls={CONTROLS} filter="resize" defaultFormat="webp" />;
 }

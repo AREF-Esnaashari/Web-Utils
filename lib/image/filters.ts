@@ -16,6 +16,7 @@ export const FILTER_NAMES = [
     "none", "grayscale", "sepia", "invert", "solarize", "posterize", "threshold", "gamma", "hue-shift", "colorize",
     "duotone", "vignette", "film-grain", "blur", "sharpen", "emboss", "edge-detection", "pixelate", "sketch", "dither",
     "remove-white", "remove-color", "replace-color", "square", "rounded-corners", "rotate", "flip", "preset",
+    "white-balance", "levels", "grade", "denoise", "chroma-key", "circle", "border", "polaroid", "resize", "effect",
 ] as const;
 
 export type FilterName = (typeof FILTER_NAMES)[number];
@@ -211,6 +212,60 @@ const PRESETS: Record<string, (r: number, g: number, b: number) => [number, numb
 };
 
 export const FILTER_PRESETS = Object.keys(PRESETS);
+
+/** Film-style colour grades: per-channel tone curves applied after a saturation change. */
+const GRADES: Record<string, { sat: number; curve: (v: number, c: number) => number }> = {
+    "teal-orange": { sat: 1.15, curve: (v, c) => (c === 0 ? v * 1.08 + 6 : c === 2 ? (v < 128 ? v * 1.12 + 8 : v * 0.9 + 6) : v * 1.02) },
+    cinematic: { sat: 0.9, curve: (v, c) => 0.85 * v + 18 + (c === 2 ? 10 : 0) },
+    matte: { sat: 0.85, curve: (v) => 28 + v * 0.82 },
+    "bleach-bypass": { sat: 0.45, curve: (v) => Math.min(255, Math.max(0, (v - 128) * 1.35 + 128)) },
+    "cross-process": { sat: 1.25, curve: (v, c) => (c === 0 ? Math.min(255, v * 1.15) : c === 1 ? v * 1.05 + 8 : v * 0.75 + 40) },
+    sunset: { sat: 1.1, curve: (v, c) => (c === 0 ? Math.min(255, v * 1.12 + 12) : c === 1 ? v * 0.98 + 4 : v * 0.82) },
+    "cold-steel": { sat: 0.7, curve: (v, c) => (c === 2 ? Math.min(255, v * 1.1 + 12) : v * 0.95) },
+    "kodachrome-style": { sat: 1.3, curve: (v) => Math.min(255, Math.max(0, (v - 128) * 1.15 + 132)) },
+};
+
+export const GRADE_NAMES = Object.keys(GRADES);
+
+function resizeBilinear(img: RgbaImage, tw: number, th: number): RgbaImage {
+    const { width: w, height: h } = img;
+    // Box-filter down first when shrinking a lot, so the bilinear step does not alias.
+    let src = img;
+    while (src.width / 2 >= tw && src.height / 2 >= th) {
+        const nw = Math.floor(src.width / 2), nh = Math.floor(src.height / 2);
+        const out = new Uint8ClampedArray(nw * nh * 4);
+        for (let y = 0; y < nh; y++) for (let x = 0; x < nw; x++) for (let c = 0; c < 4; c++) {
+            const at = (xx: number, yy: number) => src.pixels[(yy * src.width + xx) * 4 + c];
+            out[(y * nw + x) * 4 + c] = (at(2 * x, 2 * y) + at(2 * x + 1, 2 * y) + at(2 * x, 2 * y + 1) + at(2 * x + 1, 2 * y + 1)) / 4;
+        }
+        src = { width: nw, height: nh, pixels: out };
+    }
+    void w;
+    void h;
+    const out = new Uint8ClampedArray(tw * th * 4);
+    const sx = src.width / tw, sy = src.height / th;
+    for (let y = 0; y < th; y++) {
+        const fy = Math.min(src.height - 1, Math.max(0, (y + 0.5) * sy - 0.5));
+        const y0 = Math.floor(fy), y1 = Math.min(src.height - 1, y0 + 1), dy = fy - y0;
+        for (let x = 0; x < tw; x++) {
+            const fx = Math.min(src.width - 1, Math.max(0, (x + 0.5) * sx - 0.5));
+            const x0 = Math.floor(fx), x1 = Math.min(src.width - 1, x0 + 1), dx = fx - x0;
+            for (let c = 0; c < 4; c++) {
+                const p = (xx: number, yy: number) => src.pixels[(yy * src.width + xx) * 4 + c];
+                out[(y * tw + x) * 4 + c] = (p(x0, y0) * (1 - dx) + p(x1, y0) * dx) * (1 - dy) + (p(x0, y1) * (1 - dx) + p(x1, y1) * dx) * dy;
+            }
+        }
+    }
+    return { width: tw, height: th, pixels: out };
+}
+
+function pad(img: RgbaImage, left: number, top: number, right: number, bottom: number, color: [number, number, number, number]): RgbaImage {
+    const w = img.width + left + right, h = img.height + top + bottom;
+    const out = new Uint8ClampedArray(w * h * 4);
+    for (let i = 0; i < out.length; i += 4) out.set(color, i);
+    for (let y = 0; y < img.height; y++) out.set(img.pixels.subarray(y * img.width * 4, (y + 1) * img.width * 4), ((y + top) * w + left) * 4);
+    return { width: w, height: h, pixels: out };
+}
 
 export function applyFilter(name: FilterName, img: RgbaImage, p: FilterParams = {}): RgbaImage {
     if (img.width * img.height * 4 !== img.pixels.length) throw new Error("Pixel buffer does not match the image size.");
@@ -448,6 +503,133 @@ export function applyFilter(name: FilterName, img: RgbaImage, p: FilterParams = 
             }
             return { width: w, height: h, pixels: out };
         }
+        case "white-balance": {
+            let sr = 0, sg = 0, sb = 0, nPx = 0;
+            const px = img.pixels;
+            for (let i = 0; i < px.length; i += 4) {
+                if (px[i + 3] < 16) continue;
+                const l = luma(px[i], px[i + 1], px[i + 2]);
+                if (l < 10 || l > 245) continue;
+                sr += px[i];
+                sg += px[i + 1];
+                sb += px[i + 2];
+                nPx++;
+            }
+            if (!nPx) return { ...img, pixels: new Uint8ClampedArray(img.pixels) };
+            const avg = (sr + sg + sb) / (3 * nPx);
+            const k = num(p, "strength", 100) / 100;
+            const [gr, gg, gb] = [avg / (sr / nPx), avg / (sg / nPx), avg / (sb / nPx)].map((g) => 1 + (g - 1) * k);
+            return mapPixels(img, (r, g, b, a) => [r * gr, g * gg, b * gb, a]);
+        }
+        case "levels": {
+            const black = num(p, "black", 0), white = Math.max(black + 1, num(p, "white", 255));
+            const gam = Math.max(0.1, num(p, "gamma", 1));
+            const outBlack = num(p, "outBlack", 0), outWhite = num(p, "outWhite", 255);
+            const lut = new Uint8ClampedArray(256).map((_, i) => outBlack + (outWhite - outBlack) * Math.min(1, Math.max(0, (i - black) / (white - black))) ** (1 / gam));
+            return mapPixels(img, (r, g, b, a) => [lut[r], lut[g], lut[b], a]);
+        }
+        case "grade": {
+            const grade = GRADES[String(p.grade ?? "teal-orange")];
+            if (!grade) throw new Error(`Unknown grade. Choose ${GRADE_NAMES.join(", ")}.`);
+            const k = num(p, "amount", 100) / 100;
+            return mapPixels(img, (r, g, b, a) => {
+                const [h, s, l] = rgbToHsl(r, g, b);
+                const [sr, sg, sb] = hslToRgb(h, Math.min(1, s * grade.sat), l);
+                const graded = [grade.curve(sr, 0), grade.curve(sg, 1), grade.curve(sb, 2)];
+                return [r + (graded[0] - r) * k, g + (graded[1] - g) * k, b + (graded[2] - b) * k, a];
+            });
+        }
+        case "denoise": {
+            const rad = Math.max(1, Math.min(4, Math.round(num(p, "radius", 1))));
+            const { width: w, height: h, pixels: src } = img;
+            const out = new Uint8ClampedArray(src.length);
+            const win: number[][] = [[], [], []];
+            for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+                win[0].length = win[1].length = win[2].length = 0;
+                for (let dy = -rad; dy <= rad; dy++) for (let dx = -rad; dx <= rad; dx++) {
+                    const i = (Math.min(h - 1, Math.max(0, y + dy)) * w + Math.min(w - 1, Math.max(0, x + dx))) * 4;
+                    win[0].push(src[i]);
+                    win[1].push(src[i + 1]);
+                    win[2].push(src[i + 2]);
+                }
+                const o = (y * w + x) * 4;
+                for (let c = 0; c < 3; c++) {
+                    const sorted = win[c].sort((a, b) => a - b);
+                    out[o + c] = sorted[sorted.length >> 1];
+                }
+                out[o + 3] = src[o + 3];
+            }
+            return { width: w, height: h, pixels: out };
+        }
+        case "chroma-key": {
+            const key = parseHex(String(p.color ?? "#00ff00"));
+            const tol = num(p, "tolerance", 30) / 100;
+            const soft = Math.max(0.01, num(p, "softness", 10) / 100);
+            const despill = p.despill !== false && p.despill !== "false";
+            const dominant = key.indexOf(Math.max(...key));
+            return mapPixels(img, (r, g, b, a) => {
+                const d = colorDistance(r, g, b, key);
+                const alpha = d <= tol ? 0 : d >= tol + soft ? a : (a * (d - tol)) / soft;
+                const c = [r, g, b];
+                if (despill && alpha > 0) {
+                    const others = c.filter((_, i) => i !== dominant);
+                    c[dominant] = Math.min(c[dominant], Math.max(...others));
+                }
+                return [c[0], c[1], c[2], alpha];
+            });
+        }
+        case "circle": {
+            const s = Math.min(img.width, img.height);
+            const sq = applyFilter("square", img, { mode: "crop" });
+            const rad = s / 2;
+            return mapPixels(sq, (r, g, b, a, i) => {
+                const x = (i % s) + 0.5 - rad, y = Math.floor(i / s) + 0.5 - rad;
+                const d = Math.hypot(x, y);
+                return [r, g, b, a * (d <= rad - 0.5 ? 1 : d >= rad + 0.5 ? 0 : rad + 0.5 - d)];
+            });
+        }
+        case "border": {
+            const t = Math.max(0, Math.round(Math.min(img.width, img.height) * num(p, "size", 4) / 100));
+            const [r, g, b] = parseHex(String(p.color ?? "#ffffff"));
+            const bordered = pad(img, t, t, t, t, [r, g, b, 255]);
+            const radius = num(p, "radius", 0);
+            return radius > 0 ? applyFilter("rounded-corners", bordered, { radius }) : bordered;
+        }
+        case "polaroid": {
+            const side = Math.round(Math.min(img.width, img.height) * 0.06);
+            const sq = String(p.square ?? "true") !== "false" ? applyFilter("square", img, { mode: "crop" }) : img;
+            const [r, g, b] = parseHex(String(p.color ?? "#fafaf7"));
+            return pad(sq, side, side, side, Math.round(side * 3.6), [r, g, b, 255]);
+        }
+        case "resize": {
+            const mode = String(p.mode ?? "percent");
+            let tw: number, th: number;
+            if (mode === "percent") {
+                const k = Math.max(1, Math.min(400, num(p, "percent", 50))) / 100;
+                [tw, th] = [Math.max(1, Math.round(img.width * k)), Math.max(1, Math.round(img.height * k))];
+            } else if (mode === "max") {
+                const m = Math.max(1, num(p, "maxSide", 1600));
+                const k = Math.min(1, m / Math.max(img.width, img.height));
+                [tw, th] = [Math.max(1, Math.round(img.width * k)), Math.max(1, Math.round(img.height * k))];
+            } else {
+                const wIn = Math.round(num(p, "width", 0)), hIn = Math.round(num(p, "height", 0));
+                if (wIn <= 0 && hIn <= 0) throw new Error("Enter a width, a height or both.");
+                tw = wIn > 0 ? wIn : Math.round((img.width * hIn) / img.height);
+                th = hIn > 0 && !(p.keepAspect !== false && p.keepAspect !== "false" && wIn > 0) ? hIn : Math.round((img.height * tw) / img.width);
+            }
+            if (tw * th > 40_000_000) throw new Error("The resized image would be larger than 40 megapixels.");
+            return resizeBilinear(img, tw, th);
+        }
+        case "effect": {
+            const map: Record<string, [FilterName, FilterParams]> = {
+                sketch: ["sketch", { detail: 8 }], "pixel-art": ["pixelate", { size: 8, levels: 6 }], emboss: ["emboss", {}], edges: ["edge-detection", { invert: true }],
+                poster: ["posterize", { levels: 4 }], noir: ["preset", { preset: "noir" }], vintage: ["preset", { preset: "vintage" }], dither: ["dither", { levels: 2 }],
+                solarize: ["solarize", { threshold: 128 }], duotone: ["duotone", { dark: "#2d1b69", light: "#ff8fa3" }], vignette: ["vignette", { strength: 70 }], grain: ["film-grain", { amount: 30 }],
+            };
+            const choice = map[String(p.effect ?? "sketch")];
+            if (!choice) throw new Error("Choose an effect.");
+            return applyFilter(choice[0], img, choice[1]);
+        }
         case "preset": {
             const fn = PRESETS[String(p.preset ?? "vintage")];
             if (!fn) throw new Error(`Unknown preset. Choose ${FILTER_PRESETS.join(", ")}.`);
@@ -534,4 +716,51 @@ export function imageToAscii(img: RgbaImage, columns: number, ramp: string, inve
         out.push(line.replace(/\s+$/, ""));
     }
     return out.join("\n");
+}
+
+/** Most common colours by mean-split box quantisation, with their share of visible pixels. */
+export function dominantColors(img: RgbaImage, count: number): { hex: string; rgb: [number, number, number]; share: number }[] {
+    const px: [number, number, number][] = [];
+    const step = Math.max(1, Math.floor((img.width * img.height) / 60000));
+    for (let i = 0; i < img.width * img.height; i += step) {
+        const j = i * 4;
+        if (img.pixels[j + 3] >= 128) px.push([img.pixels[j], img.pixels[j + 1], img.pixels[j + 2]]);
+    }
+    if (!px.length) throw new Error("The image has no visible pixels.");
+    let boxes: [number, number, number][][] = [px];
+    const target = Math.max(1, Math.min(16, Math.round(count)));
+    while (boxes.length < target) {
+        let bi = -1, bc = 0, br = -1;
+        boxes.forEach((b, i) => {
+            if (b.length < 2) return;
+            for (let c = 0; c < 3; c++) {
+                let mn = 255, mx = 0;
+                for (const p of b) {
+                    if (p[c] < mn) mn = p[c];
+                    if (p[c] > mx) mx = p[c];
+                }
+                if (mx - mn > br) [br, bi, bc] = [mx - mn, i, c];
+            }
+        });
+        if (bi < 0 || br <= 0) break;
+        // Split at the channel mean so a box holding two clusters separates them cleanly.
+        const box = boxes[bi].sort((a, b) => a[bc] - b[bc]);
+        const mean = box.reduce((sum, p) => sum + p[bc], 0) / box.length;
+        const cut = Math.min(box.length - 1, Math.max(1, box.findIndex((p) => p[bc] > mean)));
+        boxes = [...boxes.slice(0, bi), box.slice(0, cut), box.slice(cut), ...boxes.slice(bi + 1)];
+    }
+    return boxes
+        .map((b) => {
+            const avg = [0, 1, 2].map((c) => Math.round(b.reduce((s, p) => s + p[c], 0) / b.length)) as [number, number, number];
+            return { hex: `#${avg.map((v) => v.toString(16).padStart(2, "0")).join("")}`, rgb: avg, share: b.length / px.length };
+        })
+        .sort((a, b) => b.share - a.share);
+}
+
+export function paletteReport(img: RgbaImage, count: number, format: string): string {
+    const colors = dominantColors(img, count);
+    if (format === "css") return [":root {", ...colors.map((c, i) => `    --color-${i + 1}: ${c.hex};`), "}"].join("\n");
+    if (format === "json") return JSON.stringify(colors.map((c) => c.hex), null, 2);
+    if (format === "tailwind") return `colors: {\n${colors.map((c, i) => `    "palette-${i + 1}": "${c.hex}",`).join("\n")}\n}`;
+    return colors.map((c) => `${c.hex}  rgb(${c.rgb.join(", ")})  ${(c.share * 100).toFixed(1)}%`).join("\n");
 }

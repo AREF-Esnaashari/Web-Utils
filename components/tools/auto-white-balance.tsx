@@ -1,16 +1,18 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { autoWhiteBalance } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "strength",
+        "label": "Strength (%)",
+        "defaultValue": "100",
+        "kind": "range",
+        "min": 0,
+        "max": 100
+    }
+];
 
 export function AutoWhiteBalancePage() {
-    return (
-        <FileTool
-            name="Auto White Balance"
-            description="Auto White Balance edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => autoWhiteBalance(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Auto White Balance" description="Remove colour casts from photos automatically." controls={CONTROLS} filter="white-balance" />;
 }

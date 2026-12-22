@@ -29,6 +29,330 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/auto-white-balance": {
+        toolName: "Auto White Balance",
+        pagePath: "/auto-white-balance",
+        what: "Remove colour casts from photos automatically.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The grey-world method averages the mid-tone pixels and scales red, green and blue so the average becomes neutral grey." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/levels-curves-editor","/lut-color-grading"],
+    },
+    "/levels-curves-editor": {
+        toolName: "Levels And Curves Editor",
+        pagePath: "/levels-curves-editor",
+        what: "Set black point, white point, gamma and output range.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each channel value is remapped through a 256-entry lookup table built from the input range, the gamma curve and the output range." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/lut-color-grading","/image-denoise"],
+    },
+    "/lut-color-grading": {
+        toolName: "LUT Color Grading",
+        pagePath: "/lut-color-grading",
+        what: "Apply film-style colour grades to photos.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each grade changes saturation and then applies per-channel tone curves, blended with the original by the amount." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-denoise","/chroma-key-remover"],
+    },
+    "/image-denoise": {
+        toolName: "Image Denoise",
+        pagePath: "/image-denoise",
+        what: "Reduce noise and speckles with a median filter.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each pixel takes the median of its neighbourhood per channel, which removes speckle noise while keeping edges sharper than a blur." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/chroma-key-remover","/image-effects"],
+    },
+    "/chroma-key-remover": {
+        toolName: "Chroma Key Remover",
+        pagePath: "/chroma-key-remover",
+        what: "Remove green-screen or blue-screen backgrounds.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pixels close to the key colour become transparent, with a soft ramp at the edge. Spill removal limits the key channel on the remaining pixels." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-effects","/circle-crop"],
+    },
+    "/image-effects": {
+        toolName: "Image Effects",
+        pagePath: "/image-effects",
+        what: "Apply one-click effects like sketch, pixel art and vintage.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each effect runs one of the site's pixel filters with tuned settings." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/circle-crop","/image-border-frame"],
+    },
+    "/circle-crop": {
+        toolName: "Circle Crop",
+        pagePath: "/circle-crop",
+        what: "Crop an image into a circle with a transparent background.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is centre-cropped to a square and pixels outside the inscribed circle become transparent, with an anti-aliased edge." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-border-frame","/polaroid-frame-maker"],
+    },
+    "/image-border-frame": {
+        toolName: "Image Border Frame",
+        pagePath: "/image-border-frame",
+        what: "Add a coloured border or frame around an image.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The canvas grows by the border thickness on each side, filled with the colour, and the corners can be rounded." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/polaroid-frame-maker","/image-resizer"],
+    },
+    "/polaroid-frame-maker": {
+        toolName: "Polaroid Frame Maker",
+        pagePath: "/polaroid-frame-maker",
+        what: "Put a photo in an instant-film style frame.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The photo gets equal narrow borders on three sides and a deeper border at the bottom, like instant film." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-resizer","/image-compressor"],
+    },
+    "/image-resizer": {
+        toolName: "Image Resizer",
+        pagePath: "/image-resizer",
+        what: "Resize images by percentage, maximum side or exact size.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Downscaling first halves the image with box filtering, then bilinear interpolation reaches the exact size, which avoids aliasing." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-compressor","/web-image-optimizer"],
+    },
+    "/image-compressor": {
+        toolName: "Image Compressor",
+        pagePath: "/image-compressor",
+        what: "Compress JPG, PNG and WebP images by re-encoding them with a lower quality.",
+        steps: [
+            "Choose an image.",
+            "Pick WebP or JPG and lower the quality.",
+            "Download the smaller file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is re-encoded with the Canvas API. WebP and JPG use the quality slider; metadata such as EXIF is dropped." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/web-image-optimizer","/strip-image-metadata"],
+    },
+    "/web-image-optimizer": {
+        toolName: "Web Image Optimizer",
+        pagePath: "/web-image-optimizer",
+        what: "Resize and compress images for the web in one step.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is downscaled to the maximum side and re-encoded as WebP or JPG at the chosen quality, without metadata." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/strip-image-metadata","/exif-remover"],
+    },
+    "/strip-image-metadata": {
+        toolName: "Strip Image Metadata",
+        pagePath: "/strip-image-metadata",
+        what: "Remove EXIF, GPS and other metadata from photos.",
+        steps: [
+            "Choose an image.",
+            "Pick the output format.",
+            "Download the clean copy."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Only the decoded pixels are re-encoded, so EXIF, GPS, camera and text metadata are not carried into the new file." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/exif-remover","/dominant-color-extractor"],
+    },
+    "/exif-remover": {
+        toolName: "EXIF Remover",
+        pagePath: "/exif-remover",
+        what: "Delete EXIF data, including GPS location, from photos.",
+        steps: [
+            "Choose a photo.",
+            "Pick the output format and quality.",
+            "Download the photo without EXIF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser re-encodes just the pixels, which leaves out every EXIF block. Rotate the photo first if it relies on the EXIF orientation tag." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/dominant-color-extractor","/palette-from-image"],
+    },
+    "/dominant-color-extractor": {
+        toolName: "Dominant Color Extractor",
+        pagePath: "/dominant-color-extractor",
+        what: "Find the main colours in an image with their share of pixels.",
+        steps: [
+            "Choose an image.",
+            "Adjust the options if there are any.",
+            "Copy or download the text report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Box quantisation splits the visible pixels into boxes of similar colour; each box's average colour is reported with its share." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/palette-from-image","/image-metadata-viewer"],
+    },
+    "/palette-from-image": {
+        toolName: "Palette From Image",
+        pagePath: "/palette-from-image",
+        what: "Generate a colour palette from a photo as CSS, JSON or Tailwind.",
+        steps: [
+            "Choose an image.",
+            "Adjust the options if there are any.",
+            "Copy or download the text report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Box quantisation groups similar pixels and returns the average colour of each group, sorted by how much of the image it covers." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-metadata-viewer","/exif-viewer"],
+    },
+    "/image-metadata-viewer": {
+        toolName: "Image Metadata Viewer",
+        pagePath: "/image-metadata-viewer",
+        what: "View EXIF, GPS and text metadata inside JPG, PNG and WebP files.",
+        steps: [
+            "Choose an image.",
+            "Adjust the options if there are any.",
+            "Copy or download the text report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The file's bytes are parsed in the browser: JPEG APP1 EXIF blocks, PNG text and eXIf chunks, and WebP EXIF chunks." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/exif-viewer","/auto-white-balance"],
+    },
+    "/exif-viewer": {
+        toolName: "EXIF Viewer",
+        pagePath: "/exif-viewer",
+        what: "Read camera, lens, exposure and GPS EXIF data from photos.",
+        steps: [
+            "Choose an image.",
+            "Adjust the options if there are any.",
+            "Copy or download the text report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The EXIF TIFF structure is read from the file, including the Exif and GPS sub-directories, and GPS positions are converted to decimal degrees." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/auto-white-balance","/levels-curves-editor"],
+    },
     "/reverse-pdf-pages": {
         toolName: "Reverse PDF Pages",
         pagePath: "/reverse-pdf-pages",
