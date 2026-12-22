@@ -1,15 +1,57 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { cssTriangleGenerator } from "@/lib/tools/design";
+import { CssPreviewTool, type CssPreviewField } from "@/components/tool-kit/css-preview-tool";
+import { cssTriangle } from "@/lib/css-generators";
+
+const FIELDS: CssPreviewField[] = [
+    {
+        "id": "direction",
+        "label": "Direction",
+        "defaultValue": "up",
+        "kind": "select",
+        "options": [
+            {
+                "value": "up",
+                "label": "up"
+            },
+            {
+                "value": "down",
+                "label": "down"
+            },
+            {
+                "value": "left",
+                "label": "left"
+            },
+            {
+                "value": "right",
+                "label": "right"
+            }
+        ]
+    },
+    {
+        "id": "width",
+        "label": "Width",
+        "defaultValue": "120",
+        "kind": "number",
+        "min": 2,
+        "max": 400
+    },
+    {
+        "id": "height",
+        "label": "Height",
+        "defaultValue": "100",
+        "kind": "number",
+        "min": 2,
+        "max": 400
+    },
+    {
+        "id": "color",
+        "label": "Colour",
+        "defaultValue": "#f43f5e",
+        "kind": "color"
+    }
+];
 
 export function CssTriangleGeneratorPage() {
-    return (
-        <FormTool
-            name="CSS Triangle Generator"
-            description="CSS Triangle Generator generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => cssTriangleGenerator(fields)}
-        />
-    );
+    return <CssPreviewTool name="CSS Triangle Generator" description="Make pure-CSS triangles pointing in any direction." fields={FIELDS} generate={cssTriangle} filename="css-triangle-generator.css" />;
 }

@@ -21,11 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "SecurityApplication",
     featureList: [
-        "Check hashes, encoding and privacy with Jwk PEM Converter",
+        "Convert keys between JWK and PEM (RSA, EC and Ed25519)",
+        "Generate with one click",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Inputs never leave your device",
+        "Free, no signup"
     ],
 };
 

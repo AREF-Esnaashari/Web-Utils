@@ -21,11 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "SecurityApplication",
     featureList: [
-        "Check hashes, encoding and privacy with PEM DER Converter",
+        "Convert between PEM and DER (Base64 or hex) for certificates and keys",
+        "Generate with one click",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Inputs never leave your device",
+        "Free, no signup"
     ],
 };
 

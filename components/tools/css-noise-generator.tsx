@@ -1,15 +1,57 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { cssNoiseGenerator } from "@/lib/tools/design";
+import { CssPreviewTool, type CssPreviewField } from "@/components/tool-kit/css-preview-tool";
+import { cssNoise } from "@/lib/css-generators";
+
+const FIELDS: CssPreviewField[] = [
+    {
+        "id": "background",
+        "label": "Base colour",
+        "defaultValue": "#6366f1",
+        "kind": "color"
+    },
+    {
+        "id": "frequency",
+        "label": "Grain size",
+        "defaultValue": "65",
+        "kind": "number",
+        "min": 1,
+        "max": 100
+    },
+    {
+        "id": "octaves",
+        "label": "Detail",
+        "defaultValue": "3",
+        "kind": "number",
+        "min": 1,
+        "max": 6
+    },
+    {
+        "id": "opacity",
+        "label": "Opacity (%)",
+        "defaultValue": "35",
+        "kind": "number",
+        "min": 0,
+        "max": 100
+    },
+    {
+        "id": "type",
+        "label": "Noise type",
+        "defaultValue": "fractalNoise",
+        "kind": "select",
+        "options": [
+            {
+                "value": "fractalNoise",
+                "label": "Fractal"
+            },
+            {
+                "value": "turbulence",
+                "label": "Turbulence"
+            }
+        ]
+    }
+];
 
 export function CssNoiseGeneratorPage() {
-    return (
-        <FormTool
-            name="CSS Noise Generator"
-            description="CSS Noise Generator generates CSS or design output in this browser."
-            fields={[{"id":"hz","label":"Frequency (Hz)","type":"number","placeholder":"440"},{"id":"seconds","label":"Seconds","type":"number","placeholder":"2"}]}
-            calculate={(fields) => cssNoiseGenerator(fields)}
-        />
-    );
+    return <CssPreviewTool name="CSS Noise Generator" description="Add a film-grain noise texture to any background with CSS." fields={FIELDS} generate={cssNoise} filename="css-noise-generator.css" />;
 }

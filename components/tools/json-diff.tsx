@@ -1,16 +1,38 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { jsonDiff } from "@/lib/tools/data";
+import { TwoInputTool, type TwoInputOption } from "@/components/tool-kit/two-input-tool";
+import { jsonDiff } from "@/lib/diff-tools";
+
+const OPTIONS: TwoInputOption[] = [
+    {
+        "id": "arrays",
+        "label": "Arrays",
+        "kind": "select",
+        "defaultValue": "ordered",
+        "options": [
+            {
+                "value": "ordered",
+                "label": "Compare by position"
+            },
+            {
+                "value": "unordered",
+                "label": "Ignore order"
+            }
+        ]
+    }
+];
 
 export function JsonDiffPage() {
     return (
-        <FileTool
+        <TwoInputTool
             name="JSON Diff"
-            description="JSON Diff transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={true}
-            runTool={(files, fields, text) => jsonDiff(files, fields, text)}
+            description="Compare two JSON documents and list added, removed and changed values by path."
+            labels={["First JSON","Second JSON"]}
+            placeholders={["",""]}
+            options={OPTIONS}
+            compute={jsonDiff}
+            filename="json-diff.txt"
+            colorize
         />
     );
 }

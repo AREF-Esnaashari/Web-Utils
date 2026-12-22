@@ -1,12 +1,7 @@
 "use client";
 
-import { ComingSoonTool } from "@/components/tool-kit/coming-soon";
+import { VideoToMp3Page } from "@/components/tool-kit/video-to-mp3-tool";
 
 export function OggToMp3Page() {
-    return (
-        <ComingSoonTool
-            name="OGG To MP3"
-            description="OGG To MP3 works with audio or video in this browser."
-        />
-    );
+    return <VideoToMp3Page name="OGG To MP3" description="Convert OGG and Opus audio to MP3 in your browser. Files stay on this device." />;
 }

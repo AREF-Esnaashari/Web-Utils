@@ -1,16 +1,22 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { xmlValidator } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { validateXml } from "@/lib/parsers";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: validateXml(text) };
+}
 
 export function XmlValidatorPage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="XML Validator"
-            description="XML Validator transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => xmlValidator(files, fields, text)}
+            description="Check that XML is well-formed and find the line and column of errors."
+            options={OPTIONS}
+            compute={compute}
+            filename="xml-validator.txt"
         />
     );
 }

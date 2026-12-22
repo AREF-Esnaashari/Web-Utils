@@ -29,6 +29,1462 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/text-diff": {
+        toolName: "Text Diff",
+        pagePath: "/text-diff",
+        what: "Compare two texts line by line and see what was added or removed.",
+        steps: [
+            "Paste the original text on the left.",
+            "Paste the changed text on the right.",
+            "Read the added (+) and removed (−) lines."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A longest-common-subsequence diff matches unchanged lines and marks the rest as added or removed, with line numbers from both sides." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/diff-checker","/json-diff"],
+    },
+    "/diff-checker": {
+        toolName: "Diff Checker",
+        pagePath: "/diff-checker",
+        what: "Find the differences between two pieces of text or code.",
+        steps: [
+            "Paste the original on the left.",
+            "Paste the modified version on the right.",
+            "Review the highlighted differences."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Lines are compared with an LCS diff; optional word-level changes are shown as {+added+} and [-removed-]." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/json-diff","/csv-diff"],
+    },
+    "/json-diff": {
+        toolName: "JSON Diff",
+        pagePath: "/json-diff",
+        what: "Compare two JSON documents and list added, removed and changed values by path.",
+        steps: [
+            "Paste the first JSON.",
+            "Paste the second JSON.",
+            "Read the changes by JSON path."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Both documents are parsed and walked together; key order does not matter, and each difference is shown with its $.path." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-diff","/markdown-diff"],
+    },
+    "/csv-diff": {
+        toolName: "CSV Diff",
+        pagePath: "/csv-diff",
+        what: "Compare two CSV files row by row or by a key column.",
+        steps: [
+            "Paste the first CSV.",
+            "Paste the second CSV.",
+            "Optionally set a key column to match rows."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "With a key column, rows are matched by key and each changed cell is listed; without one, rows are compared in order." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/markdown-diff","/csv-join"],
+    },
+    "/markdown-diff": {
+        toolName: "Markdown Diff",
+        pagePath: "/markdown-diff",
+        what: "Compare two Markdown documents and see the changed lines and words.",
+        steps: [
+            "Paste the original Markdown.",
+            "Paste the changed Markdown.",
+            "Review the differences."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The Markdown source is compared line by line, with optional word-level changes." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-join","/mail-merge"],
+    },
+    "/csv-join": {
+        toolName: "CSV Join",
+        pagePath: "/csv-join",
+        what: "Join two CSV files on a shared column (inner, left, right or full join).",
+        steps: [
+            "Paste the left and right CSV.",
+            "Choose the join column and type.",
+            "Copy the joined CSV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Rows with matching key values are combined like a SQL join; duplicate column names from the right get a _2 suffix." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/mail-merge","/text-diff"],
+    },
+    "/mail-merge": {
+        toolName: "Mail Merge",
+        pagePath: "/mail-merge",
+        what: "Fill a text template with each row of CSV data.",
+        steps: [
+            "Write a template with {{column}} placeholders.",
+            "Paste CSV data with matching column names.",
+            "Copy the merged documents."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each row produces one copy of the template with {{column}} replaced; {{column | fallback}} supplies a default for empty values." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/text-diff","/diff-checker"],
+    },
+    "/pst-time-now": {
+        toolName: "PST Time Now",
+        pagePath: "/pst-time-now",
+        what: "See the current time in Pacific Time (PST/PDT), live.",
+        steps: [
+            "Open the page to see the live time.",
+            "Compare with other zones below.",
+            "Switch between 12- and 24-hour format."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The time comes from your device clock and is shown in the America/Los_Angeles time zone, which switches between PST and PDT automatically." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/browser-info","/keyboard-event-inspector"],
+    },
+    "/est-time-now": {
+        toolName: "EST Time Now",
+        pagePath: "/est-time-now",
+        what: "See the current time in Eastern Time (EST/EDT), live.",
+        steps: [
+            "Open the page to see the live time.",
+            "Compare with other zones below.",
+            "Switch between 12- and 24-hour format."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The time comes from your device clock and is shown in the America/New_York time zone, which switches between EST and EDT automatically." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/keyboard-event-inspector","/pst-time-now"],
+    },
+    "/cst-time-now": {
+        toolName: "CST Time Now",
+        pagePath: "/cst-time-now",
+        what: "See the current time in Central Time (CST/CDT), live.",
+        steps: [
+            "Open the page to see the live time.",
+            "Compare with other zones below.",
+            "Switch between 12- and 24-hour format."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The time comes from your device clock and is shown in the America/Chicago time zone, which switches between CST and CDT automatically." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pst-time-now","/est-time-now"],
+    },
+    "/world-clock": {
+        toolName: "World Clock",
+        pagePath: "/world-clock",
+        what: "Live clocks for cities around the world; add any time zone.",
+        steps: [
+            "See the live times.",
+            "Add a city or any IANA time zone.",
+            "Remove the ones you don't need."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each clock formats your device time in its IANA time zone, so daylight saving is applied automatically." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/est-time-now","/cst-time-now"],
+    },
+    "/countdown-timer": {
+        toolName: "Countdown Timer",
+        pagePath: "/countdown-timer",
+        what: "A simple countdown timer with pause, resume and an alarm beep.",
+        steps: [
+            "Enter a duration like 5m or 1h30m.",
+            "Press Start.",
+            "Pause or reset at any time."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The timer counts down against the clock, so it stays accurate even if the tab is in the background." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/cst-time-now","/world-clock"],
+    },
+    "/event-countdown": {
+        toolName: "Event Countdown",
+        pagePath: "/event-countdown",
+        what: "Count down the days, hours, minutes and seconds to any event.",
+        steps: [
+            "Name your event.",
+            "Pick the date and time.",
+            "Watch the live countdown."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The remaining time is the event time minus the current time in your local time zone." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/world-clock","/countdown-timer"],
+    },
+    "/pomodoro-timer": {
+        toolName: "Pomodoro Timer",
+        pagePath: "/pomodoro-timer",
+        what: "A pomodoro focus timer with short and long breaks.",
+        steps: [
+            "Set focus and break lengths.",
+            "Press Start.",
+            "Work until the beep, then take the break."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Focus sessions alternate with short breaks; after the chosen number of rounds a long break follows." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/countdown-timer","/event-countdown"],
+    },
+    "/encrypt-text": {
+        toolName: "Encrypt Text",
+        pagePath: "/encrypt-text",
+        what: "Encrypt text with a passphrase using AES-256-GCM, entirely in your browser.",
+        steps: [
+            "Enter the text and a strong passphrase.",
+            "Press Run.",
+            "Share the encrypted text; send the passphrase separately."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A 256-bit key is derived from your passphrase with PBKDF2-SHA-256 (600,000 iterations) and a random salt, then AES-GCM encrypts and authenticates the text." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pem-der-converter","/jwk-pem-converter"],
+    },
+    "/decrypt-text": {
+        toolName: "Decrypt Text",
+        pagePath: "/decrypt-text",
+        what: "Decrypt text that was encrypted with the Encrypt Text tool.",
+        steps: [
+            "Paste the encrypted text.",
+            "Enter the passphrase.",
+            "Press Run to read the message."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The salt and IV stored in the text are used to re-derive the key; AES-GCM refuses to decrypt if the passphrase is wrong or the text was altered." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/jwk-pem-converter","/encrypted-share-link"],
+    },
+    "/jwt-generator": {
+        toolName: "JWT Generator",
+        pagePath: "/jwt-generator",
+        what: "Create and sign HS256, HS384 or HS512 JSON Web Tokens.",
+        steps: [
+            "Write the payload as JSON.",
+            "Enter a secret and choose the algorithm.",
+            "Press Run and copy the token."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The header and payload are Base64URL-encoded and signed with HMAC using the Web Crypto API." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/encrypted-share-link","/csp-generator"],
+    },
+    "/key-pair-generator": {
+        toolName: "Key Pair Generator",
+        pagePath: "/key-pair-generator",
+        what: "Generate RSA, ECDSA or Ed25519 key pairs as PEM or JWK.",
+        steps: [
+            "Choose an algorithm and format.",
+            "Press Run.",
+            "Save the private key somewhere safe."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Keys are generated by the browser's Web Crypto API with a cryptographic random source and exported as SPKI/PKCS#8 PEM or JWK." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csp-generator","/encrypt-text"],
+    },
+    "/rsa-key-generator": {
+        toolName: "RSA Key Generator",
+        pagePath: "/rsa-key-generator",
+        what: "Generate RSA public/private key pairs (2048, 3072 or 4096-bit) in PEM.",
+        steps: [
+            "Choose a key size.",
+            "Press Run (4096-bit can take a few seconds).",
+            "Save the private key securely."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser's Web Crypto API generates the RSA key pair with public exponent 65537." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/encrypt-text","/decrypt-text"],
+    },
+    "/ssh-key-fingerprint": {
+        toolName: "SSH Key Fingerprint",
+        pagePath: "/ssh-key-fingerprint",
+        what: "Get the SHA256 fingerprint of SSH public keys.",
+        steps: [
+            "Paste one or more SSH public keys (for example from id_ed25519.pub).",
+            "Press Run.",
+            "Compare with ssh-keygen -lf output."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The Base64 key blob is hashed with SHA-256 and shown as SHA256:… exactly like ssh-keygen -l; RSA keys also show their size." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/decrypt-text","/jwt-generator"],
+    },
+    "/pem-der-converter": {
+        toolName: "PEM DER Converter",
+        pagePath: "/pem-der-converter",
+        what: "Convert between PEM and DER (Base64 or hex) for certificates and keys.",
+        steps: [
+            "Choose the direction.",
+            "Paste the PEM block or the Base64/hex DER.",
+            "Press Run and copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "PEM is Base64 DER between BEGIN/END lines; the converter adds or removes that wrapper and shows DER as Base64 and hex." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/jwt-generator","/key-pair-generator"],
+    },
+    "/jwk-pem-converter": {
+        toolName: "JWK PEM Converter",
+        pagePath: "/jwk-pem-converter",
+        what: "Convert keys between JWK and PEM (RSA, EC and Ed25519).",
+        steps: [
+            "Paste a JWK or a PEM key.",
+            "Press Run.",
+            "Copy the converted key."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The key is imported with the Web Crypto API and exported in the other format; private keys become PKCS#8 and public keys SPKI." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/key-pair-generator","/rsa-key-generator"],
+    },
+    "/encrypted-share-link": {
+        toolName: "Encrypted Share Link",
+        pagePath: "/encrypted-share-link",
+        what: "Create a link that carries an encrypted message only the passphrase can open.",
+        steps: [
+            "Write a message and passphrase, then Run to get a link.",
+            "Share the link and the passphrase separately.",
+            "To read one, switch to Open link and paste it."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The message is encrypted with AES-256-GCM and placed after # in the URL, which browsers never send to a server." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/rsa-key-generator","/ssh-key-fingerprint"],
+    },
+    "/csp-generator": {
+        toolName: "CSP Generator",
+        pagePath: "/csp-generator",
+        what: "Build a Content-Security-Policy header with safe defaults.",
+        steps: [
+            "Fill in the sources for each directive.",
+            "Press Run.",
+            "Copy the header, meta tag or Nginx line."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each directive lists allowed sources; keywords like self and none are quoted for you and risky choices are flagged." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/ssh-key-fingerprint","/pem-der-converter"],
+    },
+    "/json5-to-json": {
+        toolName: "JSON5 To JSON",
+        pagePath: "/json5-to-json",
+        what: "Convert JSON5 (comments, trailing commas, single quotes) to strict JSON.",
+        steps: [
+            "Paste JSON5.",
+            "Choose an indent.",
+            "Copy the strict JSON."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A JSON5 parser accepts comments, unquoted keys, single quotes, trailing commas, hex numbers and Infinity, then writes standard JSON." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/xml-validator","/xpath-tester"],
+    },
+    "/yaml-json-converter": {
+        toolName: "YAML JSON Converter",
+        pagePath: "/yaml-json-converter",
+        what: "Convert YAML to JSON and JSON to YAML.",
+        steps: [
+            "Choose the direction.",
+            "Paste YAML or JSON.",
+            "Press Run and copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "YAML is parsed with js-yaml using the JSON-compatible schema (loaded only when you convert); multiple YAML documents become a JSON array." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/matrix-calculator","/printable-calendar"],
+    },
+    "/toml-json-converter": {
+        toolName: "TOML JSON Converter",
+        pagePath: "/toml-json-converter",
+        what: "Convert TOML to JSON and JSON to TOML.",
+        steps: [
+            "Choose the direction.",
+            "Paste TOML or JSON.",
+            "Copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Tables, arrays of tables, inline tables, strings, numbers, booleans and dates are supported; errors show the line number." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/markdown-to-html","/markdown-formatter"],
+    },
+    "/jsonpath-tester": {
+        toolName: "JSONPath Tester",
+        pagePath: "/jsonpath-tester",
+        what: "Test JSONPath expressions against your JSON.",
+        steps: [
+            "Paste JSON.",
+            "Type a JSONPath expression.",
+            "Read the matching values."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Supports $, .key, ['key'], [n], [*], [start:end], recursive .. and filters like [?(@.price < 10)]." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/markdown-formatter","/json5-to-json"],
+    },
+    "/xml-to-json": {
+        toolName: "XML To JSON",
+        pagePath: "/xml-to-json",
+        what: "Convert XML to JSON with attributes and repeated elements handled.",
+        steps: [
+            "Paste XML.",
+            "Choose the attribute prefix.",
+            "Copy the JSON."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Elements become keys, repeated elements become arrays, attributes get the prefix and mixed text goes in #text." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/json5-to-json","/toml-json-converter"],
+    },
+    "/xml-validator": {
+        toolName: "XML Validator",
+        pagePath: "/xml-validator",
+        what: "Check that XML is well-formed and find the line and column of errors.",
+        steps: [
+            "Paste XML.",
+            "Read 'Well-formed' or the error location."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The parser checks tag nesting, matching close tags, quoted attributes, entities and a single root element." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/toml-json-converter","/jsonpath-tester"],
+    },
+    "/xpath-tester": {
+        toolName: "XPath Tester",
+        pagePath: "/xpath-tester",
+        what: "Test XPath expressions against XML.",
+        steps: [
+            "Paste XML.",
+            "Type an XPath expression.",
+            "Read the matching nodes."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Supports absolute and // paths, *, @attributes, text(), [n], last() and [@attr='value'] or [child='value'] predicates." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/jsonpath-tester","/xml-to-json"],
+    },
+    "/markdown-to-html": {
+        toolName: "Markdown To HTML",
+        pagePath: "/markdown-to-html",
+        what: "Convert Markdown to clean HTML.",
+        steps: [
+            "Paste Markdown.",
+            "Choose the options.",
+            "Copy the HTML."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Headings, emphasis, links, images, lists, task lists, tables, blockquotes and code blocks are converted; raw HTML is escaped so the output is safe." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/xml-to-json","/xml-validator"],
+    },
+    "/markdown-formatter": {
+        toolName: "Markdown Formatter",
+        pagePath: "/markdown-formatter",
+        what: "Tidy Markdown: consistent list markers, heading spacing and numbering.",
+        steps: [
+            "Paste Markdown.",
+            "Pick the bullet style.",
+            "Copy the formatted Markdown."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Headings get a space after # and blank lines around them, bullets are unified, numbered lists are renumbered and trailing spaces removed; code blocks are left untouched." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/xml-validator","/xpath-tester"],
+    },
+    "/markdown-editor": {
+        toolName: "Markdown Editor",
+        pagePath: "/markdown-editor",
+        what: "Write Markdown with a live preview. Your draft is saved in this browser only.",
+        steps: [
+            "Type Markdown on the left.",
+            "See the preview on the right.",
+            "Download as .md or HTML."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The preview uses a safe Markdown renderer that escapes raw HTML; drafts are kept in your browser's local storage." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pomodoro-timer","/browser-info"],
+    },
+    "/timestamp-converter": {
+        toolName: "Timestamp Converter",
+        pagePath: "/timestamp-converter",
+        what: "Convert Unix timestamps to readable dates and dates to timestamps.",
+        steps: [
+            "Enter a timestamp or a date.",
+            "Read it in UTC, ISO 8601 and your local time."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Numbers with 11 or more digits are treated as milliseconds; dates are parsed by the browser." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: [],
+    },
+    "/resolution-calculator": {
+        toolName: "Resolution Calculator",
+        pagePath: "/resolution-calculator",
+        what: "Calculate aspect ratio, megapixels and pixel density for a screen resolution.",
+        steps: [
+            "Enter the width and height.",
+            "Optionally enter the screen's diagonal size.",
+            "Read the ratio, megapixels and PPI."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "PPI is the diagonal in pixels (√(w² + h²)) divided by the diagonal in inches." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/scientific-calculator-pro","/cash-flow-forecast"],
+    },
+    "/matrix-calculator": {
+        toolName: "Matrix Calculator",
+        pagePath: "/matrix-calculator",
+        what: "Add, subtract, multiply, transpose and invert matrices and find determinants.",
+        steps: [
+            "Enter matrix A, one row per line.",
+            "Enter matrix B if the operation needs it.",
+            "Choose an operation and read the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Determinants and inverses use Gaussian elimination with partial pivoting." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/cash-flow-forecast","/business-model-canvas"],
+    },
+    "/printable-calendar": {
+        toolName: "Printable Calendar",
+        pagePath: "/printable-calendar",
+        what: "Generate a printable monthly or yearly calendar.",
+        steps: [
+            "Choose the year and month.",
+            "Pick the first day of the week.",
+            "Press Run, then print or copy."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each month is laid out in weeks starting on your chosen day, using the Gregorian calendar." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/business-model-canvas","/email-signature-generator"],
+    },
+    "/scientific-calculator-pro": {
+        toolName: "Scientific Calculator Pro",
+        pagePath: "/scientific-calculator-pro",
+        what: "A scientific calculator with variables, constants and multi-line worksheets.",
+        steps: [
+            "Type expressions, one per line.",
+            "Assign variables with x = 5 and reuse them.",
+            "Read each result; ans is the previous one."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each line is evaluated by a safe expression parser (no eval) with trig, logs, powers, factorials, constants and your own variables." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/email-signature-generator","/csv-splitter"],
+    },
+    "/cash-flow-forecast": {
+        toolName: "Cash Flow Forecast",
+        pagePath: "/cash-flow-forecast",
+        what: "Forecast monthly cash flow and runway from income, expenses and growth.",
+        steps: [
+            "Enter starting cash, income and expenses.",
+            "Add monthly growth rates.",
+            "Press Run to see the forecast and runway."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each month's income and expenses grow by their monthly rate and the net is added to the running balance." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-splitter","/yaml-json-converter"],
+    },
+    "/business-model-canvas": {
+        toolName: "Business Model Canvas",
+        pagePath: "/business-model-canvas",
+        what: "Fill in the nine blocks of a Business Model Canvas and export it as Markdown.",
+        steps: [
+            "Fill in each block (separate items with ;).",
+            "Press Run.",
+            "Copy the Markdown canvas."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The nine standard blocks are listed in order, and any empty blocks are flagged." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/yaml-json-converter","/resolution-calculator"],
+    },
+    "/email-signature-generator": {
+        toolName: "Email Signature Generator",
+        pagePath: "/email-signature-generator",
+        what: "Create a clean HTML email signature for Gmail, Outlook and Apple Mail.",
+        steps: [
+            "Fill in your details.",
+            "Press Run.",
+            "Paste the HTML into your email signature settings."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The signature is a small table with inline styles, which email clients render consistently." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/resolution-calculator","/matrix-calculator"],
+    },
+    "/browser-info": {
+        toolName: "Browser Info",
+        pagePath: "/browser-info",
+        what: "See your browser, screen, preferences and supported features. Nothing is sent anywhere.",
+        steps: [
+            "Open the page.",
+            "Read your browser and device details.",
+            "Copy them for a bug report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Everything is read locally from browser APIs such as navigator, screen and matchMedia." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pomodoro-timer","/markdown-editor"],
+    },
+    "/keyboard-event-inspector": {
+        toolName: "Keyboard Event Inspector",
+        pagePath: "/keyboard-event-inspector",
+        what: "Press any key to see its key, code, keyCode, location and modifiers.",
+        steps: [
+            "Focus the capture area.",
+            "Press keys or shortcuts.",
+            "Read the event properties."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Shows the KeyboardEvent properties your code receives: key, code, the legacy keyCode, location and modifier keys." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/markdown-editor","/browser-info"],
+    },
+    "/csv-splitter": {
+        toolName: "CSV Splitter",
+        pagePath: "/csv-splitter",
+        what: "Split a large CSV into smaller files by rows or number of parts.",
+        steps: [
+            "Paste CSV with a header row.",
+            "Choose rows per file or number of files.",
+            "Copy each part."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Rows are divided into consecutive chunks, each optionally starting with the header row." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/scientific-calculator-pro","/cash-flow-forecast"],
+    },
+    "/box-shadow-generator": {
+        toolName: "Box Shadow Generator",
+        pagePath: "/box-shadow-generator",
+        what: "Design CSS box shadows with a live preview.",
+        steps: [
+            "Adjust the shadow controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "box-shadow takes x and y offsets, blur, spread and a colour; the opacity is applied to the colour as rgb() with alpha." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/text-shadow-generator","/border-radius-generator"],
+    },
+    "/text-shadow-generator": {
+        toolName: "Text Shadow Generator",
+        pagePath: "/text-shadow-generator",
+        what: "Create CSS text shadows with a live preview.",
+        steps: [
+            "Adjust the shadow controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "text-shadow takes x and y offsets, a blur radius and a colour." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/border-radius-generator","/dashed-border-generator"],
+    },
+    "/border-radius-generator": {
+        toolName: "Border Radius Generator",
+        pagePath: "/border-radius-generator",
+        what: "Set each corner's radius and copy the CSS border-radius.",
+        steps: [
+            "Adjust the corner controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Four equal corners collapse to one value; otherwise the order is top-left, top-right, bottom-right, bottom-left." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/dashed-border-generator","/css-triangle-generator"],
+    },
+    "/dashed-border-generator": {
+        toolName: "Dashed Border Generator",
+        pagePath: "/dashed-border-generator",
+        what: "Create dashed borders with custom dash length, gap and corner radius.",
+        steps: [
+            "Adjust the border controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The border is drawn by an inline SVG background with stroke-dasharray, which gives exact control over dashes and gaps." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-triangle-generator","/css-gradient-generator"],
+    },
+    "/css-triangle-generator": {
+        toolName: "CSS Triangle Generator",
+        pagePath: "/css-triangle-generator",
+        what: "Make pure-CSS triangles pointing in any direction.",
+        steps: [
+            "Adjust the triangle controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A zero-size element with three transparent borders and one coloured border draws a triangle." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-gradient-generator","/gradient-text-generator"],
+    },
+    "/css-gradient-generator": {
+        toolName: "CSS Gradient Generator",
+        pagePath: "/css-gradient-generator",
+        what: "Build linear, radial and conic CSS gradients with up to four colours.",
+        steps: [
+            "Adjust the gradient controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Colour stops are listed with their positions; linear uses the angle, conic starts from it and radial spreads from the centre." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gradient-text-generator","/mesh-gradient-generator"],
+    },
+    "/gradient-text-generator": {
+        toolName: "Gradient Text Generator",
+        pagePath: "/gradient-text-generator",
+        what: "Fill text with a CSS gradient using background-clip.",
+        steps: [
+            "Adjust the gradient controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The gradient is painted as the background and clipped to the text with background-clip: text and a transparent text fill." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/mesh-gradient-generator","/css-pattern-generator"],
+    },
+    "/mesh-gradient-generator": {
+        toolName: "Mesh Gradient Generator",
+        pagePath: "/mesh-gradient-generator",
+        what: "Create soft mesh gradients from layered radial gradients.",
+        steps: [
+            "Adjust the mesh controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Four radial gradients anchored at the corners fade into each other over the base colour." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-pattern-generator","/css-noise-generator"],
+    },
+    "/css-pattern-generator": {
+        toolName: "CSS Pattern Generator",
+        pagePath: "/css-pattern-generator",
+        what: "Generate dot, grid, stripe, checkerboard and zigzag CSS background patterns.",
+        steps: [
+            "Adjust the pattern controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each pattern is built from repeating CSS gradients, so it needs no image files." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-noise-generator","/noise-texture-generator"],
+    },
+    "/css-noise-generator": {
+        toolName: "CSS Noise Generator",
+        pagePath: "/css-noise-generator",
+        what: "Add a film-grain noise texture to any background with CSS.",
+        steps: [
+            "Adjust the noise controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "An inline SVG feTurbulence filter is layered over the base colour as a background image." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/noise-texture-generator","/background-generator"],
+    },
+    "/noise-texture-generator": {
+        toolName: "Noise Texture Generator",
+        pagePath: "/noise-texture-generator",
+        what: "Generate tileable SVG noise textures for backgrounds.",
+        steps: [
+            "Adjust the noise controls.",
+            "Check the preview.",
+            "Download the SVG tile."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The texture is an SVG feTurbulence filter with stitchTiles, so the tile repeats seamlessly." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/background-generator","/glassmorphism-generator"],
+    },
+    "/background-generator": {
+        toolName: "Background Generator",
+        pagePath: "/background-generator",
+        what: "Generate aurora, sunset, spotlight and wave CSS backgrounds.",
+        steps: [
+            "Adjust the background controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each style layers CSS gradients; no images are used." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/glassmorphism-generator","/neumorphism-generator"],
+    },
+    "/glassmorphism-generator": {
+        toolName: "Glassmorphism Generator",
+        pagePath: "/glassmorphism-generator",
+        what: "Create frosted-glass CSS cards with backdrop blur.",
+        steps: [
+            "Adjust the glass controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "backdrop-filter blurs what is behind the element, and a translucent background and light border give the glass edge." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/neumorphism-generator","/neo-brutalism-generator"],
+    },
+    "/neumorphism-generator": {
+        toolName: "Neumorphism Generator",
+        pagePath: "/neumorphism-generator",
+        what: "Generate soft-UI neumorphic shadows for flat, concave, convex and pressed shapes.",
+        steps: [
+            "Adjust the shadow controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A darker and a lighter shadow are cast in opposite directions from the surface colour." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/neo-brutalism-generator","/css-button-generator"],
+    },
+    "/neo-brutalism-generator": {
+        toolName: "Neo Brutalism Generator",
+        pagePath: "/neo-brutalism-generator",
+        what: "Create bold neo-brutalist boxes and buttons with hard shadows.",
+        steps: [
+            "Adjust the style controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A solid border plus an unblurred offset box-shadow gives the flat, high-contrast look." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-button-generator","/scrollbar-styler"],
+    },
+    "/css-button-generator": {
+        toolName: "CSS Button Generator",
+        pagePath: "/css-button-generator",
+        what: "Design CSS buttons with hover and focus styles.",
+        steps: [
+            "Adjust the button controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The CSS includes the button, a hover lift and a visible focus outline for keyboard users." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/scrollbar-styler","/clip-path-maker"],
+    },
+    "/scrollbar-styler": {
+        toolName: "Scrollbar Styler",
+        pagePath: "/scrollbar-styler",
+        what: "Style scrollbars with CSS for Chrome, Edge, Safari and Firefox.",
+        steps: [
+            "Adjust the scrollbar controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "It outputs both the standard scrollbar-color and scrollbar-width properties and the ::-webkit-scrollbar rules." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/clip-path-maker","/css-loader-generator"],
+    },
+    "/clip-path-maker": {
+        toolName: "Clip Path Maker",
+        pagePath: "/clip-path-maker",
+        what: "Clip elements into triangles, stars, hexagons and custom polygons.",
+        steps: [
+            "Adjust the shape controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "clip-path hides everything outside the shape; polygons use percentage points relative to the element." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-loader-generator","/css-keyframes-generator"],
+    },
+    "/css-loader-generator": {
+        toolName: "CSS Loader Generator",
+        pagePath: "/css-loader-generator",
+        what: "Create pure-CSS loading spinners, dots, bars and pulses.",
+        steps: [
+            "Adjust the loader controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each loader is a few elements animated with CSS @keyframes; no JavaScript or images." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-keyframes-generator","/cubic-bezier-editor"],
+    },
+    "/css-keyframes-generator": {
+        toolName: "CSS Keyframes Generator",
+        pagePath: "/css-keyframes-generator",
+        what: "Generate CSS @keyframes animations like fade, slide, bounce and shake.",
+        steps: [
+            "Adjust the animation controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The @keyframes rule and an animation shorthand are generated together." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/cubic-bezier-editor","/css-grid-generator"],
+    },
+    "/cubic-bezier-editor": {
+        toolName: "Cubic Bezier Editor",
+        pagePath: "/cubic-bezier-editor",
+        what: "Design custom CSS easing curves with cubic-bezier().",
+        steps: [
+            "Adjust the curve controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The two control points shape how progress changes over time; y values outside 0-1 create overshoot." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-grid-generator","/flexbox-playground"],
+    },
+    "/css-grid-generator": {
+        toolName: "CSS Grid Generator",
+        pagePath: "/css-grid-generator",
+        what: "Generate CSS grid layouts with columns, rows and gaps.",
+        steps: [
+            "Adjust the grid controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "grid-template-columns uses repeat() with equal fractions, or auto-fill with minmax() for a responsive grid." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/flexbox-playground","/svg-blob-generator"],
+    },
+    "/flexbox-playground": {
+        toolName: "Flexbox Playground",
+        pagePath: "/flexbox-playground",
+        what: "Experiment with flexbox direction, wrap, justify, align and gap.",
+        steps: [
+            "Adjust the flexbox controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each control maps to one flex container property, and the preview shows how the items respond." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-blob-generator","/css-blob-generator"],
+    },
+    "/svg-blob-generator": {
+        toolName: "SVG Blob Generator",
+        pagePath: "/svg-blob-generator",
+        what: "Generate random organic SVG blob shapes.",
+        steps: [
+            "Adjust the blob controls.",
+            "Change the seed for new shapes.",
+            "Download the SVG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Points are placed around a circle at random distances, then joined with smooth quadratic curves." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-blob-generator","/svg-wave-generator"],
+    },
+    "/css-blob-generator": {
+        toolName: "CSS Blob Generator",
+        pagePath: "/css-blob-generator",
+        what: "Make organic blob shapes with pure CSS border-radius.",
+        steps: [
+            "Adjust the blob controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The eight-value border-radius syntax gives each corner its own horizontal and vertical radius." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-wave-generator","/pattern-generator"],
+    },
+    "/svg-wave-generator": {
+        toolName: "SVG Wave Generator",
+        pagePath: "/svg-wave-generator",
+        what: "Generate layered SVG wave dividers for page sections.",
+        steps: [
+            "Adjust the wave controls.",
+            "Check the preview.",
+            "Download the SVG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each layer is a path of quadratic curves alternating above and below a baseline, with increasing opacity." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pattern-generator","/css-filter-from-color"],
+    },
+    "/pattern-generator": {
+        toolName: "Pattern Generator",
+        pagePath: "/pattern-generator",
+        what: "Create seamless SVG patterns of circles, squares, lines and waves.",
+        steps: [
+            "Choose a shape and tile size.",
+            "Pick colours.",
+            "Download the SVG pattern."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "An SVG <pattern> tile is repeated across the canvas; use the SVG as a repeating background." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-filter-from-color","/dark-mode-palette-generator"],
+    },
+    "/css-filter-from-color": {
+        toolName: "CSS Filter From Color",
+        pagePath: "/css-filter-from-color",
+        what: "Find the CSS filter that turns a black icon into any colour.",
+        steps: [
+            "Pick the target colour.",
+            "Check the preview against the target.",
+            "Copy the filter."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A search tries combinations of invert, sepia, saturate, hue-rotate, brightness and contrast until black matches the target colour." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/dark-mode-palette-generator","/box-shadow-generator"],
+    },
+    "/dark-mode-palette-generator": {
+        toolName: "Dark Mode Palette Generator",
+        pagePath: "/dark-mode-palette-generator",
+        what: "Generate light and dark theme CSS variables from a brand colour.",
+        steps: [
+            "Pick your brand colour.",
+            "Choose a neutral tone.",
+            "Copy the CSS variables."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Light and dark sets of background, surface, text, muted, border and primary variables are output for prefers-color-scheme and a data-theme toggle." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/box-shadow-generator","/text-shadow-generator"],
+    },
+    "/wav-to-mp3": {
+        toolName: "WAV To MP3",
+        pagePath: "/wav-to-mp3",
+        what: "Convert WAV audio to MP3 in your browser. Files stay on this device.",
+        steps: [
+            "Choose a WAV file.",
+            "Pick a bitrate.",
+            "Download the MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The audio is decoded by the browser and encoded to MP3 with a JavaScript LAME encoder, entirely on your device." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/m4a-to-mp3","/ogg-to-mp3"],
+    },
+    "/ogg-to-mp3": {
+        toolName: "OGG To MP3",
+        pagePath: "/ogg-to-mp3",
+        what: "Convert OGG and Opus audio to MP3 in your browser. Files stay on this device.",
+        steps: [
+            "Choose an OGG file.",
+            "Pick a bitrate.",
+            "Download the MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The audio is decoded by the browser and encoded to MP3 with a JavaScript LAME encoder, entirely on your device." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/wav-to-mp3","/m4a-to-mp3"],
+    },
+    "/m4a-to-mp3": {
+        toolName: "M4A To MP3",
+        pagePath: "/m4a-to-mp3",
+        what: "Convert M4A and AAC audio to MP3 in your browser. Files stay on this device.",
+        steps: [
+            "Choose an M4A file.",
+            "Pick a bitrate.",
+            "Download the MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The audio is decoded by the browser and encoded to MP3 with a JavaScript LAME encoder, entirely on your device." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/ogg-to-mp3","/wav-to-mp3"],
+    },
+    "/mp3-to-wav": {
+        toolName: "MP3 To WAV",
+        pagePath: "/mp3-to-wav",
+        what: "Convert MP3 audio to uncompressed WAV in your browser. Files stay on this device.",
+        steps: [
+            "Choose an MP3 file.",
+            "Keep WAV selected.",
+            "Convert and download."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the MP3 and writes the samples as 16-bit PCM WAV on your device." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/webm-to-mp4","/mp4-to-webm"],
+    },
+    "/mp4-to-webm": {
+        toolName: "MP4 To WebM",
+        pagePath: "/mp4-to-webm",
+        what: "Convert MP4 video to WebM in your browser. Files stay on this device.",
+        steps: [
+            "Choose an MP4 file.",
+            "Pick resolution and quality.",
+            "Convert and download the WebM."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The video is played into a canvas and re-recorded with the browser's MediaRecorder as VP9 or VP8 WebM." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/mp3-to-wav","/mov-to-mp4"],
+    },
+    "/mov-to-mp4": {
+        toolName: "MOV To MP4",
+        pagePath: "/mov-to-mp4",
+        what: "Convert MOV video to MP4 in your browser. Files stay on this device.",
+        steps: [
+            "Choose a MOV file.",
+            "Pick resolution and quality.",
+            "Convert and download the MP4."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The video is re-recorded with the browser's MediaRecorder; MP4 output needs a browser that can record H.264 (Chrome, Edge or Safari)." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/mp4-to-webm","/webm-to-mp4"],
+    },
+    "/webm-to-mp4": {
+        toolName: "WebM To MP4",
+        pagePath: "/webm-to-mp4",
+        what: "Convert WebM video to MP4 in your browser. Files stay on this device.",
+        steps: [
+            "Choose a WebM file.",
+            "Pick resolution and quality.",
+            "Convert and download the MP4."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The video is re-recorded with the browser's MediaRecorder; MP4 output needs a browser that can record H.264 (Chrome, Edge or Safari)." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/mov-to-mp4","/mp3-to-wav"],
+    },
     "/ratio-calculator": {
         toolName: "Ratio Calculator",
         pagePath: "/ratio-calculator",

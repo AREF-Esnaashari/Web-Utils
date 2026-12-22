@@ -1,15 +1,39 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { scientificCalculatorPro } from "@/lib/tools/calc";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { calculateWithVariables } from "@/lib/extra-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "angle",
+        "label": "Angles",
+        "kind": "select",
+        "defaultValue": "deg",
+        "options": [
+            {
+                "value": "deg",
+                "label": "Degrees"
+            },
+            {
+                "value": "rad",
+                "label": "Radians"
+            }
+        ]
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "stats", rows: calculateWithVariables(text, values) };
+}
 
 export function ScientificCalculatorProPage() {
     return (
-        <FormTool
+        <LiveTextTool
             name="Scientific Calculator Pro"
-            description="Scientific Calculator Pro calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => scientificCalculatorPro(fields)}
+            description="A scientific calculator with variables, constants and multi-line worksheets."
+            options={OPTIONS}
+            compute={compute}
+            filename="scientific-calculator-pro.txt"
         />
     );
 }

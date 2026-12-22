@@ -1,15 +1,37 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { darkModePaletteGenerator } from "@/lib/tools/design";
+import { CssPreviewTool, type CssPreviewField } from "@/components/tool-kit/css-preview-tool";
+import { darkModePalette } from "@/lib/css-generators";
+
+const FIELDS: CssPreviewField[] = [
+    {
+        "id": "brand",
+        "label": "Brand colour",
+        "defaultValue": "#6366f1",
+        "kind": "color"
+    },
+    {
+        "id": "tone",
+        "label": "Neutral tone",
+        "defaultValue": "neutral",
+        "kind": "select",
+        "options": [
+            {
+                "value": "neutral",
+                "label": "neutral"
+            },
+            {
+                "value": "warm",
+                "label": "warm"
+            },
+            {
+                "value": "cool",
+                "label": "cool"
+            }
+        ]
+    }
+];
 
 export function DarkModePaletteGeneratorPage() {
-    return (
-        <FormTool
-            name="Dark Mode Palette Generator"
-            description="Dark Mode Palette Generator generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => darkModePaletteGenerator(fields)}
-        />
-    );
+    return <CssPreviewTool name="Dark Mode Palette Generator" description="Generate light and dark theme CSS variables from a brand colour." fields={FIELDS} generate={darkModePalette} filename="dark-mode-palette-generator.css" />;
 }

@@ -1,15 +1,7 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { estTimeNow } from "@/lib/tools/calc";
+import { LiveClockTool } from "@/components/tool-kit/live-clock-tool";
 
 export function EstTimeNowPage() {
-    return (
-        <FormTool
-            name="Est Time Now"
-            description="Est Time Now calculates the result in this browser. Nothing is uploaded."
-            fields={[]}
-            calculate={(fields) => estTimeNow(fields)}
-        />
-    );
+    return <LiveClockTool name="EST Time Now" description="See the current time in Eastern Time (EST/EDT), live." zone="America/New_York" zoneLabel="Eastern Time (New York)" compareZones={[{"zone":"America/Los_Angeles","label":"Los Angeles (Pacific)"},{"zone":"America/Chicago","label":"Chicago (Central)"},{"zone":"UTC","label":"UTC"},{"zone":"Europe/London","label":"London"},{"zone":"Asia/Kolkata","label":"India"},{"zone":"Asia/Tokyo","label":"Tokyo"}]} />;
 }
