@@ -1,12 +1,7 @@
 "use client";
 
-import { ComingSoonTool } from "@/components/tool-kit/coming-soon";
+import { VideoConverterPage } from "@/components/tool-kit/video-converter-tool";
 
 export function WebmToMp4Page() {
-    return (
-        <ComingSoonTool
-            name="Webm To MP4"
-            description="Webm To MP4 works with audio or video in this browser."
-        />
-    );
+    return <VideoConverterPage name="WebM To MP4" description="Convert WebM video to MP4 in your browser. Files stay on this device." defaultFormat="mp4" />;
 }

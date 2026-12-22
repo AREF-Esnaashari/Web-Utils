@@ -1,15 +1,67 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { cssPatternGenerator } from "@/lib/tools/design";
+import { CssPreviewTool, type CssPreviewField } from "@/components/tool-kit/css-preview-tool";
+import { backgroundPattern } from "@/lib/css-generators";
+
+const FIELDS: CssPreviewField[] = [
+    {
+        "id": "pattern",
+        "label": "Pattern",
+        "defaultValue": "dots",
+        "kind": "select",
+        "options": [
+            {
+                "value": "dots",
+                "label": "dots"
+            },
+            {
+                "value": "grid",
+                "label": "grid"
+            },
+            {
+                "value": "stripes",
+                "label": "stripes"
+            },
+            {
+                "value": "checkerboard",
+                "label": "checkerboard"
+            },
+            {
+                "value": "zigzag",
+                "label": "zigzag"
+            },
+            {
+                "value": "diagonal",
+                "label": "diagonal"
+            },
+            {
+                "value": "cross",
+                "label": "cross"
+            }
+        ]
+    },
+    {
+        "id": "size",
+        "label": "Size",
+        "defaultValue": "24",
+        "kind": "number",
+        "min": 4,
+        "max": 200
+    },
+    {
+        "id": "color",
+        "label": "Pattern colour",
+        "defaultValue": "#6366f1",
+        "kind": "color"
+    },
+    {
+        "id": "background",
+        "label": "Background",
+        "defaultValue": "#eef2ff",
+        "kind": "color"
+    }
+];
 
 export function CssPatternGeneratorPage() {
-    return (
-        <FormTool
-            name="CSS Pattern Generator"
-            description="CSS Pattern Generator generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => cssPatternGenerator(fields)}
-        />
-    );
+    return <CssPreviewTool name="CSS Pattern Generator" description="Generate dot, grid, stripe, checkerboard and zigzag CSS background patterns." fields={FIELDS} generate={backgroundPattern} filename="css-pattern-generator.css" />;
 }

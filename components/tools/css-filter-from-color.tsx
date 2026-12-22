@@ -1,15 +1,25 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { cssFilterFromColor } from "@/lib/tools/design";
+import { CssPreviewTool, type CssPreviewField } from "@/components/tool-kit/css-preview-tool";
+import { cssFilterFromColor } from "@/lib/css-generators";
+
+const FIELDS: CssPreviewField[] = [
+    {
+        "id": "color",
+        "label": "Target colour",
+        "defaultValue": "#e11d48",
+        "kind": "color"
+    },
+    {
+        "id": "seed",
+        "label": "Attempt",
+        "defaultValue": "1",
+        "kind": "number",
+        "min": 1,
+        "max": 999
+    }
+];
 
 export function CssFilterFromColorPage() {
-    return (
-        <FormTool
-            name="CSS Filter From Color"
-            description="CSS Filter From Color generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => cssFilterFromColor(fields)}
-        />
-    );
+    return <CssPreviewTool name="CSS Filter From Color" description="Find the CSS filter that turns a black icon into any colour." fields={FIELDS} generate={cssFilterFromColor} filename="css-filter-from-color.css" />;
 }

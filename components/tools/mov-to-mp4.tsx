@@ -1,12 +1,7 @@
 "use client";
 
-import { ComingSoonTool } from "@/components/tool-kit/coming-soon";
+import { VideoConverterPage } from "@/components/tool-kit/video-converter-tool";
 
 export function MovToMp4Page() {
-    return (
-        <ComingSoonTool
-            name="MOV To MP4"
-            description="MOV To MP4 works with audio or video in this browser."
-        />
-    );
+    return <VideoConverterPage name="MOV To MP4" description="Convert MOV video to MP4 in your browser. Files stay on this device." defaultFormat="mp4" />;
 }

@@ -1,15 +1,39 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { scrollbarStyler } from "@/lib/tools/design";
+import { CssPreviewTool, type CssPreviewField } from "@/components/tool-kit/css-preview-tool";
+import { scrollbarStyle } from "@/lib/css-generators";
+
+const FIELDS: CssPreviewField[] = [
+    {
+        "id": "thumb",
+        "label": "Thumb colour",
+        "defaultValue": "#6366f1",
+        "kind": "color"
+    },
+    {
+        "id": "track",
+        "label": "Track colour",
+        "defaultValue": "#e5e7eb",
+        "kind": "color"
+    },
+    {
+        "id": "width",
+        "label": "Width",
+        "defaultValue": "10",
+        "kind": "number",
+        "min": 2,
+        "max": 30
+    },
+    {
+        "id": "radius",
+        "label": "Thumb radius",
+        "defaultValue": "8",
+        "kind": "number",
+        "min": 0,
+        "max": 15
+    }
+];
 
 export function ScrollbarStylerPage() {
-    return (
-        <FormTool
-            name="Scrollbar Styler"
-            description="Scrollbar Styler generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => scrollbarStyler(fields)}
-        />
-    );
+    return <CssPreviewTool name="Scrollbar Styler" description="Style scrollbars with CSS for Chrome, Edge, Safari and Firefox." fields={FIELDS} generate={scrollbarStyle} filename="scrollbar-styler.css" />;
 }
