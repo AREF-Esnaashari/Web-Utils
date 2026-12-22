@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/sort-lines",
     title: "Sort Lines",
-    description: "Sort Lines runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Sort lines alphabetically, naturally, numerically or by length, ascending or descending. Free, private and runs in your browser with no signup.",
     keywords: [
         "sort lines",
         "sort",
@@ -20,10 +20,13 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Sort Lines",
+        "Alphabetical, natural, numeric and length sorting",
+        "Ascending or descending order",
+        "Optional case-sensitive comparison",
+        "Remove empty lines while sorting",
+        "Live output with copy and download",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Text never leaves your device",
         "Free, no signup",
     ],
 };
