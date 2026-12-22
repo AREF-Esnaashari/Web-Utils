@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/emoji-picker",
     title: "Emoji Picker",
-    description: "Emoji Picker runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Search and copy emoji by name or keyword, with skin tones, code points and HTML entities. Free, private and runs in your browser.",
     keywords: [
         "emoji picker",
         "emoji",
@@ -20,9 +20,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Build social and marketing assets with Emoji Picker",
+        "300+ emoji in 9 categories",
+        "Keyword search and skin tones",
+        "Copy emoji, code point or entity",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
         "Nothing is uploaded",
         "Free, no signup",
     ],
