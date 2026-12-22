@@ -16,7 +16,7 @@ const HEAVY_MARKERS = [
     { id: "monaco-editor", re: /monaco-editor/ },
     { id: "pyodide", re: /loadPyodide|cdn\.jsdelivr\.net\/pyodide/ },
     { id: "mermaid", re: /mermaid/ },
-    { id: "sql.js", re: /sql-wasm|initSqlJs/ },
+    { id: "sqlite wasm", re: /sql_bg\.wasm|sql-wasm|initSqlJs/ },
     { id: "mp4-muxer", re: /mp4-muxer|ArrayBufferTarget/ },
     { id: "password-wasm", re: /brute_force_batch|generate_passphrase/ },
     { id: "js-interpreter", re: /js-interpreter/ },
