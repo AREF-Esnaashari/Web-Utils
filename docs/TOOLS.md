@@ -898,6 +898,32 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **GIF Resizer Optimizer** (/gif-resizer-optimizer): Resize animated GIFs and shrink them by reducing colours or frames. Processing stays in the browser.
 - **Add Text To GIF** (/add-text-to-gif): Add a meme-style caption to every frame of a GIF. Processing stays in the browser.
 - **Extract Audio From Video** (/extract-audio-from-video): Pull the soundtrack out of a video as an MP3 file. Processing stays in the browser.
+- **Stitch Screenshots Vertical** (/stitch-screenshots-vertical): Join screenshots top to bottom into one tall image. Processing stays in the browser.
+- **Stitch Images Horizontal** (/stitch-images-horizontal): Join images side by side into one wide image. Processing stays in the browser.
+- **Photo Collage Maker** (/photo-collage-maker): Arrange photos in a grid collage. Processing stays in the browser.
+- **Contact Sheet** (/contact-sheet): Make a contact sheet of many images with their file names. Processing stays in the browser.
+- **Image Splitter** (/image-splitter): Split an image into a grid of tiles, for example for Instagram grids. Processing stays in the browser.
+- **Poster Splitter** (/poster-splitter): Split a large image into printable pages with an overlap for gluing. Processing stays in the browser.
+- **Batch Image Resizer** (/batch-image-resizer): Resize many images at once by size or percentage. Processing stays in the browser.
+- **Batch Image Converter** (/batch-image-converter): Convert many images to PNG, JPG or WebP at once. Processing stays in the browser.
+- **Batch Image Compressor** (/batch-image-compressor): Compress many images at once. Processing stays in the browser.
+- **Batch Image Rotate** (/batch-image-rotate): Rotate or flip many images at once. Processing stays in the browser.
+- **Batch Crop To Ratio** (/batch-crop-to-ratio): Crop many images to the same aspect ratio. Processing stays in the browser.
+- **Batch Image Transform** (/batch-image-transform): Apply a chain of filters to many images, like grayscale then resize. Processing stays in the browser.
+- **Compress Image To Size** (/compress-image-to-size): Compress an image to a target size such as 100 KB. Processing stays in the browser.
+- **Image Overlay** (/image-overlay): Layer one image over another with opacity and blend modes. Processing stays in the browser.
+- **Add Logo To Image** (/add-logo-to-image): Put your logo on a photo in any corner. Processing stays in the browser.
+- **Image Watermark** (/image-watermark): Watermark images with text or a logo, single or tiled. Processing stays in the browser.
+- **Add Text To Image** (/add-text-to-image): Write text on an image with outline, colour and position. Processing stays in the browser.
+- **Add Caption To Image** (/add-caption-to-image): Add a caption bar above or below a photo. Processing stays in the browser.
+- **Meme Generator** (/meme-generator): Make classic memes with top and bottom text. Processing stays in the browser.
+- **Image DPI Changer** (/image-dpi-changer): Change the DPI stored in PNG and JPG files without resampling. Processing stays in the browser.
+- **Image Steganography** (/image-steganography): Hide a secret text message inside an image, or reveal one. Processing stays in the browser.
+- **App Icon Generator** (/app-icon-generator): Generate iOS, Android and web app icons from one image. Processing stays in the browser.
+- **Passport Photo Maker** (/passport-photo-maker): Make passport and visa photos at the right size, with a 6×4 print sheet. Processing stays in the browser.
+- **Image To SVG Tracer** (/image-to-svg-tracer): Convert logos, icons and pixel art into SVG vector files. Processing stays in the browser.
+- **Signature Extractor** (/signature-extractor): Turn a photo of a signature into a clean transparent PNG. Processing stays in the browser.
+- **Screenshot Studio** (/screenshot-studio): Make screenshots look polished with a gradient background, padding, rounded corners and shadow. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.

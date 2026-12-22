@@ -1,16 +1,36 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { signatureExtractor } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "threshold",
+        "label": "Paper threshold (%)",
+        "defaultValue": "60",
+        "kind": "range",
+        "min": 20,
+        "max": 95
+    },
+    {
+        "id": "recolor",
+        "label": "Change ink colour",
+        "defaultValue": "false",
+        "kind": "checkbox"
+    },
+    {
+        "id": "color",
+        "label": "Ink colour",
+        "defaultValue": "#1e3a8a",
+        "kind": "color"
+    },
+    {
+        "id": "crop",
+        "label": "Crop to signature",
+        "defaultValue": "true",
+        "kind": "checkbox"
+    }
+];
 
 export function SignatureExtractorPage() {
-    return (
-        <FileTool
-            name="Signature Extractor"
-            description="Signature Extractor edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => signatureExtractor(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Signature Extractor" description="Turn a photo of a signature into a clean transparent PNG." controls={CONTROLS} filter="signature" defaultFormat="png" />;
 }

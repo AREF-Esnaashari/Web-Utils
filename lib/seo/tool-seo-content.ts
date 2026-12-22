@@ -29,6 +29,474 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/stitch-screenshots-vertical": {
+        toolName: "Stitch Screenshots Vertical",
+        pagePath: "/stitch-screenshots-vertical",
+        what: "Join screenshots top to bottom into one tall image.",
+        steps: [
+            "Choose screenshots in order.",
+            "Set the gap and background.",
+            "Download the stitched image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Images are scaled to the widest width and drawn one below another on a single canvas." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/stitch-images-horizontal","/photo-collage-maker"],
+    },
+    "/stitch-images-horizontal": {
+        toolName: "Stitch Images Horizontal",
+        pagePath: "/stitch-images-horizontal",
+        what: "Join images side by side into one wide image.",
+        steps: [
+            "Choose images in order.",
+            "Set the gap and background.",
+            "Download the stitched image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Images are scaled to the tallest height and placed left to right on one canvas." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/photo-collage-maker","/contact-sheet"],
+    },
+    "/photo-collage-maker": {
+        toolName: "Photo Collage Maker",
+        pagePath: "/photo-collage-maker",
+        what: "Arrange photos in a grid collage.",
+        steps: [
+            "Choose 2 to 36 photos.",
+            "Pick the size, gap and corners.",
+            "Download the collage."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Photos are placed in an even grid, each cropped to fill its cell, on a canvas of the chosen size." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/contact-sheet","/image-splitter"],
+    },
+    "/contact-sheet": {
+        toolName: "Contact Sheet",
+        pagePath: "/contact-sheet",
+        what: "Make a contact sheet of many images with their file names.",
+        steps: [
+            "Choose the images.",
+            "Set the columns and thumbnail size.",
+            "Download the sheet."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each image is fitted into a square thumbnail with its file name underneath, in a grid." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-splitter","/poster-splitter"],
+    },
+    "/image-splitter": {
+        toolName: "Image Splitter",
+        pagePath: "/image-splitter",
+        what: "Split an image into a grid of tiles, for example for Instagram grids.",
+        steps: [
+            "Choose an image.",
+            "Set the rows and columns.",
+            "Download the tiles."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is divided into equal rectangles, each saved as its own file." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/poster-splitter","/batch-image-resizer"],
+    },
+    "/poster-splitter": {
+        toolName: "Poster Splitter",
+        pagePath: "/poster-splitter",
+        what: "Split a large image into printable pages with an overlap for gluing.",
+        steps: [
+            "Choose a large image.",
+            "Set the number of pages and overlap.",
+            "Print each tile and glue them together."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is cut into a grid; each tile extends into its neighbours by the overlap so the pages can be aligned." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/batch-image-resizer","/batch-image-converter"],
+    },
+    "/batch-image-resizer": {
+        toolName: "Batch Image Resizer",
+        pagePath: "/batch-image-resizer",
+        what: "Resize many images at once by size or percentage.",
+        steps: [
+            "Choose the images.",
+            "Set the options.",
+            "Download the results (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Every image is resampled with the browser's high-quality scaler and re-encoded." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/batch-image-converter","/batch-image-compressor"],
+    },
+    "/batch-image-converter": {
+        toolName: "Batch Image Converter",
+        pagePath: "/batch-image-converter",
+        what: "Convert many images to PNG, JPG or WebP at once.",
+        steps: [
+            "Choose the images.",
+            "Set the options.",
+            "Download the results (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each image is decoded and re-encoded in the chosen format by the browser." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/batch-image-compressor","/batch-image-rotate"],
+    },
+    "/batch-image-compressor": {
+        toolName: "Batch Image Compressor",
+        pagePath: "/batch-image-compressor",
+        what: "Compress many images at once.",
+        steps: [
+            "Choose the images.",
+            "Set the options.",
+            "Download the results (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Images are re-encoded at the chosen quality, and shrunk if larger than the maximum side; metadata is dropped." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/batch-image-rotate","/batch-crop-to-ratio"],
+    },
+    "/batch-image-rotate": {
+        toolName: "Batch Image Rotate",
+        pagePath: "/batch-image-rotate",
+        what: "Rotate or flip many images at once.",
+        steps: [
+            "Choose the images.",
+            "Set the options.",
+            "Download the results (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each image is turned in quarter steps on a canvas, so there is no quality loss from interpolation." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/batch-crop-to-ratio","/batch-image-transform"],
+    },
+    "/batch-crop-to-ratio": {
+        toolName: "Batch Crop To Ratio",
+        pagePath: "/batch-crop-to-ratio",
+        what: "Crop many images to the same aspect ratio.",
+        steps: [
+            "Choose the images.",
+            "Set the options.",
+            "Download the results (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The largest area with the ratio is cut from each image at the chosen anchor." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/batch-image-transform","/compress-image-to-size"],
+    },
+    "/batch-image-transform": {
+        toolName: "Batch Image Transform",
+        pagePath: "/batch-image-transform",
+        what: "Apply a chain of filters to many images, like grayscale then resize.",
+        steps: [
+            "Choose the images.",
+            "Set the options.",
+            "Download the results (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each step names one of the site's pixel filters (grayscale, sepia, blur radius=3, crop-ratio ratio=16:9, resize maxSide=800 and more) and they run in order on every image." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/compress-image-to-size","/image-overlay"],
+    },
+    "/compress-image-to-size": {
+        toolName: "Compress Image To Size",
+        pagePath: "/compress-image-to-size",
+        what: "Compress an image to a target size such as 100 KB.",
+        steps: [
+            "Choose an image.",
+            "Enter the target size in KB.",
+            "Download the compressed image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A binary search finds the highest quality that fits; if even low quality is too big, the image is scaled down step by step." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-overlay","/add-logo-to-image"],
+    },
+    "/image-overlay": {
+        toolName: "Image Overlay",
+        pagePath: "/image-overlay",
+        what: "Layer one image over another with opacity and blend modes.",
+        steps: [
+            "Choose the base image, then the overlay.",
+            "Set size, opacity and blend.",
+            "Download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The overlay is scaled, positioned and drawn with the chosen alpha and canvas blend mode." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/add-logo-to-image","/image-watermark"],
+    },
+    "/add-logo-to-image": {
+        toolName: "Add Logo To Image",
+        pagePath: "/add-logo-to-image",
+        what: "Put your logo on a photo in any corner.",
+        steps: [
+            "Choose the photo, then the logo (PNG with transparency works best).",
+            "Set size, position and opacity.",
+            "Download the branded image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The logo is scaled relative to the photo width and drawn at the chosen corner with a margin." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-watermark","/add-text-to-image"],
+    },
+    "/image-watermark": {
+        toolName: "Image Watermark",
+        pagePath: "/image-watermark",
+        what: "Watermark images with text or a logo, single or tiled.",
+        steps: [
+            "Choose a photo (and optionally a logo as the second file).",
+            "Type the text and pick the style.",
+            "Download the watermarked image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Text (or the logo) is drawn semi-transparently at a corner, or repeated diagonally across the whole image." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/add-text-to-image","/add-caption-to-image"],
+    },
+    "/add-text-to-image": {
+        toolName: "Add Text To Image",
+        pagePath: "/add-text-to-image",
+        what: "Write text on an image with outline, colour and position.",
+        steps: [
+            "Choose an image.",
+            "Type the text and style it.",
+            "Download the image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Text is wrapped to the image width and drawn on a canvas with an optional outline and box." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/add-caption-to-image","/meme-generator"],
+    },
+    "/add-caption-to-image": {
+        toolName: "Add Caption To Image",
+        pagePath: "/add-caption-to-image",
+        what: "Add a caption bar above or below a photo.",
+        steps: [
+            "Choose a photo.",
+            "Type the caption.",
+            "Download the captioned image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A solid bar is added above or below the photo and the caption is wrapped and centred inside it." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/meme-generator","/image-dpi-changer"],
+    },
+    "/meme-generator": {
+        toolName: "Meme Generator",
+        pagePath: "/meme-generator",
+        what: "Make classic memes with top and bottom text.",
+        steps: [
+            "Choose an image.",
+            "Type the top and bottom text.",
+            "Download the meme."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Text is drawn in a bold Impact-style font with a black outline, wrapped to fit the width." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-dpi-changer","/image-steganography"],
+    },
+    "/image-dpi-changer": {
+        toolName: "Image DPI Changer",
+        pagePath: "/image-dpi-changer",
+        what: "Change the DPI stored in PNG and JPG files without resampling.",
+        steps: [
+            "Choose PNG or JPG images.",
+            "Pick the DPI.",
+            "Download the updated files."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Only the resolution field changes: the PNG pHYs chunk or the JPEG JFIF density. The pixels and quality stay the same." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-steganography","/app-icon-generator"],
+    },
+    "/image-steganography": {
+        toolName: "Image Steganography",
+        pagePath: "/image-steganography",
+        what: "Hide a secret text message inside an image, or reveal one.",
+        steps: [
+            "Choose an image.",
+            "Type a message (or switch to reveal).",
+            "Download the PNG that carries the message."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The message is stored in the lowest bit of each red, green and blue value after a short header, which is invisible to the eye. Saving as JPG destroys it." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/app-icon-generator","/passport-photo-maker"],
+    },
+    "/app-icon-generator": {
+        toolName: "App Icon Generator",
+        pagePath: "/app-icon-generator",
+        what: "Generate iOS, Android and web app icons from one image.",
+        steps: [
+            "Choose a square image of at least 1024 px.",
+            "Set the background and padding.",
+            "Download the ZIP of icons."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is drawn at every size iOS, Android and browsers ask for, plus a multi-size favicon.ico and a manifest snippet." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/passport-photo-maker","/image-to-svg-tracer"],
+    },
+    "/passport-photo-maker": {
+        toolName: "Passport Photo Maker",
+        pagePath: "/passport-photo-maker",
+        what: "Make passport and visa photos at the right size, with a 6×4 print sheet.",
+        steps: [
+            "Choose a front-facing photo on a plain background.",
+            "Pick the size and adjust zoom and position.",
+            "Download the photo and the print sheet."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The photo is cropped to the official size at 600 DPI and tiled onto a 6×4 inch sheet for printing." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-to-svg-tracer","/stitch-screenshots-vertical"],
+    },
+    "/image-to-svg-tracer": {
+        toolName: "Image To SVG Tracer",
+        pagePath: "/image-to-svg-tracer",
+        what: "Convert logos, icons and pixel art into SVG vector files.",
+        steps: [
+            "Choose a logo, icon or pixel-art image.",
+            "Set colours and detail.",
+            "Download the SVG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Colours are reduced and runs of same-coloured pixels are merged into filled rectangles, grouped into one path per colour." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/stitch-screenshots-vertical","/stitch-images-horizontal"],
+    },
+    "/signature-extractor": {
+        toolName: "Signature Extractor",
+        pagePath: "/signature-extractor",
+        what: "Turn a photo of a signature into a clean transparent PNG.",
+        steps: [
+            "Photograph or scan the signature on white paper.",
+            "Adjust the threshold until the paper disappears.",
+            "Download the transparent PNG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pixels lighter than the threshold become transparent with a soft edge, the ink can be recoloured and the result is cropped to the signature." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/screenshot-studio"],
+    },
+    "/screenshot-studio": {
+        toolName: "Screenshot Studio",
+        pagePath: "/screenshot-studio",
+        what: "Make screenshots look polished with a gradient background, padding, rounded corners and shadow.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The screenshot gets rounded corners and a soft shadow and is placed on a diagonal gradient with padding." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/signature-extractor"],
+    },
     "/images-to-gif": {
         toolName: "Images To GIF",
         pagePath: "/images-to-gif",

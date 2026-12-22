@@ -4,7 +4,7 @@ import type { FilterParams, RgbaImage } from "./filters";
 
 type Rgba = [number, number, number, number];
 
-export const FRAME_NAMES = ["crop-ratio", "background", "window", "device", "split", "social", "profile"] as const;
+export const FRAME_NAMES = ["crop-ratio", "background", "window", "device", "split", "social", "profile", "signature", "studio"] as const;
 
 /** Output sizes for common social media image slots. */
 export const SOCIAL_SIZES: Record<string, [number, number]> = {
@@ -229,6 +229,62 @@ function profile(img: RgbaImage, p: FilterParams): RgbaImage {
     return out;
 }
 
+function signature(img: RgbaImage, p: FilterParams): RgbaImage {
+    const threshold = num(p, "threshold", 60) / 100 * 255;
+    const ink = p.recolor === true || p.recolor === "true" ? hex(p.color, "#1e3a8a") : null;
+    const { width: w, height: h } = img;
+    const out = new Uint8ClampedArray(img.pixels);
+    let minX = w, minY = h, maxX = -1, maxY = -1;
+    for (let i = 0; i < w * h; i++) {
+        const o = i * 4;
+        const l = 0.299 * out[o] + 0.587 * out[o + 1] + 0.114 * out[o + 2];
+        // Soft edge: fully opaque well below the threshold, fading to clear at it.
+        const a = l >= threshold ? 0 : Math.min(1, (threshold - l) / Math.max(1, threshold * 0.35));
+        out[o + 3] = Math.round(out[o + 3] * a);
+        if (ink && a > 0) out.set(ink.slice(0, 3), o);
+        if (out[o + 3] > 24) {
+            const x = i % w, y = (i / w) | 0;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+        }
+    }
+    const res = { width: w, height: h, pixels: out };
+    if (maxX < 0) throw new Error("No ink found; raise the threshold.");
+    if (p.crop === false || p.crop === "false") return res;
+    const pad = Math.round(Math.max(maxX - minX, maxY - minY) * 0.04);
+    const x0 = Math.max(0, minX - pad), y0 = Math.max(0, minY - pad);
+    return cropRect(res, x0, y0, Math.min(w, maxX + pad + 1) - x0, Math.min(h, maxY + pad + 1) - y0);
+}
+
+function studio(img: RgbaImage, p: FilterParams): RgbaImage {
+    const padPct = num(p, "padding", 8) / 100;
+    const pad = Math.round(Math.max(img.width, img.height) * padPct);
+    const w = img.width + pad * 2, h = img.height + pad * 2;
+    const a = hex(p.from, "#6366f1"), b = hex(p.to, "#ec4899");
+    const out = blank(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const t = (x / w + y / h) / 2;
+        out.pixels.set([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, 255], (y * w + x) * 4);
+    }
+    const radius = Math.round(Math.min(img.width, img.height) * num(p, "radius", 3) / 100);
+    const shadow = num(p, "shadow", 40) / 100;
+    if (shadow > 0) for (let k = 6; k >= 1; k--) fillRound(out, pad - k * 2, pad + k * 3 - k * 2, img.width + k * 4, img.height + k * 4, radius + k * 2, [0, 0, 0, Math.round(255 * shadow * 0.06)]);
+    const shot = { ...img, pixels: new Uint8ClampedArray(img.pixels) };
+    if (radius > 0) {
+        for (let y = 0; y < shot.height; y++) for (let x = 0; x < shot.width; x++) {
+            const px = x + 0.5, py = y + 0.5;
+            const cx = px < radius ? radius : px > shot.width - radius ? shot.width - radius : px;
+            const cy = py < radius ? radius : py > shot.height - radius ? shot.height - radius : py;
+            const d = Math.hypot(px - cx, py - cy);
+            if (d > radius - 0.5) shot.pixels[(y * shot.width + x) * 4 + 3] *= Math.max(0, radius + 0.5 - d);
+        }
+    }
+    blit(out, shot, pad, pad);
+    return out;
+}
+
 export function applyFrame(name: FrameName, img: RgbaImage, p: FilterParams): RgbaImage {
     switch (name) {
         case "crop-ratio":
@@ -248,6 +304,10 @@ export function applyFrame(name: FrameName, img: RgbaImage, p: FilterParams): Rg
             return social(img, p);
         case "profile":
             return profile(img, p);
+        case "signature":
+            return signature(img, p);
+        case "studio":
+            return studio(img, p);
     }
 }
 

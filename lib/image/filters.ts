@@ -19,7 +19,7 @@ export const FILTER_NAMES = [
     "duotone", "vignette", "film-grain", "blur", "sharpen", "emboss", "edge-detection", "pixelate", "sketch", "dither",
     "remove-white", "remove-color", "replace-color", "square", "rounded-corners", "rotate", "flip", "preset",
     "white-balance", "levels", "grade", "denoise", "chroma-key", "circle", "border", "polaroid", "resize", "effect",
-    "crop-ratio", "background", "window", "device", "split", "social", "profile", "cvd",
+    "crop-ratio", "background", "window", "device", "split", "social", "profile", "cvd", "signature", "studio",
 ] as const;
 
 export type FilterName = (typeof FILTER_NAMES)[number];
@@ -513,6 +513,8 @@ export function applyFilter(name: FilterName, img: RgbaImage, p: FilterParams = 
         case "split":
         case "social":
         case "profile":
+        case "signature":
+        case "studio":
             return applyFrame(name, img, p);
         case "cvd": {
             // Machado et al. (2009) matrices at full severity, applied in linear RGB.
