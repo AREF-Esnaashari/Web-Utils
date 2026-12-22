@@ -1,14 +1,15 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { lowercase } from "@/lib/tools/text";
+import { CaseTool } from "@/components/tool-kit/case-tool";
 
 export function LowercasePage() {
     return (
-        <TextTool
+        <CaseTool
             name="Lowercase"
-            description="Lowercase transforms pasted text on this device."
-            transform={(text, fields) => lowercase(text, fields)}
+            description="Convert text to lowercase instantly, with full Unicode support, copy and .txt download."
+            mode="lower"
+            filename="lowercase.txt"
+            placeholder="Type or paste text to convert to lowercase"
         />
     );
 }

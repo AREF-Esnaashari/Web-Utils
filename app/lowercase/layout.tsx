@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/lowercase",
-    title: "Lowercase",
-    description: "Lowercase runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "Lowercase Converter",
+    description: "Convert text to lowercase instantly, with full Unicode support, copy and .txt download. Free, private and runs entirely in your browser.",
     keywords: [
         "lowercase",
         "text utility",
@@ -18,11 +18,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Lowercase",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Convert any text to lowercase as you type",
+        "Live output while you type, with copy and .txt download",
+        "Unicode aware: accents, ß, Greek and Cyrillic convert correctly",
+        "Runs entirely in your browser; text never leaves your device",
     ],
 };
 
