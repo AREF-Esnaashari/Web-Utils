@@ -1,4 +1,4 @@
-use rand::seq::SliceRandom;
+use rand::seq::IndexedRandom;
 
 use crate::traits::PasswordTrait;
 use crate::types::StrengthResult;
@@ -31,7 +31,7 @@ impl PasswordTrait for Password {
             return String::new();
         }
 
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let mut password = String::with_capacity(length);
         for _ in 0..length {
             password.push(*chars.choose(&mut rng).unwrap());
@@ -49,7 +49,7 @@ impl PasswordTrait for Password {
             return String::new();
         }
 
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let mut phrase = Vec::with_capacity(num_words);
         for _ in 0..num_words {
             phrase.push(*words.choose(&mut rng).unwrap());

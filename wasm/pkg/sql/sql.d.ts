@@ -15,7 +15,7 @@ export class SqlBinding {
     /**
      * Opens a copy of an existing SQLite database file.
      */
-    static fromBytes(bytes: Uint8Array): SqlBinding;
+    static fromBytes(bytes: Uint8Array | number[]): SqlBinding;
     /**
      * Opens an empty in-memory database.
      */
@@ -44,10 +44,10 @@ export interface InitOutput {
     readonly rust_sqlite_wasm_abort: () => void;
     readonly rust_sqlite_wasm_assert_fail: (a: number, b: number, c: number, d: number) => void;
     readonly rust_sqlite_wasm_calloc: (a: number, b: number) => number;
-    readonly rust_sqlite_wasm_malloc: (a: number) => number;
     readonly rust_sqlite_wasm_free: (a: number) => void;
     readonly rust_sqlite_wasm_getentropy: (a: number, b: number) => number;
     readonly rust_sqlite_wasm_localtime: (a: number) => number;
+    readonly rust_sqlite_wasm_malloc: (a: number) => number;
     readonly rust_sqlite_wasm_realloc: (a: number, b: number) => number;
     readonly sqlite3_os_end: () => number;
     readonly sqlite3_os_init: () => number;
@@ -56,8 +56,8 @@ export interface InitOutput {
     readonly __wbindgen_externrefs: WebAssembly.Table;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
-    readonly __externref_table_dealloc: (a: number) => void;
     readonly __wbindgen_free: (a: number, b: number, c: number) => void;
+    readonly __externref_table_dealloc: (a: number) => void;
     readonly __wbindgen_start: () => void;
 }
 
