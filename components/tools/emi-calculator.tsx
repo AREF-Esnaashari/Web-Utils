@@ -1,15 +1,33 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { emiCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateEmi } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "principal",
+        label: "Loan amount",
+        defaultValue: "500000"
+    },
+    {
+        id: "rate",
+        label: "Annual interest rate (%)",
+        defaultValue: "9"
+    },
+    {
+        id: "months",
+        label: "Tenure (months)",
+        defaultValue: "60"
+    }
+];
 
 export function EmiCalculatorPage() {
     return (
-        <FormTool
-            name="Emi Calculator"
-            description="Emi Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => emiCalculator(fields)}
+        <CalculatorTool
+            name="EMI Calculator"
+            description="Calculate the monthly EMI, total interest and total payment for a loan."
+            fields={FIELDS}
+            compute={calculateEmi}
         />
     );
 }
