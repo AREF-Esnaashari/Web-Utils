@@ -1,15 +1,39 @@
-"use client";
+'use client';
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { svgToReactComponent } from "@/lib/tools/design";
+import { FileTool, type FileToolField } from '@/components/tool-kit/file-tool';
+
+const FIELDS: FileToolField[] = [
+  {
+    id: 'componentName',
+    label: 'React Component Name',
+    defaultValue: 'SvgIcon',
+    placeholder: 'MyIcon',
+  },
+];
+
+async function runTool(files: File[], fields: Record<string, string>) {
+  const { svgToReactComponent } = await import('@/lib/svg-tools');
+
+  const inputs = await Promise.all(
+    files.map(async (file) => ({
+      name: file.name,
+      type: file.type,
+      bytes: new Uint8Array(await file.arrayBuffer()),
+    }))
+  );
+
+  return svgToReactComponent(inputs, fields);
+}
 
 export function SvgToReactComponentPage() {
-    return (
-        <FormTool
-            name="SVG To React Component"
-            description="SVG To React Component generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => svgToReactComponent(fields)}
-        />
-    );
+  return (
+    <FileTool
+      name="SVG To React Component"
+      description="Convert SVG files into reusable React TypeScript components."
+      accept="image/svg+xml,.svg"
+      multiple={false}
+      fields={FIELDS}
+      runTool={runTool}
+    />
+  );
 }
