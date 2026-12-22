@@ -1,14 +1,15 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { titleCase } from "@/lib/tools/text";
+import { CaseTool } from "@/components/tool-kit/case-tool";
 
 export function TitleCasePage() {
     return (
-        <TextTool
+        <CaseTool
             name="Title Case"
-            description="Title Case transforms pasted text on this device."
-            transform={(text, fields) => titleCase(text, fields)}
+            description="Convert text to Title Case with minor words lowercased and acronyms such as NASA kept intact."
+            mode="title"
+            filename="title-case.txt"
+            placeholder="Type or paste a headline or title"
         />
     );
 }

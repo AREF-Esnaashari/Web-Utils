@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/title-case",
-    title: "Title Case",
-    description: "Title Case runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "Title Case Converter",
+    description: "Convert text to Title Case with minor words lowercased and acronyms such as NASA kept intact. Free, private and runs entirely in your browser.",
     keywords: [
         "title case",
         "title",
@@ -20,11 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Title Case",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Capitalise headlines with minor words (a, of, the) kept lowercase",
+        "Keeps acronyms and mixed-case words such as NASA and iPhone",
+        "Live output while you type, with copy and .txt download",
+        "Unicode aware: accents, ß, Greek and Cyrillic convert correctly",
+        "Runs entirely in your browser; text never leaves your device",
     ],
 };
 
