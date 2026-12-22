@@ -9808,3 +9808,4 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/subtitle-sync-shifter", "/youtube-chapters-formatter", "/video-to-mp3"],
     },
 };
+};
