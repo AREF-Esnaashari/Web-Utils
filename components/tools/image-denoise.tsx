@@ -1,16 +1,18 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { imageDenoise } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "radius",
+        "label": "Radius",
+        "defaultValue": "1",
+        "kind": "range",
+        "min": 1,
+        "max": 4
+    }
+];
 
 export function ImageDenoisePage() {
-    return (
-        <FileTool
-            name="Image Denoise"
-            description="Image Denoise edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => imageDenoise(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Image Denoise" description="Reduce noise and speckles with a median filter." controls={CONTROLS} filter="denoise" />;
 }

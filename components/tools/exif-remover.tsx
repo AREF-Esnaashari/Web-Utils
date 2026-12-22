@@ -1,16 +1,9 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { exifRemover } from "@/lib/tools/security";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [];
 
 export function ExifRemoverPage() {
-    return (
-        <FileTool
-            name="EXIF Remover"
-            description="EXIF Remover hashes, encodes or inspects data on this device."
-            accept="*/*"
-            multiple={false}
-            runTool={(files, fields, text) => exifRemover(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="EXIF Remover" description="Delete EXIF data, including GPS location, from photos." controls={CONTROLS} defaultFormat="jpeg" />;
 }

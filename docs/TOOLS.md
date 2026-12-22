@@ -808,6 +808,24 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **CSV To PDF** (/csv-to-pdf): Turn a CSV spreadsheet into a printable PDF table. Processing stays in the browser.
 - **Text To PDF** (/text-to-pdf): Convert a plain-text file to a PDF. Processing stays in the browser.
 - **Markdown To PDF** (/markdown-to-pdf): Convert a Markdown file to a clean, readable PDF. Processing stays in the browser.
+- **Auto White Balance** (/auto-white-balance): Remove colour casts from photos automatically. Processing stays in the browser.
+- **Levels And Curves Editor** (/levels-curves-editor): Set black point, white point, gamma and output range. Processing stays in the browser.
+- **LUT Color Grading** (/lut-color-grading): Apply film-style colour grades to photos. Processing stays in the browser.
+- **Image Denoise** (/image-denoise): Reduce noise and speckles with a median filter. Processing stays in the browser.
+- **Chroma Key Remover** (/chroma-key-remover): Remove green-screen or blue-screen backgrounds. Processing stays in the browser.
+- **Image Effects** (/image-effects): Apply one-click effects like sketch, pixel art and vintage. Processing stays in the browser.
+- **Circle Crop** (/circle-crop): Crop an image into a circle with a transparent background. Processing stays in the browser.
+- **Image Border Frame** (/image-border-frame): Add a coloured border or frame around an image. Processing stays in the browser.
+- **Polaroid Frame Maker** (/polaroid-frame-maker): Put a photo in an instant-film style frame. Processing stays in the browser.
+- **Image Resizer** (/image-resizer): Resize images by percentage, maximum side or exact size. Processing stays in the browser.
+- **Image Compressor** (/image-compressor): Compress JPG, PNG and WebP images by re-encoding them with a lower quality. Processing stays in the browser.
+- **Web Image Optimizer** (/web-image-optimizer): Resize and compress images for the web in one step. Processing stays in the browser.
+- **Strip Image Metadata** (/strip-image-metadata): Remove EXIF, GPS and other metadata from photos. Processing stays in the browser.
+- **EXIF Remover** (/exif-remover): Delete EXIF data, including GPS location, from photos. Processing stays in the browser.
+- **Dominant Color Extractor** (/dominant-color-extractor): Find the main colours in an image with their share of pixels. Processing stays in the browser.
+- **Palette From Image** (/palette-from-image): Generate a colour palette from a photo as CSS, JSON or Tailwind. Processing stays in the browser.
+- **Image Metadata Viewer** (/image-metadata-viewer): View EXIF, GPS and text metadata inside JPG, PNG and WebP files. Processing stays in the browser.
+- **EXIF Viewer** (/exif-viewer): Read camera, lens, exposure and GPS EXIF data from photos. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.

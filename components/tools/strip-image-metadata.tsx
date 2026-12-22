@@ -1,16 +1,9 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { stripImageMetadata } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [];
 
 export function StripImageMetadataPage() {
-    return (
-        <FileTool
-            name="Strip Image Metadata"
-            description="Strip Image Metadata edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => stripImageMetadata(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Strip Image Metadata" description="Remove EXIF, GPS and other metadata from photos." controls={CONTROLS} defaultFormat="jpeg" />;
 }

@@ -1,16 +1,9 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { imageCompressor } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [];
 
 export function ImageCompressorPage() {
-    return (
-        <FileTool
-            name="Image Compressor"
-            description="Image Compressor edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => imageCompressor(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Image Compressor" description="Compress JPG, PNG and WebP images by re-encoding them with a lower quality." controls={CONTROLS} defaultFormat="webp" />;
 }

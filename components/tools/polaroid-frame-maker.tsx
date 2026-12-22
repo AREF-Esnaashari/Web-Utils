@@ -1,16 +1,22 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { polaroidFrameMaker } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "square",
+        "label": "Crop to square",
+        "defaultValue": "true",
+        "kind": "checkbox"
+    },
+    {
+        "id": "color",
+        "label": "Frame colour",
+        "defaultValue": "#fafaf7",
+        "kind": "color"
+    }
+];
 
 export function PolaroidFrameMakerPage() {
-    return (
-        <FileTool
-            name="Polaroid Frame Maker"
-            description="Polaroid Frame Maker edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => polaroidFrameMaker(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Polaroid Frame Maker" description="Put a photo in an instant-film style frame." controls={CONTROLS} filter="polaroid" />;
 }
