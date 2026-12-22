@@ -390,3 +390,36 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **VAT and Sales Tax Calculator** (/vat-sales-tax-calculator): Add VAT or sales tax to a net price, or remove it from a gross price. Processing stays in the browser.
 - **SaaS Metrics Calculator** (/saas-metrics-calculator): Calculate ARR, ARPU, churn, LTV, LTV:CAC and CAC payback for a subscription business. Processing stays in the browser.
 - **Revenue Calculator** (/revenue-calculator): Calculate gross and net revenue, gross profit and margin from price and units sold. Processing stays in the browser.
+- **Simple Bill Generator** (/simple-bill-generator): Create an itemized bill with discount, tax, due date and amount due, then print, save as PDF or download HTML/CSV. Processing stays in the browser.
+- **Receipt Generator** (/receipt-generator): Make a payment receipt with items, tax, amount paid, payment method, change given and balance due. Processing stays in the browser.
+- **Quote Generator** (/quote-generator): Build a price quote with line items, discount, tax, shipping and a valid-until date, with an acceptance signature line. Processing stays in the browser.
+- **Purchase Order Generator** (/purchase-order-generator): Create a purchase order with buyer, vendor, ship-to address, delivery date, items, tax, shipping and PO total. Processing stays in the browser.
+- **Proforma Invoice** (/proforma-invoice): Prepare a proforma invoice with seller, buyer, ship-to, items, tax, shipping and a validity date before the final invoice. Processing stays in the browser.
+- **Packing Slip Generator** (/packing-slip-generator): Make a packing slip listing SKUs with ordered, shipped and backordered quantities and no prices. Processing stays in the browser.
+- **Credit Note Generator** (/credit-note-generator): Issue a credit note against an original invoice with credited items, tax, a reason and the total credit. Processing stays in the browser.
+- **Timesheet To Invoice** (/timesheet-to-invoice): Turn timesheet rows (date, task, hours, rate) into an invoice with total hours, tax, discount and amount due. Processing stays in the browser.
+- **Uppercase** (/uppercase): Convert text to UPPERCASE instantly, with full Unicode support, copy and .txt download. Processing stays in the browser.
+- **Lowercase** (/lowercase): Convert text to lowercase instantly, with full Unicode support, copy and .txt download. Processing stays in the browser.
+- **Title Case** (/title-case): Convert text to Title Case with minor words lowercased and acronyms such as NASA kept intact. Processing stays in the browser.
+- **Sentence Case** (/sentence-case): Convert text to Sentence case, capitalising the first letter of each sentence and the pronoun I. Processing stays in the browser.
+- **Camel Case** (/camel-case): Convert words, snake_case or kebab-case names to camelCase, one identifier per line. Processing stays in the browser.
+- **Pascal Case** (/pascal-case): Convert words, snake_case or camelCase names to PascalCase, one identifier per line. Processing stays in the browser.
+- **Snake Case** (/snake-case): Convert words, camelCase or kebab-case names to snake_case, one identifier per line. Processing stays in the browser.
+- **Kebab Case** (/kebab-case): Convert words, camelCase or snake_case names to kebab-case, one identifier per line. Processing stays in the browser.
+- **Constant Case** (/constant-case): Convert words or identifiers to CONSTANT_CASE (screaming snake case), one per line. Processing stays in the browser.
+- **Dot Case** (/dot-case): Convert words or identifiers to dot.case, handy for config keys and translation keys. Processing stays in the browser.
+- **Path Case** (/path-case): Convert words or identifiers to path/case, separating words with forward slashes. Processing stays in the browser.
+- **Sort Lines** (/sort-lines): Sort lines alphabetically, naturally, numerically or by length, ascending or descending. Processing stays in the browser.
+- **Shuffle Lines** (/shuffle-lines): Randomly reorder lines with an unbiased Fisher-Yates shuffle. Processing stays in the browser.
+- **Reverse Lines** (/reverse-lines): Flip the order of lines so the last line comes first, optionally reversing each line's characters. Processing stays in the browser.
+- **Remove Duplicate Lines** (/remove-duplicate-lines): Delete repeated lines and keep the first or last copy, with case and whitespace options. Processing stays in the browser.
+- **Remove Empty Lines** (/remove-empty-lines): Strip blank lines from text, or collapse runs of blank lines into one. Processing stays in the browser.
+- **Trim Whitespace** (/trim-whitespace): Remove leading and/or trailing spaces and tabs from every line. Processing stays in the browser.
+- **Remove Extra Spaces** (/remove-extra-spaces): Collapse repeated spaces into one while keeping line breaks. Processing stays in the browser.
+- **Line Numbers** (/line-numbers): Add line numbers to text with a custom start, step, separator and padding. Processing stays in the browser.
+- **Add Prefix Suffix** (/add-prefix-suffix): Add text to the start and/or end of every line, such as quotes, commas or bullet marks. Processing stays in the browser.
+- **Character Counter** (/character-counter): Count characters with and without spaces, plus letters, digits, words and bytes, against an optional limit. Processing stays in the browser.
+- **Sentence Counter** (/sentence-counter): Count sentences and see average, longest and shortest sentence length. Processing stays in the browser.
+- **Paragraph Counter** (/paragraph-counter): Count paragraphs separated by blank lines or single line breaks, with words per paragraph. Processing stays in the browser.
+- **Line Counter** (/line-counter): Count total, non-empty, empty and unique lines, plus line lengths. Processing stays in the browser.
+- **Reading Time Calculator** (/reading-time-calculator): Estimate how long text takes to read silently or aloud at a speed you choose. Processing stays in the browser.

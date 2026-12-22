@@ -29,6 +29,676 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/simple-bill-generator": {
+        toolName: "Simple Bill Generator",
+        pagePath: "/simple-bill-generator",
+        what: "Simple Bill Generator builds a clean itemized bill from your line items. It totals quantities and prices, applies an optional discount and tax rate, and shows the amount due.",
+        steps: [
+            "Enter the document number, dates and who the bill is from and to.",
+            "Add each item with quantity and price.",
+            "Optionally set a discount and tax rate.",
+            "Check the totals and the live preview.",
+            "Print / save as PDF, or download HTML or CSV.",
+        ],
+        errors: [
+            { title: "Required field is empty", description: "The message names the field (for example the number, a party or a line description). Fill it in and the document updates." },
+            { title: "Amount or quantity is not valid", description: "Use plain numbers such as 12.50 or 3; amounts allow 2 decimals, quantities up to 3, and neither can be negative." },
+            { title: "Date order is wrong", description: "The second date (due, valid until or delivery) cannot be before the issue date. Pick a later date or clear it." },
+        ],
+        faqs: [
+            { question: "How is tax calculated?", answer: "Tax is applied to the subtotal after the discount, and every amount is rounded to the cent." },
+            { question: "How do I save it as a PDF?", answer: "Click Print / Save as PDF and choose Save as PDF (or Microsoft Print to PDF) as the printer in your browser's print dialog." },
+            { question: "Is my data uploaded?", answer: "No. The document is built in your browser and downloads are created locally; nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/receipt-generator", "/quote-generator", "/invoice-generator", "/split-bill-calculator"],
+    },
+    "/receipt-generator": {
+        toolName: "Receipt Generator",
+        pagePath: "/receipt-generator",
+        what: "Receipt Generator records a payment against a list of items. Enter what was paid and how, and it shows the total, any change given and any balance still due.",
+        steps: [
+            "Enter the document number, dates and who paid and who received the payment.",
+            "Add the items paid for.",
+            "Enter the amount paid and payment method (leave amount blank for paid in full).",
+            "Check the totals and the live preview.",
+            "Print / save as PDF, or download HTML or CSV.",
+        ],
+        errors: [
+            { title: "Required field is empty", description: "The message names the field (for example the number, a party or a line description). Fill it in and the document updates." },
+            { title: "Amount or quantity is not valid", description: "Use plain numbers such as 12.50 or 3; amounts allow 2 decimals, quantities up to 3, and neither can be negative." },
+            { title: "Date order is wrong", description: "The second date (due, valid until or delivery) cannot be before the issue date. Pick a later date or clear it." },
+        ],
+        faqs: [
+            { question: "What if the customer paid more than the total?", answer: "The receipt shows the difference as change given and a balance due of zero." },
+            { question: "What if they paid only part?", answer: "The remaining amount appears as balance due on the receipt." },
+            { question: "Is my data uploaded?", answer: "No. The document is built in your browser and downloads are created locally; nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/simple-bill-generator", "/invoice-generator", "/credit-note-generator", "/expense-report"],
+    },
+    "/quote-generator": {
+        toolName: "Quote Generator",
+        pagePath: "/quote-generator",
+        what: "Quote Generator prepares a priced estimate for a customer. It totals line items with discount, tax and shipping, states how long the prices are valid, and adds a line for the customer to accept.",
+        steps: [
+            "Enter the document number, dates and who the quote is for.",
+            "Add the quoted items with quantity and unit price.",
+            "Set the valid-until date, discount, tax and shipping.",
+            "Check the totals and the live preview.",
+            "Print / save as PDF, or download HTML or CSV.",
+        ],
+        errors: [
+            { title: "Required field is empty", description: "The message names the field (for example the number, a party or a line description). Fill it in and the document updates." },
+            { title: "Amount or quantity is not valid", description: "Use plain numbers such as 12.50 or 3; amounts allow 2 decimals, quantities up to 3, and neither can be negative." },
+            { title: "Date order is wrong", description: "The second date (due, valid until or delivery) cannot be before the issue date. Pick a later date or clear it." },
+        ],
+        faqs: [
+            { question: "Is a quote a request for payment?", answer: "No. The quote states it is an estimate; send an invoice once the customer accepts." },
+            { question: "How do I save it as a PDF?", answer: "Click Print / Save as PDF and choose Save as PDF (or Microsoft Print to PDF) as the printer in your browser's print dialog." },
+            { question: "Is my data uploaded?", answer: "No. The document is built in your browser and downloads are created locally; nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/proforma-invoice", "/invoice-generator", "/purchase-order-generator", "/markup-calculator"],
+    },
+    "/purchase-order-generator": {
+        toolName: "Purchase Order Generator",
+        pagePath: "/purchase-order-generator",
+        what: "Purchase Order Generator creates the order a buyer sends to a vendor. It lists the items, quantities and agreed prices, the delivery date and address, and totals the order with tax and shipping.",
+        steps: [
+            "Enter the document number, dates and the buyer, vendor and ship-to address.",
+            "Add the items ordered with quantity and unit price.",
+            "Add the vendor quote reference, tax and shipping.",
+            "Check the totals and the live preview.",
+            "Print / save as PDF, or download HTML or CSV.",
+        ],
+        errors: [
+            { title: "Required field is empty", description: "The message names the field (for example the number, a party or a line description). Fill it in and the document updates." },
+            { title: "Amount or quantity is not valid", description: "Use plain numbers such as 12.50 or 3; amounts allow 2 decimals, quantities up to 3, and neither can be negative." },
+            { title: "Date order is wrong", description: "The second date (due, valid until or delivery) cannot be before the issue date. Pick a later date or clear it." },
+        ],
+        faqs: [
+            { question: "Why include a PO number?", answer: "Vendors quote it on invoices and delivery notes so you can match them to the order." },
+            { question: "How do I save it as a PDF?", answer: "Click Print / Save as PDF and choose Save as PDF (or Microsoft Print to PDF) as the printer in your browser's print dialog." },
+            { question: "Is my data uploaded?", answer: "No. The document is built in your browser and downloads are created locally; nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/quote-generator", "/packing-slip-generator", "/invoice-generator", "/proforma-invoice"],
+    },
+    "/proforma-invoice": {
+        toolName: "Proforma Invoice",
+        pagePath: "/proforma-invoice",
+        what: "Proforma Invoice prepares a preliminary invoice that shows the buyer what they will be charged, for prepayment, customs or approval. It is clearly marked as not a tax invoice.",
+        steps: [
+            "Enter the document number, dates and the seller, buyer and optional ship-to.",
+            "Add the goods or services with quantity and unit price.",
+            "Set tax, discount, shipping and the valid-until date.",
+            "Check the totals and the live preview.",
+            "Print / save as PDF, or download HTML or CSV.",
+        ],
+        errors: [
+            { title: "Required field is empty", description: "The message names the field (for example the number, a party or a line description). Fill it in and the document updates." },
+            { title: "Amount or quantity is not valid", description: "Use plain numbers such as 12.50 or 3; amounts allow 2 decimals, quantities up to 3, and neither can be negative." },
+            { title: "Date order is wrong", description: "The second date (due, valid until or delivery) cannot be before the issue date. Pick a later date or clear it." },
+        ],
+        faqs: [
+            { question: "How is a proforma different from an invoice?", answer: "A proforma is an estimate sent before delivery; it is not a demand for payment or a tax invoice. Issue a final invoice afterwards." },
+            { question: "How do I save it as a PDF?", answer: "Click Print / Save as PDF and choose Save as PDF (or Microsoft Print to PDF) as the printer in your browser's print dialog." },
+            { question: "Is my data uploaded?", answer: "No. The document is built in your browser and downloads are created locally; nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/invoice-generator", "/quote-generator", "/purchase-order-generator", "/packing-slip-generator"],
+    },
+    "/packing-slip-generator": {
+        toolName: "Packing Slip Generator",
+        pagePath: "/packing-slip-generator",
+        what: "Packing Slip Generator lists what is in a shipment. Each line has an SKU, the quantity ordered and the quantity shipped, and it totals shipped and backordered items without showing any prices.",
+        steps: [
+            "Enter the slip number, ship date and order number.",
+            "Fill in the shipped-from and ship-to addresses.",
+            "Add each item with SKU, ordered and shipped quantity (blank shipped means all).",
+            "Check the shipped and backordered totals in the preview.",
+            "Print it for the box, or download HTML or CSV.",
+        ],
+        errors: [
+            { title: "Shipped is more than ordered", description: "A line cannot ship more than was ordered. Lower the shipped quantity or raise the ordered one." },
+            { title: "Quantity must be a whole number", description: "Packing slips count units, so use whole numbers such as 1, 2 or 10." },
+            { title: "Required field is empty", description: "The message names the field (for example the number, a party or a line description). Fill it in and the document updates." },
+        ],
+        faqs: [
+            { question: "Why are there no prices?", answer: "Packing slips go inside the parcel, often to someone other than the buyer, so they list contents only." },
+            { question: "How are backorders shown?", answer: "Any ordered quantity not shipped is listed as backordered per line and in total." },
+            { question: "Is my data uploaded?", answer: "No. The document is built in your browser and downloads are created locally; nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/purchase-order-generator", "/proforma-invoice", "/invoice-generator", "/receipt-generator"],
+    },
+    "/credit-note-generator": {
+        toolName: "Credit Note Generator",
+        pagePath: "/credit-note-generator",
+        what: "Credit Note Generator issues a credit that reduces what a customer owes on an earlier invoice. It references the original invoice, lists the credited items with tax, records the reason and states the total credit.",
+        steps: [
+            "Enter the document number, dates and who issues the credit and who receives it.",
+            "Add the original invoice number and the credited items.",
+            "Enter the reason for the credit and any tax rate.",
+            "Check the totals and the live preview.",
+            "Print / save as PDF, or download HTML or CSV.",
+        ],
+        errors: [
+            { title: "Original invoice number is required", description: "A credit note must reference the invoice it adjusts. Enter that invoice's number." },
+            { title: "Reason for credit is required", description: "Describe why the credit is issued, for example returned goods or an overcharge." },
+            { title: "Amount or quantity is not valid", description: "Use plain numbers such as 12.50 or 3; amounts allow 2 decimals, quantities up to 3, and neither can be negative." },
+        ],
+        faqs: [
+            { question: "Should amounts be negative?", answer: "No. Enter positive amounts; the document is labelled as a credit and states the total credited against the original invoice." },
+            { question: "How do I save it as a PDF?", answer: "Click Print / Save as PDF and choose Save as PDF (or Microsoft Print to PDF) as the printer in your browser's print dialog." },
+            { question: "Is my data uploaded?", answer: "No. The document is built in your browser and downloads are created locally; nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/invoice-generator", "/receipt-generator", "/simple-bill-generator", "/proforma-invoice"],
+    },
+    "/timesheet-to-invoice": {
+        toolName: "Timesheet To Invoice",
+        pagePath: "/timesheet-to-invoice",
+        what: "Timesheet To Invoice turns logged hours into a billable invoice. Paste rows from a spreadsheet or type them in, set a default hourly rate, and it totals hours and the amount due with optional tax and discount.",
+        steps: [
+            "Paste timesheet rows (date, task, hours, optional rate) and click Import rows, or type them in.",
+            "Set a default hourly rate for rows without one.",
+            "Enter the invoice number, dates and who it is from and to.",
+            "Add tax or a discount if needed and check the totals.",
+            "Print / save as PDF, or download HTML or CSV.",
+        ],
+        errors: [
+            { title: "Rate is empty", description: "A row has no rate and no default rate is set. Enter a default hourly rate or a rate on that row." },
+            { title: "Timesheet line needs 3 columns", description: "Each pasted line needs date, task and hours separated by commas or tabs." },
+            { title: "Amount or quantity is not valid", description: "Use plain numbers such as 12.50 or 3; amounts allow 2 decimals, quantities up to 3, and neither can be negative." },
+        ],
+        faqs: [
+            { question: "Can I enter hours as 1:30?", answer: "Yes. Hours accept decimals (1.5) or clock time (1:30), which both mean an hour and a half." },
+            { question: "Can I paste from Excel or Google Sheets?", answer: "Yes. Copied cells are tab-separated and are read directly; a header row is skipped." },
+            { question: "Is my data uploaded?", answer: "No. The document is built in your browser and downloads are created locally; nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/time-card-calculator", "/invoice-generator", "/simple-bill-generator", "/expense-report"],
+    },
+    "/uppercase": {
+        toolName: "Uppercase",
+        pagePath: "/uppercase",
+        what: "Uppercase converts the text you paste (hello world → HELLO WORLD) while keeping your spacing, punctuation and line breaks. It is Unicode aware, so accented letters, ß and non-Latin scripts convert correctly. Everything runs in your browser.",
+        steps: [
+            "Type or paste your text.",
+            "Read the converted result as you type.",
+            "Copy the result or download it as a .txt file.",
+        ],
+        errors: [
+            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
+        ],
+        faqs: [
+            { question: "Does it work with accented and non-Latin letters?", answer: "Yes. It uses Unicode case mapping, so é, ß (to SS), Greek and Cyrillic letters all convert correctly." },
+            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/case-converter", "/lowercase", "/title-case", "/sentence-case"],
+    },
+    "/lowercase": {
+        toolName: "Lowercase",
+        pagePath: "/lowercase",
+        what: "Lowercase converts the text you paste (HELLO World → hello world) while keeping your spacing, punctuation and line breaks. It is Unicode aware, so accented letters, ß and non-Latin scripts convert correctly. Everything runs in your browser.",
+        steps: [
+            "Type or paste your text.",
+            "Read the converted result as you type.",
+            "Copy the result or download it as a .txt file.",
+        ],
+        errors: [
+            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
+        ],
+        faqs: [
+            { question: "Does it work with accented and non-Latin letters?", answer: "Yes. It uses Unicode case mapping, so é, ß (to SS), Greek and Cyrillic letters all convert correctly." },
+            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/case-converter", "/uppercase", "/title-case", "/sentence-case"],
+    },
+    "/title-case": {
+        toolName: "Title Case",
+        pagePath: "/title-case",
+        what: "Title Case converts the text you paste (the lord of the rings → The Lord of the Rings) while keeping your spacing, punctuation and line breaks. It is Unicode aware, so accented letters, ß and non-Latin scripts convert correctly. Everything runs in your browser.",
+        steps: [
+            "Type or paste your text.",
+            "Leave Keep acronyms ticked to preserve words like NASA or iPhone, or untick it to normalise them.",
+            "Read the converted result as you type.",
+            "Copy the result or download it as a .txt file.",
+        ],
+        errors: [
+            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
+        ],
+        faqs: [
+            { question: "Does it work with accented and non-Latin letters?", answer: "Yes. It uses Unicode case mapping, so é, ß (to SS), Greek and Cyrillic letters all convert correctly." },
+            { question: "Which words stay lowercase?", answer: "Short articles, conjunctions and prepositions such as a, an, the, and, of, on and to stay lowercase unless they are the first or last word or follow a colon." },
+            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/case-converter", "/uppercase", "/lowercase", "/sentence-case"],
+    },
+    "/sentence-case": {
+        toolName: "Sentence Case",
+        pagePath: "/sentence-case",
+        what: "Sentence Case converts the text you paste (HELLO THERE. HOW ARE YOU? → Hello there. How are you?) while keeping your spacing, punctuation and line breaks. It is Unicode aware, so accented letters, ß and non-Latin scripts convert correctly. Everything runs in your browser.",
+        steps: [
+            "Type or paste your text.",
+            "Leave Keep acronyms ticked to preserve words like NASA or iPhone, or untick it to normalise them.",
+            "Read the converted result as you type.",
+            "Copy the result or download it as a .txt file.",
+        ],
+        errors: [
+            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
+        ],
+        faqs: [
+            { question: "Does it work with accented and non-Latin letters?", answer: "Yes. It uses Unicode case mapping, so é, ß (to SS), Greek and Cyrillic letters all convert correctly." },
+            { question: "How are sentences detected?", answer: "A new sentence starts at the beginning of the text, at each new line and after ., ! or ? followed by a space. The pronoun I is always capitalised." },
+            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/case-converter", "/uppercase", "/lowercase", "/title-case"],
+    },
+    "/camel-case": {
+        toolName: "Camel Case",
+        pagePath: "/camel-case",
+        what: "Camel Case turns phrases or existing identifiers into camel case (user first name → userFirstName). Words are split at spaces, punctuation, camelCase humps and acronym boundaries, and each line is converted separately so you can convert a whole list at once. Everything runs in your browser.",
+        steps: [
+            "Type or paste phrases or identifiers, one per line.",
+            "Optionally tick Remove accents to get plain ASCII names.",
+            "Read the converted result as you type.",
+            "Copy the result or download it as a .txt file.",
+        ],
+        errors: [
+            { title: "No letters or digits found", description: "The input only contains spaces or punctuation, so there are no words to join. Add some letters or numbers." },
+            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
+        ],
+        faqs: [
+            { question: "How are acronyms handled?", answer: "An acronym is treated as one word, so XMLHttpRequest splits into XML, Http and Request before it is converted." },
+            { question: "What happens to numbers?", answer: "Digits stay attached to the letters they touch, so utf8 stays one word; a capital letter after a digit starts a new word (item2Name → item2, Name)." },
+            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/case-converter", "/pascal-case", "/snake-case", "/kebab-case"],
+    },
+    "/pascal-case": {
+        toolName: "Pascal Case",
+        pagePath: "/pascal-case",
+        what: "Pascal Case turns phrases or existing identifiers into pascal case (user first name → UserFirstName). Words are split at spaces, punctuation, camelCase humps and acronym boundaries, and each line is converted separately so you can convert a whole list at once. Everything runs in your browser.",
+        steps: [
+            "Type or paste phrases or identifiers, one per line.",
+            "Optionally tick Remove accents to get plain ASCII names.",
+            "Read the converted result as you type.",
+            "Copy the result or download it as a .txt file.",
+        ],
+        errors: [
+            { title: "No letters or digits found", description: "The input only contains spaces or punctuation, so there are no words to join. Add some letters or numbers." },
+            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
+        ],
+        faqs: [
+            { question: "How are acronyms handled?", answer: "An acronym is treated as one word, so XMLHttpRequest splits into XML, Http and Request before it is converted." },
+            { question: "What happens to numbers?", answer: "Digits stay attached to the letters they touch, so utf8 stays one word; a capital letter after a digit starts a new word (item2Name → item2, Name)." },
+            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/case-converter", "/camel-case", "/snake-case", "/kebab-case"],
+    },
+    "/snake-case": {
+        toolName: "Snake Case",
+        pagePath: "/snake-case",
+        what: "Snake Case turns phrases or existing identifiers into snake case (userFirstName → user_first_name). Words are split at spaces, punctuation, camelCase humps and acronym boundaries, and each line is converted separately so you can convert a whole list at once. Everything runs in your browser.",
+        steps: [
+            "Type or paste phrases or identifiers, one per line.",
+            "Optionally tick Remove accents to get plain ASCII names.",
+            "Read the converted result as you type.",
+            "Copy the result or download it as a .txt file.",
+        ],
+        errors: [
+            { title: "No letters or digits found", description: "The input only contains spaces or punctuation, so there are no words to join. Add some letters or numbers." },
+            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
+        ],
+        faqs: [
+            { question: "How are acronyms handled?", answer: "An acronym is treated as one word, so XMLHttpRequest splits into XML, Http and Request before it is converted." },
+            { question: "What happens to numbers?", answer: "Digits stay attached to the letters they touch, so utf8 stays one word; a capital letter after a digit starts a new word (item2Name → item2, Name)." },
+            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/case-converter", "/camel-case", "/pascal-case", "/kebab-case"],
+    },
+    "/kebab-case": {
+        toolName: "Kebab Case",
+        pagePath: "/kebab-case",
+        what: "Kebab Case turns phrases or existing identifiers into kebab case (User First Name → user-first-name). Words are split at spaces, punctuation, camelCase humps and acronym boundaries, and each line is converted separately so you can convert a whole list at once. Everything runs in your browser.",
+        steps: [
+            "Type or paste phrases or identifiers, one per line.",
+            "Optionally tick Remove accents to get plain ASCII names.",
+            "Read the converted result as you type.",
+            "Copy the result or download it as a .txt file.",
+        ],
+        errors: [
+            { title: "No letters or digits found", description: "The input only contains spaces or punctuation, so there are no words to join. Add some letters or numbers." },
+            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
+        ],
+        faqs: [
+            { question: "How are acronyms handled?", answer: "An acronym is treated as one word, so XMLHttpRequest splits into XML, Http and Request before it is converted." },
+            { question: "What happens to numbers?", answer: "Digits stay attached to the letters they touch, so utf8 stays one word; a capital letter after a digit starts a new word (item2Name → item2, Name)." },
+            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/case-converter", "/camel-case", "/pascal-case", "/snake-case"],
+    },
+    "/constant-case": {
+        toolName: "Constant Case",
+        pagePath: "/constant-case",
+        what: "Constant Case turns phrases or existing identifiers into constant case (maxRetryCount → MAX_RETRY_COUNT). Words are split at spaces, punctuation, camelCase humps and acronym boundaries, and each line is converted separately so you can convert a whole list at once. Everything runs in your browser.",
+        steps: [
+            "Type or paste phrases or identifiers, one per line.",
+            "Optionally tick Remove accents to get plain ASCII names.",
+            "Read the converted result as you type.",
+            "Copy the result or download it as a .txt file.",
+        ],
+        errors: [
+            { title: "No letters or digits found", description: "The input only contains spaces or punctuation, so there are no words to join. Add some letters or numbers." },
+            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
+        ],
+        faqs: [
+            { question: "How are acronyms handled?", answer: "An acronym is treated as one word, so XMLHttpRequest splits into XML, Http and Request before it is converted." },
+            { question: "What happens to numbers?", answer: "Digits stay attached to the letters they touch, so utf8 stays one word; a capital letter after a digit starts a new word (item2Name → item2, Name)." },
+            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/case-converter", "/camel-case", "/pascal-case", "/snake-case"],
+    },
+    "/dot-case": {
+        toolName: "Dot Case",
+        pagePath: "/dot-case",
+        what: "Dot Case turns phrases or existing identifiers into dot case (appSettingsTheme → app.settings.theme). Words are split at spaces, punctuation, camelCase humps and acronym boundaries, and each line is converted separately so you can convert a whole list at once. Everything runs in your browser.",
+        steps: [
+            "Type or paste phrases or identifiers, one per line.",
+            "Optionally tick Remove accents to get plain ASCII names.",
+            "Read the converted result as you type.",
+            "Copy the result or download it as a .txt file.",
+        ],
+        errors: [
+            { title: "No letters or digits found", description: "The input only contains spaces or punctuation, so there are no words to join. Add some letters or numbers." },
+            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
+        ],
+        faqs: [
+            { question: "How are acronyms handled?", answer: "An acronym is treated as one word, so XMLHttpRequest splits into XML, Http and Request before it is converted." },
+            { question: "What happens to numbers?", answer: "Digits stay attached to the letters they touch, so utf8 stays one word; a capital letter after a digit starts a new word (item2Name → item2, Name)." },
+            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/case-converter", "/camel-case", "/pascal-case", "/snake-case"],
+    },
+    "/path-case": {
+        toolName: "Path Case",
+        pagePath: "/path-case",
+        what: "Path Case turns phrases or existing identifiers into path case (User Profile Settings → user/profile/settings). Words are split at spaces, punctuation, camelCase humps and acronym boundaries, and each line is converted separately so you can convert a whole list at once. Everything runs in your browser.",
+        steps: [
+            "Type or paste phrases or identifiers, one per line.",
+            "Optionally tick Remove accents to get plain ASCII names.",
+            "Read the converted result as you type.",
+            "Copy the result or download it as a .txt file.",
+        ],
+        errors: [
+            { title: "No letters or digits found", description: "The input only contains spaces or punctuation, so there are no words to join. Add some letters or numbers." },
+            { title: "Copy failed", description: "Your browser blocked clipboard access. Select the result and copy it manually." },
+        ],
+        faqs: [
+            { question: "How are acronyms handled?", answer: "An acronym is treated as one word, so XMLHttpRequest splits into XML, Http and Request before it is converted." },
+            { question: "What happens to numbers?", answer: "Digits stay attached to the letters they touch, so utf8 stays one word; a capital letter after a digit starts a new word (item2Name → item2, Name)." },
+            { question: "Is my text uploaded?", answer: "No. The conversion runs entirely in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/case-converter", "/camel-case", "/pascal-case", "/snake-case"],
+    },
+    "/sort-lines": {
+        toolName: "Sort Lines",
+        pagePath: "/sort-lines",
+        what: "Sort Lines reorders every line of your text. Choose alphabetical, natural (item2 before item10), numeric or length order, flip the direction, and decide whether case matters.",
+        steps: [
+            "Paste your list into the input box.",
+            "Pick how to sort: alphabetical, natural, numeric or length.",
+            "Tick Reverse order or Case sensitive if needed.",
+            "Copy or download the sorted lines.",
+        ],
+        errors: [
+            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
+            { title: "Numbers sort as text", description: "Use Natural or Numeric mode so 10 sorts after 2." },
+        ],
+        faqs: [
+            { question: "Where do lines without a number go in numeric mode?", answer: "They are placed after all numbered lines, in alphabetical order." },
+            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
+        ],
+        relatedHrefs: ["/remove-duplicate-lines", "/remove-empty-lines", "/trim-whitespace", "/find-and-replace"],
+    },
+    "/shuffle-lines": {
+        toolName: "Shuffle Lines",
+        pagePath: "/shuffle-lines",
+        what: "Shuffle Lines puts your lines in a random order using a Fisher-Yates shuffle, so every order is equally likely. Click Shuffle again for a new order.",
+        steps: [
+            "Paste your lines into the input box.",
+            "Choose whether to drop empty lines.",
+            "Click Shuffle again until you like the order.",
+            "Copy or download the result.",
+        ],
+        errors: [
+            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
+        ],
+        faqs: [
+            { question: "Is the shuffle fair?", answer: "Yes. It uses the Fisher-Yates algorithm, which gives every ordering the same chance." },
+            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
+        ],
+        relatedHrefs: ["/sort-lines", "/remove-duplicate-lines", "/remove-empty-lines", "/trim-whitespace"],
+    },
+    "/reverse-lines": {
+        toolName: "Reverse Lines",
+        pagePath: "/reverse-lines",
+        what: "Reverse Lines turns your text upside down line by line. You can also mirror the characters inside each line; emoji stay intact.",
+        steps: [
+            "Paste your text.",
+            "Optionally tick Also reverse characters in each line.",
+            "Copy or download the reversed text.",
+        ],
+        errors: [
+            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
+        ],
+        faqs: [
+            { question: "Does it break emoji when reversing characters?", answer: "No. Characters are reversed by code point, so emoji are kept whole." },
+            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
+        ],
+        relatedHrefs: ["/sort-lines", "/remove-duplicate-lines", "/remove-empty-lines", "/trim-whitespace"],
+    },
+    "/remove-duplicate-lines": {
+        toolName: "Remove Duplicate Lines",
+        pagePath: "/remove-duplicate-lines",
+        what: "Remove Duplicate Lines keeps one copy of each line and tells you how many were removed. Matching can ignore case and surrounding spaces, and you can keep the first or last occurrence.",
+        steps: [
+            "Paste your list.",
+            "Choose whether to keep the first or last occurrence.",
+            "Set Case sensitive and whitespace options.",
+            "Copy or download the unique lines.",
+        ],
+        errors: [
+            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
+            { title: "Near-duplicates still shown", description: "Turn off Case sensitive or turn on Ignore leading and trailing spaces." },
+        ],
+        faqs: [
+            { question: "Does it keep the original order?", answer: "Yes. Unique lines stay in the order they first (or last) appeared." },
+            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
+        ],
+        relatedHrefs: ["/sort-lines", "/remove-empty-lines", "/trim-whitespace", "/find-and-replace"],
+    },
+    "/remove-empty-lines": {
+        toolName: "Remove Empty Lines",
+        pagePath: "/remove-empty-lines",
+        what: "Remove Empty Lines deletes blank lines, including lines that contain only spaces or tabs. You can instead keep single blank lines between paragraphs.",
+        steps: [
+            "Paste your text.",
+            "Choose whether whitespace-only lines count as empty.",
+            "Optionally keep single blank lines between paragraphs.",
+            "Copy or download the result.",
+        ],
+        errors: [
+            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
+        ],
+        faqs: [
+            { question: "Can I keep paragraph breaks?", answer: "Yes. Tick Keep single blank lines between paragraphs to collapse runs of blank lines into one." },
+            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
+        ],
+        relatedHrefs: ["/sort-lines", "/remove-duplicate-lines", "/trim-whitespace", "/find-and-replace"],
+    },
+    "/trim-whitespace": {
+        toolName: "Trim Whitespace",
+        pagePath: "/trim-whitespace",
+        what: "Trim Whitespace strips spaces and tabs from the start, the end or both ends of every line, and can drop blank lines at the top and bottom of the text.",
+        steps: [
+            "Paste your text.",
+            "Choose to trim both ends, the start or the end.",
+            "Copy or download the trimmed text.",
+        ],
+        errors: [
+            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
+            { title: "Spaces inside lines remain", description: "Trimming only touches line ends; use Remove Extra Spaces to collapse inner spaces." },
+        ],
+        faqs: [
+            { question: "Does it remove spaces between words?", answer: "No, only at line starts and ends. Use Remove Extra Spaces for double spaces." },
+            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
+        ],
+        relatedHrefs: ["/remove-extra-spaces", "/remove-empty-lines", "/sort-lines", "/find-and-replace"],
+    },
+    "/remove-extra-spaces": {
+        toolName: "Remove Extra Spaces",
+        pagePath: "/remove-extra-spaces",
+        what: "Remove Extra Spaces replaces runs of spaces with a single space line by line, so paragraphs and line breaks stay. It can also convert tabs and non-breaking spaces and fix spaces before punctuation.",
+        steps: [
+            "Paste your text.",
+            "Choose whether to convert tabs and trim each line.",
+            "Optionally remove spaces before punctuation.",
+            "Copy or download the cleaned text.",
+        ],
+        errors: [
+            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
+        ],
+        faqs: [
+            { question: "Are line breaks kept?", answer: "Yes. Only spaces within each line are collapsed." },
+            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
+        ],
+        relatedHrefs: ["/trim-whitespace", "/remove-empty-lines", "/find-and-replace", "/word-counter"],
+    },
+    "/line-numbers": {
+        toolName: "Line Numbers",
+        pagePath: "/line-numbers",
+        what: "Line Numbers prefixes each line with a number. Set the starting number and step, pick a separator, pad numbers to equal width and optionally skip empty lines.",
+        steps: [
+            "Paste your text.",
+            "Set Start at and Step.",
+            "Choose a separator and padding.",
+            "Copy or download the numbered text.",
+        ],
+        errors: [
+            { title: "Start must be a whole number", description: "Enter an integer such as 1 or 0 in Start at." },
+            { title: "Step must be a non-zero whole number", description: "Enter an integer such as 1, 2 or -1 in Step." },
+        ],
+        faqs: [
+            { question: "Can I count down?", answer: "Yes. Use a negative step such as -1." },
+            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
+        ],
+        relatedHrefs: ["/add-prefix-suffix", "/line-counter", "/sort-lines", "/remove-empty-lines"],
+    },
+    "/add-prefix-suffix": {
+        toolName: "Add Prefix Suffix",
+        pagePath: "/add-prefix-suffix",
+        what: "Add Prefix Suffix wraps every line with the text you choose, for example to quote list items, add trailing commas for code, or turn lines into bullets.",
+        steps: [
+            "Paste your lines.",
+            "Type a prefix, a suffix or both.",
+            "Choose whether to skip empty lines.",
+            "Copy or download the result.",
+        ],
+        errors: [
+            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
+        ],
+        faqs: [
+            { question: "How do I make a quoted, comma-separated list?", answer: "Use ' as the prefix and ', as the suffix." },
+            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
+        ],
+        relatedHrefs: ["/line-numbers", "/sort-lines", "/remove-duplicate-lines", "/find-and-replace"],
+    },
+    "/character-counter": {
+        toolName: "Character Counter",
+        pagePath: "/character-counter",
+        what: "Character Counter counts characters as you type, with and without spaces, and breaks down letters, digits, spaces and punctuation. Set a limit to see how many characters are left.",
+        steps: [
+            "Paste or type your text.",
+            "Optionally enter a character limit.",
+            "Read the counts, then copy or download them.",
+        ],
+        errors: [
+            { title: "Character limit must be a positive whole number", description: "Enter a value such as 280, or leave the field empty." },
+        ],
+        faqs: [
+            { question: "Do emoji count as one character?", answer: "Yes. Each visible character, including emoji, counts once; the UTF-8 byte size is shown separately." },
+            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
+        ],
+        relatedHrefs: ["/word-counter", "/sentence-counter", "/paragraph-counter", "/line-counter"],
+    },
+    "/sentence-counter": {
+        toolName: "Sentence Counter",
+        pagePath: "/sentence-counter",
+        what: "Sentence Counter splits text into sentences while ignoring common abbreviations and decimals, then reports average, longest and shortest sentence length plus question and exclamation counts.",
+        steps: [
+            "Paste your text.",
+            "Read the sentence count and length stats.",
+            "Copy or download the results.",
+        ],
+        errors: [
+            { title: "Count looks too high", description: "Unusual abbreviations followed by a period may be treated as sentence ends." },
+        ],
+        faqs: [
+            { question: "Does Dr. or 3.5 end a sentence?", answer: "No. Common abbreviations and decimal numbers are ignored." },
+            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
+        ],
+        relatedHrefs: ["/word-counter", "/character-counter", "/paragraph-counter", "/line-counter"],
+    },
+    "/paragraph-counter": {
+        toolName: "Paragraph Counter",
+        pagePath: "/paragraph-counter",
+        what: "Paragraph Counter counts paragraphs separated by blank lines, or by every line break if you choose, and shows words per paragraph.",
+        steps: [
+            "Paste your text.",
+            "Choose whether each line break starts a new paragraph.",
+            "Read the stats, then copy or download them.",
+        ],
+        errors: [
+            { title: "Everything counts as one paragraph", description: "Separate paragraphs with a blank line, or tick Count every line break as a new paragraph." },
+        ],
+        faqs: [
+            { question: "What separates paragraphs?", answer: "By default a blank line; optionally every line break." },
+            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
+        ],
+        relatedHrefs: ["/word-counter", "/character-counter", "/sentence-counter", "/line-counter"],
+    },
+    "/line-counter": {
+        toolName: "Line Counter",
+        pagePath: "/line-counter",
+        what: "Line Counter counts every line in your text, splits them into empty and non-empty, counts unique lines and reports the longest and average line length.",
+        steps: [
+            "Paste your text.",
+            "Read the line counts.",
+            "Copy or download the results.",
+        ],
+        errors: [
+            { title: "Nothing in the output", description: "Paste or type text into the input box; the output updates as you type." },
+        ],
+        faqs: [
+            { question: "Does it handle Windows line endings?", answer: "Yes. CRLF, LF and CR endings are all counted correctly." },
+            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
+        ],
+        relatedHrefs: ["/word-counter", "/character-counter", "/sentence-counter", "/paragraph-counter"],
+    },
+    "/reading-time-calculator": {
+        toolName: "Reading Time Calculator",
+        pagePath: "/reading-time-calculator",
+        what: "Reading Time Calculator estimates silent reading time and speaking time from the word count. Adjust both speeds to match your audience.",
+        steps: [
+            "Paste your text.",
+            "Adjust reading and speaking speeds if needed.",
+            "Read the estimates, then copy or download them.",
+        ],
+        errors: [
+            { title: "Reading speed must be a positive number", description: "Enter a words-per-minute value above zero, such as 238." },
+        ],
+        faqs: [
+            { question: "What speed is used by default?", answer: "238 words per minute for silent reading and 150 for speaking, typical adult averages." },
+            { question: "Is my text uploaded anywhere?", answer: "No. Everything runs in your browser; the text never leaves your device." },
+        ],
+        relatedHrefs: ["/word-counter", "/character-counter", "/sentence-counter", "/paragraph-counter"],
+    },
     "/discount-calculator": {
         toolName: "Discount Calculator",
         pagePath: "/discount-calculator",

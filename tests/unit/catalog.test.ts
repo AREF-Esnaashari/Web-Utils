@@ -16,7 +16,7 @@ import { IMPLEMENTED_CATALOG_SLUGS, TOOLS } from "@/lib/constants/tools";
 describe("catalog tools", () => {
     it("keeps locale ids and dedicated pages out of generated slugs", () => {
         const slugs = catalogStaticSlugs();
-        expect(slugs.length).toBeGreaterThan(700);
+        expect(slugs.length).toBeGreaterThan(500);
         expect(slugs).not.toContain("merge-pdf");
         expect(slugs).toContain("bmi-calculator");
         for (const locale of LOCALES) {
@@ -33,7 +33,7 @@ describe("catalog tools", () => {
         const ready = catalogTools.filter((tool) => tool.status === "Available");
         const soon = catalogTools.filter((tool) => tool.status === "Coming Soon");
         expect(ready.every((tool) => IMPLEMENTED_CATALOG_SLUGS.has(tool.href.slice(1)))).toBe(true);
-        expect(soon.length).toBeGreaterThan(700);
+        expect(soon.length).toBeGreaterThan(500);
         expect(ready.length).toBe(IMPLEMENTED_CATALOG_SLUGS.size);
     });
 
