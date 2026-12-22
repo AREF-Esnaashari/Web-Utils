@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/payback-period-calculator",
     title: "Payback Period Calculator",
-    description: "Payback Period Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Find how long an investment takes to pay back, with an optional discounted payback. Free, private and runs in your browser with no signup.",
     keywords: [
         "payback period calculator",
         "payback",
@@ -21,10 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Payback Period Calculator",
+        "Simple payback period",
+        "Discounted payback period",
+        "Years and months breakdown",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

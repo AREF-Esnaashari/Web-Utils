@@ -1,15 +1,34 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { paybackPeriodCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculatePaybackPeriod } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "investment",
+        label: "Initial investment",
+        defaultValue: "50000"
+    },
+    {
+        id: "inflow",
+        label: "Annual cash inflow",
+        defaultValue: "12000"
+    },
+    {
+        id: "rate",
+        label: "Discount rate (%)",
+        defaultValue: "8",
+        hint: "Optional. Used for discounted payback."
+    }
+];
 
 export function PaybackPeriodCalculatorPage() {
     return (
-        <FormTool
+        <CalculatorTool
             name="Payback Period Calculator"
-            description="Payback Period Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => paybackPeriodCalculator(fields)}
+            description="Find how long an investment takes to pay back, with an optional discounted payback."
+            fields={FIELDS}
+            compute={calculatePaybackPeriod}
         />
     );
 }
