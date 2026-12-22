@@ -38,11 +38,11 @@ jobs:
       sha: ${{ steps.pr.outputs.sha }}
       publish: ${{ steps.pr.outputs.publish }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: .github/scripts
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: preview
           path: ${{ runner.temp }}/preview
@@ -96,7 +96,7 @@ jobs:
 
       - name: Comment the preview link
         if: steps.pr.outputs.publish == 'true' && steps.pr.outputs.action != 'closed'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           NUMBER: ${{ steps.pr.outputs.number }}
           SHA: ${{ steps.pr.outputs.sha }}
@@ -121,11 +121,11 @@ jobs:
     permissions:
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: .github/scripts
       - name: Comment that the preview is live
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           NUMBER: ${{ needs.update.outputs.number }}
           ACTION: ${{ needs.update.outputs.action }}
