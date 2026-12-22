@@ -685,6 +685,7 @@ export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
     "password-strength-checker",
     "password-generator",
     "pin-generator",
+    "encrypt-file",
     "mic-camera-test",
     "webcam-photo",
     "voice-recorder",
