@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/sip-calculator",
-    title: "Sip Calculator",
-    description: "Sip Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "SIP Calculator",
+    description: "Estimate the future value of a monthly systematic investment plan. Free, private and runs in your browser with no signup.",
     keywords: [
         "sip calculator",
         "sip",
@@ -20,10 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Sip Calculator",
+        "Future value",
+        "Amount invested and estimated returns",
+        "Monthly compounding",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

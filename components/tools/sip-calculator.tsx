@@ -1,15 +1,33 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { sipCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateSip } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "monthly",
+        label: "Monthly investment",
+        defaultValue: "5000"
+    },
+    {
+        id: "rate",
+        label: "Expected annual return (%)",
+        defaultValue: "12"
+    },
+    {
+        id: "years",
+        label: "Time period (years)",
+        defaultValue: "10"
+    }
+];
 
 export function SipCalculatorPage() {
     return (
-        <FormTool
-            name="Sip Calculator"
-            description="Sip Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => sipCalculator(fields)}
+        <CalculatorTool
+            name="SIP Calculator"
+            description="Estimate the future value of a monthly systematic investment plan."
+            fields={FIELDS}
+            compute={calculateSip}
         />
     );
 }
