@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/quadratic-equation-solver",
     title: "Quadratic Equation Solver",
-    description: "Quadratic Equation Solver runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and vertex. Free and runs in your browser.",
     keywords: [
         "quadratic equation solver",
         "quadratic",
@@ -21,10 +21,9 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Quadratic Equation Solver",
+        "Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and vertex.",
+        "Updates as you type",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
         "Free, no signup",
     ],
 };

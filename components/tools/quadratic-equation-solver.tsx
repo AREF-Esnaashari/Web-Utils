@@ -1,15 +1,26 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { quadraticEquationSolver } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateQuadratic } from "@/lib/math-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "a",
+        label: "a",
+        defaultValue: "1"
+    },
+    {
+        id: "b",
+        label: "b",
+        defaultValue: "-3"
+    },
+    {
+        id: "c",
+        label: "c",
+        defaultValue: "2"
+    }
+];
 
 export function QuadraticEquationSolverPage() {
-    return (
-        <FormTool
-            name="Quadratic Equation Solver"
-            description="Quadratic Equation Solver calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => quadraticEquationSolver(fields)}
-        />
-    );
+    return <CalculatorTool name="Quadratic Equation Solver" description="Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and vertex." fields={FIELDS} compute={calculateQuadratic} />;
 }
