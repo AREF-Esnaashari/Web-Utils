@@ -1,15 +1,40 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { circleCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateCircle } from "@/lib/math-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "known",
+        label: "I know the",
+        defaultValue: "radius",
+        kind: "select",
+        options: [
+            {
+                value: "radius",
+                label: "Radius"
+            },
+            {
+                value: "diameter",
+                label: "Diameter"
+            },
+            {
+                value: "circumference",
+                label: "Circumference"
+            },
+            {
+                value: "area",
+                label: "Area"
+            }
+        ]
+    },
+    {
+        id: "value",
+        label: "Value",
+        defaultValue: "5"
+    }
+];
 
 export function CircleCalculatorPage() {
-    return (
-        <FormTool
-            name="Circle Calculator"
-            description="Circle Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => circleCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Circle Calculator" description="Calculate a circle's radius, diameter, circumference and area from any one of them." fields={FIELDS} compute={calculateCircle} />;
 }

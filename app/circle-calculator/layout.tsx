@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/circle-calculator",
     title: "Circle Calculator",
-    description: "Circle Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Calculate a circle's radius, diameter, circumference and area from any one of them. Free and runs in your browser.",
     keywords: [
         "circle calculator",
         "circle",
@@ -20,10 +20,9 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Circle Calculator",
+        "Calculate a circle's radius, diameter, circumference and area from any one of them.",
+        "Updates as you type",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
         "Free, no signup",
     ],
 };
