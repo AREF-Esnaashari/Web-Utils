@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/extract-phone-numbers",
     title: "Extract Phone Numbers",
-    description: "Extract Phone Numbers runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Find phone numbers in text, skipping dates and decimals, and export them as a clean list. Free, private and runs in your browser.",
     keywords: [
         "extract phone numbers",
         "extract",
@@ -21,9 +21,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Extract Phone Numbers",
+        "7 to 15 digit numbers",
+        "Digits-only and international filters",
+        "Dedupe by digits",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
         "Nothing is uploaded",
         "Free, no signup",
     ],
