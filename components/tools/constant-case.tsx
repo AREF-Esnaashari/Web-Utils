@@ -1,14 +1,15 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { constantCase } from "@/lib/tools/text";
+import { CaseTool } from "@/components/tool-kit/case-tool";
 
 export function ConstantCasePage() {
     return (
-        <TextTool
+        <CaseTool
             name="Constant Case"
-            description="Constant Case transforms pasted text on this device."
-            transform={(text, fields) => constantCase(text, fields)}
+            description="Convert words or identifiers to CONSTANT_CASE (screaming snake case), one per line."
+            mode="constant"
+            filename="constant-case.txt"
+            placeholder="Type phrases or identifiers, one per line"
         />
     );
 }

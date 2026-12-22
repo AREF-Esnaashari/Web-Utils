@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/constant-case",
-    title: "Constant Case",
-    description: "Constant Case runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "Constant Case Converter",
+    description: "Convert words or identifiers to CONSTANT_CASE (screaming snake case), one per line. Free, private and runs entirely in your browser.",
     keywords: [
         "constant case",
         "constant",
@@ -20,11 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Constant Case",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Convert phrases and identifiers to CONSTANT_CASE",
+        "Splits words at spaces, punctuation, camelCase humps and acronyms",
+        "Converts one identifier per line with live output, copy and download",
+        "Unicode aware, with an option to remove accents",
+        "Runs entirely in your browser; text never leaves your device",
     ],
 };
 
