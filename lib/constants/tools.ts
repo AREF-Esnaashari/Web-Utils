@@ -186,6 +186,23 @@ const CATALOG_ICONS: Record<CatalogCategoryId, LucideIcon> = {
 
 /** Dedicated OfflineToolPage slugs that actually run. The rest of the catalog is Coming Soon. */
 export const IMPLEMENTED_CATALOG_SLUGS = new Set<string>([
+    "tip-calculator",
+    "simple-interest-calculator",
+    "savings-goal-calculator",
+    "salary-converter",
+    "rule-of-72",
+    "roi-calculator",
+    "roas-calculator",
+    "profit-margin-calculator",
+    "payback-period-calculator",
+    "npv-irr-calculator",
+    "net-worth-calculator",
+    "mortgage-calculator",
+    "emi-calculator",
+    "sip-calculator",
+    "vat-sales-tax-calculator",
+    "saas-metrics-calculator",
+    "revenue-calculator",
     "headline-analyzer",
     "blank-character-copier",
     "sitemap-xml-generator",

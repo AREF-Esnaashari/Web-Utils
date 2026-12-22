@@ -8,6 +8,23 @@ const BY_SLUG = new Map(TOOLBOX_CATALOG.map((entry) => [entry.slug, entry]));
 
 
 const DEDICATED_CATALOG_PAGES = new Set([
+    "tip-calculator",
+    "simple-interest-calculator",
+    "savings-goal-calculator",
+    "salary-converter",
+    "rule-of-72",
+    "roi-calculator",
+    "roas-calculator",
+    "profit-margin-calculator",
+    "payback-period-calculator",
+    "npv-irr-calculator",
+    "net-worth-calculator",
+    "mortgage-calculator",
+    "emi-calculator",
+    "sip-calculator",
+    "vat-sales-tax-calculator",
+    "saas-metrics-calculator",
+    "revenue-calculator",
     "headline-analyzer",
     "blank-character-copier",
     "sitemap-xml-generator",

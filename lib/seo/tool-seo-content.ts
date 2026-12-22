@@ -29,6 +29,326 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/tip-calculator": {
+        toolName: "Tip Calculator",
+        pagePath: "/tip-calculator",
+        what: "Enter a bill amount, a tip percentage and how many people are paying to see the tip, the total and what each person owes.",
+        steps: [
+            "Enter the bill amount.",
+            "Set the tip percentage.",
+            "Enter how many people are splitting the bill.",
+            "Read the tip, total and per-person amounts.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is the tip calculated?", answer: "The tip is the bill multiplied by the tip percentage. The total is the bill plus the tip, and both are divided evenly by the number of people." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/split-bill-calculator", "/markup-calculator"],
+    },
+    "/simple-interest-calculator": {
+        toolName: "Simple Interest Calculator",
+        pagePath: "/simple-interest-calculator",
+        what: "Calculate simple interest on a principal at an annual rate over a number of years, along with the total amount due and the interest per year.",
+        steps: [
+            "Enter the principal.",
+            "Enter the annual interest rate.",
+            "Enter the time in years (decimals allowed).",
+            "Read the interest and total amount.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What is the simple interest formula?", answer: "Interest = Principal × Rate × Time ÷ 100. Unlike compound interest, interest is never added back to the principal." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/emi-calculator", "/rule-of-72"],
+    },
+    "/savings-goal-calculator": {
+        toolName: "Savings Goal Calculator",
+        pagePath: "/savings-goal-calculator",
+        what: "Enter a savings goal, what you have saved already, an expected annual return and how many months you have, and see the monthly deposit that reaches the goal.",
+        steps: [
+            "Enter your goal amount.",
+            "Enter your current savings.",
+            "Enter an expected annual return (0 for none).",
+            "Enter how many months until you need the money.",
+            "Read the monthly deposit needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is interest handled?", answer: "Returns compound monthly and deposits are made at the end of each month. With a 0% return the goal is simply divided across the months." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/sip-calculator", "/net-worth-calculator"],
+    },
+    "/salary-converter": {
+        toolName: "Salary Converter",
+        pagePath: "/salary-converter",
+        what: "Enter a pay amount and its period to see the equivalent hourly, daily, weekly, bi-weekly, monthly and annual pay, based on your hours, days and weeks worked.",
+        steps: [
+            "Enter your pay amount.",
+            "Choose the period it is paid in.",
+            "Adjust hours per week, days per week and weeks per year.",
+            "Read the pay for every period.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "Is this before or after tax?", answer: "The converter works with whatever amount you enter, so it gives gross pay for gross input and net pay for net input. It does not apply taxes." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/tip-calculator", "/savings-goal-calculator"],
+    },
+    "/rule-of-72": {
+        toolName: "Rule of 72 Calculator",
+        pagePath: "/rule-of-72",
+        what: "Enter an annual rate of return to see how long money takes to double using the Rule of 72, compared with the exact compound-interest answer.",
+        steps: [
+            "Enter the annual rate of return.",
+            "Read the Rule of 72 estimate.",
+            "Compare it with the exact years and the Rule of 114 for tripling.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How accurate is the Rule of 72?", answer: "It is a mental shortcut. It is closest to the exact answer for rates around 6% to 10%; the exact value uses ln(2) ÷ ln(1 + rate)." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/simple-interest-calculator", "/sip-calculator"],
+    },
+    "/roi-calculator": {
+        toolName: "ROI Calculator",
+        pagePath: "/roi-calculator",
+        what: "Compare what you put into an investment with what you got back to see the net gain, the ROI percentage and, with a time period, the annualized ROI.",
+        steps: [
+            "Enter the amount invested.",
+            "Enter the final value or amount returned.",
+            "Optionally enter how many years it was held.",
+            "Read the ROI and annualized ROI.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What is annualized ROI?", answer: "It is the yearly compound rate that turns the amount invested into the amount returned over the period: (returned ÷ invested)^(1 ÷ years) − 1." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/roas-calculator", "/payback-period-calculator"],
+    },
+    "/roas-calculator": {
+        toolName: "ROAS Calculator",
+        pagePath: "/roas-calculator",
+        what: "Enter ad spend and the revenue it generated to get ROAS as a ratio and percentage. Add your profit margin to see break-even ROAS and profit after ad spend.",
+        steps: [
+            "Enter what you spent on ads.",
+            "Enter the revenue those ads brought in.",
+            "Optionally enter your profit margin.",
+            "Read the ROAS and break-even ROAS.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What is a good ROAS?", answer: "Any ROAS above your break-even ROAS (100 ÷ profit margin %) makes money after ad costs. At a 40% margin, break-even is 2.5x." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/roi-calculator", "/profit-margin-calculator"],
+    },
+    "/profit-margin-calculator": {
+        toolName: "Profit Margin Calculator",
+        pagePath: "/profit-margin-calculator",
+        what: "Enter cost and revenue to see the profit, the profit margin as a share of revenue, and the markup as a share of cost.",
+        steps: [
+            "Enter the cost.",
+            "Enter the revenue or selling price.",
+            "Read the profit, margin and markup.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What is the difference between margin and markup?", answer: "Margin is profit divided by revenue; markup is profit divided by cost. A 25% markup equals a 20% margin." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/markup-calculator", "/revenue-calculator"],
+    },
+    "/payback-period-calculator": {
+        toolName: "Payback Period Calculator",
+        pagePath: "/payback-period-calculator",
+        what: "Enter an initial investment and the cash it returns each year to see how many years it takes to recover the cost, plus the discounted payback period when you add a discount rate.",
+        steps: [
+            "Enter the initial investment.",
+            "Enter the expected annual cash inflow.",
+            "Optionally enter a discount rate.",
+            "Read the payback and discounted payback periods.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does 'Never' mean for discounted payback?", answer: "At that discount rate the present value of the inflows never adds up to the investment, so the project does not pay back in present-value terms." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/npv-irr-calculator", "/roi-calculator"],
+    },
+    "/npv-irr-calculator": {
+        toolName: "NPV and IRR Calculator",
+        pagePath: "/npv-irr-calculator",
+        what: "List cash flows starting with the initial investment at period 0 and enter a discount rate to get the net present value and the internal rate of return.",
+        steps: [
+            "Enter the discount rate.",
+            "List cash flows, starting with the initial investment as a negative number.",
+            "Read the NPV and IRR.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "When is IRR not defined?", answer: "IRR needs at least one negative and one positive cash flow. Without a sign change there is no rate where NPV is zero." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/payback-period-calculator", "/roi-calculator"],
+    },
+    "/net-worth-calculator": {
+        toolName: "Net Worth Calculator",
+        pagePath: "/net-worth-calculator",
+        what: "List what you own and what you owe, one item per line, to see total assets, total liabilities, net worth and your debt-to-asset ratio.",
+        steps: [
+            "List your assets with their values.",
+            "List your liabilities with their balances.",
+            "Read your net worth and debt-to-asset ratio.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "Is my financial data saved or sent anywhere?", answer: "No. The lists stay in this tab and are not stored or uploaded." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/savings-goal-calculator", "/mortgage-calculator"],
+    },
+    "/mortgage-calculator": {
+        toolName: "Mortgage Calculator",
+        pagePath: "/mortgage-calculator",
+        what: "Enter the home price, down payment, interest rate and term to estimate the monthly principal and interest, the full monthly payment with tax and insurance, and total interest.",
+        steps: [
+            "Enter the home price and down payment.",
+            "Enter the interest rate and loan term.",
+            "Optionally add annual property tax and insurance.",
+            "Read the monthly payment and total interest.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "Does this include PMI or HOA fees?", answer: "No. It covers principal, interest, property tax and home insurance. Add other monthly costs separately." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/emi-calculator", "/net-worth-calculator"],
+    },
+    "/emi-calculator": {
+        toolName: "EMI Calculator",
+        pagePath: "/emi-calculator",
+        what: "Enter a loan amount, annual interest rate and tenure in months to calculate the equated monthly instalment, the total interest and the total amount repaid.",
+        steps: [
+            "Enter the loan amount.",
+            "Enter the annual interest rate.",
+            "Enter the tenure in months.",
+            "Read the EMI and totals.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What is an EMI?", answer: "An equated monthly instalment is the fixed monthly payment that repays a loan and its interest over the tenure." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/mortgage-calculator", "/simple-interest-calculator"],
+    },
+    "/sip-calculator": {
+        toolName: "SIP Calculator",
+        pagePath: "/sip-calculator",
+        what: "Enter a monthly investment, an expected annual return and a time period to estimate the amount invested, the returns and the future value of a SIP.",
+        steps: [
+            "Enter the monthly investment.",
+            "Enter the expected annual return.",
+            "Enter how many years you will invest.",
+            "Read the future value.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "Are SIP returns guaranteed?", answer: "No. The calculator assumes a constant return; real market returns vary from year to year." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/savings-goal-calculator", "/rule-of-72"],
+    },
+    "/vat-sales-tax-calculator": {
+        toolName: "VAT and Sales Tax Calculator",
+        pagePath: "/vat-sales-tax-calculator",
+        what: "Add VAT or sales tax to a price before tax, or extract the tax from a price that already includes it, and see the net, tax and gross amounts.",
+        steps: [
+            "Choose whether to add or remove tax.",
+            "Enter the amount.",
+            "Enter the tax rate.",
+            "Read the net, tax and gross amounts.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "Why can't I just subtract the rate to remove tax?", answer: "Tax is charged on the net price, so the net amount is gross ÷ (1 + rate). Subtracting 20% from a gross of 120 gives 96, not the correct 100." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/markup-calculator", "/profit-margin-calculator"],
+    },
+    "/saas-metrics-calculator": {
+        toolName: "SaaS Metrics Calculator",
+        pagePath: "/saas-metrics-calculator",
+        what: "Enter monthly recurring revenue, customer counts, churn, acquisition cost and gross margin to get the core SaaS unit economics in one place.",
+        steps: [
+            "Enter MRR and customers at the start of the month.",
+            "Enter how many customers churned.",
+            "Enter CAC and gross margin.",
+            "Read ARR, churn, LTV, LTV:CAC and CAC payback.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is LTV calculated?", answer: "LTV = ARPU × gross margin ÷ monthly churn rate. It is undefined when churn is zero." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/revenue-calculator", "/roi-calculator"],
+    },
+    "/revenue-calculator": {
+        toolName: "Revenue Calculator",
+        pagePath: "/revenue-calculator",
+        what: "Enter a unit price and units sold to see gross revenue, and add a discount and unit cost to see net revenue, gross profit and gross margin.",
+        steps: [
+            "Enter the price per unit.",
+            "Enter the number of units sold.",
+            "Optionally add an average discount and cost per unit.",
+            "Read revenue, profit and margin.",
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What is the difference between gross and net revenue here?", answer: "Gross revenue is price × units. Net revenue subtracts discounts. Gross profit then subtracts the cost of the units sold." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/profit-margin-calculator", "/saas-metrics-calculator"],
+    },
     "/social-image-size-guide": {
         toolName: "Social Image Size Guide",
         pagePath: "/social-image-size-guide",

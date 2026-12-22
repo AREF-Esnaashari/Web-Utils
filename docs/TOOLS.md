@@ -358,3 +358,20 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Markup Calculator** (/markup-calculator): Calculate selling price, profit, markup percentage, and gross margin. Processing stays in the browser.
 - **Keyword Density Checker** (/keyword-density-checker): Measure word frequency, 2-word phrase density, and target keyword usage. Processing stays in the browser.
 - **Social Image Size Guide** (/social-image-size-guide): Recommended image sizes and aspect ratios for Instagram, Facebook, X, LinkedIn, YouTube, Pinterest, TikTok and Threads, filterable by platform, plus a check of how a given width × height (typed or read from a local image) fits each placement and what to crop. Processing stays in the browser.
+- **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
+- **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
+- **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.
+- **Salary Converter** (/salary-converter): Convert pay between hourly, daily, weekly, bi-weekly, monthly and annual amounts. Processing stays in the browser.
+- **Rule of 72 Calculator** (/rule-of-72): Estimate how many years an investment takes to double at a given annual return. Processing stays in the browser.
+- **ROI Calculator** (/roi-calculator): Calculate return on investment, net gain and annualized ROI. Processing stays in the browser.
+- **ROAS Calculator** (/roas-calculator): Calculate return on ad spend and the break-even ROAS for your margin. Processing stays in the browser.
+- **Profit Margin Calculator** (/profit-margin-calculator): Calculate profit, profit margin and markup from cost and revenue. Processing stays in the browser.
+- **Payback Period Calculator** (/payback-period-calculator): Find how long an investment takes to pay back, with an optional discounted payback. Processing stays in the browser.
+- **NPV and IRR Calculator** (/npv-irr-calculator): Calculate net present value and internal rate of return from a list of cash flows. Processing stays in the browser.
+- **Net Worth Calculator** (/net-worth-calculator): Add up assets and liabilities to calculate your net worth. Processing stays in the browser.
+- **Mortgage Calculator** (/mortgage-calculator): Estimate monthly mortgage payments, including property tax and insurance. Processing stays in the browser.
+- **EMI Calculator** (/emi-calculator): Calculate the monthly EMI, total interest and total payment for a loan. Processing stays in the browser.
+- **SIP Calculator** (/sip-calculator): Estimate the future value of a monthly systematic investment plan. Processing stays in the browser.
+- **VAT and Sales Tax Calculator** (/vat-sales-tax-calculator): Add VAT or sales tax to a net price, or remove it from a gross price. Processing stays in the browser.
+- **SaaS Metrics Calculator** (/saas-metrics-calculator): Calculate ARR, ARPU, churn, LTV, LTV:CAC and CAC payback for a subscription business. Processing stays in the browser.
+- **Revenue Calculator** (/revenue-calculator): Calculate gross and net revenue, gross profit and margin from price and units sold. Processing stays in the browser.
