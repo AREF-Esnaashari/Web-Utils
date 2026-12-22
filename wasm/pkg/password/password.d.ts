@@ -25,8 +25,8 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
-    readonly __wbg_strengthresult_free: (a: number, b: number) => void;
     readonly __wbg_passwordbinding_free: (a: number, b: number) => void;
+    readonly __wbg_strengthresult_free: (a: number, b: number) => void;
     readonly passwordbinding_check_if_leaked: (a: number, b: number, c: number, d: number) => number;
     readonly passwordbinding_check_password_strength: (a: number, b: number, c: number) => number;
     readonly passwordbinding_generate_passphrase: (a: number, b: number, c: number, d: number, e: number) => [number, number];

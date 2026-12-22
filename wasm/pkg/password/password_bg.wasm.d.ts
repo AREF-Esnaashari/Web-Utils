@@ -1,8 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
 export const memory: WebAssembly.Memory;
-export const __wbg_strengthresult_free: (a: number, b: number) => void;
 export const __wbg_passwordbinding_free: (a: number, b: number) => void;
+export const __wbg_strengthresult_free: (a: number, b: number) => void;
 export const passwordbinding_check_if_leaked: (a: number, b: number, c: number, d: number) => number;
 export const passwordbinding_check_password_strength: (a: number, b: number, c: number) => number;
 export const passwordbinding_generate_passphrase: (a: number, b: number, c: number, d: number, e: number) => [number, number];
