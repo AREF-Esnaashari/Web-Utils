@@ -9740,6 +9740,7 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
             { question: "Are camera frames or uploaded images stored anywhere?", answer: "No. Frames and images are processed purely in browser memory and released immediately on stop, reset, or tab close." },
         ],
         relatedHrefs: ["/barcode-generator", "/qr", "/webcam-photo"],
+    },
     "/qr-code-scanner": {
         toolName: "QR Code Scanner",
         pagePath: "/qr-code-scanner",
@@ -9807,5 +9808,4 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         ],
         relatedHrefs: ["/subtitle-sync-shifter", "/youtube-chapters-formatter", "/video-to-mp3"],
     },
-};
 };
