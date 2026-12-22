@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/factorial-calculator",
     title: "Factorial Calculator",
-    description: "Factorial Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Calculate n! exactly for whole numbers up to 5000, with digit and trailing-zero counts. Free and runs in your browser.",
     keywords: [
         "factorial calculator",
         "factorial",
@@ -20,10 +20,9 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Factorial Calculator",
+        "Calculate n! exactly for whole numbers up to 5000, with digit and trailing-zero counts.",
+        "Updates as you type",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
         "Free, no signup",
     ],
 };

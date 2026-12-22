@@ -1,15 +1,16 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { factorialCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateFactorial } from "@/lib/math-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "n",
+        label: "n",
+        defaultValue: "20"
+    }
+];
 
 export function FactorialCalculatorPage() {
-    return (
-        <FormTool
-            name="Factorial Calculator"
-            description="Factorial Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"10"}]}
-            calculate={(fields) => factorialCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Factorial Calculator" description="Calculate n! exactly for whole numbers up to 5000, with digit and trailing-zero counts." fields={FIELDS} compute={calculateFactorial} />;
 }
