@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/fancy-text-generator",
     title: "Fancy Text Generator",
-    description: "Fancy Text Generator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Turn plain text into bold, italic, script, bubble, small caps, fullwidth and other Unicode styles you can paste anywhere. Free, private and runs in your browser.",
     keywords: [
         "fancy text generator",
         "fancy",
@@ -21,9 +21,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Build social and marketing assets with Fancy Text Generator",
+        "18 Unicode text styles",
+        "Live preview of every style",
+        "One-click copy",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
         "Nothing is uploaded",
         "Free, no signup",
     ],
