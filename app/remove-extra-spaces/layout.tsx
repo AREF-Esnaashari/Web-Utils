@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/remove-extra-spaces",
     title: "Remove Extra Spaces",
-    description: "Remove Extra Spaces runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Collapse repeated spaces into one, keeping your line breaks intact. Free, private and runs in your browser with no signup.",
     keywords: [
         "remove extra spaces",
         "remove",
@@ -21,10 +21,13 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Remove Extra Spaces",
+        "Collapse double spaces into one",
+        "Convert tabs and non-breaking spaces",
+        "Keeps line breaks",
+        "Fix spaces before punctuation",
+        "Live output with copy and download",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Text never leaves your device",
         "Free, no signup",
     ],
 };
