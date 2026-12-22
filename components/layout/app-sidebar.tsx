@@ -39,6 +39,7 @@ import { Input } from "@/components/ui/input";
 import { LISTED_TOOLS, TOOLS, TOOL_CATEGORIES, type Tool, type Category, sortToolsByAccess } from "@/lib/constants/tools";
 import { useI18n } from "@/components/layout/locale-provider";
 import { stripLocalePrefix } from "@/lib/i18n/locale-url";
+import { localeDir } from "@/lib/i18n";
 import { toolByPath, useFavorites } from "@/hooks/use-favorites";
 import {
     GITHUB_DISCUSSIONS_URL,
@@ -49,7 +50,8 @@ import {
 export function AppSidebar() {
     const pathname = usePathname();
     const { setOpen, setOpenMobile } = useSidebar();
-    const { t, hrefFor, toolDescription, toolName } = useI18n();
+    const { locale, t, hrefFor, toolDescription, toolName } = useI18n();
+    const side = localeDir(locale) === "rtl" ? "right" : "left";
     const currentPath = stripLocalePrefix(pathname);
     const [searchQuery, setSearchQuery] = React.useState("");
     const { isFavorite, setFavorite, favoriteTools } = useFavorites();
@@ -107,10 +109,10 @@ export function AppSidebar() {
 
     return (
         <Sidebar
-            side="left"
+            side={side}
             variant="sidebar"
             collapsible="offcanvas"
-            className="border-r bg-background/95 backdrop-blur-xl"
+            className="border-e bg-background/95 backdrop-blur-xl"
         >
             <SidebarHeader className="gap-0 p-0">
                 <div className="flex h-16 items-center gap-2.5 border-b border-sidebar-border px-3">
@@ -132,7 +134,7 @@ export function AppSidebar() {
                         onClick={closeSidebar}
                         aria-label={t("sidebar.close")}
                     >
-                        <PanelLeftClose className="size-4" />
+                        <PanelLeftClose className="size-4 rtl:-scale-x-100" />
                     </Button>
                 </div>
                 <div className="space-y-2 px-3 py-3">
