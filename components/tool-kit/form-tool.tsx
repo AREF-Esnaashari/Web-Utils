@@ -12,9 +12,16 @@ import { ToolFrame } from "@/components/tool-kit/frame";
 export interface FormToolField {
     id: string;
     label: string;
-    type?: "text" | "number";
+    type?: "text" | "number" | "select";
     placeholder?: string;
+    /** Initial value; falls back to the placeholder. */
+    defaultValue?: string;
+    /** Choices for a "select" field. */
+    options?: { value: string; label: string }[];
 }
+
+const SELECT_CLASS =
+    "block h-9 w-full rounded-md border bg-background px-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 export function FormTool({
     name,
@@ -29,7 +36,7 @@ export function FormTool({
 }) {
     const { t } = useI18n();
     const [values, setValues] = useState<Record<string, string>>(() =>
-        Object.fromEntries(fields.map((field) => [field.id, field.placeholder ?? ""])),
+        Object.fromEntries(fields.map((field) => [field.id, field.defaultValue ?? field.placeholder ?? ""])),
     );
     const [result, setResult] = useState("");
     const [error, setError] = useState<string | null>(null);
@@ -53,13 +60,28 @@ export function FormTool({
                 {fields.map((field) => (
                     <div key={field.id} className="space-y-2">
                         <Label htmlFor={`tool-${field.id}`}>{field.label}</Label>
-                        <Input
-                            id={`tool-${field.id}`}
-                            type={field.type === "number" ? "number" : "text"}
-                            placeholder={field.placeholder}
-                            value={values[field.id] ?? ""}
-                            onChange={(event) => setValues((current) => ({ ...current, [field.id]: event.target.value }))}
-                        />
+                        {field.type === "select" ? (
+                            <select
+                                id={`tool-${field.id}`}
+                                className={SELECT_CLASS}
+                                value={values[field.id] ?? ""}
+                                onChange={(event) => setValues((current) => ({ ...current, [field.id]: event.target.value }))}
+                            >
+                                {(field.options ?? []).map((option) => (
+                                    <option key={option.value} value={option.value}>
+                                        {option.label}
+                                    </option>
+                                ))}
+                            </select>
+                        ) : (
+                            <Input
+                                id={`tool-${field.id}`}
+                                type={field.type === "number" ? "number" : "text"}
+                                placeholder={field.placeholder}
+                                value={values[field.id] ?? ""}
+                                onChange={(event) => setValues((current) => ({ ...current, [field.id]: event.target.value }))}
+                            />
+                        )}
                     </div>
                 ))}
                 <Button type="button" disabled={busy} onClick={() => void run()}>

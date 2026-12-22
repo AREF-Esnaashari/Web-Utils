@@ -21,11 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Run CRON Expression Helper on code and developer data",
+        "Explain a cron expression in plain English and list its next run times",
+        "Updates as you type",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Inputs never leave your device",
+        "Free, no signup"
     ],
 };
 

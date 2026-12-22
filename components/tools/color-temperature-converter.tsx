@@ -1,15 +1,16 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { colorTemperatureConverter } from "@/lib/tools/design";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { colorTemperature } from "@/lib/design-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "kelvin",
+        "label": "Temperature (K)",
+        "defaultValue": "6500"
+    }
+];
 
 export function ColorTemperatureConverterPage() {
-    return (
-        <FormTool
-            name="Color Temperature Converter"
-            description="Color Temperature Converter generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"10"}]}
-            calculate={(fields) => colorTemperatureConverter(fields)}
-        />
-    );
+    return <CalculatorTool name="Color Temperature Converter" description="Convert a colour temperature in kelvin to an RGB and HEX colour." fields={FIELDS} compute={colorTemperature} />;
 }

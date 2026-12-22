@@ -21,11 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Est To UTC",
+        "Convert Eastern Time (EST/EDT) to UTC",
+        "Updates as you type",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Inputs never leave your device",
+        "Free, no signup"
     ],
 };
 

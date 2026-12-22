@@ -20,11 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Transform tables and data with CSV Validator",
+        "Check CSV for broken quotes, ragged rows and bad headers",
+        "Updates as you type",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Inputs never leave your device",
+        "Free, no signup"
     ],
 };
 

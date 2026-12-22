@@ -1,15 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { userAgentParser } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { parseUserAgent } from "@/lib/dev-helpers";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "stats", rows: parseUserAgent(text) };
+}
 
 export function UserAgentParserPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="User Agent Parser"
-            description="User Agent Parser runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => userAgentParser(text, fields)}
+            description="Parse a user agent string into browser, OS, device and engine."
+            options={OPTIONS}
+            compute={compute}
+            filename="user-agent-parser.txt"
         />
     );
 }

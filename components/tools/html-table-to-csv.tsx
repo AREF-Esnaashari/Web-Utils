@@ -1,16 +1,29 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { htmlTableToCsv } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { htmlTableToCsv } from "@/lib/stats-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "table",
+        "label": "Table number (or all)",
+        "kind": "text",
+        "defaultValue": "1"
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: htmlTableToCsv(text, values) };
+}
 
 export function HtmlTableToCsvPage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="HTML Table To CSV"
-            description="HTML Table To CSV transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => htmlTableToCsv(files, fields, text)}
+            description="Extract tables from HTML and convert them to CSV."
+            options={OPTIONS}
+            compute={compute}
+            filename="html-table-to-csv.txt"
         />
     );
 }

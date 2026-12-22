@@ -1,16 +1,47 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { csvValidator } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { validateCsv } from "@/lib/stats-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "delimiter",
+        "label": "Delimiter",
+        "kind": "select",
+        "defaultValue": "comma",
+        "options": [
+            {
+                "value": "comma",
+                "label": "Comma"
+            },
+            {
+                "value": "semicolon",
+                "label": "Semicolon"
+            },
+            {
+                "value": "tab",
+                "label": "Tab"
+            },
+            {
+                "value": "pipe",
+                "label": "Pipe"
+            }
+        ]
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: validateCsv(text, values) };
+}
 
 export function CsvValidatorPage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="CSV Validator"
-            description="CSV Validator transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => csvValidator(files, fields, text)}
+            description="Check CSV for broken quotes, ragged rows and bad headers."
+            options={OPTIONS}
+            compute={compute}
+            filename="csv-validator.txt"
         />
     );
 }

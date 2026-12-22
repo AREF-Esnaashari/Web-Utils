@@ -1,15 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { aiTokenCounter } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { estimateTokens } from "@/lib/dev-helpers";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "stats", rows: estimateTokens(text) };
+}
 
 export function AiTokenCounterPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="AI Token Counter"
-            description="AI Token Counter runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => aiTokenCounter(text, fields)}
+            description="Estimate how many LLM tokens a text uses."
+            options={OPTIONS}
+            compute={compute}
+            filename="ai-token-counter.txt"
         />
     );
 }

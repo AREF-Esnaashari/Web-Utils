@@ -1,15 +1,35 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { regexTester } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { regexTest } from "@/lib/dev-helpers";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "pattern",
+        "label": "Pattern",
+        "kind": "text",
+        "defaultValue": "\\b\\w+@\\w+\\.\\w+\\b"
+    },
+    {
+        "id": "flags",
+        "label": "Flags",
+        "kind": "text",
+        "defaultValue": "gi"
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: regexTest(text, values) };
+}
 
 export function RegexTesterPage() {
     return (
-        <TextTool
-            name="REGEX Tester"
-            description="REGEX Tester runs on code and developer data in this tab."
-            fields={[{"id":"a","label":"Pattern","type":"text","placeholder":"\\w+"}]}
-            transform={(text, fields) => regexTester(text, fields)}
+        <LiveTextTool
+            name="Regex Tester"
+            description="Test a regular expression and see every match and capture group."
+            options={OPTIONS}
+            compute={compute}
+            filename="regex-tester.txt"
         />
     );
 }

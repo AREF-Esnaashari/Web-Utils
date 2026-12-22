@@ -1,17 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { luhnCardValidator } from "@/lib/tools/security";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { validateLuhn } from "@/lib/security-text-tools";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: validateLuhn(text) };
+}
 
 export function LuhnCardValidatorPage() {
     return (
-        <TextTool
-            name="LUHN Card Validator"
-            description="LUHN Card Validator hashes, encodes or inspects data on this device."
-            transform={async (text, fields) => {
-                const result = await luhnCardValidator(text, fields);
-                return typeof result === "string" ? result : result.text ?? "";
-            }}
+        <LiveTextTool
+            name="Luhn Card Validator"
+            description="Check card and ID numbers with the Luhn checksum and detect the card brand."
+            options={OPTIONS}
+            compute={compute}
+            filename="luhn-card-validator.txt"
         />
     );
 }

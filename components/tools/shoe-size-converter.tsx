@@ -1,15 +1,44 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { shoeSizeConverter } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { shoeSize } from "@/lib/misc-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "size",
+        "label": "Size",
+        "defaultValue": "9"
+    },
+    {
+        "id": "system",
+        "label": "System",
+        "defaultValue": "us-men",
+        "kind": "select",
+        "options": [
+            {
+                "value": "us-men",
+                "label": "US men's"
+            },
+            {
+                "value": "us-women",
+                "label": "US women's"
+            },
+            {
+                "value": "uk",
+                "label": "UK"
+            },
+            {
+                "value": "eu",
+                "label": "EU"
+            },
+            {
+                "value": "cm",
+                "label": "Foot length (cm)"
+            }
+        ]
+    }
+];
 
 export function ShoeSizeConverterPage() {
-    return (
-        <FormTool
-            name="Shoe Size Converter"
-            description="Shoe Size Converter calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => shoeSizeConverter(fields)}
-        />
-    );
+    return <CalculatorTool name="Shoe Size Converter" description="Convert shoe sizes between US, UK, EU and centimetres." fields={FIELDS} compute={shoeSize} />;
 }

@@ -1,15 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { regexExplainer } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { explainRegex } from "@/lib/dev-helpers";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: explainRegex(text) };
+}
 
 export function RegexExplainerPage() {
     return (
-        <TextTool
-            name="REGEX Explainer"
-            description="REGEX Explainer runs on code and developer data in this tab."
-            fields={[{"id":"a","label":"Pattern","type":"text","placeholder":"\\w+"}]}
-            transform={(text, fields) => regexExplainer(text, fields)}
+        <LiveTextTool
+            name="Regex Explainer"
+            description="Explain a regular expression token by token in plain English."
+            options={OPTIONS}
+            compute={compute}
+            filename="regex-explainer.txt"
         />
     );
 }

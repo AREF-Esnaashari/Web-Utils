@@ -1,17 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { hashIdentifier } from "@/lib/tools/security";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { identifyHash } from "@/lib/security-text-tools";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: identifyHash(text) };
+}
 
 export function HashIdentifierPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Hash Identifier"
-            description="Hash Identifier hashes, encodes or inspects data on this device."
-            transform={async (text, fields) => {
-                const result = await hashIdentifier(text, fields);
-                return typeof result === "string" ? result : result.text ?? "";
-            }}
+            description="Guess which algorithm produced a hash from its length and format."
+            options={OPTIONS}
+            compute={compute}
+            filename="hash-identifier.txt"
         />
     );
 }

@@ -481,6 +481,98 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Unix Timestamp Converter** (/unix-timestamp-converter): Convert Unix timestamps to dates and dates to Unix time. Processing stays in the browser.
 - **Final Grade Calculator** (/final-grade-calculator): Find the score you need on a final exam to reach a target grade. Processing stays in the browser.
 - **Unit Price Comparison** (/unit-price-comparison): Compare price per unit to find the best value. Processing stays in the browser.
+- **UUID Generator** (/uuid-generator): Generate random v4 or time-ordered v7 UUIDs. Processing stays in the browser.
+- **NanoID Generator** (/nanoid-generator): Generate compact, URL-safe NanoIDs with a custom length and alphabet. Processing stays in the browser.
+- **Random String Generator** (/random-string-generator): Generate secure random strings from letters, digits and symbols. Processing stays in the browser.
+- **Random Hex Generator** (/random-hex-generator): Generate random hexadecimal strings for keys, tokens and test data. Processing stays in the browser.
+- **Random Bytes Generator** (/random-bytes-generator): Generate cryptographically secure random bytes as hex, Base64 or arrays. Processing stays in the browser.
+- **Random Number Generator** (/random-number-generator): Generate random numbers in a range, with decimals, sorting and no repeats. Processing stays in the browser.
+- **Dice Roller** (/dice-roller): Roll dice using notation like 2d6+3, d20 or 4d6kh3. Processing stays in the browser.
+- **Backup Codes Generator** (/backup-codes-generator): Generate unique one-time backup codes for account recovery. Processing stays in the browser.
+- **Random IP MAC Generator** (/random-ip-mac-generator): Generate random public or private IPv4, IPv6 and MAC addresses for testing. Processing stays in the browser.
+- **Random Color Generator** (/random-color-generator): Generate random colours as HEX, RGB or HSL. Processing stays in the browser.
+- **Random Name Generator** (/random-name-generator): Generate random first and last names for test data and placeholders. Processing stays in the browser.
+- **Lorem Ipsum Generator** (/lorem-ipsum-generator): Generate lorem ipsum placeholder paragraphs, sentences or words. Processing stays in the browser.
+- **Random Picker** (/random-picker): Pick one or more random items from a list. Processing stays in the browser.
+- **Random Team Generator** (/random-team-generator): Split a list of names into random, balanced teams. Processing stays in the browser.
+- **JWT Decoder** (/jwt-decoder): Decode a JSON Web Token's header and payload without sending it anywhere. Processing stays in the browser.
+- **JWT Expiry Inspector** (/jwt-expiry-inspector): Check whether a JWT has expired and when it was issued and becomes valid. Processing stays in the browser.
+- **Luhn Card Validator** (/luhn-card-validator): Check card and ID numbers with the Luhn checksum and detect the card brand. Processing stays in the browser.
+- **Hash Identifier** (/hash-identifier): Guess which algorithm produced a hash from its length and format. Processing stays in the browser.
+- **Homoglyph Detector** (/homoglyph-detector): Find look-alike Unicode characters and mixed scripts used in spoofing. Processing stays in the browser.
+- **Text Redactor** (/text-redactor): Redact emails, phone numbers, card numbers, IPs, URLs and custom words. Processing stays in the browser.
+- **Security Headers Analyzer** (/security-headers-analyzer): Check pasted HTTP response headers for missing or weak security headers. Processing stays in the browser.
+- **Suspicious URL Analyzer** (/suspicious-url-analyzer): Spot phishing warning signs in a URL without opening it. Processing stays in the browser.
+- **Email Header Analyzer** (/email-header-analyzer): Read raw email headers: SPF, DKIM, DMARC results and the delivery path. Processing stays in the browser.
+- **IBAN Validator** (/iban-validator): Validate IBANs with the country length and mod-97 check digits. Processing stays in the browser.
+- **Currency Formatter** (/currency-formatter): Format an amount in any currency across locales. Processing stays in the browser.
+- **Amount In Words** (/amount-in-words): Write a money amount in words for cheques and invoices. Processing stays in the browser.
+- **Regex Tester** (/regex-tester): Test a regular expression and see every match and capture group. Processing stays in the browser.
+- **Regex Match Extractor** (/regex-match-extractor): Extract every regex match or capture group from text. Processing stays in the browser.
+- **Regex Splitter** (/regex-splitter): Split text wherever a regular expression matches. Processing stays in the browser.
+- **Regex Explainer** (/regex-explainer): Explain a regular expression token by token in plain English. Processing stays in the browser.
+- **Regex Pattern Library** (/regex-pattern-library): Browse ready-made regular expressions for emails, URLs, dates, IPs and more. Processing stays in the browser.
+- **User Agent Parser** (/user-agent-parser): Parse a user agent string into browser, OS, device and engine. Processing stays in the browser.
+- **Cron Expression Helper** (/cron-expression-helper): Explain a cron expression in plain English and list its next run times. Processing stays in the browser.
+- **Semver Calculator** (/semver-calculator): Sort and compare versions and check which satisfy a range like ^1.2.0. Processing stays in the browser.
+- **Conventional Commit Builder** (/conventional-commit-builder): Build a Conventional Commits message with type, scope, body and footers. Processing stays in the browser.
+- **CSS Specificity Calculator** (/css-specificity-calculator): Calculate and compare the specificity of CSS selectors. Processing stays in the browser.
+- **Subnet Calculator** (/subnet-calculator): Calculate network, broadcast, host range and masks for an IPv4 subnet. Processing stays in the browser.
+- **Subnet Splitter** (/subnet-splitter): Split an IPv4 network into smaller subnets. Processing stays in the browser.
+- **UTM Link Builder** (/utm-link-builder): Build campaign URLs with utm_source, utm_medium and utm_campaign. Processing stays in the browser.
+- **AI Token Counter** (/ai-token-counter): Estimate how many LLM tokens a text uses. Processing stays in the browser.
+- **Docker Run To Compose** (/docker-run-to-compose): Convert a docker run command to a docker-compose.yml service. Processing stays in the browser.
+- **Curl Generator** (/curl-generator): Build a curl command from a method, URL, headers and body. Processing stays in the browser.
+- **HTTPie Command Generator** (/httpie-command-generator): Build an HTTPie command from a method, URL, headers and body. Processing stays in the browser.
+- **Axios Code Generator** (/axios-code-generator): Generate JavaScript axios request code from a method, URL, headers and body. Processing stays in the browser.
+- **HTML Table Generator** (/html-table-generator): Turn CSV or TSV into a clean, accessible HTML table. Processing stays in the browser.
+- **CSS Formatter** (/css-formatter): Beautify CSS with consistent indentation and one declaration per line. Processing stays in the browser.
+- **SQL Formatter** (/sql-formatter): Format SQL with keywords on new lines and consistent indentation. Processing stays in the browser.
+- **Redirect Rule Generator** (/redirect-rule-generator): Generate redirect rules for Nginx, Apache, Netlify, Vercel, Next.js and Cloudflare. Processing stays in the browser.
+- **README Generator** (/readme-generator): Generate a README.md with description, features, install, usage and license. Processing stays in the browser.
+- **PX REM EM Converter** (/px-rem-em-converter): Convert between px, rem, em, pt and percent. Processing stays in the browser.
+- **Golden Ratio Calculator** (/golden-ratio-calculator): Split a length by the golden ratio (φ ≈ 1.618). Processing stays in the browser.
+- **Grid Snap Calculator** (/grid-snap-calculator): Snap a value to the nearest grid step, up or down. Processing stays in the browser.
+- **Viewport Unit Calculator** (/viewport-unit-calculator): Convert pixels to vw, vh, vmin and vmax for a viewport size. Processing stays in the browser.
+- **Responsive Font Calculator** (/responsive-font-calculator): Create a fluid font size with CSS clamp() between two viewports. Processing stays in the browser.
+- **CSS Clamp Generator** (/css-clamp-generator): Generate a CSS clamp() for fluid spacing or sizes between two viewports. Processing stays in the browser.
+- **Type Scale Generator** (/type-scale-generator): Generate a modular type scale from a base size and ratio. Processing stays in the browser.
+- **Spacing Scale Generator** (/spacing-scale-generator): Generate a consistent spacing scale (linear, doubling or Fibonacci). Processing stays in the browser.
+- **Contrast Checker** (/contrast-checker): Check WCAG colour contrast between text and background colours. Processing stays in the browser.
+- **Color Converter** (/color-converter): Convert colours between HEX, RGB, HSL, HSV, CMYK and OKLCH. Processing stays in the browser.
+- **Color Mixer** (/color-mixer): Mix two colours in any proportion. Processing stays in the browser.
+- **Color Temperature Converter** (/color-temperature-converter): Convert a colour temperature in kelvin to an RGB and HEX colour. Processing stays in the browser.
+- **Palette Generator** (/palette-generator): Generate complementary, analogous, triadic and tonal palettes from one colour. Processing stays in the browser.
+- **Statistics Calculator** (/statistics-calculator): Calculate mean, median, mode, standard deviation, quartiles and more. Processing stays in the browser.
+- **Percentile Calculator** (/percentile-calculator): Find percentiles of a data set or the percentile rank of a value. Processing stays in the browser.
+- **Linear Regression Calculator** (/linear-regression-calculator): Fit a least-squares line to x, y data and get the equation and R². Processing stays in the browser.
+- **Normal Distribution Calculator** (/normal-distribution-calculator): Find z-scores and probabilities for a normal distribution. Processing stays in the browser.
+- **GPA Calculator** (/gpa-calculator): Calculate your GPA from letter grades and credit hours. Processing stays in the browser.
+- **CSV Validator** (/csv-validator): Check CSV for broken quotes, ragged rows and bad headers. Processing stays in the browser.
+- **CSV Pivot Table** (/csv-pivot-table): Summarise CSV data with a pivot table (sum, count, average, min, max). Processing stays in the browser.
+- **Mock JSON Generator** (/mock-json-generator): Generate realistic fake JSON records from a simple schema. Processing stays in the browser.
+- **Mock CSV Generator** (/mock-csv-generator): Generate realistic fake CSV rows from a simple schema. Processing stays in the browser.
+- **Mock Data Generator** (/mock-data-generator): Generate fake test data as JSON, CSV, NDJSON or SQL. Processing stays in the browser.
+- **SQL Insert Generator** (/sql-insert-generator): Generate SQL INSERT statements from CSV, TSV, JSON or a Markdown table. Processing stays in the browser.
+- **Table Format Converter** (/table-format-converter): Convert tables between CSV, TSV, JSON, Markdown, HTML and ASCII. Processing stays in the browser.
+- **HTML Table To CSV** (/html-table-to-csv): Extract tables from HTML and convert them to CSV. Processing stays in the browser.
+- **Weeks In A Year** (/weeks-in-a-year): Find how many ISO weeks, days and weekdays a year has. Processing stays in the browser.
+- **Todays Date** (/todays-date): See today's date in several formats, with day of year and week number. Processing stays in the browser.
+- **Working Days Calculator** (/working-days-calculator): Count working days between two dates, excluding weekends and holidays. Processing stays in the browser.
+- **Due Date Calculator** (/due-date-calculator): Estimate a pregnancy due date from the last period and cycle length. Processing stays in the browser.
+- **Shoe Size Converter** (/shoe-size-converter): Convert shoe sizes between US, UK, EU and centimetres. Processing stays in the browser.
+- **Resistor Color Code** (/resistor-color-code): Find a resistor's value and tolerance from its colour bands. Processing stays in the browser.
+- **Relative Time Calculator** (/relative-time-calculator): Show how long ago or how far away a date is, like '3 days ago'. Processing stays in the browser.
+- **Calorie Calculator** (/calorie-calculator): Estimate daily calorie needs (BMR and TDEE) for maintenance, loss or gain. Processing stays in the browser.
+- **Body Fat Calculator** (/body-fat-calculator): Estimate body fat percentage with the U.S. Navy tape method. Processing stays in the browser.
+- **Shape Area Volume** (/shape-area-volume): Calculate area, perimeter, volume and surface area of common shapes. Processing stays in the browser.
+- **Date Format Converter** (/date-format-converter): Convert a date into ISO 8601, US, European, Unix, Excel and other formats. Processing stays in the browser.
+- **Time Zone Converter** (/time-zone-converter): Convert a time between any two time zones, with daylight saving handled. Processing stays in the browser.
+- **PST To CST** (/pst-to-cst): Convert Pacific Time (PST/PDT) to Central Time (CST/CDT). Processing stays in the browser.
+- **EST To UTC** (/est-to-utc): Convert Eastern Time (EST/EDT) to UTC. Processing stays in the browser.
+- **Scientific Calculator** (/scientific-calculator): Evaluate expressions with trig, logs, powers, roots, factorials and constants. Processing stays in the browser.
+- **Basic Calculator** (/basic-calculator): A simple calculator for everyday arithmetic, one expression per line. Processing stays in the browser.
+- **Transliterator** (/transliterator): Transliterate Cyrillic and Greek text to Latin letters. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.

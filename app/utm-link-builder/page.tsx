@@ -1,8 +1,14 @@
 import { UtmLinkBuilderPage } from "@/components/tools/utm-link-builder";
+import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
+import { ToolHelp } from "@/components/tool-kit/tool-seo-section";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("utm-link-builder");
 
 export default function Page() {
-    return <UtmLinkBuilderPage />;
+    return (
+        <ToolPageShell toolSlot={<UtmLinkBuilderPage />}>
+            <ToolHelp path="/utm-link-builder" />
+        </ToolPageShell>
+    );
 }

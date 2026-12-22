@@ -1,17 +1,23 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { mockJsonGenerator } from "@/lib/tools/data";
+import { FormTool, type FormToolField } from "@/components/tool-kit/form-tool";
+import { mockData } from "@/lib/stats-tools";
+
+const FIELDS: FormToolField[] = [
+    {
+        "id": "count",
+        "label": "Records",
+        "type": "number",
+        "defaultValue": "10"
+    },
+    {
+        "id": "schema",
+        "label": "Fields (name:type, comma-separated)",
+        "type": "text",
+        "defaultValue": "id:id, name:name, email:email, city:city, active:bool"
+    }
+];
 
 export function MockJsonGeneratorPage() {
-    return (
-        <FileTool
-            name="Mock JSON Generator"
-            description="Mock JSON Generator transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            allowEmpty
-            runTool={(files, fields, text) => mockJsonGenerator(files, fields, text)}
-        />
-    );
+    return <FormTool name="Mock JSON Generator" description="Generate realistic fake JSON records from a simple schema." fields={FIELDS} calculate={(fields) => mockData(fields)} />;
 }

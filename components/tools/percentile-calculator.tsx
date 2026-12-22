@@ -1,16 +1,35 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { percentileCalculator } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { percentiles } from "@/lib/stats-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "percentiles",
+        "label": "Percentiles",
+        "kind": "text",
+        "defaultValue": "10,25,50,75,90,95,99"
+    },
+    {
+        "id": "value",
+        "label": "Rank this value (optional)",
+        "kind": "text",
+        "defaultValue": ""
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "stats", rows: percentiles(text, values) };
+}
 
 export function PercentileCalculatorPage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="Percentile Calculator"
-            description="Percentile Calculator transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => percentileCalculator(files, fields, text)}
+            description="Find percentiles of a data set or the percentile rank of a value."
+            options={OPTIONS}
+            compute={compute}
+            filename="percentile-calculator.txt"
         />
     );
 }

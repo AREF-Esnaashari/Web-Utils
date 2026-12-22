@@ -1,15 +1,47 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { regexSplitter } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { regexSplit } from "@/lib/dev-helpers";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "pattern",
+        "label": "Split on",
+        "kind": "text",
+        "defaultValue": "[,;]\\s*"
+    },
+    {
+        "id": "flags",
+        "label": "Flags",
+        "kind": "text",
+        "defaultValue": ""
+    },
+    {
+        "id": "trim",
+        "label": "Trim parts",
+        "kind": "checkbox",
+        "defaultValue": "true"
+    },
+    {
+        "id": "empty",
+        "label": "Drop empty parts",
+        "kind": "checkbox",
+        "defaultValue": "true"
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: regexSplit(text, values) };
+}
 
 export function RegexSplitterPage() {
     return (
-        <TextTool
-            name="REGEX Splitter"
-            description="REGEX Splitter runs on code and developer data in this tab."
-            fields={[{"id":"a","label":"Pattern","type":"text","placeholder":"\\w+"}]}
-            transform={(text, fields) => regexSplitter(text, fields)}
+        <LiveTextTool
+            name="Regex Splitter"
+            description="Split text wherever a regular expression matches."
+            options={OPTIONS}
+            compute={compute}
+            filename="regex-splitter.txt"
         />
     );
 }

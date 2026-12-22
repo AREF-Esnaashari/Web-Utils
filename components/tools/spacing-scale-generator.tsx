@@ -1,15 +1,41 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { spacingScaleGenerator } from "@/lib/tools/design";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { spacingScale } from "@/lib/design-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "base",
+        "label": "Base unit (px)",
+        "defaultValue": "4"
+    },
+    {
+        "id": "steps",
+        "label": "Steps",
+        "defaultValue": "10"
+    },
+    {
+        "id": "mode",
+        "label": "Progression",
+        "defaultValue": "linear",
+        "kind": "select",
+        "options": [
+            {
+                "value": "linear",
+                "label": "Linear (×1, ×2, ×3…)"
+            },
+            {
+                "value": "geometric",
+                "label": "Doubling (×1, ×2, ×4…)"
+            },
+            {
+                "value": "fibonacci",
+                "label": "Fibonacci"
+            }
+        ]
+    }
+];
 
 export function SpacingScaleGeneratorPage() {
-    return (
-        <FormTool
-            name="Spacing Scale Generator"
-            description="Spacing Scale Generator generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => spacingScaleGenerator(fields)}
-        />
-    );
+    return <CalculatorTool name="Spacing Scale Generator" description="Generate a consistent spacing scale (linear, doubling or Fibonacci)." fields={FIELDS} compute={spacingScale} />;
 }

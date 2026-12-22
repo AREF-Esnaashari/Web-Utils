@@ -1,15 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { jwtDecoder } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { decodeJwt } from "@/lib/security-text-tools";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: decodeJwt(text) };
+}
 
 export function JwtDecoderPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="JWT Decoder"
-            description="JWT Decoder runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => jwtDecoder(text, fields)}
+            description="Decode a JSON Web Token's header and payload without sending it anywhere."
+            options={OPTIONS}
+            compute={compute}
+            filename="jwt-decoder.txt"
         />
     );
 }

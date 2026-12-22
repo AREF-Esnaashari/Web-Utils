@@ -1,15 +1,22 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { relativeTimeCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { relativeTime } from "@/lib/misc-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "date",
+        "label": "Date or date-time",
+        "defaultValue": "2025-12-25",
+        "hint": "e.g. 2025-12-25 or 2025-12-25T18:00"
+    },
+    {
+        "id": "from",
+        "label": "Compared with (empty = now)",
+        "defaultValue": ""
+    }
+];
 
 export function RelativeTimeCalculatorPage() {
-    return (
-        <FormTool
-            name="Relative Time Calculator"
-            description="Relative Time Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Start date","type":"text","placeholder":"2000-01-01"},{"id":"b","label":"End date or days","type":"text","placeholder":"2026-12-12"}]}
-            calculate={(fields) => relativeTimeCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Relative Time Calculator" description="Show how long ago or how far away a date is, like '3 days ago'." fields={FIELDS} compute={relativeTime} />;
 }

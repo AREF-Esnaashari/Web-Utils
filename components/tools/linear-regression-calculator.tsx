@@ -1,16 +1,22 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { linearRegressionCalculator } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { linearRegression } from "@/lib/stats-tools";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "stats", rows: linearRegression(text) };
+}
 
 export function LinearRegressionCalculatorPage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="Linear Regression Calculator"
-            description="Linear Regression Calculator transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => linearRegressionCalculator(files, fields, text)}
+            description="Fit a least-squares line to x, y data and get the equation and R²."
+            options={OPTIONS}
+            compute={compute}
+            filename="linear-regression-calculator.txt"
         />
     );
 }

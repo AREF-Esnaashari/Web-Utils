@@ -1,15 +1,42 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { colorMixer } from "@/lib/tools/design";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { mixColors } from "@/lib/design-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "color1",
+        "label": "Colour 1",
+        "defaultValue": "#ff0000"
+    },
+    {
+        "id": "color2",
+        "label": "Colour 2",
+        "defaultValue": "#0000ff"
+    },
+    {
+        "id": "weight",
+        "label": "Amount of colour 2 (%)",
+        "defaultValue": "50"
+    },
+    {
+        "id": "space",
+        "label": "Mix in",
+        "defaultValue": "srgb",
+        "kind": "select",
+        "options": [
+            {
+                "value": "srgb",
+                "label": "sRGB (like CSS color-mix default)"
+            },
+            {
+                "value": "linear",
+                "label": "Linear light (more natural)"
+            }
+        ]
+    }
+];
 
 export function ColorMixerPage() {
-    return (
-        <FormTool
-            name="Color Mixer"
-            description="Color Mixer generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => colorMixer(fields)}
-        />
-    );
+    return <CalculatorTool name="Color Mixer" description="Mix two colours in any proportion." fields={FIELDS} compute={mixColors} />;
 }

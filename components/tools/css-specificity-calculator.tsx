@@ -1,15 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { cssSpecificityCalculator } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { cssSpecificity } from "@/lib/dev-helpers";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: cssSpecificity(text) };
+}
 
 export function CssSpecificityCalculatorPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="CSS Specificity Calculator"
-            description="CSS Specificity Calculator runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => cssSpecificityCalculator(text, fields)}
+            description="Calculate and compare the specificity of CSS selectors."
+            options={OPTIONS}
+            compute={compute}
+            filename="css-specificity-calculator.txt"
         />
     );
 }

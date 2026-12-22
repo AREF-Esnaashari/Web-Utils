@@ -1,15 +1,33 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { dateFormatConverter } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { dateFormats } from "@/lib/misc-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "date",
+        "label": "Date",
+        "defaultValue": "2025-03-14 15:30",
+        "hint": "Most formats work: 03/14/2025, 14.03.2025, 1741966200"
+    },
+    {
+        "id": "order",
+        "label": "Ambiguous dates are",
+        "defaultValue": "mdy",
+        "kind": "select",
+        "options": [
+            {
+                "value": "mdy",
+                "label": "Month/Day/Year"
+            },
+            {
+                "value": "dmy",
+                "label": "Day/Month/Year"
+            }
+        ]
+    }
+];
 
 export function DateFormatConverterPage() {
-    return (
-        <FormTool
-            name="Date Format Converter"
-            description="Date Format Converter calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => dateFormatConverter(fields)}
-        />
-    );
+    return <CalculatorTool name="Date Format Converter" description="Convert a date into ISO 8601, US, European, Unix, Excel and other formats." fields={FIELDS} compute={dateFormats} />;
 }

@@ -1,15 +1,16 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { goldenRatioCalculator } from "@/lib/tools/design";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { goldenRatio } from "@/lib/design-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "value",
+        "label": "Length",
+        "defaultValue": "960"
+    }
+];
 
 export function GoldenRatioCalculatorPage() {
-    return (
-        <FormTool
-            name="Golden Ratio Calculator"
-            description="Golden Ratio Calculator generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => goldenRatioCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Golden Ratio Calculator" description="Split a length by the golden ratio (φ ≈ 1.618)." fields={FIELDS} compute={goldenRatio} />;
 }

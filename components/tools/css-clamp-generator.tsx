@@ -1,15 +1,36 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { cssClampGenerator } from "@/lib/tools/design";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { clampCss } from "@/lib/design-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "minSize",
+        "label": "Minimum size (px)",
+        "defaultValue": "24"
+    },
+    {
+        "id": "maxSize",
+        "label": "Maximum size (px)",
+        "defaultValue": "64"
+    },
+    {
+        "id": "minViewport",
+        "label": "Minimum viewport (px)",
+        "defaultValue": "375"
+    },
+    {
+        "id": "maxViewport",
+        "label": "Maximum viewport (px)",
+        "defaultValue": "1440"
+    },
+    {
+        "id": "base",
+        "label": "Root font size (px)",
+        "defaultValue": "16"
+    }
+];
 
 export function CssClampGeneratorPage() {
-    return (
-        <FormTool
-            name="CSS Clamp Generator"
-            description="CSS Clamp Generator generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => cssClampGenerator(fields)}
-        />
-    );
+    return <CalculatorTool name="CSS Clamp Generator" description="Generate a CSS clamp() for fluid spacing or sizes between two viewports." fields={FIELDS} compute={clampCss} />;
 }

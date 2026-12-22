@@ -1,17 +1,59 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { randomHexGenerator } from "@/lib/tools/security";
+import { FormTool, type FormToolField } from "@/components/tool-kit/form-tool";
+import { generateRandomHex } from "@/lib/random-tools";
+
+const FIELDS: FormToolField[] = [
+    {
+        "id": "length",
+        "label": "Hex digits",
+        "type": "number",
+        "defaultValue": "32"
+    },
+    {
+        "id": "count",
+        "label": "How many",
+        "type": "number",
+        "defaultValue": "5"
+    },
+    {
+        "id": "prefix",
+        "label": "Prefix",
+        "type": "select",
+        "defaultValue": "none",
+        "options": [
+            {
+                "value": "none",
+                "label": "None"
+            },
+            {
+                "value": "0x",
+                "label": "0x"
+            },
+            {
+                "value": "#",
+                "label": "#"
+            }
+        ]
+    },
+    {
+        "id": "case",
+        "label": "Letter case",
+        "type": "select",
+        "defaultValue": "lower",
+        "options": [
+            {
+                "value": "lower",
+                "label": "Lowercase"
+            },
+            {
+                "value": "upper",
+                "label": "Uppercase"
+            }
+        ]
+    }
+];
 
 export function RandomHexGeneratorPage() {
-    return (
-        <TextTool
-            name="Random HEX Generator"
-            description="Random HEX Generator hashes, encodes or inspects data on this device."
-            transform={async (text, fields) => {
-                const result = await randomHexGenerator(text, fields);
-                return typeof result === "string" ? result : result.text ?? "";
-            }}
-        />
-    );
+    return <FormTool name="Random Hex Generator" description="Generate random hexadecimal strings for keys, tokens and test data." fields={FIELDS} calculate={(fields) => generateRandomHex(fields)} />;
 }

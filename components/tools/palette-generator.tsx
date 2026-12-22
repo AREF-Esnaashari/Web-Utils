@@ -1,15 +1,16 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { paletteGenerator } from "@/lib/tools/design";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { palette } from "@/lib/design-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "color",
+        "label": "Base colour",
+        "defaultValue": "#3b82f6"
+    }
+];
 
 export function PaletteGeneratorPage() {
-    return (
-        <FormTool
-            name="Palette Generator"
-            description="Palette Generator generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => paletteGenerator(fields)}
-        />
-    );
+    return <CalculatorTool name="Palette Generator" description="Generate complementary, analogous, triadic and tonal palettes from one colour." fields={FIELDS} compute={palette} />;
 }

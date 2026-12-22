@@ -1,15 +1,24 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { estToUtc } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { convertTimeZone } from "@/lib/misc-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "time",
+        "label": "Eastern time",
+        "defaultValue": "09:00"
+    },
+    {
+        "id": "date",
+        "label": "Date (empty = today)",
+        "defaultValue": "",
+        "hint": "YYYY-MM-DD"
+    }
+];
+
+const compute = (values: Record<string, string>) => convertTimeZone(values, {"from":"America/New_York","to":"UTC"});
 
 export function EstToUtcPage() {
-    return (
-        <FormTool
-            name="Est To UTC"
-            description="Est To UTC calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => estToUtc(fields)}
-        />
-    );
+    return <CalculatorTool name="EST To UTC" description="Convert Eastern Time (EST/EDT) to UTC." fields={FIELDS} compute={compute} />;
 }

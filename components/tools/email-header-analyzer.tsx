@@ -1,17 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { emailHeaderAnalyzer } from "@/lib/tools/security";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { analyzeEmailHeaders } from "@/lib/security-text-tools";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: analyzeEmailHeaders(text) };
+}
 
 export function EmailHeaderAnalyzerPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Email Header Analyzer"
-            description="Email Header Analyzer hashes, encodes or inspects data on this device."
-            transform={async (text, fields) => {
-                const result = await emailHeaderAnalyzer(text, fields);
-                return typeof result === "string" ? result : result.text ?? "";
-            }}
+            description="Read raw email headers: SPF, DKIM, DMARC results and the delivery path."
+            options={OPTIONS}
+            compute={compute}
+            filename="email-header-analyzer.txt"
         />
     );
 }

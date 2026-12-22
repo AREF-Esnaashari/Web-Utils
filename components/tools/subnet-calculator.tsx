@@ -1,15 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { subnetCalculator } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { subnetInfo } from "@/lib/dev-helpers";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "stats", rows: subnetInfo(text) };
+}
 
 export function SubnetCalculatorPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Subnet Calculator"
-            description="Subnet Calculator runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => subnetCalculator(text, fields)}
+            description="Calculate network, broadcast, host range and masks for an IPv4 subnet."
+            options={OPTIONS}
+            compute={compute}
+            filename="subnet-calculator.txt"
         />
     );
 }

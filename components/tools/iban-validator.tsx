@@ -1,15 +1,22 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { ibanValidator } from "@/lib/tools/business";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { validateIbans } from "@/lib/security-text-tools";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: validateIbans(text) };
+}
 
 export function IbanValidatorPage() {
     return (
-        <FormTool
+        <LiveTextTool
             name="IBAN Validator"
-            description="IBAN Validator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => ibanValidator(fields)}
+            description="Validate IBANs with the country length and mod-97 check digits."
+            options={OPTIONS}
+            compute={compute}
+            filename="iban-validator.txt"
         />
     );
 }

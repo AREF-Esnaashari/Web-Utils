@@ -1,17 +1,45 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { backupCodesGenerator } from "@/lib/tools/security";
+import { FormTool, type FormToolField } from "@/components/tool-kit/form-tool";
+import { generateBackupCodes } from "@/lib/random-tools";
+
+const FIELDS: FormToolField[] = [
+    {
+        "id": "count",
+        "label": "Number of codes",
+        "type": "number",
+        "defaultValue": "10"
+    },
+    {
+        "id": "length",
+        "label": "Characters per code",
+        "type": "number",
+        "defaultValue": "10"
+    },
+    {
+        "id": "group",
+        "label": "Group size (0 = none)",
+        "type": "number",
+        "defaultValue": "5"
+    },
+    {
+        "id": "charset",
+        "label": "Characters",
+        "type": "select",
+        "defaultValue": "alnum",
+        "options": [
+            {
+                "value": "alnum",
+                "label": "Letters and digits (no look-alikes)"
+            },
+            {
+                "value": "digits",
+                "label": "Digits only"
+            }
+        ]
+    }
+];
 
 export function BackupCodesGeneratorPage() {
-    return (
-        <TextTool
-            name="Backup Codes Generator"
-            description="Backup Codes Generator hashes, encodes or inspects data on this device."
-            transform={async (text, fields) => {
-                const result = await backupCodesGenerator(text, fields);
-                return typeof result === "string" ? result : result.text ?? "";
-            }}
-        />
-    );
+    return <FormTool name="Backup Codes Generator" description="Generate unique one-time backup codes for account recovery." fields={FIELDS} calculate={(fields) => generateBackupCodes(fields)} />;
 }
