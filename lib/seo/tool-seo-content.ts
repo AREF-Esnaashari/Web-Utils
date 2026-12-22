@@ -9719,6 +9719,29 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/qr", "/barcode-generator", "/secret-key-generator"],
     },
 
+    "/encrypt-file": {
+        toolName: "Encrypt File",
+        pagePath: "/encrypt-file",
+        what: "Encrypt File protects any binary or text file up to 100 MB inside your browser using authenticated AES-256-GCM encryption and a key derived from your passphrase with PBKDF2-HMAC-SHA-256 (300,000 or 600,000 iterations). It authenticates the header and optional filename/MIME metadata using AEAD associated data, computes plaintext SHA-256 checksums, and includes a built-in Verify / Decrypt .enc tab so you can test recovery locally before sharing.",
+        steps: [
+            "Drop or choose any non-empty file up to 100 MB.",
+            "Enter a passphrase of at least 8 characters (or generate a strong passphrase) and confirm it.",
+            "Choose PBKDF2 iterations (600,000 recommended or 300,000 faster) and whether to preserve the original filename in the header.",
+            "Click Encrypt & Download (.enc), or test decryption anytime on the Verify / Decrypt .enc tab.",
+        ],
+        errors: [
+            { title: "Passphrase must be at least 8 characters", description: "Choose a longer passphrase and confirm both inputs match before encrypting." },
+            { title: "File is empty or exceeds 100 MB", description: "Select a non-empty file up to 100 MB to keep browser Web Crypto encryption responsive." },
+            { title: "Wrong passphrase or modified encrypted file", description: "AES-256-GCM rejects decryption if the passphrase is incorrect or if any byte of the header or ciphertext was changed." },
+        ],
+        faqs: [
+            { question: "Can Web Utils recover my encrypted file if I forget the passphrase?", answer: "No. Keys are derived locally in your browser via PBKDF2-HMAC-SHA-256 and never leave your device." },
+            { question: "What format are encrypted files saved in?", answer: "Files use the WUEF v1 binary envelope (.enc) containing version, PBKDF2 iterations, 16-byte salt, 12-byte IV, AAD-protected metadata JSON, and AES-256-GCM ciphertext." },
+            { question: "Are files or passphrases uploaded?", answer: "Never. All encryption, hashing, and decryption execute locally in browser memory." },
+        ],
+        relatedHrefs: ["/encrypt-text", "/password-strength-checker", "/passphrase-generator"],
+    },
+
     "/qr-code-scanner": {
         toolName: "QR Code Scanner",
         pagePath: "/qr-code-scanner",
