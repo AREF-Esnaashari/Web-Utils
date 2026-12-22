@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/savings-goal-calculator",
     title: "Savings Goal Calculator",
-    description: "Savings Goal Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Find the monthly deposit needed to reach a savings goal by a target date. Free, private and runs in your browser with no signup.",
     keywords: [
         "savings goal calculator",
         "savings",
@@ -21,10 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Savings Goal Calculator",
+        "Monthly deposit needed",
+        "Total deposits and interest earned",
+        "Monthly compounding",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

@@ -1,15 +1,38 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { savingsGoalCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateSavingsGoal } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "goal",
+        label: "Savings goal",
+        defaultValue: "20000"
+    },
+    {
+        id: "current",
+        label: "Current savings",
+        defaultValue: "2000"
+    },
+    {
+        id: "rate",
+        label: "Annual return (%)",
+        defaultValue: "4"
+    },
+    {
+        id: "months",
+        label: "Months to goal",
+        defaultValue: "36"
+    }
+];
 
 export function SavingsGoalCalculatorPage() {
     return (
-        <FormTool
+        <CalculatorTool
             name="Savings Goal Calculator"
-            description="Savings Goal Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => savingsGoalCalculator(fields)}
+            description="Find the monthly deposit needed to reach a savings goal by a target date."
+            fields={FIELDS}
+            compute={calculateSavingsGoal}
         />
     );
 }
