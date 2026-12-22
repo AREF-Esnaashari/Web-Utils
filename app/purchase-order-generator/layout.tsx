@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/purchase-order-generator",
     title: "Purchase Order Generator",
-    description: "Purchase Order Generator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Create a purchase order with vendor, ship-to, delivery date, items, tax and PO total. Print, PDF or download. Free and private.",
     keywords: [
         "purchase order generator",
         "purchase",
@@ -21,10 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Purchase Order Generator",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Buyer, vendor and ship-to addresses",
+        "PO number, delivery date and quote reference",
+        "Line items with tax, discount and shipping",
+        "Authorization signature line",
+        "Print or save as PDF, HTML and CSV download",
         "Free, no signup",
     ],
 };
