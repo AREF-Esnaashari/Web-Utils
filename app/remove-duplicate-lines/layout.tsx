@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/remove-duplicate-lines",
     title: "Remove Duplicate Lines",
-    description: "Remove Duplicate Lines runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Delete repeated lines and keep the first or last copy, with case and whitespace options. Free, private and runs in your browser with no signup.",
     keywords: [
         "remove duplicate lines",
         "remove",
@@ -21,10 +21,13 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Remove Duplicate Lines",
+        "Keep the first or last occurrence",
+        "Case-insensitive matching",
+        "Ignore surrounding whitespace",
+        "Shows how many lines were removed",
+        "Live output with copy and download",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Text never leaves your device",
         "Free, no signup",
     ],
 };
