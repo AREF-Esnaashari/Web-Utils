@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/profit-margin-calculator",
     title: "Profit Margin Calculator",
-    description: "Profit Margin Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Calculate profit, profit margin and markup from cost and revenue. Free, private and runs in your browser with no signup.",
     keywords: [
         "profit margin calculator",
         "profit",
@@ -21,10 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Profit Margin Calculator",
+        "Profit and profit margin",
+        "Markup percentage",
+        "Handles losses",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };
