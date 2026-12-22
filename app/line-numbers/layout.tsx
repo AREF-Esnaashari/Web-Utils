@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/line-numbers",
     title: "Line Numbers",
-    description: "Line Numbers runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Add line numbers to text with a custom start, step, separator and padding. Free, private and runs in your browser with no signup.",
     keywords: [
         "line numbers",
         "line",
@@ -20,10 +20,13 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Line Numbers",
+        "Custom start number and step",
+        "Dot, parenthesis, colon, dash, tab or space separator",
+        "Pad numbers to an equal width",
+        "Skip numbering on empty lines",
+        "Live output with copy and download",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Text never leaves your device",
         "Free, no signup",
     ],
 };
