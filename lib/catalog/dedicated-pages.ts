@@ -483,6 +483,7 @@ export const DEDICATED_CATALOG_PAGES = new Set([
     "password-generator",
     "pin-generator",
     "encrypt-file",
+    "decrypt-file",
     "mic-camera-test",
     "webcam-photo",
     "voice-recorder",
