@@ -1,15 +1,15 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { ean13Barcode } from "@/lib/tools/business";
+import { RetailBarcodeTool } from "@/components/tool-kit/retail-barcode-tool";
 
 export function Ean13BarcodePage() {
     return (
-        <FormTool
+        <RetailBarcodeTool
+            format="ean13"
             name="EAN 13 Barcode"
-            description="EAN 13 Barcode handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Name / title","type":"text","placeholder":"Acme"},{"id":"b","label":"Amount or details","type":"text","placeholder":"100"},{"id":"c","label":"Notes","type":"text"}]}
-            calculate={(fields) => ean13Barcode(fields)}
+            description="Generate a scannable EAN-13 (GTIN-13) barcode, calculate or verify its check digit and download SVG or PNG."
+            sample="400638133393"
+            dataLength={12}
         />
     );
 }

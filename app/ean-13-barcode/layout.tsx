@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/ean-13-barcode",
-    title: "EAN 13 Barcode",
-    description: "EAN 13 Barcode runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "EAN 13 Barcode Generator",
+    description: "Generate a scannable EAN-13 barcode, calculate or verify the GS1 check digit and download SVG or PNG. Free, private and runs in your browser with no signup.",
     keywords: [
         "ean 13 barcode",
         "ean",
@@ -21,10 +21,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with EAN 13 Barcode",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Calculates the GS1 check digit from 12 digits",
+        "Verifies 13-digit codes and shows the correct check digit",
+        "Shows the GS1 prefix and UPC-A equivalent",
+        "Adjustable bar width, height and colours",
+        "Download as SVG or high-resolution PNG",
+        "Runs entirely in your browser, nothing is uploaded",
         "Free, no signup",
     ],
 };
