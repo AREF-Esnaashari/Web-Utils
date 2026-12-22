@@ -1,15 +1,33 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { tipCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateTip } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "bill",
+        label: "Bill amount",
+        defaultValue: "80"
+    },
+    {
+        id: "tip",
+        label: "Tip (%)",
+        defaultValue: "15"
+    },
+    {
+        id: "people",
+        label: "Number of people",
+        defaultValue: "2"
+    }
+];
 
 export function TipCalculatorPage() {
     return (
-        <FormTool
+        <CalculatorTool
             name="Tip Calculator"
-            description="Tip Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => tipCalculator(fields)}
+            description="Work out the tip, the total and each person's share of a bill."
+            fields={FIELDS}
+            compute={calculateTip}
         />
     );
 }
