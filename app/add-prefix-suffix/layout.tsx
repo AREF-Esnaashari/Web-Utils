@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/add-prefix-suffix",
     title: "Add Prefix Suffix",
-    description: "Add Prefix Suffix runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Add text to the start and/or end of every line, such as quotes, commas or bullet marks. Free, private and runs in your browser with no signup.",
     keywords: [
         "add prefix suffix",
         "add",
@@ -21,10 +21,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Add Prefix Suffix",
+        "Add a prefix, a suffix or both",
+        "Wrap lines in quotes or add trailing commas",
+        "Optionally skip empty lines",
+        "Live output with copy and download",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Text never leaves your device",
         "Free, no signup",
     ],
 };
