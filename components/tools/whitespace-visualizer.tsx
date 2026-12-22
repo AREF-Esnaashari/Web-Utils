@@ -1,14 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { whitespaceVisualizer } from "@/lib/tools/text";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { visualizeWhitespace } from "@/lib/text-tools";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: visualizeWhitespace(text) };
+}
 
 export function WhitespaceVisualizerPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Whitespace Visualizer"
-            description="Whitespace Visualizer transforms pasted text on this device."
-            transform={(text, fields) => whitespaceVisualizer(text, fields)}
+            description="Show spaces, tabs, line breaks and invisible characters in text."
+            options={OPTIONS}
+            compute={compute}
+            filename="whitespace-visualizer.txt"
         />
     );
 }

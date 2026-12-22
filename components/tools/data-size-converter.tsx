@@ -1,15 +1,15 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { dataSizeConverter } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { unitConverter, unitDefaultFrom, unitOptions } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    { id: "value", label: "Value", defaultValue: "1" },
+    { id: "from", label: "From", defaultValue: unitDefaultFrom("data"), kind: "select", options: unitOptions("data") },
+];
+
+const compute = unitConverter("data");
 
 export function DataSizeConverterPage() {
-    return (
-        <FormTool
-            name="Data Size Converter"
-            description="Data Size Converter calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => dataSizeConverter(fields)}
-        />
-    );
+    return <CalculatorTool name="Data Size Converter" description="Convert between bytes, KB, MB, GB, TB and binary KiB, MiB and GiB." fields={FIELDS} compute={compute} />;
 }

@@ -1,15 +1,15 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { temperatureConverter } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { unitConverter, unitDefaultFrom, unitOptions } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    { id: "value", label: "Value", defaultValue: "1" },
+    { id: "from", label: "From", defaultValue: unitDefaultFrom("temperature"), kind: "select", options: unitOptions("temperature") },
+];
+
+const compute = unitConverter("temperature");
 
 export function TemperatureConverterPage() {
-    return (
-        <FormTool
-            name="Temperature Converter"
-            description="Temperature Converter calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"10"}]}
-            calculate={(fields) => temperatureConverter(fields)}
-        />
-    );
+    return <CalculatorTool name="Temperature Converter" description="Convert between Celsius, Fahrenheit and Kelvin." fields={FIELDS} compute={compute} />;
 }

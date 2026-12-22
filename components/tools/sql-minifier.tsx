@@ -1,15 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { sqlMinifier } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { minifySql } from "@/lib/dev-codecs";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: minifySql(text) };
+}
 
 export function SqlMinifierPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="SQL Minifier"
-            description="SQL Minifier runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => sqlMinifier(text, fields)}
+            description="Minify SQL by stripping comments and collapsing whitespace."
+            options={OPTIONS}
+            compute={compute}
+            filename="sql-minifier.txt"
         />
     );
 }

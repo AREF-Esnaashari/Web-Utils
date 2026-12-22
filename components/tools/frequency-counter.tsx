@@ -1,16 +1,65 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { frequencyCounter } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { frequencyCount } from "@/lib/data-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "mode",
+        "label": "Count",
+        "kind": "select",
+        "defaultValue": "lines",
+        "options": [
+            {
+                "value": "lines",
+                "label": "Lines"
+            },
+            {
+                "value": "words",
+                "label": "Words"
+            },
+            {
+                "value": "characters",
+                "label": "Characters"
+            }
+        ]
+    },
+    {
+        "id": "sort",
+        "label": "Sort",
+        "kind": "select",
+        "defaultValue": "count",
+        "options": [
+            {
+                "value": "count",
+                "label": "Most frequent first"
+            },
+            {
+                "value": "alpha",
+                "label": "Alphabetical"
+            }
+        ]
+    },
+    {
+        "id": "ignoreCase",
+        "label": "Ignore case",
+        "kind": "checkbox",
+        "defaultValue": "true"
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: frequencyCount(text, values) };
+}
 
 export function FrequencyCounterPage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="Frequency Counter"
-            description="Frequency Counter transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => frequencyCounter(files, fields, text)}
+            description="Count how often each line, word or character appears."
+            options={OPTIONS}
+            compute={compute}
+            filename="frequency-counter.txt"
         />
     );
 }

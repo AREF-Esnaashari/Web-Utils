@@ -1,16 +1,51 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { csvTranspose } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { transposeCsv } from "@/lib/data-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "delimiter",
+        "label": "Input delimiter",
+        "kind": "select",
+        "defaultValue": "auto",
+        "options": [
+            {
+                "value": "auto",
+                "label": "Detect"
+            },
+            {
+                "value": "comma",
+                "label": "Comma"
+            },
+            {
+                "value": "tab",
+                "label": "Tab"
+            },
+            {
+                "value": "semicolon",
+                "label": "Semicolon"
+            },
+            {
+                "value": "pipe",
+                "label": "Pipe"
+            }
+        ]
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: transposeCsv(text, values) };
+}
 
 export function CsvTransposePage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="CSV Transpose"
-            description="CSV Transpose transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => csvTranspose(files, fields, text)}
+            description="Swap the rows and columns of a CSV."
+            options={OPTIONS}
+            compute={compute}
+            filename="csv-transpose.txt"
         />
     );
 }

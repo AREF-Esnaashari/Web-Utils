@@ -1,14 +1,29 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { smartQuotesToStraight } from "@/lib/tools/text";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { smartQuotesToStraight } from "@/lib/text-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "dashes",
+        "label": "Also replace en/em dashes and ellipses",
+        "kind": "checkbox",
+        "defaultValue": "false"
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: smartQuotesToStraight(text, values) };
+}
 
 export function SmartQuotesToStraightPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Smart Quotes To Straight"
-            description="Smart Quotes To Straight transforms pasted text on this device."
-            transform={(text, fields) => smartQuotesToStraight(text, fields)}
+            description="Replace curly quotes and primes with straight ASCII quotes."
+            options={OPTIONS}
+            compute={compute}
+            filename="smart-quotes-to-straight.txt"
         />
     );
 }

@@ -1,16 +1,22 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { jsonMinifier } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { jsonMinify } from "@/lib/data-tools";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: jsonMinify(text) };
+}
 
 export function JsonMinifierPage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="JSON Minifier"
-            description="JSON Minifier transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => jsonMinifier(files, fields, text)}
+            description="Minify JSON by removing all whitespace."
+            options={OPTIONS}
+            compute={compute}
+            filename="json-minifier.txt"
         />
     );
 }

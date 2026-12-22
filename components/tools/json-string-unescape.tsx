@@ -1,16 +1,22 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { jsonStringUnescape } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { jsonStringUnescape } from "@/lib/data-tools";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: jsonStringUnescape(text) };
+}
 
 export function JsonStringUnescapePage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="JSON String Unescape"
-            description="JSON String Unescape transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => jsonStringUnescape(files, fields, text)}
+            description="Turn an escaped JSON string back into plain text."
+            options={OPTIONS}
+            compute={compute}
+            filename="json-string-unescape.txt"
         />
     );
 }

@@ -1,14 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { rot13 } from "@/lib/tools/text";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { rot13 } from "@/lib/text-tools";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: rot13(text) };
+}
 
 export function Rot13Page() {
     return (
-        <TextTool
-            name="Rot13"
-            description="Rot13 transforms pasted text on this device."
-            transform={(text, fields) => rot13(text, fields)}
+        <LiveTextTool
+            name="ROT13"
+            description="Encode or decode text with the ROT13 letter-rotation cipher."
+            options={OPTIONS}
+            compute={compute}
+            filename="rot13.txt"
         />
     );
 }

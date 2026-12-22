@@ -1,15 +1,38 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { runningPaceCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { runningPace } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "distance",
+        "label": "Distance",
+        "defaultValue": "10"
+    },
+    {
+        "id": "unit",
+        "label": "Unit",
+        "defaultValue": "km",
+        "kind": "select",
+        "options": [
+            {
+                "value": "km",
+                "label": "Kilometres"
+            },
+            {
+                "value": "mi",
+                "label": "Miles"
+            }
+        ]
+    },
+    {
+        "id": "time",
+        "label": "Finish time",
+        "defaultValue": "50:00",
+        "hint": "h:mm:ss or mm:ss"
+    }
+];
 
 export function RunningPaceCalculatorPage() {
-    return (
-        <FormTool
-            name="Running Pace Calculator"
-            description="Running Pace Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => runningPaceCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Running Pace Calculator" description="Calculate running pace per km and mile, speed and race finish times." fields={FIELDS} compute={runningPace} />;
 }

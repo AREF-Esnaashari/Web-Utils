@@ -1,15 +1,39 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { base32Codec } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { base32Codec } from "@/lib/dev-codecs";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "mode",
+        "label": "Mode",
+        "kind": "select",
+        "defaultValue": "encode",
+        "options": [
+            {
+                "value": "encode",
+                "label": "Encode"
+            },
+            {
+                "value": "decode",
+                "label": "Decode"
+            }
+        ]
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: base32Codec(text, values) };
+}
 
 export function Base32CodecPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Base32 Codec"
-            description="Base32 Codec runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => base32Codec(text, fields)}
+            description="Encode text to Base32 (RFC 4648) or decode Base32."
+            options={OPTIONS}
+            compute={compute}
+            filename="base32-codec.txt"
         />
     );
 }

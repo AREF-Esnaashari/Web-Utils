@@ -29,6 +29,1914 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/word-wrap": {
+        toolName: "Word Wrap",
+        pagePath: "/word-wrap",
+        what: "Wrap long lines at a chosen width without splitting words.",
+        steps: [
+            "Paste your text.",
+            "Set the line width.",
+            "Copy the wrapped text."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Words move to a new line when the next word would pass the width. Existing line breaks are kept." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/unicode-normalizer","/text-repeater"],
+    },
+    "/whitespace-visualizer": {
+        toolName: "Whitespace Visualizer",
+        pagePath: "/whitespace-visualizer",
+        what: "Show spaces, tabs, line breaks and invisible characters in text.",
+        steps: [
+            "Paste your text.",
+            "Read the marked-up output: · for spaces, → for tabs, ¶ for line ends.",
+            "Look for [U+...] markers that flag zero-width characters."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Spaces become ·, tabs →, non-breaking spaces ⍽, carriage returns ␍ and line ends ¶. Zero-width characters are shown by their code point." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/text-repeater","/text-cleaner"],
+    },
+    "/unicode-normalizer": {
+        toolName: "Unicode Normalizer",
+        pagePath: "/unicode-normalizer",
+        what: "Convert text to NFC, NFD, NFKC or NFKD Unicode normalization form.",
+        steps: [
+            "Paste your text.",
+            "Choose a normalization form.",
+            "Copy the normalized text."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "It uses the browser's built-in String.normalize. NFC joins accents with letters, NFD splits them, and the K forms also replace compatibility characters such as ligatures and full-width letters." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/text-cleaner","/text-analyzer"],
+    },
+    "/text-repeater": {
+        toolName: "Text Repeater",
+        pagePath: "/text-repeater",
+        what: "Repeat text any number of times with a separator.",
+        steps: [
+            "Type the text to repeat.",
+            "Set the count and separator.",
+            "Copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The input is joined to itself the chosen number of times with the separator between copies. Output is capped at 5 million characters." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/text-analyzer","/strip-html-tags"],
+    },
+    "/text-cleaner": {
+        toolName: "Text Cleaner",
+        pagePath: "/text-cleaner",
+        what: "Trim lines, collapse spaces, drop empty lines and remove invisible characters.",
+        steps: [
+            "Paste messy text.",
+            "Choose the clean-up steps.",
+            "Copy the cleaned text."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each enabled step runs in order: invisible characters, repeated spaces and tabs, line trimming, then empty lines." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/strip-html-tags","/smart-quotes-to-straight"],
+    },
+    "/text-analyzer": {
+        toolName: "Text Analyzer",
+        pagePath: "/text-analyzer",
+        what: "Count words, sentences, paragraphs and unique words, with reading time.",
+        steps: [
+            "Paste your text.",
+            "Read the counts and averages."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Words are runs of letters or digits (apostrophes allowed). Reading time assumes 238 words per minute." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/smart-quotes-to-straight","/slug-generator"],
+    },
+    "/strip-html-tags": {
+        toolName: "Strip HTML Tags",
+        pagePath: "/strip-html-tags",
+        what: "Remove HTML tags, scripts and comments and decode entities to plain text.",
+        steps: [
+            "Paste HTML.",
+            "Choose whether to keep line breaks.",
+            "Copy the plain text."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Comments, script, style and template blocks are removed first, then every tag. Common named and numeric entities are decoded." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/slug-generator","/rot13"],
+    },
+    "/smart-quotes-to-straight": {
+        toolName: "Smart Quotes To Straight",
+        pagePath: "/smart-quotes-to-straight",
+        what: "Replace curly quotes and primes with straight ASCII quotes.",
+        steps: [
+            "Paste text with curly quotes.",
+            "Optionally convert dashes too.",
+            "Copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Curly single quotes and primes become ' and curly double quotes and guillemets become \". With dashes on, – and — become - and … becomes three dots." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/rot13","/reverse-text"],
+    },
+    "/slug-generator": {
+        toolName: "Slug Generator",
+        pagePath: "/slug-generator",
+        what: "Turn titles into URL-friendly slugs, one per line.",
+        steps: [
+            "Type one title per line.",
+            "Pick a separator and case.",
+            "Copy the slugs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Accents are removed, & becomes 'and', and any run of characters that are not letters or digits becomes one separator." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/reverse-text","/repeated-phrase-finder"],
+    },
+    "/rot13": {
+        toolName: "ROT13",
+        pagePath: "/rot13",
+        what: "Encode or decode text with the ROT13 letter-rotation cipher.",
+        steps: [
+            "Type or paste text.",
+            "Copy the rotated output. Running it again restores the original."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each Latin letter is replaced by the letter 13 places later in the alphabet. Digits, punctuation and other scripts are unchanged." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/repeated-phrase-finder","/remove-diacritics"],
+    },
+    "/reverse-text": {
+        toolName: "Reverse Text",
+        pagePath: "/reverse-text",
+        what: "Reverse text by characters, words or lines.",
+        steps: [
+            "Paste your text.",
+            "Choose what to reverse.",
+            "Copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Character mode reverses whole grapheme clusters, so emoji and accented letters stay intact." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/remove-diacritics","/palindrome-checker"],
+    },
+    "/repeated-phrase-finder": {
+        toolName: "Repeated Phrase Finder",
+        pagePath: "/repeated-phrase-finder",
+        what: "Find word sequences that repeat in your text.",
+        steps: [
+            "Paste your text.",
+            "Set the phrase length and minimum count.",
+            "Review the phrases, most repeated first."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Every run of N consecutive words (case-insensitive) is counted, and phrases seen at least the minimum number of times are listed." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/palindrome-checker","/nato-phonetic-alphabet"],
+    },
+    "/remove-diacritics": {
+        toolName: "Remove Diacritics",
+        pagePath: "/remove-diacritics",
+        what: "Strip accents and diacritics from letters (é to e, ñ to n, ß to ss).",
+        steps: [
+            "Paste your text.",
+            "Copy the accent-free text."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Text is decomposed (NFD), combining marks are removed, and letters without a decomposition such as ø, ł, ß, æ and œ are mapped by hand." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/nato-phonetic-alphabet","/morse-code-translator"],
+    },
+    "/palindrome-checker": {
+        toolName: "Palindrome Checker",
+        pagePath: "/palindrome-checker",
+        what: "Check whether words or phrases read the same backwards.",
+        steps: [
+            "Enter one word or phrase per line.",
+            "Read the result for each line."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "By default case, accents, spaces and punctuation are ignored, so 'A man, a plan, a canal: Panama' counts as a palindrome." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/morse-code-translator","/markdown-toc-generator"],
+    },
+    "/nato-phonetic-alphabet": {
+        toolName: "NATO Phonetic Alphabet",
+        pagePath: "/nato-phonetic-alphabet",
+        what: "Spell text with the NATO phonetic alphabet (Alfa, Bravo, Charlie).",
+        steps: [
+            "Type a word, code or reference.",
+            "Read or copy the spelled-out words."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each letter and digit is replaced by its ICAO/NATO code word. Spaces between words are shown as /." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/markdown-toc-generator","/markdown-link-extractor"],
+    },
+    "/morse-code-translator": {
+        toolName: "Morse Code Translator",
+        pagePath: "/morse-code-translator",
+        what: "Translate text to Morse code and Morse code back to text.",
+        steps: [
+            "Type text or Morse code.",
+            "Choose a direction or let it detect.",
+            "Copy the translation."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Letters are separated by spaces and words by /. Decoding accepts / or | (or three spaces) between words." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/markdown-link-extractor","/markdown-table-generator"],
+    },
+    "/markdown-toc-generator": {
+        toolName: "Markdown TOC Generator",
+        pagePath: "/markdown-toc-generator",
+        what: "Build a linked table of contents from Markdown headings.",
+        steps: [
+            "Paste a Markdown document.",
+            "Set the deepest heading level to include.",
+            "Copy the nested list into your README."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Headings inside code fences are skipped. Anchors follow GitHub's rules, with -1, -2 suffixes for repeated headings." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/markdown-table-generator","/letter-frequency"],
+    },
+    "/markdown-link-extractor": {
+        toolName: "Markdown Link Extractor",
+        pagePath: "/markdown-link-extractor",
+        what: "List every link in a Markdown document.",
+        steps: [
+            "Paste Markdown.",
+            "Choose the output format.",
+            "Copy the list."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "It finds inline links [text](url), autolinks <https://...> and reference definitions [id]: url." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/letter-frequency","/duplicate-word-finder"],
+    },
+    "/markdown-table-generator": {
+        toolName: "Markdown Table Generator",
+        pagePath: "/markdown-table-generator",
+        what: "Turn CSV, TSV or pipe-separated rows into a Markdown table.",
+        steps: [
+            "Paste rows (first row is the header).",
+            "Choose an alignment.",
+            "Copy the table."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The delimiter is detected from the first row (tab, pipe or comma). Pipes inside cells are escaped and columns are padded to line up." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/duplicate-word-finder","/html-entity-decoder"],
+    },
+    "/letter-frequency": {
+        toolName: "Letter Frequency",
+        pagePath: "/letter-frequency",
+        what: "Count how often each letter and digit appears.",
+        steps: [
+            "Paste your text.",
+            "Choose the sort order.",
+            "Read the counts and percentages."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Only letters and digits are counted. Percentages are of all counted characters." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/html-entity-decoder","/word-wrap"],
+    },
+    "/duplicate-word-finder": {
+        toolName: "Duplicate Word Finder",
+        pagePath: "/duplicate-word-finder",
+        what: "Find repeated words and accidental doubles like 'the the'.",
+        steps: [
+            "Paste your text.",
+            "Review back-to-back repeats first, then all repeated words."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Back-to-back repeats are flagged separately, then every word that appears more than once is listed with its count." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/word-wrap","/whitespace-visualizer"],
+    },
+    "/html-entity-decoder": {
+        toolName: "HTML Entity Decoder",
+        pagePath: "/html-entity-decoder",
+        what: "Decode HTML entities like &amp;, &#39; and &eacute; to characters.",
+        steps: [
+            "Paste text with HTML entities.",
+            "Copy the decoded text."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Numeric entities (decimal and hex) and common named entities are decoded. Unknown names are left unchanged." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/whitespace-visualizer","/unicode-normalizer"],
+    },
+    "/url-decoder": {
+        toolName: "URL Decoder",
+        pagePath: "/url-decoder",
+        what: "Decode percent-encoded URLs and query strings.",
+        steps: [
+            "Paste an encoded URL or string.",
+            "Copy the decoded text."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Percent escapes like %20 and %C3%A9 are decoded as UTF-8. Broken escapes are reported." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/chmod-calculator","/punycode-converter"],
+    },
+    "/utm-remover": {
+        toolName: "UTM Remover",
+        pagePath: "/utm-remover",
+        what: "Strip utm_source, utm_medium and other UTM parameters from links.",
+        steps: [
+            "Paste one or more links (or text containing links).",
+            "Copy the cleaned links."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Every URL found is parsed and any query parameter starting with utm_ is removed. Other parameters are kept." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/punycode-converter","/common-ports-reference"],
+    },
+    "/tracking-link-cleaner": {
+        toolName: "Tracking Link Cleaner",
+        pagePath: "/tracking-link-cleaner",
+        what: "Remove UTM, fbclid, gclid and other tracking parameters from links.",
+        steps: [
+            "Paste links or text with links.",
+            "Copy the clean links."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Known tracking parameters (utm_*, fbclid, gclid, msclkid, mc_eid, igshid, _ga and more) are removed; other parameters stay." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/common-ports-reference","/url-decoder"],
+    },
+    "/query-string-parser": {
+        toolName: "Query String Parser",
+        pagePath: "/query-string-parser",
+        what: "Parse a URL or query string into readable JSON.",
+        steps: [
+            "Paste a full URL or a query string.",
+            "Read the decoded keys and values."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Keys and values are decoded with URLSearchParams. Repeated keys become arrays." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/url-decoder","/utm-remover"],
+    },
+    "/query-string-builder": {
+        toolName: "Query String Builder",
+        pagePath: "/query-string-builder",
+        what: "Build an encoded query string from key=value lines or JSON.",
+        steps: [
+            "Enter key=value pairs, one per line, or a JSON object.",
+            "Optionally add a base URL.",
+            "Copy the encoded query string or URL."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each pair is percent-encoded with URLSearchParams. JSON arrays become repeated keys." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/utm-remover","/tracking-link-cleaner"],
+    },
+    "/text-to-binary": {
+        toolName: "Text To Binary",
+        pagePath: "/text-to-binary",
+        what: "Convert text to binary (8-bit UTF-8 bytes).",
+        steps: [
+            "Type text.",
+            "Choose a separator.",
+            "Copy the binary."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Text is encoded as UTF-8 and each byte is written as 8 binary digits, so emoji and accents use several bytes." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/tracking-link-cleaner","/query-string-parser"],
+    },
+    "/text-to-octal": {
+        toolName: "Text To Octal",
+        pagePath: "/text-to-octal",
+        what: "Convert text to octal UTF-8 byte values.",
+        steps: [
+            "Type text.",
+            "Choose a separator.",
+            "Copy the octal values."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Text is encoded as UTF-8 and each byte is written as a 3-digit octal number." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/query-string-parser","/query-string-builder"],
+    },
+    "/text-to-hex": {
+        toolName: "Text To Hex",
+        pagePath: "/text-to-hex",
+        what: "Convert text to hexadecimal UTF-8 bytes.",
+        steps: [
+            "Type text.",
+            "Choose separator, prefix and case.",
+            "Copy the hex."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Text is encoded as UTF-8 and each byte becomes two hex digits." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/query-string-builder","/text-to-binary"],
+    },
+    "/text-to-ascii-codes": {
+        toolName: "Text To ASCII Codes",
+        pagePath: "/text-to-ascii-codes",
+        what: "Convert each character to its ASCII or Unicode code number.",
+        steps: [
+            "Type text.",
+            "Choose the number base.",
+            "Copy the codes."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each character becomes its code point. Plain ASCII characters give values 0-127; other characters give their Unicode value." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/text-to-binary","/text-to-octal"],
+    },
+    "/hex-to-text": {
+        toolName: "Hex To Text",
+        pagePath: "/hex-to-text",
+        what: "Decode hexadecimal bytes back to UTF-8 text.",
+        steps: [
+            "Paste hex bytes (spaces, 0x and \\x are ignored).",
+            "Copy the decoded text."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pairs of hex digits are read as bytes and decoded as UTF-8. Invalid digits, odd lengths and invalid UTF-8 are reported." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/text-to-octal","/text-to-hex"],
+    },
+    "/base64-decoder": {
+        toolName: "Base64 Decoder",
+        pagePath: "/base64-decoder",
+        what: "Decode Base64 or Base64URL to text.",
+        steps: [
+            "Paste Base64 (a data: URL works too).",
+            "Copy the decoded text."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Whitespace is ignored, URL-safe - and _ are accepted and missing = padding is added. The bytes must be valid UTF-8 text." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/text-to-hex","/text-to-ascii-codes"],
+    },
+    "/base32-codec": {
+        toolName: "Base32 Codec",
+        pagePath: "/base32-codec",
+        what: "Encode text to Base32 (RFC 4648) or decode Base32.",
+        steps: [
+            "Choose encode or decode.",
+            "Paste your text or Base32.",
+            "Copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Encoding uses the RFC 4648 alphabet A-Z and 2-7 with = padding. Decoding ignores case, spaces and padding." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/text-to-ascii-codes","/hex-to-text"],
+    },
+    "/base58-base85-codec": {
+        toolName: "Base58 Base85 Codec",
+        pagePath: "/base58-base85-codec",
+        what: "Encode and decode Base58 (Bitcoin alphabet) and Ascii85.",
+        steps: [
+            "Choose the encoding and direction.",
+            "Paste text or encoded data.",
+            "Copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Base58 uses the Bitcoin alphabet with leading 1s for zero bytes. Ascii85 follows Adobe's variant with z for four zero bytes; <~ ~> wrappers are accepted." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/hex-to-text","/base64-decoder"],
+    },
+    "/unicode-escape-converter": {
+        toolName: "Unicode Escape Converter",
+        pagePath: "/unicode-escape-converter",
+        what: "Escape text to \\uXXXX sequences or unescape them back.",
+        steps: [
+            "Choose escape or unescape.",
+            "Pick a style.",
+            "Copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Non-ASCII characters are written as escape sequences. Unescape understands \\uXXXX, \\u{...}, \\xXX, &#x...; and U+XXXX." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/base64-decoder","/base32-codec"],
+    },
+    "/unicode-code-points": {
+        toolName: "Unicode Code Points",
+        pagePath: "/unicode-code-points",
+        what: "List the Unicode code point of every character.",
+        steps: [
+            "Type or paste text.",
+            "Choose the format.",
+            "Copy the code points."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Characters are read by code point, so emoji outside the Basic Multilingual Plane give one value each, not two surrogates." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/base32-codec","/base58-base85-codec"],
+    },
+    "/unicode-character-inspector": {
+        toolName: "Unicode Character Inspector",
+        pagePath: "/unicode-character-inspector",
+        what: "Inspect each character's code point, UTF-8 and UTF-16 bytes and category.",
+        steps: [
+            "Paste text (up to 500 characters are shown).",
+            "Read one row per character."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each row shows the code point, decimal value, UTF-8 bytes, UTF-16 code units, an HTML entity and the general category." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/base58-base85-codec","/unicode-escape-converter"],
+    },
+    "/string-escaper": {
+        toolName: "String Escaper",
+        pagePath: "/string-escaper",
+        what: "Escape or unescape strings for JSON, JavaScript, HTML, SQL, CSV and URLs.",
+        steps: [
+            "Choose a format and direction.",
+            "Paste the string.",
+            "Copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each format applies its own rules: backslash escapes for JSON and JavaScript, entities for HTML, doubled quotes for SQL and CSV, and percent-encoding for URLs." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/unicode-escape-converter","/unicode-code-points"],
+    },
+    "/regex-escape": {
+        toolName: "Regex Escape",
+        pagePath: "/regex-escape",
+        what: "Escape special characters so text matches literally in a regular expression.",
+        steps: [
+            "Paste the literal text.",
+            "Copy the escaped pattern."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Characters with meaning in regular expressions (. * + ? ^ $ { } ( ) | [ ] \\ / -) get a backslash." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/unicode-code-points","/unicode-character-inspector"],
+    },
+    "/css-minifier": {
+        toolName: "CSS Minifier",
+        pagePath: "/css-minifier",
+        what: "Minify CSS by removing comments and whitespace.",
+        steps: [
+            "Paste CSS.",
+            "Copy the minified CSS."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Comments and extra whitespace are removed outside of strings, the last semicolon in each block is dropped and zero units are shortened." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/unicode-character-inspector","/string-escaper"],
+    },
+    "/sql-minifier": {
+        toolName: "SQL Minifier",
+        pagePath: "/sql-minifier",
+        what: "Minify SQL by stripping comments and collapsing whitespace.",
+        steps: [
+            "Paste SQL.",
+            "Copy the one-line SQL."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "-- and /* */ comments are removed and whitespace collapses to single spaces. Text inside quotes is left untouched." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/string-escaper","/regex-escape"],
+    },
+    "/html-minifier": {
+        toolName: "HTML Minifier",
+        pagePath: "/html-minifier",
+        what: "Minify HTML by removing comments and whitespace between tags.",
+        steps: [
+            "Paste HTML.",
+            "Copy the minified HTML."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Whitespace runs collapse to one space and spaces between tags are removed. pre, textarea, script and style content is kept as-is." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/regex-escape","/css-minifier"],
+    },
+    "/json-to-typescript": {
+        toolName: "JSON To TypeScript",
+        pagePath: "/json-to-typescript",
+        what: "Generate TypeScript interfaces from a JSON sample.",
+        steps: [
+            "Paste a JSON sample.",
+            "Name the root type.",
+            "Copy the generated types."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Nested objects become their own interfaces. Arrays of objects are merged, and keys missing from some items are marked optional." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-minifier","/sql-minifier"],
+    },
+    "/git-branch-name-generator": {
+        toolName: "Git Branch Name Generator",
+        pagePath: "/git-branch-name-generator",
+        what: "Turn issue titles into clean git branch names.",
+        steps: [
+            "Type one title per line.",
+            "Choose a prefix and optional ticket ID.",
+            "Copy the branch names."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Titles are lowercased, accents removed and every other character run becomes a hyphen, then trimmed to the maximum length." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/sql-minifier","/html-minifier"],
+    },
+    "/semver-parser": {
+        toolName: "Semver Parser",
+        pagePath: "/semver-parser",
+        what: "Parse a semantic version into major, minor, patch, pre-release and build.",
+        steps: [
+            "Enter a version like 2.1.0-rc.1+build.7.",
+            "Read its parts and the next versions."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The version is checked against the Semantic Versioning 2.0.0 grammar. A leading v is allowed." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/html-minifier","/json-to-typescript"],
+    },
+    "/chmod-calculator": {
+        toolName: "Chmod Calculator",
+        pagePath: "/chmod-calculator",
+        what: "Convert between octal (755) and symbolic (rwxr-xr-x) file permissions.",
+        steps: [
+            "Enter an octal mode or symbolic permissions.",
+            "Read both forms and what each class may do."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each octal digit is the sum of read (4), write (2) and execute (1) for owner, group and others. A fourth leading digit sets setuid, setgid and sticky." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/json-to-typescript","/git-branch-name-generator"],
+    },
+    "/punycode-converter": {
+        toolName: "Punycode Converter",
+        pagePath: "/punycode-converter",
+        what: "Convert international domain names to Punycode (xn--) and back.",
+        steps: [
+            "Enter one domain per line.",
+            "Choose a direction or let it detect.",
+            "Copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each label of the domain is converted with the RFC 3492 Punycode algorithm; ASCII labels are left as they are." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/git-branch-name-generator","/semver-parser"],
+    },
+    "/common-ports-reference": {
+        toolName: "Common Ports Reference",
+        pagePath: "/common-ports-reference",
+        what: "Look up common TCP and UDP port numbers and their services.",
+        steps: [
+            "Type a port number or a service name (leave empty to list all).",
+            "Read the matching ports."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The list covers well-known and popular registered ports such as 22 (SSH), 443 (HTTPS), 5432 (PostgreSQL) and 6379 (Redis)." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/semver-parser","/chmod-calculator"],
+    },
+    "/tsv-to-csv": {
+        toolName: "TSV To CSV",
+        pagePath: "/tsv-to-csv",
+        what: "Convert tab-separated values to CSV.",
+        steps: [
+            "Paste TSV (for example copied from a spreadsheet).",
+            "Copy the CSV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Rows are split on tabs and written as RFC 4180 CSV, quoting cells that contain commas, quotes or line breaks." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/json-minifier","/json-sort-keys"],
+    },
+    "/csv-to-tsv": {
+        toolName: "CSV To TSV",
+        pagePath: "/csv-to-tsv",
+        what: "Convert CSV to tab-separated values.",
+        steps: [
+            "Paste CSV.",
+            "Copy the TSV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Quoted CSV is parsed properly, then cells are joined with tabs. Tabs and line breaks inside cells become spaces." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/json-sort-keys","/json-validator"],
+    },
+    "/csv-delimiter-converter": {
+        toolName: "CSV Delimiter Converter",
+        pagePath: "/csv-delimiter-converter",
+        what: "Change a CSV's delimiter between comma, semicolon, tab and pipe.",
+        steps: [
+            "Paste delimited data.",
+            "Choose the target delimiter.",
+            "Copy the converted data."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The input is parsed with proper quote handling and re-written with the new delimiter, quoting only where needed." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/json-validator","/json-to-xml"],
+    },
+    "/csv-transpose": {
+        toolName: "CSV Transpose",
+        pagePath: "/csv-transpose",
+        what: "Swap the rows and columns of a CSV.",
+        steps: [
+            "Paste CSV.",
+            "Copy the transposed CSV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The cell at row r, column c moves to row c, column r. Short rows are padded with empty cells." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/json-to-xml","/ndjson-converter"],
+    },
+    "/csv-duplicate-rows": {
+        toolName: "CSV Duplicate Rows",
+        pagePath: "/csv-duplicate-rows",
+        what: "Remove or list duplicate rows in a CSV.",
+        steps: [
+            "Paste CSV with a header row.",
+            "Choose remove or show, and which columns to compare.",
+            "Copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Rows are compared after trimming cells. The first copy of each row is kept when removing." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/ndjson-converter","/json-schema-generator"],
+    },
+    "/csv-random-sample": {
+        toolName: "CSV Random Sample",
+        pagePath: "/csv-random-sample",
+        what: "Pick a random sample of rows from a CSV.",
+        steps: [
+            "Paste CSV with a header row.",
+            "Set the sample size and an optional seed.",
+            "Copy the sample."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Rows are shuffled with a Fisher-Yates shuffle. With a seed the sample is repeatable." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/json-schema-generator","/frequency-counter"],
+    },
+    "/csv-missing-values": {
+        toolName: "CSV Missing Values",
+        pagePath: "/csv-missing-values",
+        what: "Count empty and missing values in each CSV column.",
+        steps: [
+            "Paste CSV with a header row.",
+            "Read the totals and per-column counts."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Empty cells and placeholders like NULL, N/A, NaN, none and - are counted as missing." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/frequency-counter","/dotenv-ini-converter"],
+    },
+    "/csv-cleaner": {
+        toolName: "CSV Cleaner",
+        pagePath: "/csv-cleaner",
+        what: "Trim cells, drop empty rows and columns and remove duplicate rows.",
+        steps: [
+            "Paste CSV.",
+            "Choose the clean-up steps.",
+            "Copy the clean CSV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each enabled step runs on the parsed table, so quoted cells with commas or line breaks stay intact." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/dotenv-ini-converter","/tsv-to-csv"],
+    },
+    "/csv-formatter": {
+        toolName: "CSV Formatter",
+        pagePath: "/csv-formatter",
+        what: "Re-format CSV with consistent quoting or as an aligned text table.",
+        steps: [
+            "Paste CSV.",
+            "Choose a style.",
+            "Copy the formatted output."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The CSV is parsed and written back in the chosen style. Aligned mode pads columns and separates them with |." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/tsv-to-csv","/csv-to-tsv"],
+    },
+    "/csv-analyzer": {
+        toolName: "CSV Analyzer",
+        pagePath: "/csv-analyzer",
+        what: "Profile a CSV: row and column counts, types, unique and missing values.",
+        steps: [
+            "Paste CSV with a header row.",
+            "Read the summary and per-column profile."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each column's type (integer, decimal, boolean, date or text) is inferred from its filled values. Numeric columns also show min, max and mean." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-to-tsv","/csv-delimiter-converter"],
+    },
+    "/csv-sort-filter": {
+        toolName: "CSV Sort Filter",
+        pagePath: "/csv-sort-filter",
+        what: "Sort CSV rows by a column and filter rows containing text.",
+        steps: [
+            "Paste CSV with a header row.",
+            "Choose a sort column and an optional filter.",
+            "Copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Numbers sort numerically and text sorts naturally (file2 before file10). The filter is case-insensitive." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-delimiter-converter","/csv-transpose"],
+    },
+    "/csv-split-column": {
+        toolName: "CSV Split Column",
+        pagePath: "/csv-split-column",
+        what: "Split one CSV column into several by a separator.",
+        steps: [
+            "Paste CSV with a header row.",
+            "Choose the column and separator.",
+            "Copy the CSV with new columns."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each value is split on the separator. New columns are named column_1, column_2 and so on; with a limit the rest stays in the last part." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-transpose","/csv-duplicate-rows"],
+    },
+    "/csv-merge-columns": {
+        toolName: "CSV Merge Columns",
+        pagePath: "/csv-merge-columns",
+        what: "Combine two or more CSV columns into one.",
+        steps: [
+            "Paste CSV with a header row.",
+            "List the columns and a separator.",
+            "Copy the CSV with the merged column."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Values from the listed columns are joined in the order given and added as a new last column." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-duplicate-rows","/csv-random-sample"],
+    },
+    "/csv-to-sql": {
+        toolName: "CSV To SQL",
+        pagePath: "/csv-to-sql",
+        what: "Generate SQL INSERT statements (and CREATE TABLE) from CSV.",
+        steps: [
+            "Paste CSV with a header row.",
+            "Set the table name and dialect.",
+            "Copy the SQL."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Headers become quoted column names. Values are escaped by doubling single quotes; numbers and empty cells become numbers and NULL when detection is on." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-random-sample","/csv-missing-values"],
+    },
+    "/json-to-sql": {
+        toolName: "JSON To SQL",
+        pagePath: "/json-to-sql",
+        what: "Generate SQL INSERT statements from a JSON array of objects.",
+        steps: [
+            "Paste a JSON array of objects.",
+            "Set the table name and dialect.",
+            "Copy the SQL."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Every key seen in any object becomes a column. Missing keys and null become NULL; nested values are stored as JSON text." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-missing-values","/csv-cleaner"],
+    },
+    "/sql-in-clause-generator": {
+        toolName: "SQL IN Clause Generator",
+        pagePath: "/sql-in-clause-generator",
+        what: "Turn a list of values into a SQL IN (...) clause.",
+        steps: [
+            "Paste values, one per line.",
+            "Choose quoting.",
+            "Copy the IN clause."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Values are trimmed, quotes inside values are doubled, and numbers are left unquoted in auto mode." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-cleaner","/csv-formatter"],
+    },
+    "/json-to-csv": {
+        toolName: "JSON To CSV",
+        pagePath: "/json-to-csv",
+        what: "Convert a JSON array of objects to CSV.",
+        steps: [
+            "Paste a JSON array of objects.",
+            "Choose flattening and delimiter.",
+            "Copy the CSV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Every key becomes a column in first-seen order. With flattening on, nested objects become dotted column names; otherwise they are written as JSON." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-formatter","/csv-analyzer"],
+    },
+    "/csv-json-converter": {
+        toolName: "CSV JSON Converter",
+        pagePath: "/csv-json-converter",
+        what: "Convert CSV to JSON objects or arrays, or JSON back to CSV.",
+        steps: [
+            "Choose a direction.",
+            "Paste CSV or JSON.",
+            "Copy the converted output."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "CSV is parsed with quote handling and the header row gives the object keys. JSON to CSV uses every key as a column." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-analyzer","/csv-sort-filter"],
+    },
+    "/json-flatten": {
+        toolName: "JSON Flatten",
+        pagePath: "/json-flatten",
+        what: "Flatten nested JSON into a single level with dotted keys.",
+        steps: [
+            "Paste nested JSON.",
+            "Choose a key separator.",
+            "Copy the flat JSON."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Every leaf value gets a key that is its path, such as user.address.city or items.0.id." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-sort-filter","/csv-split-column"],
+    },
+    "/json-unflatten": {
+        toolName: "JSON Unflatten",
+        pagePath: "/json-unflatten",
+        what: "Rebuild nested JSON from dotted keys like a.b.c.",
+        steps: [
+            "Paste a flat JSON object.",
+            "Set the separator used in its keys.",
+            "Copy the nested JSON."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each key is split on the separator into a path. Numeric path parts create arrays, others create objects." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-split-column","/csv-merge-columns"],
+    },
+    "/json-string-escape": {
+        toolName: "JSON String Escape",
+        pagePath: "/json-string-escape",
+        what: "Escape text so it can be placed inside a JSON string.",
+        steps: [
+            "Paste text.",
+            "Copy the escaped string."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Quotes, backslashes, line breaks, tabs and control characters are escaped exactly as JSON.stringify does." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-merge-columns","/csv-to-sql"],
+    },
+    "/json-string-unescape": {
+        toolName: "JSON String Unescape",
+        pagePath: "/json-string-unescape",
+        what: "Turn an escaped JSON string back into plain text.",
+        steps: [
+            "Paste an escaped JSON string (with or without the surrounding quotes).",
+            "Copy the plain text."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The string is parsed with JSON.parse, so \\n, \\t, \\\" and \\uXXXX escapes are decoded; invalid escapes are reported." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-to-sql","/json-to-sql"],
+    },
+    "/json-minifier": {
+        toolName: "JSON Minifier",
+        pagePath: "/json-minifier",
+        what: "Minify JSON by removing all whitespace.",
+        steps: [
+            "Paste JSON.",
+            "Copy the minified JSON."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The JSON is parsed and written back with no spaces or line breaks, so invalid JSON is reported with its line and column." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/json-to-sql","/sql-in-clause-generator"],
+    },
+    "/json-sort-keys": {
+        toolName: "JSON Sort Keys",
+        pagePath: "/json-sort-keys",
+        what: "Sort the keys of JSON objects alphabetically, at every level.",
+        steps: [
+            "Paste JSON.",
+            "Choose the order and indent.",
+            "Copy the sorted JSON."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Object keys are sorted recursively with a natural sort; arrays keep their order unless you choose to sort them." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/sql-in-clause-generator","/json-to-csv"],
+    },
+    "/json-validator": {
+        toolName: "JSON Validator",
+        pagePath: "/json-validator",
+        what: "Check whether JSON is valid and find the line and column of errors.",
+        steps: [
+            "Paste JSON.",
+            "Read 'Valid JSON' or the error with its line and column."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The text is parsed with the browser's strict JSON parser. Valid input also shows its type, key count, depth and minified size." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/json-to-csv","/csv-json-converter"],
+    },
+    "/json-to-xml": {
+        toolName: "JSON To XML",
+        pagePath: "/json-to-xml",
+        what: "Convert JSON to XML.",
+        steps: [
+            "Paste JSON.",
+            "Set the root and item element names.",
+            "Copy the XML."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Object keys become elements (invalid characters become _), arrays repeat their element, and text is XML-escaped." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-json-converter","/json-flatten"],
+    },
+    "/ndjson-converter": {
+        toolName: "NDJSON Converter",
+        pagePath: "/ndjson-converter",
+        what: "Convert between a JSON array and newline-delimited JSON (NDJSON, JSON Lines).",
+        steps: [
+            "Choose a direction.",
+            "Paste a JSON array or NDJSON lines.",
+            "Copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each array item becomes one compact JSON line, and each NDJSON line is parsed back into an array item. Bad lines are reported by number." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/json-flatten","/json-unflatten"],
+    },
+    "/json-schema-generator": {
+        toolName: "JSON Schema Generator",
+        pagePath: "/json-schema-generator",
+        what: "Generate a JSON Schema (draft 2020-12) from sample JSON.",
+        steps: [
+            "Paste a JSON sample.",
+            "Set the title.",
+            "Copy the schema."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Types are inferred from the sample, common string formats (date, date-time, email, uri, uuid) are detected and array items are merged." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/json-unflatten","/json-string-escape"],
+    },
+    "/frequency-counter": {
+        toolName: "Frequency Counter",
+        pagePath: "/frequency-counter",
+        what: "Count how often each line, word or character appears.",
+        steps: [
+            "Paste a list or text.",
+            "Choose what to count.",
+            "Read the counts and percentages."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Items are tallied and listed with their count and share of the total." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/json-string-escape","/json-string-unescape"],
+    },
+    "/dotenv-ini-converter": {
+        toolName: "Dotenv INI Converter",
+        pagePath: "/dotenv-ini-converter",
+        what: "Convert .env files to INI and INI files to .env.",
+        steps: [
+            "Choose a direction.",
+            "Paste the file.",
+            "Copy the converted file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "KEY=value lines (with optional export and quotes) map to key = value. INI sections become SECTION__KEY prefixes in .env." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/json-string-unescape","/json-minifier"],
+    },
+    "/length-converter": {
+        toolName: "Length Converter",
+        pagePath: "/length-converter",
+        what: "Convert between metres, feet, inches, miles, kilometres and more.",
+        steps: [
+            "Enter a value.",
+            "Choose the unit it is in.",
+            "Read the value in every other unit."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Values convert through a base unit using exact definitions (for example 1 inch = 2.54 cm and 1 lb = 0.45359237 kg). Temperatures use offset formulas instead of a factor." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/volume-converter","/area-converter"],
+    },
+    "/weight-converter": {
+        toolName: "Weight Converter",
+        pagePath: "/weight-converter",
+        what: "Convert between kilograms, pounds, ounces, grams, stone and more.",
+        steps: [
+            "Enter a value.",
+            "Choose the unit it is in.",
+            "Read the value in every other unit."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Values convert through a base unit using exact definitions (for example 1 inch = 2.54 cm and 1 lb = 0.45359237 kg). Temperatures use offset formulas instead of a factor." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/area-converter","/speed-converter"],
+    },
+    "/temperature-converter": {
+        toolName: "Temperature Converter",
+        pagePath: "/temperature-converter",
+        what: "Convert between Celsius, Fahrenheit and Kelvin.",
+        steps: [
+            "Enter a value.",
+            "Choose the unit it is in.",
+            "Read the value in every other unit."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Values convert through a base unit using exact definitions (for example 1 inch = 2.54 cm and 1 lb = 0.45359237 kg). Temperatures use offset formulas instead of a factor." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/speed-converter","/data-size-converter"],
+    },
+    "/volume-converter": {
+        toolName: "Volume Converter",
+        pagePath: "/volume-converter",
+        what: "Convert between litres, gallons, cups, millilitres and more.",
+        steps: [
+            "Enter a value.",
+            "Choose the unit it is in.",
+            "Read the value in every other unit."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Values convert through a base unit using exact definitions (for example 1 inch = 2.54 cm and 1 lb = 0.45359237 kg). Temperatures use offset formulas instead of a factor." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/data-size-converter","/length-converter"],
+    },
+    "/area-converter": {
+        toolName: "Area Converter",
+        pagePath: "/area-converter",
+        what: "Convert between square metres, square feet, acres, hectares and more.",
+        steps: [
+            "Enter a value.",
+            "Choose the unit it is in.",
+            "Read the value in every other unit."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Values convert through a base unit using exact definitions (for example 1 inch = 2.54 cm and 1 lb = 0.45359237 kg). Temperatures use offset formulas instead of a factor." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/length-converter","/weight-converter"],
+    },
+    "/speed-converter": {
+        toolName: "Speed Converter",
+        pagePath: "/speed-converter",
+        what: "Convert between km/h, mph, m/s, knots and more.",
+        steps: [
+            "Enter a value.",
+            "Choose the unit it is in.",
+            "Read the value in every other unit."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Values convert through a base unit using exact definitions (for example 1 inch = 2.54 cm and 1 lb = 0.45359237 kg). Temperatures use offset formulas instead of a factor." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/weight-converter","/temperature-converter"],
+    },
+    "/data-size-converter": {
+        toolName: "Data Size Converter",
+        pagePath: "/data-size-converter",
+        what: "Convert between bytes, KB, MB, GB, TB and binary KiB, MiB and GiB.",
+        steps: [
+            "Enter a value.",
+            "Choose the unit it is in.",
+            "Read the value in every other unit."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Values convert through a base unit using exact definitions (for example 1 inch = 2.54 cm and 1 lb = 0.45359237 kg). Temperatures use offset formulas instead of a factor." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/temperature-converter","/volume-converter"],
+    },
+    "/cooking-converter": {
+        toolName: "Cooking Converter",
+        pagePath: "/cooking-converter",
+        what: "Convert cups, tablespoons, teaspoons, millilitres and grams for recipes.",
+        steps: [
+            "Enter the amount and unit.",
+            "Choose the ingredient for gram weights.",
+            "Read every other measure."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Volumes convert through millilitres using US measures. Grams use a typical density for the chosen ingredient." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/bitwise-calculator","/fraction-calculator"],
+    },
+    "/number-base-converter": {
+        toolName: "Number Base Converter",
+        pagePath: "/number-base-converter",
+        what: "Convert numbers between binary, octal, decimal, hex and any base from 2 to 36.",
+        steps: [
+            "Enter a number.",
+            "Choose its base.",
+            "Read it in every other base."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The value is parsed as an arbitrary-size integer (BigInt), so very large numbers convert exactly." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/fraction-calculator","/exponent-root-calculator"],
+    },
+    "/number-to-words": {
+        toolName: "Number To Words",
+        pagePath: "/number-to-words",
+        what: "Spell out numbers in English words, cheque style and as ordinals.",
+        steps: [
+            "Enter a number.",
+            "Read it in words, cheque style and as an ordinal."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The whole part is grouped in thousands (thousand, million, billion and beyond). Decimals are read digit by digit." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/exponent-root-calculator","/probability-calculator"],
+    },
+    "/big-number-calculator": {
+        toolName: "Big Number Calculator",
+        pagePath: "/big-number-calculator",
+        what: "Add, subtract, multiply, divide and raise huge integers exactly.",
+        steps: [
+            "Enter two integers of any length.",
+            "Choose an operation.",
+            "Read the exact result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Arithmetic uses JavaScript BigInt, so integers of any size are exact. Division returns the integer quotient and remainder." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/probability-calculator","/aspect-ratio-calculator"],
+    },
+    "/bitwise-calculator": {
+        toolName: "Bitwise Calculator",
+        pagePath: "/bitwise-calculator",
+        what: "Compute AND, OR, XOR, NOT and bit shifts in decimal, hex and binary.",
+        steps: [
+            "Enter A and B.",
+            "Choose the input base and bit width.",
+            "Read each operation's result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Results are masked to the chosen width and shown as unsigned decimal, hex and grouped binary." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/aspect-ratio-calculator","/dpi-print-size-calculator"],
+    },
+    "/fraction-calculator": {
+        toolName: "Fraction Calculator",
+        pagePath: "/fraction-calculator",
+        what: "Add, subtract, multiply and divide fractions and mixed numbers.",
+        steps: [
+            "Enter fractions like 3/4 or mixed numbers like 1 1/2.",
+            "Choose an operation.",
+            "Read the simplified result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The result is reduced by the greatest common divisor and shown as a fraction, a mixed number and a decimal." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/dpi-print-size-calculator","/running-pace-calculator"],
+    },
+    "/exponent-root-calculator": {
+        toolName: "Exponent Root Calculator",
+        pagePath: "/exponent-root-calculator",
+        what: "Calculate powers, nth roots, square and cube roots.",
+        steps: [
+            "Enter x and n.",
+            "Read x^n, the nth root and more."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Powers use floating-point arithmetic. Odd roots of negative numbers return a negative real root." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/running-pace-calculator","/speed-distance-time"],
+    },
+    "/probability-calculator": {
+        toolName: "Probability Calculator",
+        pagePath: "/probability-calculator",
+        what: "Calculate and, or, not and either-or probabilities of two independent events.",
+        steps: [
+            "Enter the probability of A and of B.",
+            "Read the combined probabilities."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "For independent events P(A and B) = P(A)·P(B) and P(A or B) = P(A) + P(B) − P(A)·P(B)." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/speed-distance-time","/duration-calculator"],
+    },
+    "/aspect-ratio-calculator": {
+        toolName: "Aspect Ratio Calculator",
+        pagePath: "/aspect-ratio-calculator",
+        what: "Find an aspect ratio and resize while keeping proportions.",
+        steps: [
+            "Enter the original width and height.",
+            "Optionally enter a new width or height.",
+            "Read the ratio and the matching dimension."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The ratio is width and height divided by their greatest common divisor. New sizes keep the same proportion." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/duration-calculator","/sleep-calculator"],
+    },
+    "/dpi-print-size-calculator": {
+        toolName: "DPI Print Size Calculator",
+        pagePath: "/dpi-print-size-calculator",
+        what: "Work out the print size of an image from its pixels and DPI.",
+        steps: [
+            "Enter the image's pixel size.",
+            "Enter the print DPI.",
+            "Read the print size in inches and centimetres."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Print size is pixels divided by dots per inch; 1 inch is 2.54 cm." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/sleep-calculator","/day-of-week-finder"],
+    },
+    "/running-pace-calculator": {
+        toolName: "Running Pace Calculator",
+        pagePath: "/running-pace-calculator",
+        what: "Calculate running pace per km and mile, speed and race finish times.",
+        steps: [
+            "Enter the distance and unit.",
+            "Enter your time.",
+            "Read your pace and projected race times."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pace is time divided by distance. Projections assume you hold the same pace." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/day-of-week-finder","/week-number"],
+    },
+    "/speed-distance-time": {
+        toolName: "Speed Distance Time",
+        pagePath: "/speed-distance-time",
+        what: "Solve for speed, distance or time from the other two.",
+        steps: [
+            "Choose what to solve for.",
+            "Enter the other two values.",
+            "Read the answer."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Speed = distance ÷ time, distance = speed × time, and time = distance ÷ speed." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/week-number","/add-subtract-days"],
+    },
+    "/duration-calculator": {
+        toolName: "Duration Calculator",
+        pagePath: "/duration-calculator",
+        what: "Find the time between two clock times, minus breaks.",
+        steps: [
+            "Enter a start and end time.",
+            "Optionally enter break minutes.",
+            "Read the duration."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "An end time earlier than the start counts as the next day, so overnight shifts work." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/add-subtract-days","/date-difference-calculator"],
+    },
+    "/sleep-calculator": {
+        toolName: "Sleep Calculator",
+        pagePath: "/sleep-calculator",
+        what: "Find bedtimes or wake-up times that line up with 90-minute sleep cycles.",
+        steps: [
+            "Choose wake-up or bedtime.",
+            "Enter the time.",
+            "Pick one of the suggested times."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Sleep runs in cycles of about 90 minutes. Times are counted in whole cycles plus the time it takes to fall asleep." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/date-difference-calculator","/age-calculator"],
+    },
+    "/day-of-week-finder": {
+        toolName: "Day Of Week Finder",
+        pagePath: "/day-of-week-finder",
+        what: "Find which day of the week any date falls on.",
+        steps: [
+            "Enter a date.",
+            "Read the weekday, day of year and ISO week."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Dates use the Gregorian calendar in UTC, so time zones don't shift the answer." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/age-calculator","/unix-timestamp-converter"],
+    },
+    "/week-number": {
+        toolName: "Week Number",
+        pagePath: "/week-number",
+        what: "Find the ISO 8601 week number of any date.",
+        steps: [
+            "Enter a date or leave it empty for today.",
+            "Read the ISO and US week numbers."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "ISO weeks start on Monday and week 1 contains the year's first Thursday. US weeks start on Sunday with week 1 containing 1 January." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/unix-timestamp-converter","/final-grade-calculator"],
+    },
+    "/add-subtract-days": {
+        toolName: "Add Subtract Days",
+        pagePath: "/add-subtract-days",
+        what: "Add or subtract days, weeks, months, years or business days from a date.",
+        steps: [
+            "Enter a start date.",
+            "Choose add or subtract, an amount and unit.",
+            "Read the resulting date."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Months and years keep the day of month, clamped to the month's last day. Business days skip weekends." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/final-grade-calculator","/unit-price-comparison"],
+    },
+    "/date-difference-calculator": {
+        toolName: "Date Difference Calculator",
+        pagePath: "/date-difference-calculator",
+        what: "Count the days, weeks, months and weekdays between two dates.",
+        steps: [
+            "Enter two dates.",
+            "Choose whether to count the end date.",
+            "Read the difference."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Days are counted between UTC midnights. Weekdays exclude Saturdays and Sundays." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/unit-price-comparison","/cooking-converter"],
+    },
+    "/age-calculator": {
+        toolName: "Age Calculator",
+        pagePath: "/age-calculator",
+        what: "Calculate exact age in years, months and days, and days to the next birthday.",
+        steps: [
+            "Enter a date of birth.",
+            "Optionally enter another date.",
+            "Read the exact age."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Age counts whole years, then months, then days. People born on 29 February have birthdays on 1 March in non-leap years." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/cooking-converter","/number-base-converter"],
+    },
+    "/unix-timestamp-converter": {
+        toolName: "Unix Timestamp Converter",
+        pagePath: "/unix-timestamp-converter",
+        what: "Convert Unix timestamps to dates and dates to Unix time.",
+        steps: [
+            "Enter a timestamp or a date.",
+            "Read it as Unix seconds, milliseconds, ISO 8601 and local time."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Numbers of 11 or more digits are treated as milliseconds when detecting. A date without a time means midnight UTC." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/number-base-converter","/number-to-words"],
+    },
+    "/final-grade-calculator": {
+        toolName: "Final Grade Calculator",
+        pagePath: "/final-grade-calculator",
+        what: "Find the score you need on a final exam to reach a target grade.",
+        steps: [
+            "Enter your current grade.",
+            "Enter the final's weight and your target.",
+            "Read the score you need."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Needed = (target − current × (1 − weight)) ÷ weight." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/number-to-words","/big-number-calculator"],
+    },
+    "/unit-price-comparison": {
+        toolName: "Unit Price Comparison",
+        pagePath: "/unit-price-comparison",
+        what: "Compare price per unit to find the best value.",
+        steps: [
+            "Enter price and quantity for each item.",
+            "Use the same unit for every quantity.",
+            "Read the best value."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Unit price is price divided by quantity; the lowest wins." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/big-number-calculator","/bitwise-calculator"],
+    },
     "/percentage-change-calculator": {
         toolName: "Percentage Change Calculator",
         pagePath: "/percentage-change-calculator",

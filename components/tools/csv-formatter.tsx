@@ -1,16 +1,91 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { csvFormatter } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { formatCsv } from "@/lib/data-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "quote",
+        "label": "Style",
+        "kind": "select",
+        "defaultValue": "minimal",
+        "options": [
+            {
+                "value": "minimal",
+                "label": "Quote only when needed"
+            },
+            {
+                "value": "all",
+                "label": "Quote every cell"
+            },
+            {
+                "value": "aligned",
+                "label": "Aligned columns (for reading)"
+            }
+        ]
+    },
+    {
+        "id": "to",
+        "label": "Output delimiter",
+        "kind": "select",
+        "defaultValue": "comma",
+        "options": [
+            {
+                "value": "comma",
+                "label": "Comma"
+            },
+            {
+                "value": "semicolon",
+                "label": "Semicolon"
+            },
+            {
+                "value": "tab",
+                "label": "Tab"
+            }
+        ]
+    },
+    {
+        "id": "delimiter",
+        "label": "Input delimiter",
+        "kind": "select",
+        "defaultValue": "auto",
+        "options": [
+            {
+                "value": "auto",
+                "label": "Detect"
+            },
+            {
+                "value": "comma",
+                "label": "Comma"
+            },
+            {
+                "value": "tab",
+                "label": "Tab"
+            },
+            {
+                "value": "semicolon",
+                "label": "Semicolon"
+            },
+            {
+                "value": "pipe",
+                "label": "Pipe"
+            }
+        ]
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: formatCsv(text, values) };
+}
 
 export function CsvFormatterPage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="CSV Formatter"
-            description="CSV Formatter transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => csvFormatter(files, fields, text)}
+            description="Re-format CSV with consistent quoting or as an aligned text table."
+            options={OPTIONS}
+            compute={compute}
+            filename="csv-formatter.txt"
         />
     );
 }

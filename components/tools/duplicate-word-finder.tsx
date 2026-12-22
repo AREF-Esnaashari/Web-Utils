@@ -1,14 +1,29 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { duplicateWordFinder } from "@/lib/tools/text";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { duplicateWords } from "@/lib/text-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "caseSensitive",
+        "label": "Case sensitive",
+        "kind": "checkbox",
+        "defaultValue": "false"
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: duplicateWords(text, values) };
+}
 
 export function DuplicateWordFinderPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Duplicate Word Finder"
-            description="Duplicate Word Finder transforms pasted text on this device."
-            transform={(text, fields) => duplicateWordFinder(text, fields)}
+            description="Find repeated words and accidental doubles like 'the the'."
+            options={OPTIONS}
+            compute={compute}
+            filename="duplicate-word-finder.txt"
         />
     );
 }

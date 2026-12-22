@@ -1,15 +1,16 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { numberToWords } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { numberToWords } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "value",
+        "label": "Number",
+        "defaultValue": "1234.56"
+    }
+];
 
 export function NumberToWordsPage() {
-    return (
-        <FormTool
-            name="Number To Words"
-            description="Number To Words calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"10"}]}
-            calculate={(fields) => numberToWords(fields)}
-        />
-    );
+    return <CalculatorTool name="Number To Words" description="Spell out numbers in English words, cheque style and as ordinals." fields={FIELDS} compute={numberToWords} />;
 }

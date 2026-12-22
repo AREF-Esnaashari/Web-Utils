@@ -1,15 +1,27 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { durationCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { durationCalc } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "start",
+        "label": "Start time",
+        "defaultValue": "09:00",
+        "hint": "24-hour or am/pm"
+    },
+    {
+        "id": "end",
+        "label": "End time",
+        "defaultValue": "17:30"
+    },
+    {
+        "id": "break",
+        "label": "Break (minutes)",
+        "defaultValue": "30"
+    }
+];
 
 export function DurationCalculatorPage() {
-    return (
-        <FormTool
-            name="Duration Calculator"
-            description="Duration Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Start date","type":"text","placeholder":"2000-01-01"},{"id":"b","label":"End date or days","type":"text","placeholder":"2026-12-12"}]}
-            calculate={(fields) => durationCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Duration Calculator" description="Find the time between two clock times, minus breaks." fields={FIELDS} compute={durationCalc} />;
 }

@@ -1,15 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { commonPortsReference } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { commonPorts } from "@/lib/dev-codecs";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: commonPorts(text) };
+}
 
 export function CommonPortsReferencePage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Common Ports Reference"
-            description="Common Ports Reference runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => commonPortsReference(text, fields)}
+            description="Look up common TCP and UDP port numbers and their services."
+            options={OPTIONS}
+            compute={compute}
+            filename="common-ports-reference.txt"
         />
     );
 }

@@ -1,15 +1,26 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { finalGradeCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { finalGrade } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "current",
+        "label": "Current grade (%)",
+        "defaultValue": "85"
+    },
+    {
+        "id": "weight",
+        "label": "Final exam weight (%)",
+        "defaultValue": "30"
+    },
+    {
+        "id": "target",
+        "label": "Target grade (%)",
+        "defaultValue": "90"
+    }
+];
 
 export function FinalGradeCalculatorPage() {
-    return (
-        <FormTool
-            name="Final Grade Calculator"
-            description="Final Grade Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => finalGradeCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Final Grade Calculator" description="Find the score you need on a final exam to reach a target grade." fields={FIELDS} compute={finalGrade} />;
 }

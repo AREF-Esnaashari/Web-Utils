@@ -1,16 +1,29 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { jsonUnflatten } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { jsonUnflatten } from "@/lib/data-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "separator",
+        "label": "Key separator",
+        "kind": "text",
+        "defaultValue": "."
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: jsonUnflatten(text, values) };
+}
 
 export function JsonUnflattenPage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="JSON Unflatten"
-            description="JSON Unflatten transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => jsonUnflatten(files, fields, text)}
+            description="Rebuild nested JSON from dotted keys like a.b.c."
+            options={OPTIONS}
+            compute={compute}
+            filename="json-unflatten.txt"
         />
     );
 }

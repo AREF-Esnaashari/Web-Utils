@@ -1,15 +1,15 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { areaConverter } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { unitConverter, unitDefaultFrom, unitOptions } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    { id: "value", label: "Value", defaultValue: "1" },
+    { id: "from", label: "From", defaultValue: unitDefaultFrom("area"), kind: "select", options: unitOptions("area") },
+];
+
+const compute = unitConverter("area");
 
 export function AreaConverterPage() {
-    return (
-        <FormTool
-            name="Area Converter"
-            description="Area Converter calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => areaConverter(fields)}
-        />
-    );
+    return <CalculatorTool name="Area Converter" description="Convert between square metres, square feet, acres, hectares and more." fields={FIELDS} compute={compute} />;
 }
