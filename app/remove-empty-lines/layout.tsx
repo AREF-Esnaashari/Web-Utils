@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/remove-empty-lines",
     title: "Remove Empty Lines",
-    description: "Remove Empty Lines runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Strip blank lines from text, or collapse runs of blank lines into one. Free, private and runs in your browser with no signup.",
     keywords: [
         "remove empty lines",
         "remove",
@@ -21,10 +21,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Remove Empty Lines",
+        "Remove every blank line",
+        "Treat whitespace-only lines as blank",
+        "Collapse multiple blank lines into one",
+        "Live output with copy and download",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Text never leaves your device",
         "Free, no signup",
     ],
 };
