@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/sentence-counter",
     title: "Sentence Counter",
-    description: "Sentence Counter runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Count sentences and see average, longest and shortest sentence length. Free, private and runs in your browser with no signup.",
     keywords: [
         "sentence counter",
         "sentence",
@@ -20,10 +20,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Sentence Counter",
+        "Sentence count that skips abbreviations and decimals",
+        "Average words per sentence",
+        "Longest and shortest sentence",
+        "Question and exclamation counts",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Text never leaves your device",
         "Free, no signup",
     ],
 };

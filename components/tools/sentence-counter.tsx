@@ -1,14 +1,19 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { sentenceCounter } from "@/lib/tools/text";
+import { LiveTextTool, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { sentenceStats } from "@/lib/text-stats";
+
+function compute(text: string): LiveTextResult {
+    return ({ kind: "stats", rows: sentenceStats(text) });
+}
 
 export function SentenceCounterPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Sentence Counter"
-            description="Sentence Counter transforms pasted text on this device."
-            transform={(text, fields) => sentenceCounter(text, fields)}
+            description="Count sentences and see average, longest and shortest sentence length."
+            compute={compute}
+            filename="sentence-count.txt"
         />
     );
 }
