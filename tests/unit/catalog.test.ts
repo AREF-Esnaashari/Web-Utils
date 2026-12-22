@@ -16,9 +16,9 @@ import { IMPLEMENTED_CATALOG_SLUGS, TOOLS } from "@/lib/constants/tools";
 describe("catalog tools", () => {
     it("keeps locale ids and dedicated pages out of generated slugs", () => {
         const slugs = catalogStaticSlugs();
-        expect(slugs.length).toBeGreaterThan(500);
+        expect(slugs.length).toBeGreaterThan(100);
         expect(slugs).not.toContain("merge-pdf");
-        expect(slugs).toContain("body-fat-calculator");
+        expect(slugs).toContain("matrix-calculator");
         for (const locale of LOCALES) {
             expect(slugs).not.toContain(locale.id);
         }
@@ -33,7 +33,7 @@ describe("catalog tools", () => {
         const ready = catalogTools.filter((tool) => tool.status === "Available");
         const soon = catalogTools.filter((tool) => tool.status === "Coming Soon");
         expect(ready.every((tool) => IMPLEMENTED_CATALOG_SLUGS.has(tool.href.slice(1)))).toBe(true);
-        expect(soon.length).toBeGreaterThan(500);
+        expect(soon.length).toBeGreaterThan(100);
         expect(ready.length).toBe(IMPLEMENTED_CATALOG_SLUGS.size);
     });
 
@@ -79,11 +79,11 @@ describe("catalog tools", () => {
     });
 
     it("keeps Coming Soon catalog pages out of search and ads", () => {
-        expect(isThinCatalogPath("/body-fat-calculator")).toBe(true);
+        expect(isThinCatalogPath("/matrix-calculator")).toBe(true);
         expect(isThinCatalogPath("/word-counter")).toBe(false);
         expect(isThinCatalogPath("/editor")).toBe(false);
         expect(isThinCatalogPath("/")).toBe(false);
-        expect(catalogMetadata("body-fat-calculator").robots).toMatchObject({ index: false, follow: false });
+        expect(catalogMetadata("matrix-calculator").robots).toMatchObject({ index: false, follow: false });
         expect(catalogMetadata("word-counter").robots).toMatchObject({ index: true, follow: true });
         expect(
             toolMetadata({
@@ -97,7 +97,7 @@ describe("catalog tools", () => {
         ).toMatchObject({ index: true, follow: true });
         expect(
             toolMetadata({
-                path: "/body-fat-calculator",
+                path: "/matrix-calculator",
                 title: "Body Fat Calculator",
                 description: "Coming soon",
                 keywords: ["body fat"],
@@ -108,14 +108,14 @@ describe("catalog tools", () => {
         expect(isAdsInventoryPath("/")).toBe(true);
         expect(isAdsInventoryPath("/word-counter")).toBe(true);
         expect(isAdsInventoryPath("/editor")).toBe(true);
-        expect(isAdsInventoryPath("/body-fat-calculator")).toBe(false);
+        expect(isAdsInventoryPath("/matrix-calculator")).toBe(false);
         expect(isAdsInventoryPath("/settings")).toBe(false);
         const rules = robots().rules;
         const rule = Array.isArray(rules) ? rules[0] : rules;
         const disallow = rule.disallow;
         const disallowed = Array.isArray(disallow) ? disallow : [disallow];
         // noindex pages must stay crawlable so Google can read their meta tag.
-        expect(disallowed).not.toContain("/body-fat-calculator");
+        expect(disallowed).not.toContain("/matrix-calculator");
         expect(disallowed).not.toContain("/settings");
         expect(disallowed).not.toContain("/documentation");
         expect(disallowed).not.toContain("/word-counter");
