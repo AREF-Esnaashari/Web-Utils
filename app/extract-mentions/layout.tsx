@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/extract-mentions",
     title: "Extract Mentions",
-    description: "Extract Mentions runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "List every @mention in text while skipping email addresses and URLs. Free, private and runs in your browser.",
     keywords: [
         "extract mentions",
         "extract",
@@ -20,9 +20,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Extract Mentions",
+        "Skips emails and links",
+        "Dedupe and sort",
+        "Copy or download",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
         "Nothing is uploaded",
         "Free, no signup",
     ],
