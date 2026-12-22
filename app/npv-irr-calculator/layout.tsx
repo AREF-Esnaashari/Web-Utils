@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/npv-irr-calculator",
-    title: "Npv Irr Calculator",
-    description: "Npv Irr Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "NPV and IRR Calculator",
+    description: "Calculate net present value and internal rate of return from a list of cash flows. Free, private and runs in your browser with no signup.",
     keywords: [
         "npv irr calculator",
         "npv",
@@ -21,10 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Npv Irr Calculator",
+        "Net present value",
+        "Internal rate of return",
+        "Any number of periods",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

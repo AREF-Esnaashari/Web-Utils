@@ -1,15 +1,30 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { npvIrrCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateNpvIrr } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "rate",
+        label: "Discount rate (%)",
+        defaultValue: "10"
+    },
+    {
+        id: "flows",
+        label: "Cash flows (period 0 first)",
+        defaultValue: "-10000\n3000\n4200\n6800",
+        kind: "textarea",
+        hint: "One per line or comma-separated. Enter the initial investment as a negative number."
+    }
+];
 
 export function NpvIrrCalculatorPage() {
     return (
-        <FormTool
-            name="Npv Irr Calculator"
-            description="Npv Irr Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => npvIrrCalculator(fields)}
+        <CalculatorTool
+            name="NPV and IRR Calculator"
+            description="Calculate net present value and internal rate of return from a list of cash flows."
+            fields={FIELDS}
+            compute={calculateNpvIrr}
         />
     );
 }
