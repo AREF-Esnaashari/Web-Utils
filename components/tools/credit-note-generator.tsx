@@ -1,15 +1,13 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { creditNoteGenerator } from "@/lib/tools/business";
+import { LineItemDocumentTool } from "@/components/tool-kit/line-item-document";
 
 export function CreditNoteGeneratorPage() {
     return (
-        <FormTool
+        <LineItemDocumentTool
+            kind="credit-note"
             name="Credit Note Generator"
-            description="Credit Note Generator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => creditNoteGenerator(fields)}
+            description="Issue a credit note against an original invoice with the credited items, tax, reason and total credit, ready to print or download. Nothing is uploaded."
         />
     );
 }

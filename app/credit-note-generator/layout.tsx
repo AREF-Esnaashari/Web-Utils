@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/credit-note-generator",
     title: "Credit Note Generator",
-    description: "Credit Note Generator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Issue a credit note that references the original invoice, with credited items, tax, reason and total credit. Free and private.",
     keywords: [
         "credit note generator",
         "credit",
@@ -21,10 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Credit Note Generator",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "References the original invoice number",
+        "Credited items with tax",
+        "Required reason for the credit",
+        "Total credit amount",
+        "Print or save as PDF, HTML and CSV download",
         "Free, no signup",
     ],
 };
