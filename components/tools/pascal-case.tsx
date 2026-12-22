@@ -1,14 +1,15 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { pascalCase } from "@/lib/tools/text";
+import { CaseTool } from "@/components/tool-kit/case-tool";
 
 export function PascalCasePage() {
     return (
-        <TextTool
+        <CaseTool
             name="Pascal Case"
-            description="Pascal Case transforms pasted text on this device."
-            transform={(text, fields) => pascalCase(text, fields)}
+            description="Convert words, snake_case or camelCase names to PascalCase, one identifier per line."
+            mode="pascal"
+            filename="pascal-case.txt"
+            placeholder="Type phrases or identifiers, one per line"
         />
     );
 }
