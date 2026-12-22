@@ -22,11 +22,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Run Random IP MAC Generator on code and developer data",
+        "Generate random public or private IPv4, IPv6 and MAC addresses for testing",
+        "Generate with one click",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Inputs never leave your device",
+        "Free, no signup"
     ],
 };
 

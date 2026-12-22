@@ -21,11 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Transform tables and data with Mock Data Generator",
+        "Generate fake test data as JSON, CSV, NDJSON or SQL",
+        "Generate with one click",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Inputs never leave your device",
+        "Free, no signup"
     ],
 };
 

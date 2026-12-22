@@ -1,15 +1,58 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { bodyFatCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { bodyFat } from "@/lib/misc-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "sex",
+        "label": "Sex",
+        "defaultValue": "male",
+        "kind": "select",
+        "options": [
+            {
+                "value": "male",
+                "label": "Male"
+            },
+            {
+                "value": "female",
+                "label": "Female"
+            }
+        ]
+    },
+    {
+        "id": "height",
+        "label": "Height (cm)",
+        "defaultValue": "178"
+    },
+    {
+        "id": "neck",
+        "label": "Neck (cm)",
+        "defaultValue": "38"
+    },
+    {
+        "id": "waist",
+        "label": "Waist (cm)",
+        "defaultValue": "85"
+    },
+    {
+        "id": "hip",
+        "label": "Hip (cm)",
+        "defaultValue": "95",
+        "showWhen": {
+            "field": "sex",
+            "values": [
+                "female"
+            ]
+        }
+    },
+    {
+        "id": "weight",
+        "label": "Weight (kg, optional)",
+        "defaultValue": ""
+    }
+];
 
 export function BodyFatCalculatorPage() {
-    return (
-        <FormTool
-            name="Body Fat Calculator"
-            description="Body Fat Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => bodyFatCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Body Fat Calculator" description="Estimate body fat percentage with the U.S. Navy tape method." fields={FIELDS} compute={bodyFat} />;
 }

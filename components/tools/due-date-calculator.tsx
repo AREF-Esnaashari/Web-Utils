@@ -1,15 +1,22 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { dueDateCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { dueDate } from "@/lib/misc-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "lmp",
+        "label": "First day of last period",
+        "defaultValue": "2025-01-01",
+        "hint": "YYYY-MM-DD"
+    },
+    {
+        "id": "cycle",
+        "label": "Cycle length (days)",
+        "defaultValue": "28"
+    }
+];
 
 export function DueDateCalculatorPage() {
-    return (
-        <FormTool
-            name="Due Date Calculator"
-            description="Due Date Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Start date","type":"text","placeholder":"2000-01-01"},{"id":"b","label":"End date or days","type":"text","placeholder":"2026-12-12"}]}
-            calculate={(fields) => dueDateCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Due Date Calculator" description="Estimate a pregnancy due date from the last period and cycle length." fields={FIELDS} compute={dueDate} />;
 }

@@ -1,15 +1,37 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { randomColorGenerator } from "@/lib/tools/design";
+import { FormTool, type FormToolField } from "@/components/tool-kit/form-tool";
+import { generateRandomColors } from "@/lib/random-tools";
+
+const FIELDS: FormToolField[] = [
+    {
+        "id": "count",
+        "label": "How many",
+        "type": "number",
+        "defaultValue": "8"
+    },
+    {
+        "id": "format",
+        "label": "Format",
+        "type": "select",
+        "defaultValue": "hex",
+        "options": [
+            {
+                "value": "hex",
+                "label": "HEX"
+            },
+            {
+                "value": "rgb",
+                "label": "RGB"
+            },
+            {
+                "value": "hsl",
+                "label": "HSL"
+            }
+        ]
+    }
+];
 
 export function RandomColorGeneratorPage() {
-    return (
-        <FormTool
-            name="Random Color Generator"
-            description="Random Color Generator generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => randomColorGenerator(fields)}
-        />
-    );
+    return <FormTool name="Random Color Generator" description="Generate random colours as HEX, RGB or HSL." fields={FIELDS} calculate={(fields) => generateRandomColors(fields)} />;
 }

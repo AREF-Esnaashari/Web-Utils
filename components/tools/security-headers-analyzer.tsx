@@ -1,17 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { securityHeadersAnalyzer } from "@/lib/tools/security";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { analyzeSecurityHeaders } from "@/lib/security-text-tools";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: analyzeSecurityHeaders(text) };
+}
 
 export function SecurityHeadersAnalyzerPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Security Headers Analyzer"
-            description="Security Headers Analyzer hashes, encodes or inspects data on this device."
-            transform={async (text, fields) => {
-                const result = await securityHeadersAnalyzer(text, fields);
-                return typeof result === "string" ? result : result.text ?? "";
-            }}
+            description="Check pasted HTTP response headers for missing or weak security headers."
+            options={OPTIONS}
+            compute={compute}
+            filename="security-headers-analyzer.txt"
         />
     );
 }

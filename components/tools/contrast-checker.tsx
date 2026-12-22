@@ -1,15 +1,21 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { contrastChecker } from "@/lib/tools/design";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { contrastCheck } from "@/lib/design-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "foreground",
+        "label": "Text colour",
+        "defaultValue": "#1f2937"
+    },
+    {
+        "id": "background",
+        "label": "Background colour",
+        "defaultValue": "#ffffff"
+    }
+];
 
 export function ContrastCheckerPage() {
-    return (
-        <FormTool
-            name="Contrast Checker"
-            description="Contrast Checker generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => contrastChecker(fields)}
-        />
-    );
+    return <CalculatorTool name="Contrast Checker" description="Check WCAG colour contrast between text and background colours." fields={FIELDS} compute={contrastCheck} />;
 }

@@ -1,14 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { transliterator } from "@/lib/tools/text";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { transliterate } from "@/lib/misc-calc";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: transliterate(text) };
+}
 
 export function TransliteratorPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Transliterator"
-            description="Transliterator transforms pasted text on this device."
-            transform={(text, fields) => transliterator(text, fields)}
+            description="Transliterate Cyrillic and Greek text to Latin letters."
+            options={OPTIONS}
+            compute={compute}
+            filename="transliterator.txt"
         />
     );
 }

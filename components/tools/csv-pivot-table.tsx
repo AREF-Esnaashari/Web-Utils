@@ -1,16 +1,69 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { csvPivotTable } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { pivotCsv } from "@/lib/stats-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "rows",
+        "label": "Row field",
+        "kind": "text",
+        "defaultValue": "region"
+    },
+    {
+        "id": "columns",
+        "label": "Column field (optional)",
+        "kind": "text",
+        "defaultValue": "product"
+    },
+    {
+        "id": "values",
+        "label": "Value field",
+        "kind": "text",
+        "defaultValue": "sales"
+    },
+    {
+        "id": "agg",
+        "label": "Summarise by",
+        "kind": "select",
+        "defaultValue": "sum",
+        "options": [
+            {
+                "value": "sum",
+                "label": "Sum"
+            },
+            {
+                "value": "count",
+                "label": "Count"
+            },
+            {
+                "value": "avg",
+                "label": "Average"
+            },
+            {
+                "value": "min",
+                "label": "Minimum"
+            },
+            {
+                "value": "max",
+                "label": "Maximum"
+            }
+        ]
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: pivotCsv(text, values) };
+}
 
 export function CsvPivotTablePage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="CSV Pivot Table"
-            description="CSV Pivot Table transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => csvPivotTable(files, fields, text)}
+            description="Summarise CSV data with a pivot table (sum, count, average, min, max)."
+            options={OPTIONS}
+            compute={compute}
+            filename="csv-pivot-table.txt"
         />
     );
 }

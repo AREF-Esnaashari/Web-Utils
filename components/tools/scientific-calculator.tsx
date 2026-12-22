@@ -1,15 +1,39 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { scientificCalculator } from "@/lib/tools/calc";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { calculateLines } from "@/lib/misc-calc";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "angle",
+        "label": "Angles",
+        "kind": "select",
+        "defaultValue": "deg",
+        "options": [
+            {
+                "value": "deg",
+                "label": "Degrees"
+            },
+            {
+                "value": "rad",
+                "label": "Radians"
+            }
+        ]
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "stats", rows: calculateLines(text, values, true) };
+}
 
 export function ScientificCalculatorPage() {
     return (
-        <FormTool
+        <LiveTextTool
             name="Scientific Calculator"
-            description="Scientific Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => scientificCalculator(fields)}
+            description="Evaluate expressions with trig, logs, powers, roots, factorials and constants."
+            options={OPTIONS}
+            compute={compute}
+            filename="scientific-calculator.txt"
         />
     );
 }

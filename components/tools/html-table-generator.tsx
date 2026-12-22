@@ -1,15 +1,51 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { htmlTableGenerator } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { htmlTable } from "@/lib/dev-helpers";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "header",
+        "label": "First row",
+        "kind": "select",
+        "defaultValue": "true",
+        "options": [
+            {
+                "value": "true",
+                "label": "Is a header"
+            },
+            {
+                "value": "false",
+                "label": "Is data"
+            }
+        ]
+    },
+    {
+        "id": "caption",
+        "label": "Caption (optional)",
+        "kind": "text",
+        "defaultValue": ""
+    },
+    {
+        "id": "className",
+        "label": "CSS class (optional)",
+        "kind": "text",
+        "defaultValue": ""
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: htmlTable(text, values) };
+}
 
 export function HtmlTableGeneratorPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="HTML Table Generator"
-            description="HTML Table Generator runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => htmlTableGenerator(text, fields)}
+            description="Turn CSV or TSV into a clean, accessible HTML table."
+            options={OPTIONS}
+            compute={compute}
+            filename="html-table-generator.txt"
         />
     );
 }

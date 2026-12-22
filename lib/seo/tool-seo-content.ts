@@ -29,6 +29,1632 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/uuid-generator": {
+        toolName: "UUID Generator",
+        pagePath: "/uuid-generator",
+        what: "Generate random v4 or time-ordered v7 UUIDs.",
+        steps: [
+            "Choose how many and which version.",
+            "Press Run.",
+            "Copy the UUIDs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "v4 UUIDs use 122 random bits from the browser's cryptographic generator. v7 UUIDs start with the current Unix time in milliseconds so they sort by creation time." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/nanoid-generator","/random-string-generator"],
+    },
+    "/nanoid-generator": {
+        toolName: "NanoID Generator",
+        pagePath: "/nanoid-generator",
+        what: "Generate compact, URL-safe NanoIDs with a custom length and alphabet.",
+        steps: [
+            "Pick a length and alphabet.",
+            "Press Run.",
+            "Copy the IDs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each character is chosen uniformly from the alphabet using the browser's cryptographic random generator, with no modulo bias." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/random-string-generator","/random-hex-generator"],
+    },
+    "/random-string-generator": {
+        toolName: "Random String Generator",
+        pagePath: "/random-string-generator",
+        what: "Generate secure random strings from letters, digits and symbols.",
+        steps: [
+            "Choose the length and character set.",
+            "Press Run.",
+            "Copy the strings."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Characters are drawn uniformly with crypto.getRandomValues and rejection sampling." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/random-hex-generator","/random-bytes-generator"],
+    },
+    "/random-hex-generator": {
+        toolName: "Random Hex Generator",
+        pagePath: "/random-hex-generator",
+        what: "Generate random hexadecimal strings for keys, tokens and test data.",
+        steps: [
+            "Choose the number of hex digits.",
+            "Press Run.",
+            "Copy the values."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Random bytes from the browser's cryptographic generator are written as hex, two digits per byte." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/random-bytes-generator","/random-number-generator"],
+    },
+    "/random-bytes-generator": {
+        toolName: "Random Bytes Generator",
+        pagePath: "/random-bytes-generator",
+        what: "Generate cryptographically secure random bytes as hex, Base64 or arrays.",
+        steps: [
+            "Choose the number of bytes and output format.",
+            "Press Run.",
+            "Copy the bytes."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Bytes come from crypto.getRandomValues, the same source used for keys and nonces." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/random-number-generator","/dice-roller"],
+    },
+    "/random-number-generator": {
+        toolName: "Random Number Generator",
+        pagePath: "/random-number-generator",
+        what: "Generate random numbers in a range, with decimals, sorting and no repeats.",
+        steps: [
+            "Set the minimum and maximum.",
+            "Choose how many and any options.",
+            "Press Run."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each number is uniform over the range, including both ends, using the browser's cryptographic generator." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/dice-roller","/backup-codes-generator"],
+    },
+    "/dice-roller": {
+        toolName: "Dice Roller",
+        pagePath: "/dice-roller",
+        what: "Roll dice using notation like 2d6+3, d20 or 4d6kh3.",
+        steps: [
+            "Enter dice notation.",
+            "Choose how many rolls.",
+            "Press Run to roll."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "NdS rolls N dice with S sides. kh/kl keeps the highest or lowest dice; + and − add modifiers. Every face is equally likely." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/backup-codes-generator","/random-ip-mac-generator"],
+    },
+    "/backup-codes-generator": {
+        toolName: "Backup Codes Generator",
+        pagePath: "/backup-codes-generator",
+        what: "Generate unique one-time backup codes for account recovery.",
+        steps: [
+            "Choose how many codes and how long.",
+            "Press Run.",
+            "Store the codes somewhere safe."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Codes are unique and drawn from an alphabet without look-alike characters using the browser's cryptographic generator." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/random-ip-mac-generator","/random-color-generator"],
+    },
+    "/random-ip-mac-generator": {
+        toolName: "Random IP MAC Generator",
+        pagePath: "/random-ip-mac-generator",
+        what: "Generate random public or private IPv4, IPv6 and MAC addresses for testing.",
+        steps: [
+            "Choose an address type.",
+            "Press Run.",
+            "Copy the addresses."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Public IPv4 addresses skip private, loopback, link-local and CGNAT ranges. MAC addresses are locally administered unicast." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/random-color-generator","/random-name-generator"],
+    },
+    "/random-color-generator": {
+        toolName: "Random Color Generator",
+        pagePath: "/random-color-generator",
+        what: "Generate random colours as HEX, RGB or HSL.",
+        steps: [
+            "Choose how many colours and a format.",
+            "Press Run.",
+            "Copy the colours."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each colour uses three random bytes for red, green and blue." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/random-name-generator","/lorem-ipsum-generator"],
+    },
+    "/random-name-generator": {
+        toolName: "Random Name Generator",
+        pagePath: "/random-name-generator",
+        what: "Generate random first and last names for test data and placeholders.",
+        steps: [
+            "Choose how many names.",
+            "Press Run.",
+            "Copy the names."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Names are picked at random from built-in lists of common first and last names from many cultures." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/lorem-ipsum-generator","/random-picker"],
+    },
+    "/lorem-ipsum-generator": {
+        toolName: "Lorem Ipsum Generator",
+        pagePath: "/lorem-ipsum-generator",
+        what: "Generate lorem ipsum placeholder paragraphs, sentences or words.",
+        steps: [
+            "Choose an amount and unit.",
+            "Press Run.",
+            "Copy the text."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Sentences are built from the classic lorem ipsum vocabulary with varied lengths and commas." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/random-picker","/random-team-generator"],
+    },
+    "/random-picker": {
+        toolName: "Random Picker",
+        pagePath: "/random-picker",
+        what: "Pick one or more random items from a list.",
+        steps: [
+            "Enter one item per line.",
+            "Choose how many to pick.",
+            "Press Pick again for a new draw."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Items are shuffled with a Fisher-Yates shuffle driven by the browser's cryptographic generator, so every item has the same chance." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/random-team-generator","/uuid-generator"],
+    },
+    "/random-team-generator": {
+        toolName: "Random Team Generator",
+        pagePath: "/random-team-generator",
+        what: "Split a list of names into random, balanced teams.",
+        steps: [
+            "Enter one name per line.",
+            "Choose the number of teams or the team size.",
+            "Press Shuffle again for new teams."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Names are shuffled fairly and dealt out in turn, so team sizes differ by at most one." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/uuid-generator","/nanoid-generator"],
+    },
+    "/jwt-decoder": {
+        toolName: "JWT Decoder",
+        pagePath: "/jwt-decoder",
+        what: "Decode a JSON Web Token's header and payload without sending it anywhere.",
+        steps: [
+            "Paste a JWT.",
+            "Read the decoded header, payload and timestamps."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The header and payload are Base64URL-decoded and parsed as JSON. The signature is not verified, since that needs the secret or public key." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/security-headers-analyzer","/suspicious-url-analyzer"],
+    },
+    "/jwt-expiry-inspector": {
+        toolName: "JWT Expiry Inspector",
+        pagePath: "/jwt-expiry-inspector",
+        what: "Check whether a JWT has expired and when it was issued and becomes valid.",
+        steps: [
+            "Paste a JWT.",
+            "Read its status and the exp, nbf and iat times."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The exp, nbf and iat claims are Unix timestamps; they are compared with your device clock." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/suspicious-url-analyzer","/email-header-analyzer"],
+    },
+    "/luhn-card-validator": {
+        toolName: "Luhn Card Validator",
+        pagePath: "/luhn-card-validator",
+        what: "Check card and ID numbers with the Luhn checksum and detect the card brand.",
+        steps: [
+            "Enter one number per line (spaces and dashes are ignored).",
+            "Read pass or fail for each."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The Luhn algorithm doubles every second digit from the right and checks that the total is divisible by 10. Passing it means the number is well-formed, not that the card exists." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/email-header-analyzer","/iban-validator"],
+    },
+    "/hash-identifier": {
+        toolName: "Hash Identifier",
+        pagePath: "/hash-identifier",
+        what: "Guess which algorithm produced a hash from its length and format.",
+        steps: [
+            "Paste one hash per line.",
+            "Read the likely algorithms."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Hashes are matched by prefix (such as $2b$ for bcrypt), length and character set. Many algorithms share a length, so several candidates may be listed." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/iban-validator","/jwt-decoder"],
+    },
+    "/homoglyph-detector": {
+        toolName: "Homoglyph Detector",
+        pagePath: "/homoglyph-detector",
+        what: "Find look-alike Unicode characters and mixed scripts used in spoofing.",
+        steps: [
+            "Paste a domain, username or text.",
+            "Review flagged characters and the plain-Latin reading."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Characters such as Cyrillic а or Greek ο that look like Latin letters are flagged, along with invisible and direction-control characters and words that mix scripts." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/jwt-decoder","/jwt-expiry-inspector"],
+    },
+    "/text-redactor": {
+        toolName: "Text Redactor",
+        pagePath: "/text-redactor",
+        what: "Redact emails, phone numbers, card numbers, IPs, URLs and custom words.",
+        steps: [
+            "Paste text.",
+            "Choose what to redact.",
+            "Copy the redacted text."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each enabled pattern is replaced locally. Card numbers are only redacted when they pass the Luhn check, to avoid hiding other long numbers." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/jwt-expiry-inspector","/luhn-card-validator"],
+    },
+    "/security-headers-analyzer": {
+        toolName: "Security Headers Analyzer",
+        pagePath: "/security-headers-analyzer",
+        what: "Check pasted HTTP response headers for missing or weak security headers.",
+        steps: [
+            "Copy response headers (for example from DevTools or curl -I).",
+            "Paste them here.",
+            "Fix the headers marked ✗ or ⚠."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "It checks HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP, cookie flags and version-leaking headers." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/luhn-card-validator","/hash-identifier"],
+    },
+    "/suspicious-url-analyzer": {
+        toolName: "Suspicious URL Analyzer",
+        pagePath: "/suspicious-url-analyzer",
+        what: "Spot phishing warning signs in a URL without opening it.",
+        steps: [
+            "Paste one or more URLs.",
+            "Review the warning signs for each."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The URL is only parsed, never visited. It checks for raw IPs, Punycode, @ tricks, shorteners, risky domains, brand names outside the real domain and executable downloads." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/hash-identifier","/homoglyph-detector"],
+    },
+    "/email-header-analyzer": {
+        toolName: "Email Header Analyzer",
+        pagePath: "/email-header-analyzer",
+        what: "Read raw email headers: SPF, DKIM, DMARC results and the delivery path.",
+        steps: [
+            "Open the message's raw source or 'show original'.",
+            "Paste the headers.",
+            "Read the authentication results and hops."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Authentication-Results are parsed for SPF, DKIM and DMARC, Received headers are listed oldest first with delays, and mismatched Reply-To or Return-Path domains are flagged." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/homoglyph-detector","/text-redactor"],
+    },
+    "/iban-validator": {
+        toolName: "IBAN Validator",
+        pagePath: "/iban-validator",
+        what: "Validate IBANs with the country length and mod-97 check digits.",
+        steps: [
+            "Enter one IBAN per line.",
+            "Read valid or the reason it fails."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The country code sets the expected length, then the ISO 7064 mod-97 check confirms the two check digits." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/text-redactor","/security-headers-analyzer"],
+    },
+    "/currency-formatter": {
+        toolName: "Currency Formatter",
+        pagePath: "/currency-formatter",
+        what: "Format an amount in any currency across locales.",
+        steps: [
+            "Enter an amount.",
+            "Choose a currency.",
+            "Copy the format you need."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Formatting uses the browser's Intl.NumberFormat, so symbols, separators and decimals follow each locale's rules." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/resistor-color-code","/relative-time-calculator"],
+    },
+    "/amount-in-words": {
+        toolName: "Amount In Words",
+        pagePath: "/amount-in-words",
+        what: "Write a money amount in words for cheques and invoices.",
+        steps: [
+            "Enter the amount.",
+            "Choose the currency and number system.",
+            "Copy the wording."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The whole amount and the cents are spelled out separately with the currency's unit names." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/relative-time-calculator","/calorie-calculator"],
+    },
+    "/regex-tester": {
+        toolName: "Regex Tester",
+        pagePath: "/regex-tester",
+        what: "Test a regular expression and see every match and capture group.",
+        steps: [
+            "Enter a pattern and flags.",
+            "Paste test text.",
+            "Read each match with its position and groups."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The pattern runs with the browser's JavaScript RegExp engine, so results match what your code will see." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/user-agent-parser","/cron-expression-helper"],
+    },
+    "/regex-match-extractor": {
+        toolName: "Regex Match Extractor",
+        pagePath: "/regex-match-extractor",
+        what: "Extract every regex match or capture group from text.",
+        steps: [
+            "Enter a pattern.",
+            "Optionally pick a capture group.",
+            "Copy the extracted values."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "All matches are collected with matchAll; you can keep the whole match, a numbered group or a named group." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/cron-expression-helper","/semver-calculator"],
+    },
+    "/regex-splitter": {
+        toolName: "Regex Splitter",
+        pagePath: "/regex-splitter",
+        what: "Split text wherever a regular expression matches.",
+        steps: [
+            "Enter the pattern to split on.",
+            "Paste text.",
+            "Copy one part per line."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "String.split runs with your pattern. Capture groups in the pattern are kept as separate parts." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/semver-calculator","/conventional-commit-builder"],
+    },
+    "/regex-explainer": {
+        toolName: "Regex Explainer",
+        pagePath: "/regex-explainer",
+        what: "Explain a regular expression token by token in plain English.",
+        steps: [
+            "Paste a pattern (with or without /slashes/flags).",
+            "Read the explanation for each part."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The pattern is checked with the JavaScript RegExp engine, then each token, group and quantifier is described in order." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/conventional-commit-builder","/css-specificity-calculator"],
+    },
+    "/regex-pattern-library": {
+        toolName: "Regex Pattern Library",
+        pagePath: "/regex-pattern-library",
+        what: "Browse ready-made regular expressions for emails, URLs, dates, IPs and more.",
+        steps: [
+            "Type a keyword to filter, or leave empty to see all.",
+            "Copy the pattern you need."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each pattern is a tested JavaScript regular expression with an example it matches." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-specificity-calculator","/subnet-calculator"],
+    },
+    "/user-agent-parser": {
+        toolName: "User Agent Parser",
+        pagePath: "/user-agent-parser",
+        what: "Parse a user agent string into browser, OS, device and engine.",
+        steps: [
+            "Paste a user agent string.",
+            "Read the browser, operating system and device type."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The string is matched against known browser, OS and bot tokens. User agents can be spoofed, so treat results as hints." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/subnet-calculator","/subnet-splitter"],
+    },
+    "/cron-expression-helper": {
+        toolName: "Cron Expression Helper",
+        pagePath: "/cron-expression-helper",
+        what: "Explain a cron expression in plain English and list its next run times.",
+        steps: [
+            "Enter a 5-field cron expression or a macro like @daily.",
+            "Read the description and next runs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Fields are minute, hour, day of month, month and day of week. When both day fields are set, cron runs when either matches." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/subnet-splitter","/utm-link-builder"],
+    },
+    "/semver-calculator": {
+        toolName: "Semver Calculator",
+        pagePath: "/semver-calculator",
+        what: "Sort and compare versions and check which satisfy a range like ^1.2.0.",
+        steps: [
+            "Enter one version per line.",
+            "Optionally enter a range.",
+            "Read the sorted list and matches."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Versions are compared by Semantic Versioning 2.0 precedence. Ranges follow npm's rules for ^, ~, x, hyphen ranges and ||." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/utm-link-builder","/ai-token-counter"],
+    },
+    "/conventional-commit-builder": {
+        toolName: "Conventional Commit Builder",
+        pagePath: "/conventional-commit-builder",
+        what: "Build a Conventional Commits message with type, scope, body and footers.",
+        steps: [
+            "Choose a type and write a description.",
+            "Add a scope, body or footers if needed.",
+            "Press Run and copy the message."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The header follows type(scope)!: description, then an optional body and footers such as BREAKING CHANGE and Closes." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/ai-token-counter","/docker-run-to-compose"],
+    },
+    "/css-specificity-calculator": {
+        toolName: "CSS Specificity Calculator",
+        pagePath: "/css-specificity-calculator",
+        what: "Calculate and compare the specificity of CSS selectors.",
+        steps: [
+            "Enter selectors, one per line or comma-separated.",
+            "Read the (id, class, type) score, highest first."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "IDs count in the first column; classes, attributes and pseudo-classes in the second; types and pseudo-elements in the third. :is(), :not() and :has() take their most specific argument and :where() counts as zero." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/docker-run-to-compose","/curl-generator"],
+    },
+    "/subnet-calculator": {
+        toolName: "Subnet Calculator",
+        pagePath: "/subnet-calculator",
+        what: "Calculate network, broadcast, host range and masks for an IPv4 subnet.",
+        steps: [
+            "Enter an address with a prefix, like 192.168.1.10/24, or with a mask.",
+            "Read the network details."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The prefix sets how many leading bits are the network. Usable hosts exclude the network and broadcast addresses, except for /31 and /32." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/curl-generator","/httpie-command-generator"],
+    },
+    "/subnet-splitter": {
+        toolName: "Subnet Splitter",
+        pagePath: "/subnet-splitter",
+        what: "Split an IPv4 network into smaller subnets.",
+        steps: [
+            "Enter a network like 10.0.0.0/24.",
+            "Choose the new prefix length.",
+            "Copy the list of subnets."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A /n network splits into 2^(new − n) subnets of the new prefix length, each listed with its host range." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/httpie-command-generator","/axios-code-generator"],
+    },
+    "/utm-link-builder": {
+        toolName: "UTM Link Builder",
+        pagePath: "/utm-link-builder",
+        what: "Build campaign URLs with utm_source, utm_medium and utm_campaign.",
+        steps: [
+            "Enter the landing page.",
+            "Fill in source, medium and campaign.",
+            "Press Run and copy the link."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Parameters are added with URLSearchParams, so values are encoded correctly and existing query parameters are kept." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/axios-code-generator","/html-table-generator"],
+    },
+    "/ai-token-counter": {
+        toolName: "AI Token Counter",
+        pagePath: "/ai-token-counter",
+        what: "Estimate how many LLM tokens a text uses.",
+        steps: [
+            "Paste your prompt or document.",
+            "Read the estimated token count."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Tokens are estimated from characters (about 4 per token in English) and words (about 1.33 tokens each). Exact counts depend on each model's tokenizer." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/html-table-generator","/css-formatter"],
+    },
+    "/docker-run-to-compose": {
+        toolName: "Docker Run To Compose",
+        pagePath: "/docker-run-to-compose",
+        what: "Convert a docker run command to a docker-compose.yml service.",
+        steps: [
+            "Paste a docker run command.",
+            "Copy the compose YAML."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Common flags (-p, -v, -e, --name, --restart, --network, -w, -u and more) map to compose keys; anything not converted is listed in a comment." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-formatter","/sql-formatter"],
+    },
+    "/curl-generator": {
+        toolName: "Curl Generator",
+        pagePath: "/curl-generator",
+        what: "Build a curl command from a method, URL, headers and body.",
+        steps: [
+            "Choose a method and enter the URL.",
+            "Add headers and a body if needed.",
+            "Press Run and copy the command."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Values are shell-quoted with single quotes, so the command is safe to paste. A JSON body adds a Content-Type header automatically." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/sql-formatter","/redirect-rule-generator"],
+    },
+    "/httpie-command-generator": {
+        toolName: "HTTPie Command Generator",
+        pagePath: "/httpie-command-generator",
+        what: "Build an HTTPie command from a method, URL, headers and body.",
+        steps: [
+            "Choose a method and enter the URL.",
+            "Add headers and a body if needed.",
+            "Press Run and copy the command."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Headers use HTTPie's Name:value syntax and the body is passed on standard input." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/redirect-rule-generator","/readme-generator"],
+    },
+    "/axios-code-generator": {
+        toolName: "Axios Code Generator",
+        pagePath: "/axios-code-generator",
+        what: "Generate JavaScript axios request code from a method, URL, headers and body.",
+        steps: [
+            "Choose a method and enter the URL.",
+            "Add headers and a body if needed.",
+            "Press Run and copy the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The request becomes an axios config object; a JSON body is embedded as a JavaScript object." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/readme-generator","/regex-tester"],
+    },
+    "/html-table-generator": {
+        toolName: "HTML Table Generator",
+        pagePath: "/html-table-generator",
+        what: "Turn CSV or TSV into a clean, accessible HTML table.",
+        steps: [
+            "Paste CSV or TSV.",
+            "Choose header and caption options.",
+            "Copy the HTML."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Cells are HTML-escaped, header cells get scope=\"col\" and the table is split into thead and tbody." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/regex-tester","/regex-match-extractor"],
+    },
+    "/css-formatter": {
+        toolName: "CSS Formatter",
+        pagePath: "/css-formatter",
+        what: "Beautify CSS with consistent indentation and one declaration per line.",
+        steps: [
+            "Paste CSS.",
+            "Choose an indent.",
+            "Copy the formatted CSS."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Rules, nested at-rules and declarations are re-indented; strings are kept exactly as written." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/regex-match-extractor","/regex-splitter"],
+    },
+    "/sql-formatter": {
+        toolName: "SQL Formatter",
+        pagePath: "/sql-formatter",
+        what: "Format SQL with keywords on new lines and consistent indentation.",
+        steps: [
+            "Paste SQL.",
+            "Choose keyword case and indent.",
+            "Copy the formatted SQL."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Clauses such as SELECT, FROM, WHERE and JOIN start new lines, and lists and AND/OR conditions are indented. Quoted text is never changed." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/regex-splitter","/regex-explainer"],
+    },
+    "/redirect-rule-generator": {
+        toolName: "Redirect Rule Generator",
+        pagePath: "/redirect-rule-generator",
+        what: "Generate redirect rules for Nginx, Apache, Netlify, Vercel, Next.js and Cloudflare.",
+        steps: [
+            "Enter one 'old new' pair per line.",
+            "Choose the server and status.",
+            "Copy the rules."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each line's first value is the old path and the second the destination; lines starting with # are skipped." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/regex-explainer","/regex-pattern-library"],
+    },
+    "/readme-generator": {
+        toolName: "README Generator",
+        pagePath: "/readme-generator",
+        what: "Generate a README.md with description, features, install, usage and license.",
+        steps: [
+            "Fill in the project details.",
+            "Press Run.",
+            "Copy the Markdown into README.md."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Sections are filled from your answers; a GitHub repo adds license and star badges and a clone command." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/regex-pattern-library","/user-agent-parser"],
+    },
+    "/px-rem-em-converter": {
+        toolName: "PX REM EM Converter",
+        pagePath: "/px-rem-em-converter",
+        what: "Convert between px, rem, em, pt and percent.",
+        steps: [
+            "Enter a value and its unit.",
+            "Set the root font size.",
+            "Read the other units."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "rem and em are multiples of the base font size; 1pt = 1/72 inch = 4/3 px at 96 DPI." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/grid-snap-calculator","/viewport-unit-calculator"],
+    },
+    "/golden-ratio-calculator": {
+        toolName: "Golden Ratio Calculator",
+        pagePath: "/golden-ratio-calculator",
+        what: "Split a length by the golden ratio (φ ≈ 1.618).",
+        steps: [
+            "Enter a length.",
+            "Read the golden sections."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "φ = (1 + √5) / 2. The larger section is the length ÷ φ and the smaller is the length ÷ φ²; together they add up to the original." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/viewport-unit-calculator","/responsive-font-calculator"],
+    },
+    "/grid-snap-calculator": {
+        toolName: "Grid Snap Calculator",
+        pagePath: "/grid-snap-calculator",
+        what: "Snap a value to the nearest grid step, up or down.",
+        steps: [
+            "Enter a value and grid size.",
+            "Read the snapped values."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The value is divided by the grid size, rounded, and multiplied back, with an optional offset." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/responsive-font-calculator","/css-clamp-generator"],
+    },
+    "/viewport-unit-calculator": {
+        toolName: "Viewport Unit Calculator",
+        pagePath: "/viewport-unit-calculator",
+        what: "Convert pixels to vw, vh, vmin and vmax for a viewport size.",
+        steps: [
+            "Enter a pixel size.",
+            "Enter the viewport width and height.",
+            "Read the viewport units."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "1vw is 1% of the viewport width and 1vh is 1% of its height; vmin and vmax use the smaller or larger side." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-clamp-generator","/type-scale-generator"],
+    },
+    "/responsive-font-calculator": {
+        toolName: "Responsive Font Calculator",
+        pagePath: "/responsive-font-calculator",
+        what: "Create a fluid font size with CSS clamp() between two viewports.",
+        steps: [
+            "Enter the smallest and largest font size.",
+            "Enter the viewport widths where they apply.",
+            "Copy the clamp() value."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The size grows linearly between the two viewports: preferred = intercept + slope × 100vw, clamped to the minimum and maximum." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/type-scale-generator","/spacing-scale-generator"],
+    },
+    "/css-clamp-generator": {
+        toolName: "CSS Clamp Generator",
+        pagePath: "/css-clamp-generator",
+        what: "Generate a CSS clamp() for fluid spacing or sizes between two viewports.",
+        steps: [
+            "Enter the minimum and maximum size.",
+            "Enter the viewport widths.",
+            "Copy the clamp() expression."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "clamp(min, preferred, max) with a preferred value of the form a rem + b vw that hits the minimum and maximum exactly at the two viewports." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/spacing-scale-generator","/contrast-checker"],
+    },
+    "/type-scale-generator": {
+        toolName: "Type Scale Generator",
+        pagePath: "/type-scale-generator",
+        what: "Generate a modular type scale from a base size and ratio.",
+        steps: [
+            "Enter a base size.",
+            "Choose a ratio and number of steps.",
+            "Copy the sizes."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each step multiplies the previous size by the ratio: size = base × ratio^step." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/contrast-checker","/color-converter"],
+    },
+    "/spacing-scale-generator": {
+        toolName: "Spacing Scale Generator",
+        pagePath: "/spacing-scale-generator",
+        what: "Generate a consistent spacing scale (linear, doubling or Fibonacci).",
+        steps: [
+            "Enter a base unit.",
+            "Choose the progression and steps.",
+            "Copy the scale."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each step is the base unit times the step's multiplier, shown in px and rem." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/color-converter","/color-mixer"],
+    },
+    "/contrast-checker": {
+        toolName: "Contrast Checker",
+        pagePath: "/contrast-checker",
+        what: "Check WCAG colour contrast between text and background colours.",
+        steps: [
+            "Enter a text colour and background colour.",
+            "Read the ratio and WCAG results."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Contrast is (L1 + 0.05) ÷ (L2 + 0.05) using WCAG relative luminance. AA needs 4.5:1 for normal text and 3:1 for large text." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/color-mixer","/color-temperature-converter"],
+    },
+    "/color-converter": {
+        toolName: "Color Converter",
+        pagePath: "/color-converter",
+        what: "Convert colours between HEX, RGB, HSL, HSV, CMYK and OKLCH.",
+        steps: [
+            "Enter a colour in any format.",
+            "Copy the format you need."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The colour is parsed to sRGB and converted with the standard formulas; OKLCH uses the Oklab colour space." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/color-temperature-converter","/palette-generator"],
+    },
+    "/color-mixer": {
+        toolName: "Color Mixer",
+        pagePath: "/color-mixer",
+        what: "Mix two colours in any proportion.",
+        steps: [
+            "Enter two colours.",
+            "Choose the mix amount.",
+            "Copy the mixed colour."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Channels are interpolated in sRGB or in linear light, matching CSS color-mix()." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/palette-generator","/px-rem-em-converter"],
+    },
+    "/color-temperature-converter": {
+        toolName: "Color Temperature Converter",
+        pagePath: "/color-temperature-converter",
+        what: "Convert a colour temperature in kelvin to an RGB and HEX colour.",
+        steps: [
+            "Enter a temperature from 1000 K to 40000 K.",
+            "Read the matching colour."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "It uses Tanner Helland's approximation of the black-body colour curve." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/px-rem-em-converter","/golden-ratio-calculator"],
+    },
+    "/palette-generator": {
+        toolName: "Palette Generator",
+        pagePath: "/palette-generator",
+        what: "Generate complementary, analogous, triadic and tonal palettes from one colour.",
+        steps: [
+            "Enter a base colour.",
+            "Copy the palette you like."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Harmonies rotate the hue on the HSL colour wheel; tints and shades keep the hue and saturation and change lightness." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/golden-ratio-calculator","/grid-snap-calculator"],
+    },
+    "/statistics-calculator": {
+        toolName: "Statistics Calculator",
+        pagePath: "/statistics-calculator",
+        what: "Calculate mean, median, mode, standard deviation, quartiles and more.",
+        steps: [
+            "Enter numbers separated by spaces, commas or new lines.",
+            "Read the statistics."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Sample statistics use n − 1; quartiles use linear interpolation between ranks." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/normal-distribution-calculator","/gpa-calculator"],
+    },
+    "/percentile-calculator": {
+        toolName: "Percentile Calculator",
+        pagePath: "/percentile-calculator",
+        what: "Find percentiles of a data set or the percentile rank of a value.",
+        steps: [
+            "Enter numbers.",
+            "Choose percentiles or a value to rank.",
+            "Read the results."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Percentiles use linear interpolation (the same method as Excel's PERCENTILE.INC). Percentile rank counts values below plus half of equal values." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gpa-calculator","/csv-validator"],
+    },
+    "/linear-regression-calculator": {
+        toolName: "Linear Regression Calculator",
+        pagePath: "/linear-regression-calculator",
+        what: "Fit a least-squares line to x, y data and get the equation and R².",
+        steps: [
+            "Enter one 'x, y' pair per line.",
+            "Read the equation, correlation and R²."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Ordinary least squares: slope = Σ(x−x̄)(y−ȳ) ÷ Σ(x−x̄)², intercept = ȳ − slope × x̄." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-validator","/csv-pivot-table"],
+    },
+    "/normal-distribution-calculator": {
+        toolName: "Normal Distribution Calculator",
+        pagePath: "/normal-distribution-calculator",
+        what: "Find z-scores and probabilities for a normal distribution.",
+        steps: [
+            "Enter the mean and standard deviation.",
+            "Enter x (and an optional upper bound).",
+            "Read the probabilities."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "z = (x − μ) ÷ σ. Probabilities use the normal CDF computed with a high-precision error-function approximation." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-pivot-table","/mock-json-generator"],
+    },
+    "/gpa-calculator": {
+        toolName: "GPA Calculator",
+        pagePath: "/gpa-calculator",
+        what: "Calculate your GPA from letter grades and credit hours.",
+        steps: [
+            "Enter one course per line: name, grade, credits (e.g. Biology B+ 3).",
+            "Read your GPA."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each grade's points are multiplied by its credits; GPA is the total divided by total credits." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/mock-json-generator","/mock-csv-generator"],
+    },
+    "/csv-validator": {
+        toolName: "CSV Validator",
+        pagePath: "/csv-validator",
+        what: "Check CSV for broken quotes, ragged rows and bad headers.",
+        steps: [
+            "Paste CSV.",
+            "Read the problems found, if any."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "It follows RFC 4180: quotes must open at the start of a field and close before a delimiter, and every row should have as many fields as the header." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/mock-csv-generator","/mock-data-generator"],
+    },
+    "/csv-pivot-table": {
+        toolName: "CSV Pivot Table",
+        pagePath: "/csv-pivot-table",
+        what: "Summarise CSV data with a pivot table (sum, count, average, min, max).",
+        steps: [
+            "Paste CSV with a header row.",
+            "Choose the row, column and value fields.",
+            "Copy the pivoted CSV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Rows are grouped by the row and column fields and the value field is aggregated in each cell; non-numeric values are skipped except when counting." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/mock-data-generator","/sql-insert-generator"],
+    },
+    "/mock-json-generator": {
+        toolName: "Mock JSON Generator",
+        pagePath: "/mock-json-generator",
+        what: "Generate realistic fake JSON records from a simple schema.",
+        steps: [
+            "List fields as name:type.",
+            "Choose how many records.",
+            "Press Run and copy the JSON."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Types include id, uuid, name, email, phone, city, country, company, int, float, price, bool, date, datetime, word, sentence, url, ip, color, age, zip and enum(a|b|c)." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/sql-insert-generator","/table-format-converter"],
+    },
+    "/mock-csv-generator": {
+        toolName: "Mock CSV Generator",
+        pagePath: "/mock-csv-generator",
+        what: "Generate realistic fake CSV rows from a simple schema.",
+        steps: [
+            "List columns as name:type.",
+            "Choose how many rows.",
+            "Press Run and copy the CSV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each column is filled with fake values of its type; values are CSV-quoted when needed." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/table-format-converter","/html-table-to-csv"],
+    },
+    "/mock-data-generator": {
+        toolName: "Mock Data Generator",
+        pagePath: "/mock-data-generator",
+        what: "Generate fake test data as JSON, CSV, NDJSON or SQL.",
+        steps: [
+            "List fields as name:type.",
+            "Choose the format and number of rows.",
+            "Press Run and copy the data."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Values are generated locally from built-in lists and random numbers; nothing is real personal data." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/html-table-to-csv","/statistics-calculator"],
+    },
+    "/sql-insert-generator": {
+        toolName: "SQL Insert Generator",
+        pagePath: "/sql-insert-generator",
+        what: "Generate SQL INSERT statements from CSV, TSV, JSON or a Markdown table.",
+        steps: [
+            "Paste table data with a header row.",
+            "Set the table name and dialect.",
+            "Copy the INSERT statements."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The input format is detected automatically. Numbers and booleans stay unquoted, empty cells become NULL and quotes are escaped." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/statistics-calculator","/percentile-calculator"],
+    },
+    "/table-format-converter": {
+        toolName: "Table Format Converter",
+        pagePath: "/table-format-converter",
+        what: "Convert tables between CSV, TSV, JSON, Markdown, HTML and ASCII.",
+        steps: [
+            "Paste a table.",
+            "Choose the output format.",
+            "Copy the converted table."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The table is read into rows and cells, padded to the same width, then written in the chosen format." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/percentile-calculator","/linear-regression-calculator"],
+    },
+    "/html-table-to-csv": {
+        toolName: "HTML Table To CSV",
+        pagePath: "/html-table-to-csv",
+        what: "Extract tables from HTML and convert them to CSV.",
+        steps: [
+            "Paste HTML that contains a table.",
+            "Choose which table.",
+            "Copy the CSV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Rows and cells are read from <tr>, <th> and <td> tags; tags inside cells are removed, entities decoded and colspan respected." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/linear-regression-calculator","/normal-distribution-calculator"],
+    },
+    "/weeks-in-a-year": {
+        toolName: "Weeks In A Year",
+        pagePath: "/weeks-in-a-year",
+        what: "Find how many ISO weeks, days and weekdays a year has.",
+        steps: [
+            "Enter a year or leave it empty.",
+            "Read the number of weeks."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A year has 53 ISO weeks when it starts on a Thursday, or on a Wednesday in a leap year; otherwise 52." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/working-days-calculator","/due-date-calculator"],
+    },
+    "/todays-date": {
+        toolName: "Todays Date",
+        pagePath: "/todays-date",
+        what: "See today's date in several formats, with day of year and week number.",
+        steps: [
+            "Open the page to see today's date.",
+            "Optionally enter a time zone."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The date comes from your device clock and the browser's time zone database." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/due-date-calculator","/shoe-size-converter"],
+    },
+    "/working-days-calculator": {
+        toolName: "Working Days Calculator",
+        pagePath: "/working-days-calculator",
+        what: "Count working days between two dates, excluding weekends and holidays.",
+        steps: [
+            "Enter start and end dates.",
+            "Add any holidays.",
+            "Read the working days."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Both dates are included. Holidays that fall on a weekend are not counted twice." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/shoe-size-converter","/resistor-color-code"],
+    },
+    "/due-date-calculator": {
+        toolName: "Due Date Calculator",
+        pagePath: "/due-date-calculator",
+        what: "Estimate a pregnancy due date from the last period and cycle length.",
+        steps: [
+            "Enter the first day of the last period.",
+            "Enter the usual cycle length.",
+            "Read the estimated due date."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Naegele's rule adds 280 days to the last period, adjusted by the difference between your cycle and 28 days." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/resistor-color-code","/relative-time-calculator"],
+    },
+    "/shoe-size-converter": {
+        toolName: "Shoe Size Converter",
+        pagePath: "/shoe-size-converter",
+        what: "Convert shoe sizes between US, UK, EU and centimetres.",
+        steps: [
+            "Enter a size.",
+            "Choose its sizing system.",
+            "Read the other sizes."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Sizes convert through foot length using the Brannock (US/UK) and Paris point (EU) formulas, rounded to half sizes." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/relative-time-calculator","/calorie-calculator"],
+    },
+    "/resistor-color-code": {
+        toolName: "Resistor Color Code",
+        pagePath: "/resistor-color-code",
+        what: "Find a resistor's value and tolerance from its colour bands.",
+        steps: [
+            "Choose the number of bands.",
+            "Pick each band's colour.",
+            "Read the resistance."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Digit bands form the significant figures, the multiplier band is a power of ten and the last band is the tolerance." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/calorie-calculator","/body-fat-calculator"],
+    },
+    "/relative-time-calculator": {
+        toolName: "Relative Time Calculator",
+        pagePath: "/relative-time-calculator",
+        what: "Show how long ago or how far away a date is, like '3 days ago'.",
+        steps: [
+            "Enter a date.",
+            "Optionally enter a date to compare with.",
+            "Read the relative time."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The difference is shown in the largest sensible unit with Intl.RelativeTimeFormat, plus a day/hour/minute breakdown." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/body-fat-calculator","/shape-area-volume"],
+    },
+    "/calorie-calculator": {
+        toolName: "Calorie Calculator",
+        pagePath: "/calorie-calculator",
+        what: "Estimate daily calorie needs (BMR and TDEE) for maintenance, loss or gain.",
+        steps: [
+            "Enter sex, age, height and weight.",
+            "Choose an activity level.",
+            "Read your daily calories."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "BMR uses the Mifflin-St Jeor equation; TDEE multiplies it by the activity factor." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/shape-area-volume","/date-format-converter"],
+    },
+    "/body-fat-calculator": {
+        toolName: "Body Fat Calculator",
+        pagePath: "/body-fat-calculator",
+        what: "Estimate body fat percentage with the U.S. Navy tape method.",
+        steps: [
+            "Choose sex and enter height.",
+            "Enter neck, waist (and hip) measurements.",
+            "Read your estimated body fat."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The U.S. Navy formula uses log10 of the waist (plus hip) minus neck, and height. It is usually within 3-4% of lab methods." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/date-format-converter","/time-zone-converter"],
+    },
+    "/shape-area-volume": {
+        toolName: "Shape Area Volume",
+        pagePath: "/shape-area-volume",
+        what: "Calculate area, perimeter, volume and surface area of common shapes.",
+        steps: [
+            "Choose a shape.",
+            "Enter the dimensions it asks for.",
+            "Read the results."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Standard geometry formulas are used, such as πr² for a circle and (4/3)πr³ for a sphere." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/time-zone-converter","/pst-to-cst"],
+    },
+    "/date-format-converter": {
+        toolName: "Date Format Converter",
+        pagePath: "/date-format-converter",
+        what: "Convert a date into ISO 8601, US, European, Unix, Excel and other formats.",
+        steps: [
+            "Enter a date in any common format.",
+            "Choose day/month order for dates like 03/04/2025.",
+            "Copy the format you need."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The input is parsed once, then written in each format. Unix and Excel values are calculated from UTC." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pst-to-cst","/est-to-utc"],
+    },
+    "/time-zone-converter": {
+        toolName: "Time Zone Converter",
+        pagePath: "/time-zone-converter",
+        what: "Convert a time between any two time zones, with daylight saving handled.",
+        steps: [
+            "Enter a time and optional date.",
+            "Choose the two time zones.",
+            "Read the converted time."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Conversions use the browser's IANA time zone database, so daylight saving rules for the chosen date apply." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/est-to-utc","/scientific-calculator"],
+    },
+    "/pst-to-cst": {
+        toolName: "PST To CST",
+        pagePath: "/pst-to-cst",
+        what: "Convert Pacific Time (PST/PDT) to Central Time (CST/CDT).",
+        steps: [
+            "Enter a Pacific time.",
+            "Read the Central time."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Central time is two hours ahead of Pacific time all year, because both observe daylight saving on the same dates." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/scientific-calculator","/basic-calculator"],
+    },
+    "/est-to-utc": {
+        toolName: "EST To UTC",
+        pagePath: "/est-to-utc",
+        what: "Convert Eastern Time (EST/EDT) to UTC.",
+        steps: [
+            "Enter an Eastern time.",
+            "Read the UTC time."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "UTC is 5 hours ahead of EST in winter and 4 hours ahead of EDT in summer; the date decides which applies." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/basic-calculator","/transliterator"],
+    },
+    "/scientific-calculator": {
+        toolName: "Scientific Calculator",
+        pagePath: "/scientific-calculator",
+        what: "Evaluate expressions with trig, logs, powers, roots, factorials and constants.",
+        steps: [
+            "Type an expression, one per line (e.g. sin(30) + 2^10).",
+            "Use ans for the previous result.",
+            "Read each result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Expressions are parsed safely (no eval). Operators: + − × ÷ ^ % !; functions include sin, cos, tan, asin, log, ln, sqrt, abs and more; constants pi, e, tau and phi." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/transliterator","/currency-formatter"],
+    },
+    "/basic-calculator": {
+        toolName: "Basic Calculator",
+        pagePath: "/basic-calculator",
+        what: "A simple calculator for everyday arithmetic, one expression per line.",
+        steps: [
+            "Type a calculation such as 12.5 * 4 + 7.",
+            "Add more lines; ans is the previous result.",
+            "Read each result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Expressions are parsed safely (no eval) with the usual order of operations; % after a number means percent." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/currency-formatter","/amount-in-words"],
+    },
+    "/transliterator": {
+        toolName: "Transliterator",
+        pagePath: "/transliterator",
+        what: "Transliterate Cyrillic and Greek text to Latin letters.",
+        steps: [
+            "Paste Cyrillic or Greek text.",
+            "Copy the Latin transliteration."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Letters are mapped with common romanization rules (for example ж → zh, щ → shch, θ → th); other characters are kept." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/amount-in-words","/weeks-in-a-year"],
+    },
     "/word-wrap": {
         toolName: "Word Wrap",
         pagePath: "/word-wrap",

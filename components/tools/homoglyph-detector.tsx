@@ -1,17 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { homoglyphDetector } from "@/lib/tools/security";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { detectHomoglyphs } from "@/lib/security-text-tools";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: detectHomoglyphs(text) };
+}
 
 export function HomoglyphDetectorPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Homoglyph Detector"
-            description="Homoglyph Detector hashes, encodes or inspects data on this device."
-            transform={async (text, fields) => {
-                const result = await homoglyphDetector(text, fields);
-                return typeof result === "string" ? result : result.text ?? "";
-            }}
+            description="Find look-alike Unicode characters and mixed scripts used in spoofing."
+            options={OPTIONS}
+            compute={compute}
+            filename="homoglyph-detector.txt"
         />
     );
 }

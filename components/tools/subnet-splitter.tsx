@@ -1,15 +1,29 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { subnetSplitter } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { splitSubnet } from "@/lib/dev-helpers";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "prefix",
+        "label": "New prefix length",
+        "kind": "number",
+        "defaultValue": "26"
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: splitSubnet(text, values) };
+}
 
 export function SubnetSplitterPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Subnet Splitter"
-            description="Subnet Splitter runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => subnetSplitter(text, fields)}
+            description="Split an IPv4 network into smaller subnets."
+            options={OPTIONS}
+            compute={compute}
+            filename="subnet-splitter.txt"
         />
     );
 }

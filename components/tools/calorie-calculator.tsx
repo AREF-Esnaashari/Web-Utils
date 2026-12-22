@@ -1,15 +1,70 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { calorieCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calories } from "@/lib/misc-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "sex",
+        "label": "Sex",
+        "defaultValue": "male",
+        "kind": "select",
+        "options": [
+            {
+                "value": "male",
+                "label": "Male"
+            },
+            {
+                "value": "female",
+                "label": "Female"
+            }
+        ]
+    },
+    {
+        "id": "age",
+        "label": "Age",
+        "defaultValue": "30"
+    },
+    {
+        "id": "height",
+        "label": "Height (cm)",
+        "defaultValue": "175"
+    },
+    {
+        "id": "weight",
+        "label": "Weight (kg)",
+        "defaultValue": "70"
+    },
+    {
+        "id": "activity",
+        "label": "Activity",
+        "defaultValue": "1.55",
+        "kind": "select",
+        "options": [
+            {
+                "value": "1.2",
+                "label": "Sedentary"
+            },
+            {
+                "value": "1.375",
+                "label": "Light (1-3 days/week)"
+            },
+            {
+                "value": "1.55",
+                "label": "Moderate (3-5 days/week)"
+            },
+            {
+                "value": "1.725",
+                "label": "Very active (6-7 days/week)"
+            },
+            {
+                "value": "1.9",
+                "label": "Extra active (physical job)"
+            }
+        ]
+    }
+];
 
 export function CalorieCalculatorPage() {
-    return (
-        <FormTool
-            name="Calorie Calculator"
-            description="Calorie Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => calorieCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Calorie Calculator" description="Estimate daily calorie needs (BMR and TDEE) for maintenance, loss or gain." fields={FIELDS} compute={calories} />;
 }

@@ -1,15 +1,24 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { pstToCst } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { convertTimeZone } from "@/lib/misc-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "time",
+        "label": "Pacific time",
+        "defaultValue": "09:00"
+    },
+    {
+        "id": "date",
+        "label": "Date (empty = today)",
+        "defaultValue": "",
+        "hint": "YYYY-MM-DD"
+    }
+];
+
+const compute = (values: Record<string, string>) => convertTimeZone(values, {"from":"America/Los_Angeles","to":"America/Chicago"});
 
 export function PstToCstPage() {
-    return (
-        <FormTool
-            name="Pst To Cst"
-            description="Pst To Cst calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => pstToCst(fields)}
-        />
-    );
+    return <CalculatorTool name="PST To CST" description="Convert Pacific Time (PST/PDT) to Central Time (CST/CDT)." fields={FIELDS} compute={compute} />;
 }

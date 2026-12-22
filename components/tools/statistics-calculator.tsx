@@ -1,16 +1,22 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { statisticsCalculator } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { statistics } from "@/lib/stats-tools";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "stats", rows: statistics(text) };
+}
 
 export function StatisticsCalculatorPage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="Statistics Calculator"
-            description="Statistics Calculator transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => statisticsCalculator(files, fields, text)}
+            description="Calculate mean, median, mode, standard deviation, quartiles and more."
+            options={OPTIONS}
+            compute={compute}
+            filename="statistics-calculator.txt"
         />
     );
 }

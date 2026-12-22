@@ -1,15 +1,22 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { basicCalculator } from "@/lib/tools/calc";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { calculateLines } from "@/lib/misc-calc";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "stats", rows: calculateLines(text, values, false) };
+}
 
 export function BasicCalculatorPage() {
     return (
-        <FormTool
+        <LiveTextTool
             name="Basic Calculator"
-            description="Basic Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => basicCalculator(fields)}
+            description="A simple calculator for everyday arithmetic, one expression per line."
+            options={OPTIONS}
+            compute={compute}
+            filename="basic-calculator.txt"
         />
     );
 }

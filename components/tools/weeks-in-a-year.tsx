@@ -1,15 +1,16 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { weeksInAYear } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { weeksInYear } from "@/lib/misc-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "year",
+        "label": "Year (empty = this year)",
+        "defaultValue": ""
+    }
+];
 
 export function WeeksInAYearPage() {
-    return (
-        <FormTool
-            name="Weeks In A Year"
-            description="Weeks In A Year calculates the result in this browser. Nothing is uploaded."
-            fields={[]}
-            calculate={(fields) => weeksInAYear(fields)}
-        />
-    );
+    return <CalculatorTool name="Weeks In A Year" description="Find how many ISO weeks, days and weekdays a year has." fields={FIELDS} compute={weeksInYear} />;
 }

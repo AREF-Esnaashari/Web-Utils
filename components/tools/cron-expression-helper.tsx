@@ -1,15 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { cronExpressionHelper } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { explainCron } from "@/lib/dev-helpers";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: explainCron(text) };
+}
 
 export function CronExpressionHelperPage() {
     return (
-        <TextTool
-            name="CRON Expression Helper"
-            description="CRON Expression Helper runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => cronExpressionHelper(text, fields)}
+        <LiveTextTool
+            name="Cron Expression Helper"
+            description="Explain a cron expression in plain English and list its next run times."
+            options={OPTIONS}
+            compute={compute}
+            filename="cron-expression-helper.txt"
         />
     );
 }

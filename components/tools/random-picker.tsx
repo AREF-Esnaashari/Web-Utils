@@ -1,15 +1,41 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { randomPicker } from "@/lib/tools/calc";
+import { Button } from "@/components/ui/button";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { pickFromList } from "@/lib/random-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "count",
+        "label": "How many to pick",
+        "kind": "number",
+        "defaultValue": "1"
+    },
+    {
+        "id": "repeat",
+        "label": "Allow the same item twice",
+        "kind": "checkbox",
+        "defaultValue": "false"
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: pickFromList(text, values) };
+}
 
 export function RandomPickerPage() {
     return (
-        <FormTool
+        <LiveTextTool
             name="Random Picker"
-            description="Random Picker calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Minimum","type":"number","placeholder":"1"},{"id":"b","label":"Maximum","type":"number","placeholder":"100"}]}
-            calculate={(fields) => randomPicker(fields)}
+            description="Pick one or more random items from a list."
+            options={OPTIONS}
+            compute={compute}
+            filename="random-picker.txt"
+            extraActions={(refresh) => (
+                <Button type="button" variant="outline" size="sm" onClick={refresh}>
+                    Pick again
+                </Button>
+            )}
         />
     );
 }

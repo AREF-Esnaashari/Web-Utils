@@ -1,15 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { dockerRunToCompose } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { dockerRunToCompose } from "@/lib/dev-helpers";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: dockerRunToCompose(text) };
+}
 
 export function DockerRunToComposePage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Docker Run To Compose"
-            description="Docker Run To Compose runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => dockerRunToCompose(text, fields)}
+            description="Convert a docker run command to a docker-compose.yml service."
+            options={OPTIONS}
+            compute={compute}
+            filename="docker-run-to-compose.txt"
         />
     );
 }
