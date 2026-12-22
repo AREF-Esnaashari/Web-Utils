@@ -1,15 +1,47 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { cashFlowForecast } from "@/lib/tools/calc";
+import { FormTool, type FormToolField } from "@/components/tool-kit/form-tool";
+import { cashFlowForecast } from "@/lib/extra-tools";
+
+const FIELDS: FormToolField[] = [
+    {
+        "id": "start",
+        "label": "Starting cash",
+        "type": "number",
+        "defaultValue": "50000"
+    },
+    {
+        "id": "income",
+        "label": "Monthly income",
+        "type": "number",
+        "defaultValue": "20000"
+    },
+    {
+        "id": "expenses",
+        "label": "Monthly expenses",
+        "type": "number",
+        "defaultValue": "25000"
+    },
+    {
+        "id": "growth",
+        "label": "Income growth per month (%)",
+        "type": "number",
+        "defaultValue": "5"
+    },
+    {
+        "id": "costGrowth",
+        "label": "Expense growth per month (%)",
+        "type": "number",
+        "defaultValue": "1"
+    },
+    {
+        "id": "months",
+        "label": "Months",
+        "type": "number",
+        "defaultValue": "12"
+    }
+];
 
 export function CashFlowForecastPage() {
-    return (
-        <FormTool
-            name="Cash Flow Forecast"
-            description="Cash Flow Forecast handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => cashFlowForecast(fields)}
-        />
-    );
+    return <FormTool name="Cash Flow Forecast" description="Forecast monthly cash flow and runway from income, expenses and growth." fields={FIELDS} calculate={(fields) => cashFlowForecast(fields)} />;
 }

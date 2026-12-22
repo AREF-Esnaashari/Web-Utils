@@ -1,17 +1,18 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { sshKeyFingerprint } from "@/lib/tools/security";
+import { FormTool, type FormToolField } from "@/components/tool-kit/form-tool";
+import { sshFingerprint } from "@/lib/web-crypto-tools";
+
+const FIELDS: FormToolField[] = [
+    {
+        "id": "text",
+        "label": "SSH public key(s)",
+        "type": "textarea",
+        "defaultValue": "",
+        "placeholder": "ssh-ed25519 AAAAC3Nza... user@host"
+    }
+];
 
 export function SshKeyFingerprintPage() {
-    return (
-        <TextTool
-            name="SSH Key Fingerprint"
-            description="SSH Key Fingerprint hashes, encodes or inspects data on this device."
-            transform={async (text, fields) => {
-                const result = await sshKeyFingerprint(text, fields);
-                return typeof result === "string" ? result : result.text ?? "";
-            }}
-        />
-    );
+    return <FormTool name="SSH Key Fingerprint" description="Get the SHA256 fingerprint of SSH public keys." fields={FIELDS} calculate={(fields) => sshFingerprint(fields)} />;
 }

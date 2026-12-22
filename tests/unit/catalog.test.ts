@@ -18,7 +18,7 @@ describe("catalog tools", () => {
         const slugs = catalogStaticSlugs();
         expect(slugs.length).toBeGreaterThan(100);
         expect(slugs).not.toContain("merge-pdf");
-        expect(slugs).toContain("matrix-calculator");
+        expect(slugs).toContain("word-cloud-generator");
         for (const locale of LOCALES) {
             expect(slugs).not.toContain(locale.id);
         }
@@ -79,11 +79,11 @@ describe("catalog tools", () => {
     });
 
     it("keeps Coming Soon catalog pages out of search and ads", () => {
-        expect(isThinCatalogPath("/matrix-calculator")).toBe(true);
+        expect(isThinCatalogPath("/word-cloud-generator")).toBe(true);
         expect(isThinCatalogPath("/word-counter")).toBe(false);
         expect(isThinCatalogPath("/editor")).toBe(false);
         expect(isThinCatalogPath("/")).toBe(false);
-        expect(catalogMetadata("matrix-calculator").robots).toMatchObject({ index: false, follow: false });
+        expect(catalogMetadata("word-cloud-generator").robots).toMatchObject({ index: false, follow: false });
         expect(catalogMetadata("word-counter").robots).toMatchObject({ index: true, follow: true });
         expect(
             toolMetadata({
@@ -97,7 +97,7 @@ describe("catalog tools", () => {
         ).toMatchObject({ index: true, follow: true });
         expect(
             toolMetadata({
-                path: "/matrix-calculator",
+                path: "/word-cloud-generator",
                 title: "Body Fat Calculator",
                 description: "Coming soon",
                 keywords: ["body fat"],
@@ -108,14 +108,14 @@ describe("catalog tools", () => {
         expect(isAdsInventoryPath("/")).toBe(true);
         expect(isAdsInventoryPath("/word-counter")).toBe(true);
         expect(isAdsInventoryPath("/editor")).toBe(true);
-        expect(isAdsInventoryPath("/matrix-calculator")).toBe(false);
+        expect(isAdsInventoryPath("/word-cloud-generator")).toBe(false);
         expect(isAdsInventoryPath("/settings")).toBe(false);
         const rules = robots().rules;
         const rule = Array.isArray(rules) ? rules[0] : rules;
         const disallow = rule.disallow;
         const disallowed = Array.isArray(disallow) ? disallow : [disallow];
         // noindex pages must stay crawlable so Google can read their meta tag.
-        expect(disallowed).not.toContain("/matrix-calculator");
+        expect(disallowed).not.toContain("/word-cloud-generator");
         expect(disallowed).not.toContain("/settings");
         expect(disallowed).not.toContain("/documentation");
         expect(disallowed).not.toContain("/word-counter");

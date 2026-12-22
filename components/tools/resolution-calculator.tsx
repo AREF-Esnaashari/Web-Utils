@@ -1,15 +1,26 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { resolutionCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { resolution } from "@/lib/extra-tools";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "width",
+        "label": "Width (px)",
+        "defaultValue": "2560"
+    },
+    {
+        "id": "height",
+        "label": "Height (px)",
+        "defaultValue": "1440"
+    },
+    {
+        "id": "diagonal",
+        "label": "Screen size (inches, optional)",
+        "defaultValue": "27"
+    }
+];
 
 export function ResolutionCalculatorPage() {
-    return (
-        <FormTool
-            name="Resolution Calculator"
-            description="Resolution Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => resolutionCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Resolution Calculator" description="Calculate aspect ratio, megapixels and pixel density for a screen resolution." fields={FIELDS} compute={resolution} />;
 }

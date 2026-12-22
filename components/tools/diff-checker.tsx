@@ -1,15 +1,64 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { diffChecker } from "@/lib/tools/developer";
+import { TwoInputTool, type TwoInputOption } from "@/components/tool-kit/two-input-tool";
+import { textDiff } from "@/lib/diff-tools";
+
+const OPTIONS: TwoInputOption[] = [
+    {
+        "id": "ignoreCase",
+        "label": "Ignore case",
+        "kind": "checkbox",
+        "defaultValue": "false"
+    },
+    {
+        "id": "ignoreWhitespace",
+        "label": "Ignore whitespace",
+        "kind": "checkbox",
+        "defaultValue": "false"
+    },
+    {
+        "id": "words",
+        "label": "Show word changes",
+        "kind": "checkbox",
+        "defaultValue": "false"
+    },
+    {
+        "id": "context",
+        "label": "Context lines",
+        "kind": "select",
+        "defaultValue": "3",
+        "options": [
+            {
+                "value": "0",
+                "label": "0"
+            },
+            {
+                "value": "3",
+                "label": "3"
+            },
+            {
+                "value": "10",
+                "label": "10"
+            },
+            {
+                "value": "all",
+                "label": "All"
+            }
+        ]
+    }
+];
 
 export function DiffCheckerPage() {
     return (
-        <TextTool
+        <TwoInputTool
             name="Diff Checker"
-            description="Diff Checker runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => diffChecker(text, fields)}
+            description="Find the differences between two pieces of text or code."
+            labels={["Original","Modified"]}
+            placeholders={["",""]}
+            options={OPTIONS}
+            compute={textDiff}
+            filename="diff-checker.txt"
+            colorize
         />
     );
 }

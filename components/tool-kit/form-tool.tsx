@@ -12,7 +12,7 @@ import { ToolFrame } from "@/components/tool-kit/frame";
 export interface FormToolField {
     id: string;
     label: string;
-    type?: "text" | "number" | "select";
+    type?: "text" | "number" | "select" | "textarea";
     placeholder?: string;
     /** Initial value; falls back to the placeholder. */
     defaultValue?: string;
@@ -73,6 +73,15 @@ export function FormTool({
                                     </option>
                                 ))}
                             </select>
+                        ) : field.type === "textarea" ? (
+                            <Textarea
+                                id={`tool-${field.id}`}
+                                rows={6}
+                                className="font-mono"
+                                placeholder={field.placeholder}
+                                value={values[field.id] ?? ""}
+                                onChange={(event) => setValues((current) => ({ ...current, [field.id]: event.target.value }))}
+                            />
                         ) : (
                             <Input
                                 id={`tool-${field.id}`}

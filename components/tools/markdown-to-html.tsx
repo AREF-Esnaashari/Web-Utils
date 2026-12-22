@@ -1,14 +1,35 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { markdownToHtml } from "@/lib/tools/text";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { markdownToHtmlDocument } from "@/lib/parsers";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "ids",
+        "label": "Add heading ids",
+        "kind": "checkbox",
+        "defaultValue": "false"
+    },
+    {
+        "id": "wrap",
+        "label": "Wrap in a full HTML document",
+        "kind": "checkbox",
+        "defaultValue": "false"
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: markdownToHtmlDocument(text, values) };
+}
 
 export function MarkdownToHtmlPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Markdown To HTML"
-            description="Markdown To HTML transforms pasted text on this device."
-            transform={(text, fields) => markdownToHtml(text, fields)}
+            description="Convert Markdown to clean HTML."
+            options={OPTIONS}
+            compute={compute}
+            filename="markdown-to-html.txt"
         />
     );
 }

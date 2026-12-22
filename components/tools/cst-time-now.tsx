@@ -1,15 +1,7 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { cstTimeNow } from "@/lib/tools/calc";
+import { LiveClockTool } from "@/components/tool-kit/live-clock-tool";
 
 export function CstTimeNowPage() {
-    return (
-        <FormTool
-            name="Cst Time Now"
-            description="Cst Time Now calculates the result in this browser. Nothing is uploaded."
-            fields={[]}
-            calculate={(fields) => cstTimeNow(fields)}
-        />
-    );
+    return <LiveClockTool name="CST Time Now" description="See the current time in Central Time (CST/CDT), live." zone="America/Chicago" zoneLabel="Central Time (Chicago)" compareZones={[{"zone":"America/Los_Angeles","label":"Los Angeles (Pacific)"},{"zone":"America/New_York","label":"New York (Eastern)"},{"zone":"UTC","label":"UTC"},{"zone":"Europe/London","label":"London"},{"zone":"Asia/Kolkata","label":"India"},{"zone":"Asia/Tokyo","label":"Tokyo"}]} />;
 }

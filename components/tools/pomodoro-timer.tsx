@@ -1,15 +1,7 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { pomodoroTimer } from "@/lib/tools/calc";
+import { TimerTool } from "@/components/tool-kit/timer-tool";
 
 export function PomodoroTimerPage() {
-    return (
-        <FormTool
-            name="Pomodoro Timer"
-            description="Pomodoro Timer calculates the result in this browser. Nothing is uploaded."
-            fields={[]}
-            calculate={(fields) => pomodoroTimer(fields)}
-        />
-    );
+    return <TimerTool name="Pomodoro Timer" description="A pomodoro focus timer with short and long breaks." mode="pomodoro" />;
 }

@@ -20,11 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "SecurityApplication",
     featureList: [
-        "Check hashes, encoding and privacy with Decrypt Text",
+        "Decrypt text that was encrypted with the Encrypt Text tool",
+        "Generate with one click",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Inputs never leave your device",
+        "Free, no signup"
     ],
 };
 

@@ -1,15 +1,63 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { matrixCalculator } from "@/lib/tools/calc";
+import { TwoInputTool, type TwoInputOption } from "@/components/tool-kit/two-input-tool";
+import { matrixCalc } from "@/lib/extra-tools";
+
+const OPTIONS: TwoInputOption[] = [
+    {
+        "id": "op",
+        "label": "Operation",
+        "kind": "select",
+        "defaultValue": "multiply",
+        "options": [
+            {
+                "value": "multiply",
+                "label": "A × B"
+            },
+            {
+                "value": "add",
+                "label": "A + B"
+            },
+            {
+                "value": "subtract",
+                "label": "A − B"
+            },
+            {
+                "value": "determinant",
+                "label": "det(A)"
+            },
+            {
+                "value": "inverse",
+                "label": "A⁻¹"
+            },
+            {
+                "value": "transpose",
+                "label": "Aᵀ"
+            },
+            {
+                "value": "scalar",
+                "label": "k × A"
+            }
+        ]
+    },
+    {
+        "id": "scalar",
+        "label": "k (for k × A)",
+        "kind": "text",
+        "defaultValue": "2"
+    }
+];
 
 export function MatrixCalculatorPage() {
     return (
-        <FormTool
+        <TwoInputTool
             name="Matrix Calculator"
-            description="Matrix Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => matrixCalculator(fields)}
+            description="Add, subtract, multiply, transpose and invert matrices and find determinants."
+            labels={["Matrix A (one row per line)","Matrix B (for +, − and ×)"]}
+            placeholders={["1 2\n3 4","5 6\n7 8"]}
+            options={OPTIONS}
+            compute={matrixCalc}
+            filename="matrix-calculator.txt"
         />
     );
 }
