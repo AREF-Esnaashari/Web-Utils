@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
   pages: write
   id-token: write
 
@@ -36,6 +37,24 @@ jobs:
             echo "::error::gh-pages has no staging site at its root yet. Run the Deploy staging workflow first."
             exit 1
           fi
+
+      # GitHub Pages rejects sites over 1 GB, and each preview is ~850 MB. Leave
+      # out previews of pull requests that are no longer open, in case the
+      # cleanup run for a closed PR was skipped or failed.
+      - name: Skip previews of closed pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json number --jq '.[].number')
+          for dir in pr-*/; do
+            [ -d "$dir" ] || continue
+            n=${dir#pr-}; n=${n%/}
+            if ! grep -qx "$n" <<<"$open"; then
+              echo "Leaving out $dir (PR #$n is not open)"
+              rm -rf "$dir"
+            fi
+          done
+          du -sh . | cut -f1 | xargs -I{} echo "Site size: {}"
 
       - uses: actions/configure-pages@v6
 
