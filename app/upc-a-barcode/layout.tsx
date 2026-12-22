@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/upc-a-barcode",
-    title: "UPC A Barcode",
-    description: "UPC A Barcode runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "UPC A Barcode Generator",
+    description: "Generate a scannable UPC-A barcode, calculate or verify the check digit and download SVG or PNG. Free, private and runs in your browser with no signup.",
     keywords: [
         "upc a barcode",
         "upc",
@@ -21,10 +21,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with UPC A Barcode",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Calculates the check digit from 11 digits",
+        "Verifies 12-digit UPC-A codes and shows the correct check digit",
+        "Explains the number system digit and EAN-13 equivalent",
+        "Adjustable bar width, height and colours",
+        "Download as SVG or high-resolution PNG",
+        "Runs entirely in your browser, nothing is uploaded",
         "Free, no signup",
     ],
 };

@@ -1,15 +1,15 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { upcABarcode } from "@/lib/tools/business";
+import { RetailBarcodeTool } from "@/components/tool-kit/retail-barcode-tool";
 
 export function UpcABarcodePage() {
     return (
-        <FormTool
+        <RetailBarcodeTool
+            format="upca"
             name="UPC A Barcode"
-            description="UPC A Barcode handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Name / title","type":"text","placeholder":"Acme"},{"id":"b","label":"Amount or details","type":"text","placeholder":"100"},{"id":"c","label":"Notes","type":"text"}]}
-            calculate={(fields) => upcABarcode(fields)}
+            description="Generate a scannable UPC-A barcode, calculate or verify its check digit and download SVG or PNG."
+            sample="03600029145"
+            dataLength={11}
         />
     );
 }
