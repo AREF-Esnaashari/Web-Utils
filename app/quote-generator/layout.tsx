@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/quote-generator",
     title: "Quote Generator",
-    description: "Quote Generator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Build a price quote with line items, discount, tax, shipping and valid-until date. Print, PDF or download. Free, private, no signup.",
     keywords: [
         "quote generator",
         "quote",
@@ -20,10 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Quote Generator",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Quote number and valid-until date",
+        "Line items with discount, tax and shipping",
+        "Customer acceptance signature line",
+        "Print or save as PDF, HTML and CSV download",
+        "Runs entirely in your browser, nothing uploaded",
         "Free, no signup",
     ],
 };

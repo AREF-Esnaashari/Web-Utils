@@ -1,15 +1,13 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { quoteGenerator } from "@/lib/tools/business";
+import { LineItemDocumentTool } from "@/components/tool-kit/line-item-document";
 
 export function QuoteGeneratorPage() {
     return (
-        <FormTool
+        <LineItemDocumentTool
+            kind="quote"
             name="Quote Generator"
-            description="Quote Generator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Name / title","type":"text","placeholder":"Acme"},{"id":"b","label":"Amount or details","type":"text","placeholder":"100"},{"id":"c","label":"Notes","type":"text"}]}
-            calculate={(fields) => quoteGenerator(fields)}
+            description="Build a price quote with line items, discount, tax, shipping and a valid-until date, with an acceptance signature line, ready to print or download. Nothing is uploaded."
         />
     );
 }
