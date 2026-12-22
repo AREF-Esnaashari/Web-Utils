@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/simple-bill-generator",
     title: "Simple Bill Generator",
-    description: "Simple Bill Generator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Create a simple itemized bill with discount, tax and amount due. Print, save as PDF or download. Free, private, runs in your browser.",
     keywords: [
         "simple bill generator",
         "simple",
@@ -21,10 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Simple Bill Generator",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Itemized lines with quantity and price",
+        "Discount and tax percentages",
+        "Due date and amount due",
+        "Print or save as PDF, HTML and CSV download",
+        "Runs entirely in your browser, nothing uploaded",
         "Free, no signup",
     ],
 };
