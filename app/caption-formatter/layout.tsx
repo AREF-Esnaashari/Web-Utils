@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/caption-formatter",
     title: "Caption Formatter",
-    description: "Caption Formatter runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Format social media captions with kept line breaks, tidy hashtags and per-platform length and preview limits. Free, private and runs in your browser.",
     keywords: [
         "caption formatter",
         "caption",
@@ -20,9 +20,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Build social and marketing assets with Caption Formatter",
+        "Keeps blank lines on Instagram",
+        "Hashtag cleanup and dedupe",
+        "Per-platform limits and preview cut",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
         "Nothing is uploaded",
         "Free, no signup",
     ],
