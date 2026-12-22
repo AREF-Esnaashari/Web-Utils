@@ -1,14 +1,15 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { kebabCase } from "@/lib/tools/text";
+import { CaseTool } from "@/components/tool-kit/case-tool";
 
 export function KebabCasePage() {
     return (
-        <TextTool
+        <CaseTool
             name="Kebab Case"
-            description="Kebab Case transforms pasted text on this device."
-            transform={(text, fields) => kebabCase(text, fields)}
+            description="Convert words, camelCase or snake_case names to kebab-case, one identifier per line."
+            mode="kebab"
+            filename="kebab-case.txt"
+            placeholder="Type phrases or identifiers, one per line"
         />
     );
 }
