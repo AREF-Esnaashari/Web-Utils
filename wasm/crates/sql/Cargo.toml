@@ -17,3 +17,8 @@ serde_json = "1"
 # wasm-opt crashes on this module (SQLite uses bulk-memory); size comes from opt-level "z" in the workspace Cargo.toml instead.
 [package.metadata.wasm-pack.profile.release]
 wasm-opt = false
+
+# rusqlite >= 0.44 uses sqlite-wasm-rs 0.7, which needs its wasm-bindgen feature to supply
+# SQLite's randomness (crypto.getRandomValues) on wasm32-unknown-unknown.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+sqlite-wasm-rs = { version = "0.7", default-features = false, features = ["wasm-bindgen"] }

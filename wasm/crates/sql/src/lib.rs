@@ -118,7 +118,7 @@ impl SqlBinding {
     }
 
     /// Serialises the database to the bytes of a `.sqlite` file.
-    pub fn export(&self) -> Result<Vec<u8>, JsError> {
+    pub fn export(&mut self) -> Result<Vec<u8>, JsError> {
         self.conn.serialize(MAIN_DB).map(|data| data.to_vec()).map_err(to_js_error)
     }
 
@@ -134,7 +134,7 @@ mod tests {
 
     #[test]
     fn runs_batches_and_round_trips_files() {
-        let db = SqlBinding::new().unwrap();
+        let mut db = SqlBinding::new().unwrap();
         let out: Value = serde_json::from_str(
             &db.exec("CREATE TABLE t(id INTEGER, name TEXT, data BLOB); INSERT INTO t VALUES (1, 'a', x'0aff'), (9007199254740993, NULL, NULL); SELECT * FROM t ORDER BY id;").unwrap(),
         )
