@@ -263,6 +263,24 @@ describe("tools", () => {
         expect((await tool("generate_password", { length: 2 })).isError).toBe(true);
     });
 
+    it("generates PINs and rejects impossible or out-of-range options", async () => {
+        const out = JSON.parse(
+            (await tool("generate_pin", {
+                mode: "numeric",
+                length: 6,
+                groupSize: 3,
+                separator: "dash",
+                avoidSequential: true,
+                count: 2,
+            })).text,
+        );
+        expect(out.mode).toBe("numeric");
+        expect(out.pins).toHaveLength(2);
+        expect(out.pins[0].formatted).toMatch(/^\d{3}-\d{3}$/);
+        expect((await tool("generate_pin", { length: 2 })).isError).toBe(true);
+        expect((await tool("generate_pin", { length: 12, uniqueCharacters: true })).isError).toBe(true);
+    });
+
     it("decodes a JWT without claiming to verify it", async () => {
         const b64url = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
         const token = `${b64url({ alg: "HS256", typ: "JWT" })}.${b64url({ sub: "42", exp: 1 })}.sig`;

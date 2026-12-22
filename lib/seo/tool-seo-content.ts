@@ -8133,6 +8133,28 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/secret-key-generator", "/totp-generator", "/password"],
     },
 
+    "/pin-generator": {
+        toolName: "Pin Generator",
+        pagePath: "/pin-generator",
+        what: "Pin Generator creates cryptographically random numeric, non-zero, hexadecimal, and alphanumeric PIN codes directly in your browser using Web Crypto (crypto.getRandomValues). Customize PIN length (3 to 32 characters), digit grouping with hyphen or space separators, unique-character enforcement, and sequential/repeated pattern filtering with real-time entropy metrics and .txt, .csv, or .json batch exports.",
+        steps: [
+            "Pick a quick preset (4-Digit ATM, 6-Digit Passcode, 8-Digit Vault, 12-Digit Recovery, or 6-Char Alphanumeric) or choose custom length and mode.",
+            "Optionally enable digit grouping separators, weak-pattern filtering (avoiding 123/1111), unique characters, or ambiguous-character exclusion.",
+            "Click Generate for fresh Web Crypto PINs, toggle Reveal/Mask, and review total combinations and entropy bits.",
+            "Copy a PIN or download the batch as .txt, .csv, or .json.",
+        ],
+        errors: [
+            { title: "Length or batch quantity is out of range", description: "Choose a whole number length from 3 to 32 characters and a batch quantity from 1 to 100." },
+            { title: "Unique characters exceed mode pool size", description: "When No repeating characters is enabled, PIN length cannot exceed the selected pool size (10 digits for Numeric, 9 for Non-zero, 16 for Hex, or 32–36 for Alphanumeric)." },
+        ],
+        faqs: [
+            { question: "Are generated PINs truly unbiased?", answer: "Yes. Each character index is drawn with rejection sampling over crypto.getRandomValues() bytes to eliminate modulo bias." },
+            { question: "How secure is a 4-digit or 6-digit PIN?", answer: "A 4-digit PIN has 10,000 combinations (~13.3 bits) and a 6-digit PIN has 1,000,000 (~19.9 bits), so short numeric PINs rely on device lockout or login rate-limiting." },
+            { question: "Are my PINs ever uploaded or stored?", answer: "No. Generation, masking, and file exports run exclusively in memory inside your browser tab." },
+        ],
+        relatedHrefs: ["/password-generator", "/passphrase-generator", "/secret-key-generator"],
+    },
+
     "/webcam-photo": {
         toolName: "Webcam Photo",
         pagePath: "/webcam-photo",
