@@ -1,13 +1,39 @@
 "use strict";
 
-const DATA_CODEWORDS = [0, 19, 34, 55, 80, 108];
-const ECC_CODEWORDS = [0, 7, 10, 15, 20, 26];
+// Error correction level L block layout per version: [ecc per block, [blocks, data codewords per block]...].
+const BLOCK_LAYOUT: Record<number, { ecc: number; groups: [number, number][] }> = {
+    1: { ecc: 7, groups: [[1, 19]] },
+    2: { ecc: 10, groups: [[1, 34]] },
+    3: { ecc: 15, groups: [[1, 55]] },
+    4: { ecc: 20, groups: [[1, 80]] },
+    5: { ecc: 26, groups: [[1, 108]] },
+    6: { ecc: 18, groups: [[2, 68]] },
+    7: { ecc: 20, groups: [[2, 78]] },
+    8: { ecc: 24, groups: [[2, 97]] },
+    9: { ecc: 30, groups: [[2, 116]] },
+    10: { ecc: 18, groups: [[2, 68], [2, 69]] },
+};
+const DATA_CODEWORDS = [0, ...Object.values(BLOCK_LAYOUT).map((layout) => layout.groups.reduce((sum, [count, size]) => sum + count * size, 0))];
+/** Highest QR version this encoder supports (byte mode, error correction level L). */
+export const MAX_QR_VERSION = 10;
+/** Default version cap kept small for short links and text. */
+export const DEFAULT_QR_MAX_VERSION = 5;
 const ALIGNMENT_CENTERS: Record<number, number[]> = {
     2: [6, 18],
     3: [6, 22],
     4: [6, 26],
     5: [6, 30],
+    6: [6, 34],
+    7: [6, 22, 38],
+    8: [6, 24, 42],
+    9: [6, 26, 46],
+    10: [6, 28, 50],
 };
+
+/** Byte capacity of a version: data codewords minus the mode (4 bits) and count (8 or 16 bits) headers. */
+export function qrByteCapacity(version: number): number {
+    return DATA_CODEWORDS[version] - (version >= 10 ? 3 : 2);
+}
 
 function multiply(a: number, b: number): number {
     let result = 0;
@@ -50,7 +76,7 @@ function makeCodewords(bytes: Uint8Array, version: number): number[] {
     const capacity = DATA_CODEWORDS[version] * 8;
     const bits: number[] = [];
     appendBits(bits, 0b0100, 4);
-    appendBits(bits, bytes.length, 8);
+    appendBits(bits, bytes.length, version >= 10 ? 16 : 8);
     for (const byte of bytes) appendBits(bits, byte, 8);
     appendBits(bits, 0, Math.min(4, capacity - bits.length));
     while (bits.length % 8 !== 0) bits.push(0);
@@ -60,7 +86,25 @@ function makeCodewords(bytes: Uint8Array, version: number): number[] {
         data.push(bits.slice(i, i + 8).reduce((value, bit) => (value << 1) | bit, 0));
     }
     for (let pad = 0xec; data.length < DATA_CODEWORDS[version]; pad ^= 0xec ^ 0x11) data.push(pad);
-    return [...data, ...reedSolomon(data, ECC_CODEWORDS[version])];
+    const { ecc, groups } = BLOCK_LAYOUT[version];
+    const blocks: number[][] = [];
+    let offset = 0;
+    for (const [count, size] of groups) {
+        for (let b = 0; b < count; b++) {
+            blocks.push(data.slice(offset, offset + size));
+            offset += size;
+        }
+    }
+    const eccBlocks = blocks.map((block) => reedSolomon(block, ecc));
+    const result: number[] = [];
+    const longest = Math.max(...blocks.map((block) => block.length));
+    for (let i = 0; i < longest; i++) {
+        for (const block of blocks) if (i < block.length) result.push(block[i]);
+    }
+    for (let i = 0; i < ecc; i++) {
+        for (const block of eccBlocks) result.push(block[i]);
+    }
+    return result;
 }
 
 function formatBits(mask: number): number {
@@ -72,12 +116,19 @@ function formatBits(mask: number): number {
     return ((data << 10) | remainder) ^ 0x5412;
 }
 
-export function generateQrMatrix(value: string): boolean[][] {
+export function generateQrMatrix(value: string, options: { maxVersion?: number } = {}): boolean[][] {
     const bytes = new TextEncoder().encode(value);
     if (bytes.length === 0) throw new Error("Enter some text to generate a QR code.");
-    const version = DATA_CODEWORDS.findIndex((capacity, index) => index > 0 && bytes.length <= capacity - 2);
-    if (version < 1 || version > 5) {
-        throw new Error("This QR generator supports up to 106 UTF-8 bytes. Shorten the content to continue.");
+    const maxVersion = Math.min(MAX_QR_VERSION, Math.max(1, Math.floor(options.maxVersion ?? DEFAULT_QR_MAX_VERSION)));
+    let version = 0;
+    for (let v = 1; v <= maxVersion; v++) {
+        if (bytes.length <= qrByteCapacity(v)) {
+            version = v;
+            break;
+        }
+    }
+    if (version === 0) {
+        throw new Error(`This QR generator supports up to ${qrByteCapacity(maxVersion)} UTF-8 bytes. Shorten the content to continue.`);
     }
 
     const size = 17 + version * 4;
@@ -117,7 +168,9 @@ export function generateQrMatrix(value: string): boolean[][] {
     const centers = ALIGNMENT_CENTERS[version] ?? [];
     for (const cy of centers) {
         for (const cx of centers) {
-            if (reserved[cy][cx]) continue;
+            const last = centers[centers.length - 1];
+            const nearFinder = (cx === 6 && cy === 6) || (cx === 6 && cy === last) || (cx === last && cy === 6);
+            if (nearFinder) continue;
             for (let dy = -2; dy <= 2; dy++) {
                 for (let dx = -2; dx <= 2; dx++) {
                     const distance = Math.max(Math.abs(dx), Math.abs(dy));
@@ -136,6 +189,19 @@ export function generateQrMatrix(value: string): boolean[][] {
     for (let i = 0; i < 8; i++) setFunction(size - 1 - i, 8, false);
     for (let i = 8; i < 15; i++) setFunction(8, size - 15 + i, false);
     setFunction(8, size - 8, true);
+
+    if (version >= 7) {
+        let remainder = version;
+        for (let i = 0; i < 12; i++) remainder = (remainder << 1) ^ ((remainder >>> 11) * 0x1f25);
+        const versionBits = (version << 12) | remainder;
+        for (let i = 0; i < 18; i++) {
+            const dark = ((versionBits >>> i) & 1) === 1;
+            const a = size - 11 + (i % 3);
+            const b = Math.floor(i / 3);
+            setFunction(a, b, dark);
+            setFunction(b, a, dark);
+        }
+    }
 
     const codewords = makeCodewords(bytes, version);
     const dataBits = codewords.flatMap((byte) =>

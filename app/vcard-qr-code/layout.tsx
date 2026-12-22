@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/vcard-qr-code",
-    title: "Vcard QR Code",
-    description: "Vcard QR Code runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "vCard QR Code Generator",
+    description: "Turn contact details into a vCard QR code that phones save straight to contacts. Download PNG, SVG or .vcf. Free, private and runs in your browser.",
     keywords: [
         "vcard qr code",
         "vcard",
@@ -21,10 +21,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Vcard QR Code",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Name, organisation, job title, phones, email, website, address and note",
+        "Standard vCard 3.0 with correct escaping",
+        "QR codes up to 271 bytes of contact data",
+        "Download PNG, SVG or a .vcf contact file",
+        "Custom QR and background colours",
+        "Runs entirely in your browser, nothing is uploaded",
         "Free, no signup",
     ],
 };
