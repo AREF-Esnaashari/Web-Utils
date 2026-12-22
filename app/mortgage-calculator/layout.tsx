@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/mortgage-calculator",
     title: "Mortgage Calculator",
-    description: "Mortgage Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Estimate monthly mortgage payments, including property tax and insurance. Free, private and runs in your browser with no signup.",
     keywords: [
         "mortgage calculator",
         "mortgage",
@@ -20,10 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Mortgage Calculator",
+        "Monthly principal and interest",
+        "Tax and insurance included",
+        "Total interest over the loan",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

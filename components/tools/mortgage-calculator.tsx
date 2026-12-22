@@ -1,15 +1,48 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { mortgageCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateMortgage } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "price",
+        label: "Home price",
+        defaultValue: "400000"
+    },
+    {
+        id: "down",
+        label: "Down payment",
+        defaultValue: "80000"
+    },
+    {
+        id: "rate",
+        label: "Interest rate (%)",
+        defaultValue: "6.5"
+    },
+    {
+        id: "years",
+        label: "Loan term (years)",
+        defaultValue: "30"
+    },
+    {
+        id: "tax",
+        label: "Annual property tax",
+        defaultValue: "4800"
+    },
+    {
+        id: "insurance",
+        label: "Annual home insurance",
+        defaultValue: "1500"
+    }
+];
 
 export function MortgageCalculatorPage() {
     return (
-        <FormTool
+        <CalculatorTool
             name="Mortgage Calculator"
-            description="Mortgage Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Start date","type":"text","placeholder":"2000-01-01"},{"id":"b","label":"End date or days","type":"text","placeholder":"2026-12-12"}]}
-            calculate={(fields) => mortgageCalculator(fields)}
+            description="Estimate monthly mortgage payments, including property tax and insurance."
+            fields={FIELDS}
+            compute={calculateMortgage}
         />
     );
 }
