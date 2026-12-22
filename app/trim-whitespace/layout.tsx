@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/trim-whitespace",
     title: "Trim Whitespace",
-    description: "Trim Whitespace runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Remove leading and/or trailing spaces and tabs from every line. Free, private and runs in your browser with no signup.",
     keywords: [
         "trim whitespace",
         "trim",
@@ -20,10 +20,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Trim Whitespace",
+        "Trim both ends, start only or end only",
+        "Works line by line",
+        "Removes leading and trailing blank lines",
+        "Live output with copy and download",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Text never leaves your device",
         "Free, no signup",
     ],
 };
