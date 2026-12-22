@@ -423,3 +423,31 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Paragraph Counter** (/paragraph-counter): Count paragraphs separated by blank lines or single line breaks, with words per paragraph. Processing stays in the browser.
 - **Line Counter** (/line-counter): Count total, non-empty, empty and unique lines, plus line lengths. Processing stays in the browser.
 - **Reading Time Calculator** (/reading-time-calculator): Estimate how long text takes to read silently or aloud at a speed you choose. Processing stays in the browser.
+- **Fancy Text Generator** (/fancy-text-generator): Turn plain text into bold, italic, script, bubble, small caps, fullwidth and other Unicode styles you can paste anywhere. Processing stays in the browser.
+- **Caption Formatter** (/caption-formatter): Format social media captions with kept line breaks, tidy hashtags and per-platform length and preview limits. Processing stays in the browser.
+- **Hashtag Suggester** (/hashtag-suggester): Suggest hashtags from your post text by ranking its keywords and phrases. Processing stays in the browser.
+- **Email Subject Tester** (/email-subject-tester): Score an email subject line for length, truncation, spam words, caps, punctuation and emoji. Processing stays in the browser.
+- **Emoji Picker** (/emoji-picker): Search and copy emoji by name or keyword, with skin tones, code points and HTML entities. Processing stays in the browser.
+- **Extract URLs** (/extract-urls): Pull every link out of text, with options to dedupe, sort, strip query strings or list domains only. Processing stays in the browser.
+- **Extract Phone Numbers** (/extract-phone-numbers): Find phone numbers in text, skipping dates and decimals, and export them as a clean list. Processing stays in the browser.
+- **Extract Numbers** (/extract-numbers): Extract every number from text, including decimals, negatives and scientific notation, with sum and average. Processing stays in the browser.
+- **Extract Mentions** (/extract-mentions): List every @mention in text while skipping email addresses and URLs. Processing stays in the browser.
+- **Extract Hashtags** (/extract-hashtags): List every #hashtag in text in any script, skipping URL fragments and HTML entities. Processing stays in the browser.
+- **SERP Snippet Preview** (/serp-snippet-preview): Preview how a page title, URL and meta description appear in search results on desktop and mobile, with pixel-width truncation. Processing stays in the browser.
+- **Open Graph Preview** (/open-graph-preview): Paste page HTML to preview Facebook, X, LinkedIn and Slack link cards and list missing Open Graph tags. Processing stays in the browser.
+- **Schema Markup Generator** (/schema-markup-generator): Generate validated JSON-LD for articles, products, FAQs, organizations, breadcrumbs and events. Processing stays in the browser.
+- **VAT Number Validator** (/vat-number-validator): Check VAT numbers for 31 European countries by format and check digit, offline, one at a time or in bulk. Processing stays in the browser.
+- **Percentage Calculator** (/percentage-calculator): Work out X% of Y, what percent X is of Y, and percentage increase or decrease. Processing stays in the browser.
+- **BMI Calculator** (/bmi-calculator): Calculate body mass index in metric or imperial units and see the weight category. Processing stays in the browser.
+- **Fuel Cost Calculator** (/fuel-cost-calculator): Estimate the fuel used and cost of a trip, one way or return, split between passengers. Processing stays in the browser.
+- **Electricity Cost Calculator** (/electricity-cost-calculator): Estimate the energy use and running cost of an appliance per day, month and year. Processing stays in the browser.
+- **Ohm's Law Calculator** (/ohms-law): Solve voltage, current, resistance and power from any two known values. Processing stays in the browser.
+- **Average Calculator** (/average-calculator): Find the mean, median, mode, range, sum and count of a list of numbers. Processing stays in the browser.
+- **Weighted Average Calculator** (/weighted-average-calculator): Calculate a weighted average from value and weight pairs, such as grades and credits. Processing stays in the browser.
+- **Standard Deviation Calculator** (/standard-deviation-calculator): Calculate sample and population standard deviation and variance for a list of numbers. Processing stays in the browser.
+- **Rounding Calculator** (/rounding-calculator): Round numbers to decimal places, significant figures or a multiple, with several rounding modes. Processing stays in the browser.
+- **Scientific Notation Converter** (/scientific-notation): Convert numbers to and from scientific and engineering notation exactly. Processing stays in the browser.
+- **Significant Figures Calculator** (/significant-figures): Count the significant figures in a number and round it to a chosen number of them. Processing stays in the browser.
+- **EAN-13 Barcode Generator** (/ean-13-barcode): Create EAN-13 barcodes with an automatic check digit and download them as SVG or PNG. Processing stays in the browser.
+- **UPC-A Barcode Generator** (/upc-a-barcode): Create UPC-A barcodes with an automatic check digit and download them as SVG or PNG. Processing stays in the browser.
+- **vCard QR Code Generator** (/vcard-qr-code): Turn contact details into a vCard QR code that phones can save as a contact. Processing stays in the browser.

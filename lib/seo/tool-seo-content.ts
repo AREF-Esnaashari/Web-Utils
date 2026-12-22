@@ -29,6 +29,538 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/fancy-text-generator": {
+        toolName: "Fancy Text Generator",
+        pagePath: "/fancy-text-generator",
+        what: "Turn plain text into bold, italic, script, bubble, small caps, fullwidth and other Unicode styles you can paste anywhere. It updates as you type.",
+        steps: [
+            "Paste or type your text.",
+            "Adjust the options.",
+            "Review the result.",
+            "Copy or download it.",
+        ],
+        errors: [
+            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
+        ],
+        faqs: [
+            { question: "What does Fancy Text Generator do?", answer: "Turn plain text into bold, italic, script, bubble, small caps, fullwidth and other Unicode styles you can paste anywhere." },
+            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/caption-formatter", "/hashtag-suggester"],
+    },
+    "/caption-formatter": {
+        toolName: "Caption Formatter",
+        pagePath: "/caption-formatter",
+        what: "Format social media captions with kept line breaks, tidy hashtags and per-platform length and preview limits. It updates as you type.",
+        steps: [
+            "Paste or type your text.",
+            "Adjust the options.",
+            "Review the result.",
+            "Copy or download it.",
+        ],
+        errors: [
+            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
+        ],
+        faqs: [
+            { question: "What does Caption Formatter do?", answer: "Format social media captions with kept line breaks, tidy hashtags and per-platform length and preview limits." },
+            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/social-character-counter", "/fancy-text-generator", "/hashtag-suggester"],
+    },
+    "/hashtag-suggester": {
+        toolName: "Hashtag Suggester",
+        pagePath: "/hashtag-suggester",
+        what: "Suggest hashtags from your post text by ranking its keywords and phrases. It updates as you type.",
+        steps: [
+            "Paste or type your text.",
+            "Adjust the options.",
+            "Review the result.",
+            "Copy or download it.",
+        ],
+        errors: [
+            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
+        ],
+        faqs: [
+            { question: "What does Hashtag Suggester do?", answer: "Suggest hashtags from your post text by ranking its keywords and phrases." },
+            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/hashtag-formatter", "/fancy-text-generator", "/caption-formatter"],
+    },
+    "/email-subject-tester": {
+        toolName: "Email Subject Tester",
+        pagePath: "/email-subject-tester",
+        what: "Score an email subject line for length, truncation, spam words, caps, punctuation and emoji. It updates as you type.",
+        steps: [
+            "Paste or type your text.",
+            "Adjust the options.",
+            "Review the result.",
+            "Copy or download it.",
+        ],
+        errors: [
+            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
+        ],
+        faqs: [
+            { question: "What does Email Subject Tester do?", answer: "Score an email subject line for length, truncation, spam words, caps, punctuation and emoji." },
+            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/headline-analyzer", "/fancy-text-generator", "/caption-formatter"],
+    },
+    "/emoji-picker": {
+        toolName: "Emoji Picker",
+        pagePath: "/emoji-picker",
+        what: "Search and copy emoji by name or keyword, with skin tones, code points and HTML entities. It updates as you type.",
+        steps: [
+            "Paste or type your text.",
+            "Adjust the options.",
+            "Review the result.",
+            "Copy or download it.",
+        ],
+        errors: [
+            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
+        ],
+        faqs: [
+            { question: "What does Emoji Picker do?", answer: "Search and copy emoji by name or keyword, with skin tones, code points and HTML entities." },
+            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/fancy-text-generator", "/caption-formatter"],
+    },
+    "/extract-urls": {
+        toolName: "Extract URLs",
+        pagePath: "/extract-urls",
+        what: "Pull every link out of text, with options to dedupe, sort, strip query strings or list domains only. It updates as you type.",
+        steps: [
+            "Paste or type your text.",
+            "Adjust the options.",
+            "Review the result.",
+            "Copy or download it.",
+        ],
+        errors: [
+            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
+        ],
+        faqs: [
+            { question: "What does Extract URLs do?", answer: "Pull every link out of text, with options to dedupe, sort, strip query strings or list domains only." },
+            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/extract-emails", "/fancy-text-generator", "/caption-formatter"],
+    },
+    "/extract-phone-numbers": {
+        toolName: "Extract Phone Numbers",
+        pagePath: "/extract-phone-numbers",
+        what: "Find phone numbers in text, skipping dates and decimals, and export them as a clean list. It updates as you type.",
+        steps: [
+            "Paste or type your text.",
+            "Adjust the options.",
+            "Review the result.",
+            "Copy or download it.",
+        ],
+        errors: [
+            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
+        ],
+        faqs: [
+            { question: "What does Extract Phone Numbers do?", answer: "Find phone numbers in text, skipping dates and decimals, and export them as a clean list." },
+            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/extract-emails", "/caption-formatter", "/hashtag-suggester"],
+    },
+    "/extract-numbers": {
+        toolName: "Extract Numbers",
+        pagePath: "/extract-numbers",
+        what: "Extract every number from text, including decimals, negatives and scientific notation, with sum and average. It updates as you type.",
+        steps: [
+            "Paste or type your text.",
+            "Adjust the options.",
+            "Review the result.",
+            "Copy or download it.",
+        ],
+        errors: [
+            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
+        ],
+        faqs: [
+            { question: "What does Extract Numbers do?", answer: "Extract every number from text, including decimals, negatives and scientific notation, with sum and average." },
+            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/extract-urls", "/hashtag-suggester", "/email-subject-tester"],
+    },
+    "/extract-mentions": {
+        toolName: "Extract Mentions",
+        pagePath: "/extract-mentions",
+        what: "List every @mention in text while skipping email addresses and URLs. It updates as you type.",
+        steps: [
+            "Paste or type your text.",
+            "Adjust the options.",
+            "Review the result.",
+            "Copy or download it.",
+        ],
+        errors: [
+            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
+        ],
+        faqs: [
+            { question: "What does Extract Mentions do?", answer: "List every @mention in text while skipping email addresses and URLs." },
+            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/extract-hashtags", "/email-subject-tester", "/emoji-picker"],
+    },
+    "/extract-hashtags": {
+        toolName: "Extract Hashtags",
+        pagePath: "/extract-hashtags",
+        what: "List every #hashtag in text in any script, skipping URL fragments and HTML entities. It updates as you type.",
+        steps: [
+            "Paste or type your text.",
+            "Adjust the options.",
+            "Review the result.",
+            "Copy or download it.",
+        ],
+        errors: [
+            { title: "Nothing to show", description: "Paste some text first; the message says what was not found." },
+        ],
+        faqs: [
+            { question: "What does Extract Hashtags do?", answer: "List every #hashtag in text in any script, skipping URL fragments and HTML entities." },
+            { question: "Is my text uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/extract-mentions", "/emoji-picker", "/extract-urls"],
+    },
+    "/serp-snippet-preview": {
+        toolName: "SERP Snippet Preview",
+        pagePath: "/serp-snippet-preview",
+        what: "Preview how a page title, URL and meta description appear in search results on desktop and mobile, with pixel-width truncation. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does SERP Snippet Preview do?", answer: "Preview how a page title, URL and meta description appear in search results on desktop and mobile, with pixel-width truncation." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/open-graph-preview", "/meta-tag-generator"],
+    },
+    "/open-graph-preview": {
+        toolName: "Open Graph Preview",
+        pagePath: "/open-graph-preview",
+        what: "Paste page HTML to preview Facebook, X, LinkedIn and Slack link cards and list missing Open Graph tags. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does Open Graph Preview do?", answer: "Paste page HTML to preview Facebook, X, LinkedIn and Slack link cards and list missing Open Graph tags." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/serp-snippet-preview", "/meta-tag-generator"],
+    },
+    "/schema-markup-generator": {
+        toolName: "Schema Markup Generator",
+        pagePath: "/schema-markup-generator",
+        what: "Generate validated JSON-LD for articles, products, FAQs, organizations, breadcrumbs and events. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does Schema Markup Generator do?", answer: "Generate validated JSON-LD for articles, products, FAQs, organizations, breadcrumbs and events." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/serp-snippet-preview", "/open-graph-preview"],
+    },
+    "/vat-number-validator": {
+        toolName: "VAT Number Validator",
+        pagePath: "/vat-number-validator",
+        what: "Check VAT numbers for 31 European countries by format and check digit, offline, one at a time or in bulk. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does VAT Number Validator do?", answer: "Check VAT numbers for 31 European countries by format and check digit, offline, one at a time or in bulk." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/vat-sales-tax-calculator", "/iban-validator"],
+    },
+    "/percentage-calculator": {
+        toolName: "Percentage Calculator",
+        pagePath: "/percentage-calculator",
+        what: "Work out X% of Y, what percent X is of Y, and percentage increase or decrease. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does Percentage Calculator do?", answer: "Work out X% of Y, what percent X is of Y, and percentage increase or decrease." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/percentage-change-calculator", "/discount-calculator"],
+    },
+    "/bmi-calculator": {
+        toolName: "BMI Calculator",
+        pagePath: "/bmi-calculator",
+        what: "Calculate body mass index in metric or imperial units and see the weight category. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does BMI Calculator do?", answer: "Calculate body mass index in metric or imperial units and see the weight category." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/body-fat-calculator", "/calorie-calculator"],
+    },
+    "/fuel-cost-calculator": {
+        toolName: "Fuel Cost Calculator",
+        pagePath: "/fuel-cost-calculator",
+        what: "Estimate the fuel used and cost of a trip, one way or return, split between passengers. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does Fuel Cost Calculator do?", answer: "Estimate the fuel used and cost of a trip, one way or return, split between passengers." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/electricity-cost-calculator", "/speed-distance-time"],
+    },
+    "/electricity-cost-calculator": {
+        toolName: "Electricity Cost Calculator",
+        pagePath: "/electricity-cost-calculator",
+        what: "Estimate the energy use and running cost of an appliance per day, month and year. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does Electricity Cost Calculator do?", answer: "Estimate the energy use and running cost of an appliance per day, month and year." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/fuel-cost-calculator", "/ohms-law"],
+    },
+    "/ohms-law": {
+        toolName: "Ohm's Law Calculator",
+        pagePath: "/ohms-law",
+        what: "Solve voltage, current, resistance and power from any two known values. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does Ohm's Law Calculator do?", answer: "Solve voltage, current, resistance and power from any two known values." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/resistor-color-code", "/electricity-cost-calculator"],
+    },
+    "/average-calculator": {
+        toolName: "Average Calculator",
+        pagePath: "/average-calculator",
+        what: "Find the mean, median, mode, range, sum and count of a list of numbers. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does Average Calculator do?", answer: "Find the mean, median, mode, range, sum and count of a list of numbers." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/weighted-average-calculator", "/standard-deviation-calculator"],
+    },
+    "/weighted-average-calculator": {
+        toolName: "Weighted Average Calculator",
+        pagePath: "/weighted-average-calculator",
+        what: "Calculate a weighted average from value and weight pairs, such as grades and credits. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does Weighted Average Calculator do?", answer: "Calculate a weighted average from value and weight pairs, such as grades and credits." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/average-calculator", "/gpa-calculator"],
+    },
+    "/standard-deviation-calculator": {
+        toolName: "Standard Deviation Calculator",
+        pagePath: "/standard-deviation-calculator",
+        what: "Calculate sample and population standard deviation and variance for a list of numbers. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does Standard Deviation Calculator do?", answer: "Calculate sample and population standard deviation and variance for a list of numbers." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/average-calculator", "/statistics-calculator"],
+    },
+    "/rounding-calculator": {
+        toolName: "Rounding Calculator",
+        pagePath: "/rounding-calculator",
+        what: "Round numbers to decimal places, significant figures or a multiple, with several rounding modes. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does Rounding Calculator do?", answer: "Round numbers to decimal places, significant figures or a multiple, with several rounding modes." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/significant-figures", "/scientific-notation"],
+    },
+    "/scientific-notation": {
+        toolName: "Scientific Notation Converter",
+        pagePath: "/scientific-notation",
+        what: "Convert numbers to and from scientific and engineering notation exactly. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does Scientific Notation Converter do?", answer: "Convert numbers to and from scientific and engineering notation exactly." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/significant-figures", "/rounding-calculator"],
+    },
+    "/significant-figures": {
+        toolName: "Significant Figures Calculator",
+        pagePath: "/significant-figures",
+        what: "Count the significant figures in a number and round it to a chosen number of them. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does Significant Figures Calculator do?", answer: "Count the significant figures in a number and round it to a chosen number of them." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/rounding-calculator", "/scientific-notation"],
+    },
+    "/ean-13-barcode": {
+        toolName: "EAN-13 Barcode Generator",
+        pagePath: "/ean-13-barcode",
+        what: "Create EAN-13 barcodes with an automatic check digit and download them as SVG or PNG. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does EAN-13 Barcode Generator do?", answer: "Create EAN-13 barcodes with an automatic check digit and download them as SVG or PNG." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/upc-a-barcode", "/barcode-generator"],
+    },
+    "/upc-a-barcode": {
+        toolName: "UPC-A Barcode Generator",
+        pagePath: "/upc-a-barcode",
+        what: "Create UPC-A barcodes with an automatic check digit and download them as SVG or PNG. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does UPC-A Barcode Generator do?", answer: "Create UPC-A barcodes with an automatic check digit and download them as SVG or PNG." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/ean-13-barcode", "/barcode-generator"],
+    },
+    "/vcard-qr-code": {
+        toolName: "vCard QR Code Generator",
+        pagePath: "/vcard-qr-code",
+        what: "Turn contact details into a vCard QR code that phones can save as a contact. Results update as you type.",
+        steps: [
+            "Enter your values or paste your input.",
+            "Adjust the options.",
+            "Read the result.",
+            "Copy or download it if needed.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "What does vCard QR Code Generator do?", answer: "Turn contact details into a vCard QR code that phones can save as a contact." },
+            { question: "Is my data uploaded?", answer: "No. Everything runs in your browser and nothing is sent to a server." },
+        ],
+        relatedHrefs: ["/wifi-qr-code", "/qr-code-generator"],
+    },
     "/simple-bill-generator": {
         toolName: "Simple Bill Generator",
         pagePath: "/simple-bill-generator",
