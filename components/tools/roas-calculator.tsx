@@ -1,15 +1,34 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { roasCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateRoas } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "spend",
+        label: "Ad spend",
+        defaultValue: "2000"
+    },
+    {
+        id: "revenue",
+        label: "Revenue from ads",
+        defaultValue: "8000"
+    },
+    {
+        id: "margin",
+        label: "Profit margin (%)",
+        defaultValue: "40",
+        hint: "Optional. Used for break-even ROAS and profit."
+    }
+];
 
 export function RoasCalculatorPage() {
     return (
-        <FormTool
-            name="Roas Calculator"
-            description="Roas Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => roasCalculator(fields)}
+        <CalculatorTool
+            name="ROAS Calculator"
+            description="Calculate return on ad spend and the break-even ROAS for your margin."
+            fields={FIELDS}
+            compute={calculateRoas}
         />
     );
 }

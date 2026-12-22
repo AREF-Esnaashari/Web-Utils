@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/roas-calculator",
-    title: "Roas Calculator",
-    description: "Roas Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "ROAS Calculator",
+    description: "Calculate return on ad spend and the break-even ROAS for your margin. Free, private and runs in your browser with no signup.",
     keywords: [
         "roas calculator",
         "roas",
@@ -20,10 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Roas Calculator",
+        "ROAS ratio and percentage",
+        "Break-even ROAS",
+        "Profit after ad spend",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };
