@@ -671,5 +671,14 @@
   "audiogram-video-maker",
   "video-frame-extractor",
   "video-thumbnail-grid",
-  "video-metadata"
+  "video-metadata",
+  "images-to-gif",
+  "gif-maker",
+  "jpg-to-gif",
+  "png-to-gif",
+  "gif-frame-extractor",
+  "gif-speed-changer",
+  "gif-resizer-optimizer",
+  "add-text-to-gif",
+  "extract-audio-from-video"
 ]

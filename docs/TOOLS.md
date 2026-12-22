@@ -889,6 +889,15 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Video Frame Extractor** (/video-frame-extractor): Save frames from a video as PNG or JPG images. Processing stays in the browser.
 - **Video Thumbnail Grid** (/video-thumbnail-grid): Make a contact-sheet image of evenly spaced video frames. Processing stays in the browser.
 - **Video Metadata** (/video-metadata): Show duration, resolution, bitrate, container and codecs of a video file. Processing stays in the browser.
+- **Images To GIF** (/images-to-gif): Turn a set of images into an animated GIF. Processing stays in the browser.
+- **GIF Maker** (/gif-maker): Make animated GIFs from photos or screenshots. Processing stays in the browser.
+- **JPG To GIF** (/jpg-to-gif): Convert JPG photos to GIF images. Processing stays in the browser.
+- **PNG To GIF** (/png-to-gif): Convert PNG images to GIF. Processing stays in the browser.
+- **GIF Frame Extractor** (/gif-frame-extractor): Split an animated GIF into PNG frames. Processing stays in the browser.
+- **GIF Speed Changer** (/gif-speed-changer): Speed up or slow down an animated GIF without losing quality. Processing stays in the browser.
+- **GIF Resizer Optimizer** (/gif-resizer-optimizer): Resize animated GIFs and shrink them by reducing colours or frames. Processing stays in the browser.
+- **Add Text To GIF** (/add-text-to-gif): Add a meme-style caption to every frame of a GIF. Processing stays in the browser.
+- **Extract Audio From Video** (/extract-audio-from-video): Pull the soundtrack out of a video as an MP3 file. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.

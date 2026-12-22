@@ -29,6 +29,168 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/images-to-gif": {
+        toolName: "Images To GIF",
+        pagePath: "/images-to-gif",
+        what: "Turn a set of images into an animated GIF.",
+        steps: [
+            "Choose images in playback order.",
+            "Set the delay, size and colours.",
+            "Download the animated GIF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each image is drawn to the same frame size, a shared 256-colour palette is built from all frames and the GIF is LZW-encoded in the browser." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gif-maker","/jpg-to-gif"],
+    },
+    "/gif-maker": {
+        toolName: "GIF Maker",
+        pagePath: "/gif-maker",
+        what: "Make animated GIFs from photos or screenshots.",
+        steps: [
+            "Choose the frames in order.",
+            "Pick the speed and size.",
+            "Download the GIF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Frames are scaled to one size, quantised to a common palette and encoded as a looping GIF, all on this device." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/jpg-to-gif","/png-to-gif"],
+    },
+    "/jpg-to-gif": {
+        toolName: "JPG To GIF",
+        pagePath: "/jpg-to-gif",
+        what: "Convert JPG photos to GIF images.",
+        steps: [
+            "Choose JPG files.",
+            "Pick the colour count.",
+            "Download the GIFs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each photo is reduced to a palette of up to 256 colours and saved as a GIF." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/png-to-gif","/gif-frame-extractor"],
+    },
+    "/png-to-gif": {
+        toolName: "PNG To GIF",
+        pagePath: "/png-to-gif",
+        what: "Convert PNG images to GIF.",
+        steps: [
+            "Choose PNG files.",
+            "Pick the background and colours.",
+            "Download the GIFs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Transparent areas are flattened onto the background colour and the image is saved with a palette of up to 256 colours." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gif-frame-extractor","/gif-speed-changer"],
+    },
+    "/gif-frame-extractor": {
+        toolName: "GIF Frame Extractor",
+        pagePath: "/gif-frame-extractor",
+        what: "Split an animated GIF into PNG frames.",
+        steps: [
+            "Choose an animated GIF.",
+            "Press Run.",
+            "Download the frames (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The GIF is decoded in the browser, applying each frame's disposal and transparency, and every full frame is saved as PNG." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gif-speed-changer","/gif-resizer-optimizer"],
+    },
+    "/gif-speed-changer": {
+        toolName: "GIF Speed Changer",
+        pagePath: "/gif-speed-changer",
+        what: "Speed up or slow down an animated GIF without losing quality.",
+        steps: [
+            "Choose a GIF.",
+            "Enter a speed such as 50% or 200%.",
+            "Download the new GIF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Only the frame delays in the GIF's control blocks are rewritten, so the pictures are untouched." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gif-resizer-optimizer","/add-text-to-gif"],
+    },
+    "/gif-resizer-optimizer": {
+        toolName: "GIF Resizer Optimizer",
+        pagePath: "/gif-resizer-optimizer",
+        what: "Resize animated GIFs and shrink them by reducing colours or frames.",
+        steps: [
+            "Choose a GIF.",
+            "Set the width, colours and frames to keep.",
+            "Download the smaller GIF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Frames are decoded, box-downscaled, optionally thinned (merging their delays) and re-encoded with a smaller palette." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/add-text-to-gif","/images-to-gif"],
+    },
+    "/add-text-to-gif": {
+        toolName: "Add Text To GIF",
+        pagePath: "/add-text-to-gif",
+        what: "Add a meme-style caption to every frame of a GIF.",
+        steps: [
+            "Choose a GIF.",
+            "Type the caption and pick the style.",
+            "Download the captioned GIF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each decoded frame is drawn to a canvas, the outlined caption is painted on top and the frames are re-encoded with their original timing." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/images-to-gif","/gif-maker"],
+    },
+    "/extract-audio-from-video": {
+        toolName: "Extract Audio From Video",
+        pagePath: "/extract-audio-from-video",
+        what: "Pull the soundtrack out of a video as an MP3 file.",
+        steps: [
+            "Choose a video.",
+            "Pick the MP3 quality.",
+            "Download the MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the video's audio track and an MP3 encoder (LAME) compresses it, all on this device." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: [],
+    },
     "/trim-video": {
         toolName: "Trim Video",
         pagePath: "/trim-video",

@@ -1,16 +1,40 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { jpgToGif } from "@/lib/tools/image";
+import { FileTool, type FileToolField } from "@/components/tool-kit/file-tool";
+
+const FIELDS: FileToolField[] = [
+    {
+        "id": "colors",
+        "label": "Colours",
+        "type": "select",
+        "defaultValue": "256",
+        "options": [
+            {
+                "value": "256",
+                "label": "256"
+            },
+            {
+                "value": "128",
+                "label": "128"
+            },
+            {
+                "value": "64",
+                "label": "64"
+            },
+            {
+                "value": "32",
+                "label": "32"
+            }
+        ]
+    }
+];
+
+async function runTool(files: File[], fields: Record<string, string>) {
+    const { imageToGif } = await import("@/lib/image/gif-tools");
+    const inputs = await Promise.all(files.map(async (file) => ({ name: file.name, type: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })));
+    return imageToGif(inputs, fields);
+}
 
 export function JpgToGifPage() {
-    return (
-        <FileTool
-            name="JPG To GIF"
-            description="JPG To GIF edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => jpgToGif(files, fields, text)}
-        />
-    );
+    return <FileTool name="JPG To GIF" description="Convert JPG photos to GIF images." accept="image/jpeg,.jpg,.jpeg" multiple={true} fields={FIELDS} runTool={runTool} />;
 }
