@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/reading-time-calculator",
     title: "Reading Time Calculator",
-    description: "Reading Time Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Estimate how long text takes to read silently or aloud at a speed you choose. Free, private and runs in your browser with no signup.",
     keywords: [
         "reading time calculator",
         "reading",
@@ -21,10 +21,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Reading Time Calculator",
+        "Silent reading time estimate",
+        "Speaking time for talks and videos",
+        "Adjustable words-per-minute speeds",
+        "Word, sentence and paragraph totals",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Text never leaves your device",
         "Free, no signup",
     ],
 };
