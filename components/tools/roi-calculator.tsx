@@ -1,15 +1,34 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { roiCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateRoi } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "invested",
+        label: "Amount invested",
+        defaultValue: "1000"
+    },
+    {
+        id: "returned",
+        label: "Amount returned",
+        defaultValue: "1500"
+    },
+    {
+        id: "years",
+        label: "Investment length (years)",
+        defaultValue: "2",
+        hint: "Optional. Used for annualized ROI."
+    }
+];
 
 export function RoiCalculatorPage() {
     return (
-        <FormTool
-            name="Roi Calculator"
-            description="Roi Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => roiCalculator(fields)}
+        <CalculatorTool
+            name="ROI Calculator"
+            description="Calculate return on investment, net gain and annualized ROI."
+            fields={FIELDS}
+            compute={calculateRoi}
         />
     );
 }
