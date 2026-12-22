@@ -1,16 +1,30 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { jsonpathTester } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { jsonPathTest } from "@/lib/parsers";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "path",
+        "label": "JSONPath",
+        "kind": "text",
+        "defaultValue": "$..name",
+        "hint": "e.g. $.store.book[*].title or $..book[?(@.price < 10)]"
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: jsonPathTest(text, values) };
+}
 
 export function JsonpathTesterPage() {
     return (
-        <FileTool
-            name="Jsonpath Tester"
-            description="Jsonpath Tester transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => jsonpathTester(files, fields, text)}
+        <LiveTextTool
+            name="JSONPath Tester"
+            description="Test JSONPath expressions against your JSON."
+            options={OPTIONS}
+            compute={compute}
+            filename="jsonpath-tester.txt"
         />
     );
 }

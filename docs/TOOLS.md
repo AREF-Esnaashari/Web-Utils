@@ -653,6 +653,51 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **MP4 To WebM** (/mp4-to-webm): Convert MP4 video to WebM in your browser. Files stay on this device. Processing stays in the browser.
 - **MOV To MP4** (/mov-to-mp4): Convert MOV video to MP4 in your browser. Files stay on this device. Processing stays in the browser.
 - **WebM To MP4** (/webm-to-mp4): Convert WebM video to MP4 in your browser. Files stay on this device. Processing stays in the browser.
+- **Text Diff** (/text-diff): Compare two texts line by line and see what was added or removed. Processing stays in the browser.
+- **Diff Checker** (/diff-checker): Find the differences between two pieces of text or code. Processing stays in the browser.
+- **JSON Diff** (/json-diff): Compare two JSON documents and list added, removed and changed values by path. Processing stays in the browser.
+- **CSV Diff** (/csv-diff): Compare two CSV files row by row or by a key column. Processing stays in the browser.
+- **Markdown Diff** (/markdown-diff): Compare two Markdown documents and see the changed lines and words. Processing stays in the browser.
+- **CSV Join** (/csv-join): Join two CSV files on a shared column (inner, left, right or full join). Processing stays in the browser.
+- **Mail Merge** (/mail-merge): Fill a text template with each row of CSV data. Processing stays in the browser.
+- **PST Time Now** (/pst-time-now): See the current time in Pacific Time (PST/PDT), live. Processing stays in the browser.
+- **EST Time Now** (/est-time-now): See the current time in Eastern Time (EST/EDT), live. Processing stays in the browser.
+- **CST Time Now** (/cst-time-now): See the current time in Central Time (CST/CDT), live. Processing stays in the browser.
+- **World Clock** (/world-clock): Live clocks for cities around the world; add any time zone. Processing stays in the browser.
+- **Countdown Timer** (/countdown-timer): A simple countdown timer with pause, resume and an alarm beep. Processing stays in the browser.
+- **Event Countdown** (/event-countdown): Count down the days, hours, minutes and seconds to any event. Processing stays in the browser.
+- **Pomodoro Timer** (/pomodoro-timer): A pomodoro focus timer with short and long breaks. Processing stays in the browser.
+- **Encrypt Text** (/encrypt-text): Encrypt text with a passphrase using AES-256-GCM, entirely in your browser. Processing stays in the browser.
+- **Decrypt Text** (/decrypt-text): Decrypt text that was encrypted with the Encrypt Text tool. Processing stays in the browser.
+- **JWT Generator** (/jwt-generator): Create and sign HS256, HS384 or HS512 JSON Web Tokens. Processing stays in the browser.
+- **Key Pair Generator** (/key-pair-generator): Generate RSA, ECDSA or Ed25519 key pairs as PEM or JWK. Processing stays in the browser.
+- **RSA Key Generator** (/rsa-key-generator): Generate RSA public/private key pairs (2048, 3072 or 4096-bit) in PEM. Processing stays in the browser.
+- **SSH Key Fingerprint** (/ssh-key-fingerprint): Get the SHA256 fingerprint of SSH public keys. Processing stays in the browser.
+- **PEM DER Converter** (/pem-der-converter): Convert between PEM and DER (Base64 or hex) for certificates and keys. Processing stays in the browser.
+- **JWK PEM Converter** (/jwk-pem-converter): Convert keys between JWK and PEM (RSA, EC and Ed25519). Processing stays in the browser.
+- **Encrypted Share Link** (/encrypted-share-link): Create a link that carries an encrypted message only the passphrase can open. Processing stays in the browser.
+- **CSP Generator** (/csp-generator): Build a Content-Security-Policy header with safe defaults. Processing stays in the browser.
+- **JSON5 To JSON** (/json5-to-json): Convert JSON5 (comments, trailing commas, single quotes) to strict JSON. Processing stays in the browser.
+- **YAML JSON Converter** (/yaml-json-converter): Convert YAML to JSON and JSON to YAML. Processing stays in the browser.
+- **TOML JSON Converter** (/toml-json-converter): Convert TOML to JSON and JSON to TOML. Processing stays in the browser.
+- **JSONPath Tester** (/jsonpath-tester): Test JSONPath expressions against your JSON. Processing stays in the browser.
+- **XML To JSON** (/xml-to-json): Convert XML to JSON with attributes and repeated elements handled. Processing stays in the browser.
+- **XML Validator** (/xml-validator): Check that XML is well-formed and find the line and column of errors. Processing stays in the browser.
+- **XPath Tester** (/xpath-tester): Test XPath expressions against XML. Processing stays in the browser.
+- **Markdown To HTML** (/markdown-to-html): Convert Markdown to clean HTML. Processing stays in the browser.
+- **Markdown Formatter** (/markdown-formatter): Tidy Markdown: consistent list markers, heading spacing and numbering. Processing stays in the browser.
+- **Markdown Editor** (/markdown-editor): Write Markdown with a live preview. Your draft is saved in this browser only. Processing stays in the browser.
+- **Timestamp Converter** (/timestamp-converter): Convert Unix timestamps to readable dates and dates to timestamps. Processing stays in the browser.
+- **Resolution Calculator** (/resolution-calculator): Calculate aspect ratio, megapixels and pixel density for a screen resolution. Processing stays in the browser.
+- **Matrix Calculator** (/matrix-calculator): Add, subtract, multiply, transpose and invert matrices and find determinants. Processing stays in the browser.
+- **Printable Calendar** (/printable-calendar): Generate a printable monthly or yearly calendar. Processing stays in the browser.
+- **Scientific Calculator Pro** (/scientific-calculator-pro): A scientific calculator with variables, constants and multi-line worksheets. Processing stays in the browser.
+- **Cash Flow Forecast** (/cash-flow-forecast): Forecast monthly cash flow and runway from income, expenses and growth. Processing stays in the browser.
+- **Business Model Canvas** (/business-model-canvas): Fill in the nine blocks of a Business Model Canvas and export it as Markdown. Processing stays in the browser.
+- **Email Signature Generator** (/email-signature-generator): Create a clean HTML email signature for Gmail, Outlook and Apple Mail. Processing stays in the browser.
+- **Browser Info** (/browser-info): See your browser, screen, preferences and supported features. Nothing is sent anywhere. Processing stays in the browser.
+- **Keyboard Event Inspector** (/keyboard-event-inspector): Press any key to see its key, code, keyCode, location and modifiers. Processing stays in the browser.
+- **CSV Splitter** (/csv-splitter): Split a large CSV into smaller files by rows or number of parts. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.

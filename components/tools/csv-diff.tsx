@@ -1,16 +1,29 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { csvDiff } from "@/lib/tools/data";
+import { TwoInputTool, type TwoInputOption } from "@/components/tool-kit/two-input-tool";
+import { csvDiff } from "@/lib/diff-tools";
+
+const OPTIONS: TwoInputOption[] = [
+    {
+        "id": "key",
+        "label": "Key column (optional)",
+        "kind": "text",
+        "defaultValue": "",
+        "hint": "Match rows by this column, e.g. id"
+    }
+];
 
 export function CsvDiffPage() {
     return (
-        <FileTool
+        <TwoInputTool
             name="CSV Diff"
-            description="CSV Diff transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={true}
-            runTool={(files, fields, text) => csvDiff(files, fields, text)}
+            description="Compare two CSV files row by row or by a key column."
+            labels={["First CSV","Second CSV"]}
+            placeholders={["",""]}
+            options={OPTIONS}
+            compute={csvDiff}
+            filename="csv-diff.txt"
+            colorize
         />
     );
 }

@@ -1,16 +1,51 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { csvSplitter } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { splitCsv } from "@/lib/extra-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "by",
+        "label": "Split by",
+        "kind": "select",
+        "defaultValue": "rows",
+        "options": [
+            {
+                "value": "rows",
+                "label": "Rows per file"
+            },
+            {
+                "value": "parts",
+                "label": "Number of files"
+            }
+        ]
+    },
+    {
+        "id": "n",
+        "label": "Number",
+        "kind": "number",
+        "defaultValue": "100"
+    },
+    {
+        "id": "header",
+        "label": "Repeat the header in each file",
+        "kind": "checkbox",
+        "defaultValue": "true"
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: splitCsv(text, values) };
+}
 
 export function CsvSplitterPage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="CSV Splitter"
-            description="CSV Splitter transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => csvSplitter(files, fields, text)}
+            description="Split a large CSV into smaller files by rows or number of parts."
+            options={OPTIONS}
+            compute={compute}
+            filename="csv-splitter.txt"
         />
     );
 }

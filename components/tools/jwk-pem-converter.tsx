@@ -1,17 +1,17 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { jwkPemConverter } from "@/lib/tools/security";
+import { FormTool, type FormToolField } from "@/components/tool-kit/form-tool";
+import { jwkPemConvert } from "@/lib/web-crypto-tools";
+
+const FIELDS: FormToolField[] = [
+    {
+        "id": "text",
+        "label": "JWK (JSON) or PEM key",
+        "type": "textarea",
+        "defaultValue": ""
+    }
+];
 
 export function JwkPemConverterPage() {
-    return (
-        <TextTool
-            name="Jwk PEM Converter"
-            description="Jwk PEM Converter hashes, encodes or inspects data on this device."
-            transform={async (text, fields) => {
-                const result = await jwkPemConverter(text, fields);
-                return typeof result === "string" ? result : result.text ?? "";
-            }}
-        />
-    );
+    return <FormTool name="JWK PEM Converter" description="Convert keys between JWK and PEM (RSA, EC and Ed25519)." fields={FIELDS} calculate={(fields) => jwkPemConvert(fields)} />;
 }

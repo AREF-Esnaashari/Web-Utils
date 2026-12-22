@@ -1,16 +1,49 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { yamlJsonConverter } from "@/lib/tools/data";
+import { FormTool, type FormToolField } from "@/components/tool-kit/form-tool";
+import { yamlJsonConvert } from "@/lib/extra-tools";
+
+const FIELDS: FormToolField[] = [
+    {
+        "id": "direction",
+        "label": "Direction",
+        "type": "select",
+        "defaultValue": "yaml-to-json",
+        "options": [
+            {
+                "value": "yaml-to-json",
+                "label": "YAML to JSON"
+            },
+            {
+                "value": "json-to-yaml",
+                "label": "JSON to YAML"
+            }
+        ]
+    },
+    {
+        "id": "text",
+        "label": "Input",
+        "type": "textarea",
+        "defaultValue": ""
+    },
+    {
+        "id": "indent",
+        "label": "Indent",
+        "type": "select",
+        "defaultValue": "2",
+        "options": [
+            {
+                "value": "2",
+                "label": "2"
+            },
+            {
+                "value": "4",
+                "label": "4"
+            }
+        ]
+    }
+];
 
 export function YamlJsonConverterPage() {
-    return (
-        <FileTool
-            name="YAML JSON Converter"
-            description="YAML JSON Converter transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => yamlJsonConverter(files, fields, text)}
-        />
-    );
+    return <FormTool name="YAML JSON Converter" description="Convert YAML to JSON and JSON to YAML." fields={FIELDS} calculate={(fields) => yamlJsonConvert(fields)} />;
 }
