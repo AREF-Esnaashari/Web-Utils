@@ -1,3 +1,5 @@
+import { decryptText } from "@/lib/web-crypto-tools";
+
 export const FILE_ENVELOPE_MAGIC = "WUEF";
 export const FILE_ENVELOPE_VERSION = 1;
 export const FIXED_HEADER_SIZE = 39; // 4 (magic) + 1 (ver) + 4 (iter) + 16 (salt) + 12 (iv) + 2 (metaLen)
@@ -364,4 +366,172 @@ export function formatEncryptFileSummary(result: EncryptFileResult): string {
         `Encrypted size: ${result.encryptedSize} bytes`,
         `Plaintext SHA-256: ${result.plaintextSha256}`,
     ].join("\n");
+}
+
+export function formatDecryptFileSummary(result: DecryptFileResult): string {
+    return [
+        `Restored file: ${result.fileName}`,
+        `MIME type: ${result.mimeType}`,
+        `Cipher: AES-256-GCM (PBKDF2-HMAC-SHA-256, ${result.iterations.toLocaleString("en-US")} iterations)`,
+        `Recovered size: ${result.originalSize} bytes`,
+        `Verified SHA-256: ${result.plaintextSha256}`,
+    ].join("\n");
+}
+
+export function stripEncryptedExtension(fileName?: string): string {
+    const clean = sanitizeStoredFileName(fileName ?? "");
+    const stripped = clean.replace(/\.(enc|wuef)$/i, "");
+    return stripped && stripped !== clean ? stripped : "decrypted-file.txt";
+}
+
+export function resolveRecoveredFileName(defaultName: string, overrideName?: string): string {
+    const custom = overrideName?.trim();
+    if (custom) {
+        return sanitizeStoredFileName(custom);
+    }
+    return sanitizeStoredFileName(defaultName);
+}
+
+export type EncryptedFormatKind = "wuef-v1" | "wu1-text";
+
+export interface EncryptedEnvelopeInspection {
+    kind: EncryptedFormatKind;
+    formatLabel: string;
+    iterations: number;
+    storedFileName: string;
+    storedMime: string;
+    storedOriginalSize: number | null;
+}
+
+function tryParseWu1TokenText(bytes: Uint8Array): { token: string; iterations: number } | null {
+    if (bytes.byteLength < 10) return null;
+    if (bytes[0] !== 0x57 || bytes[1] !== 0x55 || bytes[2] !== 0x31 || bytes[3] !== 0x2e) {
+        return null; // Fast check for leading "WU1."
+    }
+    let decoded: string;
+    try {
+        decoded = textDecoder.decode(bytes).trim();
+    } catch {
+        return null;
+    }
+    const parts = decoded.split(".");
+    if (parts.length !== 5 || parts[0] !== "WU1") return null;
+    const iterations = Number(parts[1]);
+    if (!Number.isInteger(iterations) || iterations < 1000 || iterations > 10_000_000) {
+        return null;
+    }
+    return { token: decoded, iterations };
+}
+
+export function inspectEncryptedEnvelope(
+    envelopeBytes: Uint8Array,
+    sourceFileName?: string,
+): EncryptedEnvelopeInspection {
+    if (!(envelopeBytes instanceof Uint8Array) || envelopeBytes.byteLength === 0) {
+        throw new Error("The selected file is empty (0 bytes). Choose an encrypted file to decrypt.");
+    }
+    if (envelopeBytes.byteLength > MAX_ENCRYPT_FILE_BYTES) {
+        const sizeMb = (envelopeBytes.byteLength / (1024 * 1024)).toFixed(1);
+        throw new Error(`File is too large (${sizeMb} MB). Maximum supported size is 100 MB.`);
+    }
+
+    if (
+        envelopeBytes.byteLength >= 4 &&
+        envelopeBytes[0] === 0x57 &&
+        envelopeBytes[1] === 0x55 &&
+        envelopeBytes[2] === 0x45 &&
+        envelopeBytes[3] === 0x46
+    ) {
+        const header = parseEncryptedFileHeader(envelopeBytes);
+        return {
+            kind: "wuef-v1",
+            formatLabel: "WUEF v1 Authenticated Binary",
+            iterations: header.iterations,
+            storedFileName: header.metadata.name,
+            storedMime: header.metadata.mime,
+            storedOriginalSize: header.metadata.originalSize,
+        };
+    }
+
+    const wu1 = tryParseWu1TokenText(envelopeBytes);
+    if (wu1) {
+        return {
+            kind: "wu1-text",
+            formatLabel: "WU1 Encrypted Text Token",
+            iterations: wu1.iterations,
+            storedFileName: stripEncryptedExtension(sourceFileName),
+            storedMime: "text/plain;charset=utf-8",
+            storedOriginalSize: null,
+        };
+    }
+
+    throw new Error(
+        "Unrecognized encrypted file. Choose a .enc file from Encrypt File (WUEF) or a text file from Encrypt Text (WU1).",
+    );
+}
+
+export async function decryptAnyFileBytes(
+    envelopeBytes: Uint8Array,
+    passphrase: string,
+    sourceFileName?: string,
+): Promise<DecryptFileResult & { formatKind: EncryptedFormatKind }> {
+    const info = inspectEncryptedEnvelope(envelopeBytes, sourceFileName);
+    validatePassphrase(passphrase);
+
+    if (info.kind === "wuef-v1") {
+        const res = await decryptFileBytes(envelopeBytes, passphrase);
+        return { ...res, formatKind: "wuef-v1" };
+    }
+
+    const wu1 = tryParseWu1TokenText(envelopeBytes);
+    if (!wu1) {
+        throw new Error("Encrypted text token is invalid.");
+    }
+    const plaintextText = await decryptText({ text: wu1.token, passphrase });
+    const plaintextBytes = textEncoder.encode(plaintextText);
+    const plaintextSha256 = await computeSha256Hex(plaintextBytes);
+
+    return {
+        plaintextBytes,
+        fileName: info.storedFileName,
+        mimeType: info.storedMime,
+        originalSize: plaintextBytes.byteLength,
+        iterations: info.iterations,
+        plaintextSha256,
+        formatKind: "wu1-text",
+    };
+}
+
+export function extractUtf8TextPreview(
+    bytes: Uint8Array,
+    maxBytes = 16_384,
+): { text: string; truncated: boolean } | null {
+    if (bytes.byteLength === 0) {
+        return { text: "", truncated: false };
+    }
+    const truncated = bytes.byteLength > maxBytes;
+    const sample = truncated ? bytes.subarray(0, maxBytes) : bytes;
+
+    for (let i = 0; i < sample.length; i++) {
+        if (sample[i] === 0) return null; // Binary file
+    }
+
+    try {
+        // When truncated mid-multibyte UTF-8 sequence, trim up to 3 trailing bytes safely.
+        let sliceEnd = sample.length;
+        for (let attempt = 0; attempt < 4; attempt++) {
+            try {
+                const text = new TextDecoder("utf-8", { fatal: true }).decode(
+                    sample.subarray(0, sliceEnd),
+                );
+                return { text, truncated };
+            } catch {
+                if (!truncated || sliceEnd <= 1) return null;
+                sliceEnd -= 1;
+            }
+        }
+        return null;
+    } catch {
+        return null;
+    }
 }

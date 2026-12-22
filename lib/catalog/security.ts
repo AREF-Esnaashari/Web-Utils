@@ -27,8 +27,11 @@ import {
 } from "@/lib/pin-generator";
 import {
     DEFAULT_PBKDF2_ITERATIONS,
+    decryptAnyFileBytes,
     encryptFileBytes,
+    formatDecryptFileSummary,
     formatEncryptFileSummary,
+    resolveRecoveredFileName,
 } from "@/lib/file-encryption";
 export async function runSecurity(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
     if (slug === "encrypt-file") {
@@ -54,6 +57,29 @@ export async function runSecurity(slug: string, input: CatalogRunInput): Promise
                     name: encrypted.outputFileName,
                     bytes: encrypted.encryptedBytes,
                     mime: "application/octet-stream",
+                },
+            ],
+        };
+    }
+    if (slug === "decrypt-file") {
+        const file = input.files[0];
+        if (!file) {
+            throw new Error("Select an encrypted file to decrypt.");
+        }
+        const bytes = await bytesOf(file);
+        const decrypted = await decryptAnyFileBytes(
+            bytes,
+            input.fields.passphrase ?? "",
+            file.name,
+        );
+        const fileName = resolveRecoveredFileName(decrypted.fileName, input.fields.outputName);
+        return {
+            text: formatDecryptFileSummary({ ...decrypted, fileName }),
+            files: [
+                {
+                    name: fileName,
+                    bytes: decrypted.plaintextBytes,
+                    mime: decrypted.mimeType,
                 },
             ],
         };

@@ -9719,6 +9719,29 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/qr", "/barcode-generator", "/secret-key-generator"],
     },
 
+    "/decrypt-file": {
+        toolName: "Decrypt File",
+        pagePath: "/decrypt-file",
+        what: "Decrypt File unlocks and verifies files encrypted by Encrypt File (WUEF v1 .enc binary files) or Encrypt Text (WU1 encrypted text files) directly in your browser using Web Crypto AES-256-GCM and PBKDF2-HMAC-SHA-256. It inspects encrypted headers before decryption, validates ciphertext and header AAD integrity, verifies SHA-256 checksums, and lets you preview UTF-8 text or images locally before downloading.",
+        steps: [
+            "Drop or choose a .enc (WUEF) or WU1 encrypted file up to 100 MB.",
+            "Inspect the detected cipher format, PBKDF2 rounds, and stored filename header.",
+            "Enter the passphrase (optionally override the output filename) and click Decrypt & Download File.",
+            "Copy the verified SHA-256 checksum, preview decrypted text/images locally, or download the recovered file.",
+        ],
+        errors: [
+            { title: "Unrecognized or truncated encrypted file", description: "Only files created with Web Utils Encrypt File (WUEF .enc) or Encrypt Text (WU1) are supported." },
+            { title: "Wrong passphrase or modified encrypted file", description: "AES-256-GCM fails authentication whenever the passphrase is wrong or any byte of the header or ciphertext has been modified." },
+            { title: "Passphrase must be at least 8 characters", description: "Enter the full passphrase (minimum 8 characters) used when encrypting the file." },
+        ],
+        faqs: [
+            { question: "Does Decrypt File work offline or without uploading my file?", answer: "Yes. Key derivation (PBKDF2), decryption (AES-256-GCM), header parsing, and SHA-256 verification all run strictly inside your browser tab." },
+            { question: "Why did it restore the original filename automatically?", answer: "WUEF .enc files authenticate the original filename and MIME type in AES-GCM AAD metadata unless filename scrubbing was chosen during encryption. You can override the output filename before saving." },
+            { question: "Can I decrypt text files encrypted with Encrypt Text?", answer: "Yes. Both WUEF binary .enc envelopes and WU1 text-token files are detected and decrypted automatically." },
+        ],
+        relatedHrefs: ["/encrypt-file", "/encrypt-text", "/password-strength-checker"],
+    },
+
     "/encrypt-file": {
         toolName: "Encrypt File",
         pagePath: "/encrypt-file",

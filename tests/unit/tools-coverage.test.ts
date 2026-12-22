@@ -90,6 +90,7 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "catalog-password-generator": "tests/unit/password-generator.test.ts",
     "catalog-pin-generator": "tests/unit/pin-generator.test.ts",
     "catalog-encrypt-file": "tests/unit/encrypt-file.test.ts",
+    "catalog-decrypt-file": "tests/unit/decrypt-file.test.ts",
     "catalog-mic-camera-test": "tests/unit/mic-camera-test.test.ts",
     "catalog-webcam-photo": "tests/unit/webcam-photo.test.ts",
     "catalog-voice-recorder": "tests/unit/voice-recorder.test.ts",
