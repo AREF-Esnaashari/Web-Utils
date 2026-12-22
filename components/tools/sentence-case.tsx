@@ -1,14 +1,15 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { sentenceCase } from "@/lib/tools/text";
+import { CaseTool } from "@/components/tool-kit/case-tool";
 
 export function SentenceCasePage() {
     return (
-        <TextTool
+        <CaseTool
             name="Sentence Case"
-            description="Sentence Case transforms pasted text on this device."
-            transform={(text, fields) => sentenceCase(text, fields)}
+            description="Convert text to Sentence case, capitalising the first letter of each sentence and the pronoun I."
+            mode="sentence"
+            filename="sentence-case.txt"
+            placeholder="Type or paste text to convert to Sentence case"
         />
     );
 }

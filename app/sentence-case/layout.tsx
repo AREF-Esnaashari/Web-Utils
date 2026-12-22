@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/sentence-case",
-    title: "Sentence Case",
-    description: "Sentence Case runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "Sentence Case Converter",
+    description: "Convert text to Sentence case, capitalising the first letter of each sentence and the pronoun I. Free, private and runs entirely in your browser.",
     keywords: [
         "sentence case",
         "sentence",
@@ -20,11 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Sentence Case",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Capitalise the first letter of every sentence and line",
+        "Keeps acronyms and mixed-case words such as NASA and iPhone",
+        "Live output while you type, with copy and .txt download",
+        "Unicode aware: accents, ß, Greek and Cyrillic convert correctly",
+        "Runs entirely in your browser; text never leaves your device",
     ],
 };
 
