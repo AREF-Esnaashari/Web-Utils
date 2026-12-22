@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/extract-urls",
-    title: "Extract Urls",
-    description: "Extract Urls runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "Extract URLs",
+    description: "Pull every link out of text, with options to dedupe, sort, strip query strings or list domains only. Free, private and runs in your browser.",
     keywords: [
         "extract urls",
         "extract",
@@ -20,9 +20,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Extract Urls",
+        "Finds http, https, ftp and www links",
+        "Dedupe, sort and strip queries",
+        "Copy or download the list",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
         "Nothing is uploaded",
         "Free, no signup",
     ],
