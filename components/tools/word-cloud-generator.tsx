@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { downloadBytes } from "@/lib/download";
 import { wordFrequencies } from "@/lib/interactive-helpers";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 const SCHEMES: Record<string, string[]> = {
     vivid: ["#2563eb", "#db2777", "#16a34a", "#d97706", "#7c3aed", "#0891b2"],
@@ -80,21 +81,11 @@ export function WordCloudGeneratorPage() {
                     </div>
                     <div className="space-y-1">
                         <Label htmlFor={`${id}-c`}>Colours</Label>
-                        <select id={`${id}-c`} className="block w-full rounded-md border bg-background p-2 text-sm" value={scheme} onChange={(e) => setScheme(e.target.value)}>
-                            {Object.keys(SCHEMES).map((k) => (
-                                <option key={k} value={k}>
-                                    {k[0].toUpperCase() + k.slice(1)}
-                                </option>
-                            ))}
-                        </select>
+                        <OptionSelect id={`${id}-c`} value={scheme} onValueChange={(v) => setScheme(v)} options={(Object.keys(SCHEMES) ?? []).map((k) => ({ value: String(k), label: String(k[0].toUpperCase() + k.slice(1)) }))} />
                     </div>
                     <div className="space-y-1">
                         <Label htmlFor={`${id}-s`}>Shape</Label>
-                        <select id={`${id}-s`} className="block w-full rounded-md border bg-background p-2 text-sm" value={shape} onChange={(e) => setShape(e.target.value)}>
-                            <option value="ellipse">Ellipse</option>
-                            <option value="square">Round</option>
-                            <option value="wide">Wide banner</option>
-                        </select>
+                        <OptionSelect id={`${id}-s`} value={shape} onValueChange={(v) => setShape(v)} options={[{ value: "ellipse", label: "Ellipse" }, { value: "square", label: "Round" }, { value: "wide", label: "Wide banner" }]} />
                     </div>
                     <div className="space-y-1">
                         <Label htmlFor={`${id}-x`}>Skip words</Label>

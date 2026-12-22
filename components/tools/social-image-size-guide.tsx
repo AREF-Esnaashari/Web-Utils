@@ -15,6 +15,7 @@ import {
     type FitStatus,
     type SocialPlatform,
 } from "@/lib/social-image-size-guide";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 const STATUS_TEXT: Record<FitStatus, string> = {
     ready: "Ready",
@@ -70,19 +71,7 @@ export function SocialImageSizeGuidePage() {
                 <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
                         <Label htmlFor="size-guide-platform">Platform</Label>
-                        <select
-                            id="size-guide-platform"
-                            className="block w-full rounded-md border bg-background p-2 text-sm text-foreground"
-                            value={platform}
-                            onChange={(e) => setPlatform(e.target.value as SocialPlatform | "all")}
-                        >
-                            <option value="all">All platforms</option>
-                            {SOCIAL_PLATFORMS.map((p) => (
-                                <option key={p} value={p}>
-                                    {p}
-                                </option>
-                            ))}
-                        </select>
+                        <OptionSelect value={platform} onValueChange={(v) => setPlatform(v as SocialPlatform | "all")} options={(SOCIAL_PLATFORMS ?? []).map((p) => ({ value: String(p), label: String(p) }))} />
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="size-guide-search">Search placements</Label>

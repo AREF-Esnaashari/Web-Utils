@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import type { FilterName, FilterParams, RgbaImage } from "@/lib/image/filters";
 import { processImage } from "@/lib/image/process";
 import { cn } from "@/lib/utils";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export interface ImageControl {
     id: string;
@@ -254,13 +255,7 @@ export function ImageFilterTool({
                                         {c.kind === "range" ? <span className="ml-2 font-normal text-muted-foreground">{v}</span> : null}
                                     </Label>
                                     {c.kind === "select" ? (
-                                        <select id={id} className={INPUT_CLASS} value={v} onChange={(e) => set(e.target.value)}>
-                                            {c.options?.map((o) => (
-                                                <option key={o.value} value={o.value}>
-                                                    {o.label}
-                                                </option>
-                                            ))}
-                                        </select>
+                                        <OptionSelect id={id} value={v} onValueChange={(v) => set(v)} options={c.options ?? []} />
                                     ) : c.kind === "color" ? (
                                         <div className="flex gap-2">
                                             <input type="color" aria-label={`${c.label} picker`} className="h-9 w-12 rounded border bg-background" value={/^#[0-9a-f]{6}$/i.test(v) ? v : "#000000"} onChange={(e) => set(e.target.value)} />
@@ -323,11 +318,7 @@ export function ImageFilterTool({
                             ) : (
                                 <div className="space-y-1">
                                     <Label htmlFor={`${baseId}-fmt`}>Format</Label>
-                                    <select id={`${baseId}-fmt`} className={INPUT_CLASS} value={format} onChange={(e) => setFormat(e.target.value as OutputFormat)}>
-                                        <option value="png">PNG (keeps transparency)</option>
-                                        <option value="jpeg">JPG</option>
-                                        <option value="webp">WebP</option>
-                                    </select>
+                                    <OptionSelect id={`${baseId}-fmt`} value={format} onValueChange={(v) => setFormat(v as OutputFormat)} options={[{ value: "png", label: "PNG (keeps transparency)" }, { value: "jpeg", label: "JPG" }, { value: "webp", label: "WebP" }]} />
                                 </div>
                             )}
                             {format !== "png" && format !== "ico" ? (

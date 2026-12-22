@@ -8,6 +8,7 @@ import { processAudio, synthesize, type AudioData, type AudioParams } from "@/li
 import { encodeWav } from "@/lib/video-converter";
 import { preparePcmForMp3, type Mp3BitrateKbps } from "@/lib/video-to-mp3";
 import { encodePcmToMp3 } from "@/lib/video-to-mp3/process";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export interface AudioControl {
     id: string;
@@ -200,13 +201,7 @@ export function AudioTool({
                                         {c.kind === "range" ? <span className="ml-2 font-normal text-muted-foreground">{v}</span> : null}
                                     </Label>
                                     {c.kind === "select" ? (
-                                        <select id={id} className={INPUT_CLASS} value={v} onChange={(e) => set(e.target.value)}>
-                                            {c.options?.map((o) => (
-                                                <option key={o.value} value={o.value}>
-                                                    {o.label}
-                                                </option>
-                                            ))}
-                                        </select>
+                                        <OptionSelect id={id} value={v} onValueChange={(v) => set(v)} options={c.options ?? []} />
                                     ) : c.kind === "text" ? (
                                         <input id={id} className={INPUT_CLASS} value={v} onChange={(e) => set(e.target.value)} />
                                     ) : (
@@ -247,21 +242,12 @@ export function AudioTool({
                         <div className="flex flex-wrap items-end gap-3">
                             <div className="space-y-1">
                                 <Label htmlFor={`${baseId}-fmt`}>Format</Label>
-                                <select id={`${baseId}-fmt`} className={INPUT_CLASS} value={format} onChange={(e) => setFormat(e.target.value as "wav" | "mp3")}>
-                                    <option value="wav">WAV (lossless)</option>
-                                    <option value="mp3">MP3</option>
-                                </select>
+                                <OptionSelect id={`${baseId}-fmt`} value={format} onValueChange={(v) => setFormat(v as "wav" | "mp3")} options={[{ value: "wav", label: "WAV (lossless)" }, { value: "mp3", label: "MP3" }]} />
                             </div>
                             {format === "mp3" ? (
                                 <div className="space-y-1">
                                     <Label htmlFor={`${baseId}-br`}>Bitrate</Label>
-                                    <select id={`${baseId}-br`} className={INPUT_CLASS} value={bitrate} onChange={(e) => setBitrate(Number(e.target.value))}>
-                                        {[128, 192, 256, 320].map((b) => (
-                                            <option key={b} value={b}>
-                                                {b} kbps
-                                            </option>
-                                        ))}
-                                    </select>
+                                    <OptionSelect id={`${baseId}-br`} value={String(bitrate)} onValueChange={(v) => setBitrate(Number(v))} options={[128, 192, 256, 320].map((b) => ({ value: String(b), label: `${b} kbps` }))} />
                                 </div>
                             ) : null}
                             <button type="button" className={`${BUTTON_CLASS} font-medium`} disabled={busy} onClick={() => void download()}>

@@ -4,6 +4,7 @@ import { useId, useMemo, useState } from "react";
 import { ToolFrame } from "@/components/tool-kit/frame";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export interface TwoInputOption {
     id: string;
@@ -113,13 +114,7 @@ export function TwoInputTool({
                                 <div key={option.id} className="space-y-1">
                                     <Label htmlFor={id}>{option.label}</Label>
                                     {option.kind === "select" ? (
-                                        <select id={id} className={INPUT_CLASS} value={values[option.id]} onChange={(e) => setValues((v) => ({ ...v, [option.id]: e.target.value }))}>
-                                            {option.options?.map((o) => (
-                                                <option key={o.value} value={o.value}>
-                                                    {o.label}
-                                                </option>
-                                            ))}
-                                        </select>
+                                        <OptionSelect id={id} value={values[option.id]} onValueChange={(next) => setValues((cur) => ({ ...cur, [option.id]: next }))} options={option.options ?? []} />
                                     ) : (
                                         <input id={id} className={INPUT_CLASS} value={values[option.id]} onChange={(e) => setValues((v) => ({ ...v, [option.id]: e.target.value }))} />
                                     )}

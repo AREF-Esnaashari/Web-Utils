@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ToolFrame } from "@/components/tool-kit/frame";
 import { Label } from "@/components/ui/label";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 const KEYS = "awsedftgyhujkolp;'".split("");
 const NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
@@ -94,12 +95,7 @@ export function VirtualPianoPage() {
                     </div>
                     <div className="space-y-1">
                         <Label htmlFor="pn-wave">Sound</Label>
-                        <select id="pn-wave" className="rounded-md border bg-background p-1.5" value={wave} onChange={(e) => setWave(e.target.value as OscillatorType)}>
-                            <option value="triangle">Soft</option>
-                            <option value="sine">Pure</option>
-                            <option value="square">Retro</option>
-                            <option value="sawtooth">Bright</option>
-                        </select>
+                        <OptionSelect id={"pn-wave"} value={wave} onValueChange={(v) => setWave(v as OscillatorType)} options={[{ value: "triangle", label: "Soft" }, { value: "sine", label: "Pure" }, { value: "square", label: "Retro" }, { value: "sawtooth", label: "Bright" }]} />
                     </div>
                     <div className="space-y-1">
                         <Label htmlFor="pn-vol">Volume</Label>

@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { downloadBytes } from "@/lib/download";
 import { LABEL_TEMPLATES, labelSheetPdf } from "@/lib/pdf/labels";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 const SELECT = "block w-full rounded-md border bg-background p-2 text-sm";
 
@@ -41,13 +42,7 @@ export function LabelSheetPrinterPage() {
                 <div className="grid gap-3 sm:grid-cols-2">
                     <div className="space-y-1">
                         <Label htmlFor={`${id}-tpl`}>Template</Label>
-                        <select id={`${id}-tpl`} className={SELECT} value={template} onChange={(e) => setTemplate(e.target.value)}>
-                            {Object.entries(LABEL_TEMPLATES).map(([k, t]) => (
-                                <option key={k} value={k}>
-                                    {t.label}
-                                </option>
-                            ))}
-                        </select>
+                        <OptionSelect id={`${id}-tpl`} value={template} onValueChange={(v) => setTemplate(v)} options={(Object.entries(LABEL_TEMPLATES) ?? []).map(([k, t]) => ({ value: String(k), label: String(t.label) }))} />
                     </div>
                     <div className="space-y-1">
                         <Label htmlFor={`${id}-skip`}>Skip used labels at the start</Label>

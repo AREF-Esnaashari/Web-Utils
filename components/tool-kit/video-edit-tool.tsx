@@ -7,6 +7,7 @@ import { OperationStatus, type OperationPhase } from "@/components/tool-kit/oper
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import type { VideoParams } from "@/lib/video/edit";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export interface VideoControl {
     id: string;
@@ -163,13 +164,7 @@ export function VideoEditTool({
                                     {c.kind === "range" ? <span className="ml-2 font-normal text-muted-foreground">{v}</span> : null}
                                 </Label>
                                 {c.kind === "select" ? (
-                                    <select id={id} className={INPUT_CLASS} value={v} onChange={(e) => set(e.target.value)}>
-                                        {(c.options ?? []).map((o) => (
-                                            <option key={o.value} value={o.value}>
-                                                {o.label}
-                                            </option>
-                                        ))}
-                                    </select>
+                                    <OptionSelect id={id} value={v} onValueChange={(v) => set(v)} options={c.options ?? []} />
                                 ) : c.kind === "color" ? (
                                     <input id={id} type="color" className="h-9 w-16 rounded border bg-background" value={v} onChange={(e) => set(e.target.value)} />
                                 ) : c.kind === "range" ? (
@@ -183,10 +178,7 @@ export function VideoEditTool({
                     })}
                     <div className="space-y-1">
                         <Label htmlFor={`${baseId}-format`}>Output</Label>
-                        <select id={`${baseId}-format`} className={INPUT_CLASS} value={values.format} onChange={(e) => setValues((cur) => ({ ...cur, format: e.target.value }))}>
-                            <option value="mp4">MP4 (falls back to WebM)</option>
-                            <option value="webm">WebM</option>
-                        </select>
+                        <OptionSelect id={`${baseId}-format`} value={values.format} onValueChange={(v) => setValues((cur) => ({ ...cur, format: v }))} options={[{ value: "mp4", label: "MP4 (falls back to WebM)" }, { value: "webm", label: "WebM" }]} />
                     </div>
                 </div>
 

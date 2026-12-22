@@ -5,6 +5,7 @@ import { ToolFrame } from "@/components/tool-kit/frame";
 import { Label } from "@/components/ui/label";
 import { declarationsToStyle, type CssGeneratorResult } from "@/lib/css-generators";
 import { cn } from "@/lib/utils";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export interface CssPreviewField {
     id: string;
@@ -95,13 +96,7 @@ export function CssPreviewTool({
                                     {field.kind === "number" && field.max !== undefined ? <span className="ml-2 font-normal text-muted-foreground">{value}</span> : null}
                                 </Label>
                                 {field.kind === "select" ? (
-                                    <select id={id} className={INPUT_CLASS} value={value} onChange={(e) => update(field.id, e.target.value)}>
-                                        {field.options?.map((o) => (
-                                            <option key={o.value} value={o.value}>
-                                                {o.label}
-                                            </option>
-                                        ))}
-                                    </select>
+                                    <OptionSelect id={id} value={value} onValueChange={(v) => update(field.id, v)} options={field.options ?? []} />
                                 ) : field.kind === "color" ? (
                                     <div className="flex gap-2">
                                         <input

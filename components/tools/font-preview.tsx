@@ -4,6 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { ToolFrame } from "@/components/tool-kit/frame";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 const STACKS = ["system-ui, sans-serif", "Arial, Helvetica, sans-serif", "Georgia, serif", '"Times New Roman", serif', '"Segoe UI", Roboto, sans-serif', "Verdana, sans-serif", '"Trebuchet MS", sans-serif', '"Courier New", monospace', "ui-monospace, Menlo, Consolas, monospace", '"Comic Sans MS", cursive', "Impact, sans-serif", "Palatino, serif"];
 const SIZES = [12, 16, 20, 28, 40, 64];
@@ -56,13 +57,7 @@ export function FontPreviewPage() {
                     <div className="flex items-end gap-3">
                         <div className="space-y-1">
                             <Label htmlFor={`${id}-w`}>Weight</Label>
-                            <select id={`${id}-w`} className="rounded-md border bg-background p-2 text-sm" value={weight} onChange={(e) => setWeight(e.target.value)}>
-                                {[100, 200, 300, 400, 500, 600, 700, 800, 900].map((w) => (
-                                    <option key={w} value={w}>
-                                        {w}
-                                    </option>
-                                ))}
-                            </select>
+                            <OptionSelect id={`${id}-w`} value={weight} onValueChange={(v) => setWeight(v)} options={[100, 200, 300, 400, 500, 600, 700, 800, 900].map((w) => ({ value: String(w), label: String(w) }))} />
                         </div>
                         <label className="flex items-center gap-1 pb-2 text-sm">
                             <input type="checkbox" checked={italic} onChange={(e) => setItalic(e.target.checked)} /> Italic

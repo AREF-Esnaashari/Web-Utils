@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useI18n } from "@/components/layout/locale-provider";
 import { ToolFrame } from "@/components/tool-kit/frame";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export interface FormToolField {
     id: string;
@@ -61,18 +62,7 @@ export function FormTool({
                     <div key={field.id} className="space-y-2">
                         <Label htmlFor={`tool-${field.id}`}>{field.label}</Label>
                         {field.type === "select" ? (
-                            <select
-                                id={`tool-${field.id}`}
-                                className={SELECT_CLASS}
-                                value={values[field.id] ?? ""}
-                                onChange={(event) => setValues((current) => ({ ...current, [field.id]: event.target.value }))}
-                            >
-                                {(field.options ?? []).map((option) => (
-                                    <option key={option.value} value={option.value}>
-                                        {option.label}
-                                    </option>
-                                ))}
-                            </select>
+                            <OptionSelect id={`tool-${field.id}`} value={values[field.id] ?? ""} onValueChange={(v) => setValues((current) => ({ ...current, [field.id]: v }))} options={field.options ?? []} />
                         ) : field.type === "textarea" ? (
                             <Textarea
                                 id={`tool-${field.id}`}

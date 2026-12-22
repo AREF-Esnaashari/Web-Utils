@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ToolFrame } from "@/components/tool-kit/frame";
 import { htmlFormatter } from "@/lib/tools/developer";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 const SAMPLE_HTML = "<div><h1>Hello</h1><p>Formatted <b>HTML</b>, indented in your browser.</p></div>";
 
@@ -92,18 +93,7 @@ export function HtmlFormatterPage() {
                 <div className="flex flex-wrap items-end gap-3">
                     <div className="space-y-2">
                         <Label htmlFor="html-formatter-indent">Indent</Label>
-                        <select
-                            id="html-formatter-indent"
-                            value={indent}
-                            onChange={(event) => setIndent(event.target.value)}
-                            className="h-10 rounded-md border border-input bg-background px-3 text-sm"
-                        >
-                            {INDENT_OPTIONS.map((option) => (
-                                <option key={option.value} value={option.value}>
-                                    {option.label}
-                                </option>
-                            ))}
-                        </select>
+                        <OptionSelect value={indent} onValueChange={(v) => setIndent(v)} options={(INDENT_OPTIONS) ?? []} />
                     </div>
                     <Button type="button" onClick={format}>
                         <Braces className="size-4" />

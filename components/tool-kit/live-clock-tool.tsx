@@ -4,6 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { ToolFrame } from "@/components/tool-kit/frame";
 import { Label } from "@/components/ui/label";
 import { COMMON_ZONES, formatOffset, isDaylightSaving, isValidZone, zoneTime, type ZoneTime } from "@/lib/clock-tools";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 const INPUT_CLASS =
     "block w-full rounded-md border bg-background p-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -113,13 +114,7 @@ export function LiveClockTool({
                             <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr_auto] sm:items-end">
                                 <div className="space-y-1">
                                     <Label htmlFor={`${baseId}-zone`}>Add a city</Label>
-                                    <select id={`${baseId}-zone`} className={INPUT_CLASS} value={choice} onChange={(e) => setChoice(e.target.value)}>
-                                        {COMMON_ZONES.map((c) => (
-                                            <option key={c.zone} value={c.zone}>
-                                                {c.label}
-                                            </option>
-                                        ))}
-                                    </select>
+                                    <OptionSelect id={`${baseId}-zone`} value={choice} onValueChange={(v) => setChoice(v)} options={(COMMON_ZONES ?? []).map((c) => ({ value: String(c.zone), label: String(c.label) }))} />
                                 </div>
                                 <button type="button" className={BUTTON_CLASS} onClick={() => add(choice)}>
                                     Add

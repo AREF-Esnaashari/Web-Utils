@@ -5,6 +5,7 @@ import { ToolFrame } from "@/components/tool-kit/frame";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { downloadBytes } from "@/lib/download";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 const FONTS = ['"Brush Script MT", "Segoe Script", cursive', '"Lucida Handwriting", "Apple Chancery", cursive', '"Segoe Print", "Bradley Hand", cursive', 'Georgia, "Times New Roman", serif'];
 
@@ -94,13 +95,7 @@ export function SignatureGeneratorPage() {
                             </div>
                             <div className="space-y-1">
                                 <Label htmlFor="sg-font">Style</Label>
-                                <select id="sg-font" className="rounded-md border bg-background p-2 text-sm" value={font} onChange={(e) => setFont(e.target.value)}>
-                                    {FONTS.map((f, i) => (
-                                        <option key={f} value={f}>
-                                            Style {i + 1}
-                                        </option>
-                                    ))}
-                                </select>
+                                <OptionSelect id={"sg-font"} value={font} onValueChange={(v) => setFont(v)} options={FONTS.map((f, i) => ({ value: f, label: `Style ${i + 1}` }))} />
                             </div>
                         </>
                     )}

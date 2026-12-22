@@ -5,6 +5,7 @@ import { ToolFrame } from "@/components/tool-kit/frame";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { buildSitemapXml, type ChangeFreq } from "@/lib/sitemap-xml-generator";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 const CHANGEFREQ_OPTIONS: Array<{ value: ChangeFreq; label: string }> = [
     { value: "", label: "None" },
@@ -76,16 +77,7 @@ export function SitemapXmlGeneratorPage() {
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="sitemap-changefreq">Change frequency</Label>
-                        <select
-                            id="sitemap-changefreq"
-                            className="block w-full rounded-md border bg-background p-2 text-sm text-foreground"
-                            value={changefreq}
-                            onChange={(e) => setChangefreq(e.target.value as ChangeFreq)}
-                        >
-                            {CHANGEFREQ_OPTIONS.map((opt) => (
-                                <option key={opt.label} value={opt.value}>{opt.label}</option>
-                            ))}
-                        </select>
+                        <OptionSelect value={changefreq} onValueChange={(v) => setChangefreq(v as ChangeFreq)} options={(CHANGEFREQ_OPTIONS) ?? []} />
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="sitemap-priority">Priority (0.0 – 1.0)</Label>

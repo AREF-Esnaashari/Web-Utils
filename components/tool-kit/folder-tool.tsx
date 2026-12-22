@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { downloadBytes } from "@/lib/download";
 import { folderSizes, folderTree, formatSize, type PathSize } from "@/lib/file-bytes";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 type Mode = "tree" | "sizes" | "overview";
 
@@ -62,10 +63,7 @@ export function FolderTool({ name, description, mode }: { name: string; descript
                                 <label className="flex items-center gap-1">
                                     <input type="checkbox" checked={sizes} onChange={(e) => setSizes(e.target.checked)} /> Sizes
                                 </label>
-                                <select aria-label="Line style" className="rounded-md border bg-background p-1.5" value={style} onChange={(e) => setStyle(e.target.value)}>
-                                    <option value="unicode">├── lines</option>
-                                    <option value="ascii">|-- ASCII</option>
-                                </select>
+                                <OptionSelect aria-label="Line style" value={style} onValueChange={(v) => setStyle(v)} options={[{ value: "unicode", label: "├── lines" }, { value: "ascii", label: "|-- ASCII" }]} />
                             </div>
                         </>
                     ) : null}

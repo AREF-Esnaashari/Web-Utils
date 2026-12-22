@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { downloadBytes } from "@/lib/download";
 import { VAT_COUNTRIES, validateVatList, vatResultsToCsv, type VatResult } from "@/lib/vat-number";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 function statusLabel(r: VatResult): string {
     if (!r.formatValid) return "Invalid format";
@@ -47,19 +48,7 @@ export function VatNumberValidatorPage() {
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="vat-country">Country for numbers without a prefix</Label>
-                        <select
-                            id="vat-country"
-                            className="block w-full rounded-md border bg-background p-2 text-sm text-foreground"
-                            value={country}
-                            onChange={(e) => setCountry(e.target.value)}
-                        >
-                            <option value="">Detect from prefix</option>
-                            {VAT_COUNTRIES.map((c) => (
-                                <option key={c.code} value={c.code}>
-                                    {c.code} – {c.name}
-                                </option>
-                            ))}
-                        </select>
+                        <OptionSelect id={"vat-country"} value={country} onValueChange={(v) => setCountry(v)} options={(VAT_COUNTRIES ?? []).map((c) => ({ value: String(c.code), label: String("" + c.code + " – " + c.name + "") }))} />
                     </div>
                 </div>
 

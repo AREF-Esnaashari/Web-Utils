@@ -15,6 +15,7 @@ import {
     type SplitStrategy,
     type ThreadPlatform,
 } from "@/lib/thread-splitter";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 const SELECT_CLASS =
     "block w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -169,30 +170,12 @@ export function ThreadSplitterPage() {
 
                     <div className="space-y-1.5">
                         <Label htmlFor="thread-numbering">Post numbering</Label>
-                        <select
-                            id="thread-numbering"
-                            value={numbering}
-                            onChange={(e) => setNumbering(e.target.value as NumberingPosition)}
-                            className={SELECT_CLASS}
-                        >
-                            <option value="end">At end (1/N)</option>
-                            <option value="start">At start (1/N)</option>
-                            <option value="none">No numbering</option>
-                        </select>
+                        <OptionSelect id={"thread-numbering"} value={numbering} onValueChange={(v) => setNumbering(v as NumberingPosition)} options={[{ value: "end", label: "At end (1/N)" }, { value: "start", label: "At start (1/N)" }, { value: "none", label: "No numbering" }]} />
                     </div>
 
                     <div className="space-y-1.5">
                         <Label htmlFor="thread-strategy">Split mode</Label>
-                        <select
-                            id="thread-strategy"
-                            value={strategy}
-                            onChange={(e) => setStrategy(e.target.value as SplitStrategy)}
-                            className={SELECT_CLASS}
-                        >
-                            <option value="smart">Smart (sentences + ---)</option>
-                            <option value="paragraph">New post per paragraph</option>
-                            <option value="manual">Manual --- markers only</option>
-                        </select>
+                        <OptionSelect id={"thread-strategy"} value={strategy} onValueChange={(v) => setStrategy(v as SplitStrategy)} options={[{ value: "smart", label: "Smart (sentences + ---)" }, { value: "paragraph", label: "New post per paragraph" }, { value: "manual", label: "Manual --- markers only" }]} />
                     </div>
                 </div>
 

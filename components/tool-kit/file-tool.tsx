@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { downloadBytes } from "@/lib/download";
 import { useI18n } from "@/components/layout/locale-provider";
 import { ToolFrame } from "@/components/tool-kit/frame";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export interface FileToolField {
     id: string;
@@ -97,18 +98,7 @@ export function FileTool({
                     <div key={field.id} className="space-y-2">
                         <Label htmlFor={`tool-${field.id}`}>{field.label}</Label>
                         {field.type === "select" ? (
-                            <select
-                                id={`tool-${field.id}`}
-                                className="block h-9 w-full rounded-md border bg-background px-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                                value={extra[field.id] ?? field.options?.[0]?.value ?? ""}
-                                onChange={(event) => setExtra((current) => ({ ...current, [field.id]: event.target.value }))}
-                            >
-                                {(field.options ?? []).map((option) => (
-                                    <option key={option.value} value={option.value}>
-                                        {option.label}
-                                    </option>
-                                ))}
-                            </select>
+                            <OptionSelect id={`tool-${field.id}`} value={extra[field.id] ?? field.options?.[0]?.value ?? ""} onValueChange={(v) => setExtra((current) => ({ ...current, [field.id]: v }))} options={field.options ?? []} />
                         ) : (
                             <Input
                                 id={`tool-${field.id}`}
