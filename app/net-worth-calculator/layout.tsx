@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/net-worth-calculator",
     title: "Net Worth Calculator",
-    description: "Net Worth Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Add up assets and liabilities to calculate your net worth. Free, private and runs in your browser with no signup.",
     keywords: [
         "net worth calculator",
         "net",
@@ -21,10 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Net Worth Calculator",
+        "Itemised assets and liabilities",
+        "Net worth",
+        "Debt-to-asset ratio",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

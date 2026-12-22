@@ -1,15 +1,32 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { netWorthCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateNetWorth } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "assets",
+        label: "Assets",
+        defaultValue: "Savings: 15000\nRetirement: 40000\nHome: 300000",
+        kind: "textarea",
+        hint: "One per line, as \"Name: amount\" or just the amount."
+    },
+    {
+        id: "liabilities",
+        label: "Liabilities",
+        defaultValue: "Mortgage: 220000\nCar loan: 8000",
+        kind: "textarea",
+        hint: "One per line, as \"Name: amount\" or just the amount."
+    }
+];
 
 export function NetWorthCalculatorPage() {
     return (
-        <FormTool
+        <CalculatorTool
             name="Net Worth Calculator"
-            description="Net Worth Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => netWorthCalculator(fields)}
+            description="Add up assets and liabilities to calculate your net worth."
+            fields={FIELDS}
+            compute={calculateNetWorth}
         />
     );
 }
