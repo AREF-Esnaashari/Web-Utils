@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/rounding-calculator",
     title: "Rounding Calculator",
-    description: "Rounding Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Round a number to decimal places, the nearest ten, hundred, thousand or any multiple using half up, banker's rounding, ceiling, floor or truncation. Free, private and runs in your browser with no signup.",
     keywords: [
         "rounding calculator",
         "rounding",
@@ -20,10 +20,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Rounding Calculator",
+        "Decimal places, place values or any multiple",
+        "Seven rounding methods side by side",
+        "Exact decimal arithmetic (1.005 rounds correctly)",
+        "Shows the rounding difference",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

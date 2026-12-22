@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/significant-figures",
-    title: "Significant Figures",
-    description: "Significant Figures runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "Significant Figures Calculator",
+    description: "Count the significant figures in a number, see which digits count, and round to any number of significant figures. Free, private and runs in your browser with no signup.",
     keywords: [
         "significant figures",
         "significant",
@@ -20,10 +20,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Significant Figures",
+        "Counts sig figs with standard rules",
+        "Flags ambiguous trailing zeros",
+        "Rounds to N significant figures",
+        "Scientific notation of the result",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

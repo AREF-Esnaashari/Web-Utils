@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/fuel-cost-calculator",
     title: "Fuel Cost Calculator",
-    description: "Fuel Cost Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Work out fuel needed and trip cost from distance, fuel economy and fuel price, and split it between passengers. Free, private and runs in your browser with no signup.",
     keywords: [
         "fuel cost calculator",
         "fuel",
@@ -21,10 +21,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Fuel Cost Calculator",
+        "L/100 km, US MPG and UK MPG",
+        "One-way or round trip",
+        "Fuel needed and cost per distance",
+        "Split the cost per person",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

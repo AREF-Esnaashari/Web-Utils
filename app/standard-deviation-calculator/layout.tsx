@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/standard-deviation-calculator",
     title: "Standard Deviation Calculator",
-    description: "Standard Deviation Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Calculate sample or population standard deviation, variance, mean, standard error and coefficient of variation of a data set. Free, private and runs in your browser with no signup.",
     keywords: [
         "standard deviation calculator",
         "standard",
@@ -21,10 +21,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Transform tables and data with Standard Deviation Calculator",
+        "Sample (n − 1) and population (n)",
+        "Variance and sum of squares",
+        "Standard error of the mean",
+        "Coefficient of variation",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

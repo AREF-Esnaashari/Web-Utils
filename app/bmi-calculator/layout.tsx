@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/bmi-calculator",
     title: "BMI Calculator",
-    description: "BMI Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Calculate adult body mass index in metric or imperial units with the WHO weight category and your healthy weight range. Free, private and runs in your browser with no signup.",
     keywords: [
         "bmi calculator",
         "bmi",
@@ -20,10 +20,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with BMI Calculator",
+        "Metric (kg, cm) and imperial (lb, ft, in)",
+        "WHO adult BMI categories",
+        "Healthy weight range for your height",
+        "BMI Prime and weight to target",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/serp-snippet-preview",
-    title: "Serp Snippet Preview",
-    description: "Serp Snippet Preview runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "SERP Snippet Preview",
+    description: "Preview how a page title, URL and meta description appear in Google results on desktop and mobile, with pixel-width truncation. Free, private and runs in your browser.",
     keywords: [
         "serp snippet preview",
         "serp",
@@ -21,10 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Build social and marketing assets with Serp Snippet Preview",
+        "Desktop and mobile Google result previews",
+        "Pixel-width title and description truncation",
+        "Breadcrumb URL display",
+        "Length warnings and copy-ready meta tags",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
         "Free, no signup",
     ],
 };

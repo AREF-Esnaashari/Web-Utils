@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/electricity-cost-calculator",
     title: "Electricity Cost Calculator",
-    description: "Electricity Cost Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Estimate an appliance's energy use and running cost per day, month and year from its wattage, usage hours and price per kWh. Free, private and runs in your browser with no signup.",
     keywords: [
         "electricity cost calculator",
         "electricity",
@@ -21,10 +21,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Electricity Cost Calculator",
+        "Watts or kilowatts input",
+        "kWh per day and per period",
+        "Cost per day, month, year and hour",
+        "Multiple identical devices",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

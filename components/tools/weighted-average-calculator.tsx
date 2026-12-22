@@ -1,16 +1,25 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { weightedAverageCalculator } from "@/lib/tools/data";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateWeightedAverage } from "@/lib/weighted-average-calculator";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "pairs",
+        label: "Values and weights",
+        defaultValue: "85, 30%\n92, 20%\n78, 50%",
+        kind: "textarea",
+        hint: "One \"value, weight\" pair per line. Weights can be numbers or percentages; a missing weight counts as 1.",
+    },
+];
 
 export function WeightedAverageCalculatorPage() {
     return (
-        <FileTool
+        <CalculatorTool
             name="Weighted Average Calculator"
-            description="Weighted Average Calculator transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => weightedAverageCalculator(files, fields, text)}
+            description="Calculate the weighted mean of values such as grades or prices from value and weight pairs."
+            fields={FIELDS}
+            compute={calculateWeightedAverage}
         />
     );
 }

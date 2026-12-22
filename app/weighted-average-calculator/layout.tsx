@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/weighted-average-calculator",
     title: "Weighted Average Calculator",
-    description: "Weighted Average Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Calculate the weighted mean of grades, prices or scores from value and weight pairs, with weights as numbers or percentages. Free, private and runs in your browser with no signup.",
     keywords: [
         "weighted average calculator",
         "weighted",
@@ -21,10 +21,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Transform tables and data with Weighted Average Calculator",
+        "One value, weight pair per line",
+        "Weights as numbers or percentages",
+        "Sum of weights and products",
+        "Compare with the unweighted mean",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

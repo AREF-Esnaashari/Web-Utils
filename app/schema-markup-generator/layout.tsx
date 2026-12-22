@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/schema-markup-generator",
     title: "Schema Markup Generator",
-    description: "Schema Markup Generator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Generate valid JSON-LD structured data for articles, products, FAQs, organizations, breadcrumbs and events, with required-field checks. Free, private and runs in your browser.",
     keywords: [
         "schema markup generator",
         "schema",
@@ -21,10 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Build social and marketing assets with Schema Markup Generator",
+        "Article, Product, FAQPage, Organization, BreadcrumbList and Event",
+        "Required field and URL validation",
+        "Copy or download the JSON-LD script tag",
+        "Safe escaping for HTML embedding",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
         "Free, no signup",
     ],
 };

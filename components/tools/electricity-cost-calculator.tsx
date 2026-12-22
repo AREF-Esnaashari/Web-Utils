@@ -1,15 +1,33 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { electricityCostCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateElectricityCost } from "@/lib/electricity-cost-calculator";
+
+const FIELDS: CalculatorField[] = [
+    { id: "power", label: "Power rating", defaultValue: "1500" },
+    {
+        id: "powerUnit",
+        label: "Power unit",
+        defaultValue: "W",
+        kind: "select",
+        options: [
+            { value: "W", label: "Watts (W)" },
+            { value: "kW", label: "Kilowatts (kW)" },
+        ],
+    },
+    { id: "hours", label: "Hours used per day", defaultValue: "3" },
+    { id: "rate", label: "Price per kWh", defaultValue: "0.15", hint: "From your electricity bill, in your currency." },
+    { id: "quantity", label: "Number of devices", defaultValue: "1", hint: "Optional." },
+    { id: "days", label: "Days", defaultValue: "30", hint: "Billing period. Optional, defaults to 30." },
+];
 
 export function ElectricityCostCalculatorPage() {
     return (
-        <FormTool
+        <CalculatorTool
             name="Electricity Cost Calculator"
-            description="Electricity Cost Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => electricityCostCalculator(fields)}
+            description="Estimate energy use and running cost of an appliance per day, month and year from its wattage and your tariff."
+            fields={FIELDS}
+            compute={calculateElectricityCost}
         />
     );
 }

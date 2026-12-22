@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/average-calculator",
     title: "Average Calculator",
-    description: "Average Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Find the mean, median, mode, range, geometric mean and harmonic mean of a list of numbers. Free, private and runs in your browser with no signup.",
     keywords: [
         "average calculator",
         "average",
@@ -20,10 +20,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Transform tables and data with Average Calculator",
+        "Mean, median and mode",
+        "Sum, count, minimum, maximum and range",
+        "Geometric and harmonic mean",
+        "Paste comma, space or line separated numbers",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

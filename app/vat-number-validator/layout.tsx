@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/vat-number-validator",
     title: "VAT Number Validator",
-    description: "VAT Number Validator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Validate EU, UK, Swiss and Norwegian VAT numbers offline: country prefix, format and official check-digit algorithms, one or many at a time. Free and private.",
     keywords: [
         "vat number validator",
         "vat",
@@ -21,10 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with VAT Number Validator",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "31 countries including all EU states, UK, Switzerland and Norway",
+        "Format and check-digit validation",
+        "Bulk validation, one number per line",
+        "CSV export of results",
+        "Works offline, no network lookups",
         "Free, no signup",
     ],
 };

@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/scientific-notation",
-    title: "Scientific Notation",
-    description: "Scientific Notation runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "Scientific Notation Converter",
+    description: "Convert numbers between decimal, scientific, E and engineering notation, with SI prefixes and optional rounding to significant figures. Free, private and runs in your browser with no signup.",
     keywords: [
         "scientific notation",
         "scientific",
@@ -20,10 +20,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Scientific Notation",
+        "Decimal to scientific and back",
+        "E notation and engineering notation",
+        "SI prefix for the exponent",
+        "Round to significant figures",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

@@ -1,14 +1,24 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { extractMentions } from "@/lib/tools/text";
+import { TextExtractorTool, type ExtractorToggle } from "@/components/tool-kit/text-extractor-tool";
+import { extractMentionsFromText } from "@/lib/extract-mentions";
+
+const TOGGLES: ExtractorToggle[] = [
+    { id: "includeSymbol", label: "Keep the @ symbol", defaultValue: true },
+    { id: "lowercase", label: "Lowercase handles", defaultValue: false },
+];
 
 export function ExtractMentionsPage() {
     return (
-        <TextTool
+        <TextExtractorTool
             name="Extract Mentions"
-            description="Extract Mentions transforms pasted text on this device."
-            transform={(text, fields) => extractMentions(text, fields)}
+            description="Pull every @mention out of tweets, comments or chat logs, count repeats and copy or download the handles. Email addresses are ignored. Nothing leaves this tab."
+            noun={["mention", "mentions"]}
+            placeholder={"Paste text containing @mentions, for example:\nThanks @jane_doe and @web.utils for the help!"}
+            filename="extract-mentions.txt"
+            toggles={TOGGLES}
+            sortLabels={{ asc: "A to Z", desc: "Z to A" }}
+            extract={extractMentionsFromText}
         />
     );
 }

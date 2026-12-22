@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/ohms-law",
-    title: "Ohms Law",
-    description: "Ohms Law runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "Ohm's Law Calculator",
+    description: "Enter any two of voltage, current, resistance and power to calculate the other two with Ohm's law. Free, private and runs in your browser with no signup.",
     keywords: [
         "ohms law",
         "ohms",
@@ -20,10 +20,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Ohms Law",
+        "Solve from any two of V, I, R and P",
+        "Automatic SI prefixes (mA, kΩ, µW)",
+        "Power formula included",
+        "Formulas shown",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

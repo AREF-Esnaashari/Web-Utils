@@ -1,16 +1,25 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { averageCalculator } from "@/lib/tools/data";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateAverage } from "@/lib/average-calculator";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "values",
+        label: "Numbers",
+        defaultValue: "12, 15, 18, 15, 22, 30",
+        kind: "textarea",
+        hint: "Separate with commas, spaces or new lines. Paste a spreadsheet column directly.",
+    },
+];
 
 export function AverageCalculatorPage() {
     return (
-        <FileTool
+        <CalculatorTool
             name="Average Calculator"
-            description="Average Calculator transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => averageCalculator(files, fields, text)}
+            description="Find the mean, median, mode, range, geometric and harmonic mean of a list of numbers."
+            fields={FIELDS}
+            compute={calculateAverage}
         />
     );
 }

@@ -1,15 +1,43 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { fuelCostCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateFuelCost } from "@/lib/fuel-cost-calculator";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "units",
+        label: "Units",
+        defaultValue: "metric",
+        kind: "select",
+        options: [
+            { value: "metric", label: "Kilometres, L/100 km, price per litre" },
+            { value: "us", label: "Miles, US MPG, price per gallon" },
+            { value: "uk", label: "Miles, UK MPG, price per litre" },
+        ],
+    },
+    { id: "distance", label: "Distance (one way)", defaultValue: "250" },
+    { id: "economy", label: "Fuel economy", defaultValue: "6.5", hint: "L/100 km for metric, miles per gallon otherwise." },
+    { id: "price", label: "Fuel price", defaultValue: "1.80", hint: "Per litre, or per US gallon for US units." },
+    {
+        id: "trip",
+        label: "Trip",
+        defaultValue: "one",
+        kind: "select",
+        options: [
+            { value: "one", label: "One way" },
+            { value: "round", label: "Round trip" },
+        ],
+    },
+    { id: "people", label: "People sharing the cost", defaultValue: "1", hint: "Optional." },
+];
 
 export function FuelCostCalculatorPage() {
     return (
-        <FormTool
+        <CalculatorTool
             name="Fuel Cost Calculator"
-            description="Fuel Cost Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => fuelCostCalculator(fields)}
+            description="Work out fuel needed and trip cost from distance, fuel economy and price, split between passengers."
+            fields={FIELDS}
+            compute={calculateFuelCost}
         />
     );
 }
