@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/extract-numbers",
     title: "Extract Numbers",
-    description: "Extract Numbers runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Extract every number from text, including decimals, negatives and scientific notation, with sum and average. Free, private and runs in your browser.",
     keywords: [
         "extract numbers",
         "extract",
@@ -20,9 +20,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Extract Numbers",
+        "Decimals, negatives and separators",
+        "Numeric sort",
+        "Sum, min, max and average",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
         "Nothing is uploaded",
         "Free, no signup",
     ],
