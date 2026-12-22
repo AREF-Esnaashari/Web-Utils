@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/modulo-calculator",
     title: "Modulo Calculator",
-    description: "Modulo Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Calculate a mod n with floored, truncated and Euclidean conventions for any whole numbers. Free and runs in your browser.",
     keywords: [
         "modulo calculator",
         "modulo",
@@ -20,10 +20,9 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Modulo Calculator",
+        "Calculate a mod n with floored, truncated and Euclidean conventions for any whole numbers.",
+        "Updates as you type",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
         "Free, no signup",
     ],
 };

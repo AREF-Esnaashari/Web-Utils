@@ -1,15 +1,21 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { moduloCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateModulo } from "@/lib/math-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "a",
+        label: "Dividend (a)",
+        defaultValue: "-17"
+    },
+    {
+        id: "n",
+        label: "Divisor (n)",
+        defaultValue: "5"
+    }
+];
 
 export function ModuloCalculatorPage() {
-    return (
-        <FormTool
-            name="Modulo Calculator"
-            description="Modulo Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => moduloCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Modulo Calculator" description="Calculate a mod n with floored, truncated and Euclidean conventions for any whole numbers." fields={FIELDS} compute={calculateModulo} />;
 }
