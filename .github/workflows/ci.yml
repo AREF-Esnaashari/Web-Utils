@@ -29,6 +29,45 @@ jobs:
           fi
           echo "$HEAD -> $BASE is allowed."
 
+  # The app uses the committed wasm/pkg/ output, so the Node checks never compile
+  # Rust. This job makes Cargo changes (including Dependabot bumps) fail when the
+  # crates stop building or their tests break.
+  wasm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: wasm
+    env:
+      # SQLite (crates/sql) is C code compiled by cc for wasm32 and needs clang's WebAssembly backend.
+      CC_wasm32_unknown_unknown: clang
+      AR_wasm32_unknown_unknown: llvm-ar
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install clang and LLVM tools
+        run: sudo apt-get update && sudo apt-get install -y clang llvm
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+          rustup default stable
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            wasm/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('wasm/**/Cargo.toml') }}
+          restore-keys: ${{ runner.os }}-cargo-
+
+      - name: Rust tests
+        run: cargo test --workspace
+
+      - name: Build crates for wasm32
+        run: cargo build --workspace --target wasm32-unknown-unknown --release
+
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 20
