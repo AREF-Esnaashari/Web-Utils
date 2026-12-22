@@ -477,6 +477,7 @@ export const DEDICATED_CATALOG_PAGES = new Set([
     "barcode-generator",
     "secret-key-generator",
     "wifi-qr-code",
+    "qr-code-scanner",
     "passphrase-generator",
     "password-strength-checker",
     "password-generator",

@@ -9697,6 +9697,28 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/qr", "/barcode-generator", "/secret-key-generator"],
     },
 
+    "/qr-code-scanner": {
+        toolName: "QR Code Scanner",
+        pagePath: "/qr-code-scanner",
+        what: "QR Code Scanner decodes QR codes locally in your browser from live camera feeds, uploaded PNG/JPEG/WebP/SVG images, or clipboard screenshots. It feature-detects the native BarcodeDetector API and lazy-loads the ZXing QR decoder fallback (including inverted dark-mode QR codes), automatically parsing URLs, Wi-Fi credentials, otpauth 2FA URIs, vCards, Email, Phone, SMS, Geo coordinates, and JSON without uploading anything.",
+        steps: [
+            "Upload or drag-and-drop a PNG, JPEG, WebP, or SVG QR image, press Ctrl+V to paste a screenshot, or switch to Live Camera and click Start Camera.",
+            "Review the decoded payload, parsed structured fields (such as Wi-Fi SSID/password or safe HTTPS URL open action), and engine indicator.",
+            "Copy the full raw payload or individual parsed fields, optionally toggle in-memory session history, or click Scan Again / Stop Camera.",
+        ],
+        errors: [
+            { title: "No QR code found in image", description: "Make sure the three corner finder squares and quiet-zone margin are sharp, well-lit, and uncropped." },
+            { title: "Unsupported or oversized image file", description: "Choose or paste a non-empty PNG, JPEG, WebP, or SVG image under 20 MB." },
+            { title: "Camera access denied or insecure context", description: "Grant camera permission in browser site settings, check connected cameras, and run over HTTPS or localhost." },
+        ],
+        faqs: [
+            { question: "Does QR Code Scanner read inverted white-on-black QR codes?", answer: "Yes. When scanning uploaded or pasted images, the ZXing fallback automatically checks both standard dark-on-light and inverted light-on-dark QR codes." },
+            { question: "Which QR payload formats are parsed automatically?", answer: "HTTP/HTTPS links, Wi-Fi configurations (WIFI:), authenticator otpauth:// URIs, vCards, mailto:, tel:, sms:/smsto:, geo:, and JSON objects." },
+            { question: "Are scanned QR codes or camera frames uploaded?", answer: "No. Decoding, parsing, and optional session history run strictly in memory inside your browser tab." },
+        ],
+        relatedHrefs: ["/qr", "/wifi-qr-code", "/webcam-photo"],
+    },
+
     "/barcode-generator": {
         toolName: "Barcode Generator",
         pagePath: "/barcode-generator",
