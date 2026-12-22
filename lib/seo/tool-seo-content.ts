@@ -29,6 +29,294 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/trim-video": {
+        toolName: "Trim Video",
+        pagePath: "/trim-video",
+        what: "Cut a video to a start and end time.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Only the chosen range is played and recorded. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/crop-video","/rotate-flip-video"],
+    },
+    "/crop-video": {
+        toolName: "Crop Video",
+        pagePath: "/crop-video",
+        what: "Crop a video to 16:9, 9:16, 1:1, 4:5 or custom edges.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The chosen area of each frame is drawn to a canvas of that size. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/rotate-flip-video","/resize-video"],
+    },
+    "/rotate-flip-video": {
+        toolName: "Rotate Flip Video",
+        pagePath: "/rotate-flip-video",
+        what: "Rotate a video 90°, 180° or 270°, or mirror it.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each frame is rotated and flipped on a canvas, swapping width and height for quarter turns. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/resize-video","/mute-video"],
+    },
+    "/resize-video": {
+        toolName: "Resize Video",
+        pagePath: "/resize-video",
+        what: "Scale videos down to 1080p, 720p, 480p or 360p.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Frames are scaled so the longest side fits the chosen size, keeping the aspect ratio. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/mute-video","/video-volume-booster"],
+    },
+    "/mute-video": {
+        toolName: "Mute Video",
+        pagePath: "/mute-video",
+        what: "Remove the sound from a video.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Only the picture is recorded, so the output has no audio track. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/video-volume-booster","/video-speed-changer"],
+    },
+    "/video-volume-booster": {
+        toolName: "Video Volume Booster",
+        pagePath: "/video-volume-booster",
+        what: "Make a quiet video louder, or turn it down.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The audio runs through a Web Audio gain node; boosts pass a limiter at -1 dB so they do not clip. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/video-speed-changer","/video-looper"],
+    },
+    "/video-speed-changer": {
+        toolName: "Video Speed Changer",
+        pagePath: "/video-speed-changer",
+        what: "Speed up or slow down a video from 0.25× to 4×.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The video plays at the chosen rate while it is recorded; the browser keeps the voice pitch unless you turn that off." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/video-looper","/add-text-to-video"],
+    },
+    "/video-looper": {
+        toolName: "Video Looper",
+        pagePath: "/video-looper",
+        what: "Repeat a video or a section of it several times.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The section is played from the start again for each repeat and recorded as one continuous file." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/add-text-to-video","/compress-video"],
+    },
+    "/add-text-to-video": {
+        toolName: "Add Text To Video",
+        pagePath: "/add-text-to-video",
+        what: "Burn a caption or title into a video.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The text is drawn with an outline (and an optional box) on every frame before it is recorded. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/compress-video","/video-merger"],
+    },
+    "/compress-video": {
+        toolName: "Compress Video",
+        pagePath: "/compress-video",
+        what: "Make video files smaller by lowering the resolution and bitrate.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The video is re-encoded at the chosen size with a bitrate from the quality, or calculated from the target size. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/video-merger","/images-to-video"],
+    },
+    "/video-merger": {
+        toolName: "Video Merger",
+        pagePath: "/video-merger",
+        what: "Join several videos into one file.",
+        steps: [
+            "Choose the videos in order.",
+            "Pick the output resolution.",
+            "Press Render video and download the merged file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The videos play one after another onto one canvas the size of the first, with letterboxing for other shapes, and the sound is recorded too." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/images-to-video","/audiogram-video-maker"],
+    },
+    "/images-to-video": {
+        toolName: "Images To Video",
+        pagePath: "/images-to-video",
+        what: "Turn photos into a slideshow video with fades and music.",
+        steps: [
+            "Choose images in order, and optionally a music file.",
+            "Set the timing and size.",
+            "Press Render video and download it."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each image is drawn for the chosen time with a crossfade into the next, and an optional audio file plays underneath." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audiogram-video-maker","/trim-video"],
+    },
+    "/audiogram-video-maker": {
+        toolName: "Audiogram Video Maker",
+        pagePath: "/audiogram-video-maker",
+        what: "Turn audio into a video with animated level bars for social media.",
+        steps: [
+            "Choose an audio file, and optionally a background image.",
+            "Set the size, title and colours.",
+            "Press Render video and download it."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "An analyser node measures the frequency levels while the audio plays and they are drawn as bars, over an optional background image, then recorded with the sound." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/trim-video","/crop-video"],
+    },
+    "/video-frame-extractor": {
+        toolName: "Video Frame Extractor",
+        pagePath: "/video-frame-extractor",
+        what: "Save frames from a video as PNG or JPG images.",
+        steps: [
+            "Choose a video.",
+            "Pick which frames to save.",
+            "Download the images (or a ZIP for many)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser seeks to each time, draws the frame at full resolution on a canvas and encodes it." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/video-metadata","/video-thumbnail-grid"],
+    },
+    "/video-thumbnail-grid": {
+        toolName: "Video Thumbnail Grid",
+        pagePath: "/video-thumbnail-grid",
+        what: "Make a contact-sheet image of evenly spaced video frames.",
+        steps: [
+            "Choose a video.",
+            "Set the grid size.",
+            "Download the image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Frames are sampled evenly across the duration and drawn into a grid with their timestamps." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/video-frame-extractor","/video-metadata"],
+    },
+    "/video-metadata": {
+        toolName: "Video Metadata",
+        pagePath: "/video-metadata",
+        what: "Show duration, resolution, bitrate, container and codecs of a video file.",
+        steps: [
+            "Choose a video.",
+            "Press Run.",
+            "Read the report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "MP4 boxes or the WebM header are read from the file bytes for the container, codecs and creation date, and the browser reports duration and resolution." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/video-thumbnail-grid","/video-frame-extractor"],
+    },
     "/audio-tempo-changer": {
         toolName: "Audio Tempo Changer",
         pagePath: "/audio-tempo-changer",

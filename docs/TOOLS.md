@@ -873,6 +873,22 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Audio Spectrogram** (/audio-spectrogram): Render a spectrogram image showing frequencies over time. Processing stays in the browser.
 - **Audio To OPUS** (/audio-to-opus): Convert audio to small, high-quality Opus files. Processing stays in the browser.
 - **Audio Tag Editor** (/audio-tag-editor): Edit MP3 ID3 tags: title, artist, album, year, track, genre and cover art. Processing stays in the browser.
+- **Trim Video** (/trim-video): Cut a video to a start and end time. Processing stays in the browser.
+- **Crop Video** (/crop-video): Crop a video to 16:9, 9:16, 1:1, 4:5 or custom edges. Processing stays in the browser.
+- **Rotate Flip Video** (/rotate-flip-video): Rotate a video 90°, 180° or 270°, or mirror it. Processing stays in the browser.
+- **Resize Video** (/resize-video): Scale videos down to 1080p, 720p, 480p or 360p. Processing stays in the browser.
+- **Mute Video** (/mute-video): Remove the sound from a video. Processing stays in the browser.
+- **Video Volume Booster** (/video-volume-booster): Make a quiet video louder, or turn it down. Processing stays in the browser.
+- **Video Speed Changer** (/video-speed-changer): Speed up or slow down a video from 0.25× to 4×. Processing stays in the browser.
+- **Video Looper** (/video-looper): Repeat a video or a section of it several times. Processing stays in the browser.
+- **Add Text To Video** (/add-text-to-video): Burn a caption or title into a video. Processing stays in the browser.
+- **Compress Video** (/compress-video): Make video files smaller by lowering the resolution and bitrate. Processing stays in the browser.
+- **Video Merger** (/video-merger): Join several videos into one file. Processing stays in the browser.
+- **Images To Video** (/images-to-video): Turn photos into a slideshow video with fades and music. Processing stays in the browser.
+- **Audiogram Video Maker** (/audiogram-video-maker): Turn audio into a video with animated level bars for social media. Processing stays in the browser.
+- **Video Frame Extractor** (/video-frame-extractor): Save frames from a video as PNG or JPG images. Processing stays in the browser.
+- **Video Thumbnail Grid** (/video-thumbnail-grid): Make a contact-sheet image of evenly spaced video frames. Processing stays in the browser.
+- **Video Metadata** (/video-metadata): Show duration, resolution, bitrate, container and codecs of a video file. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.

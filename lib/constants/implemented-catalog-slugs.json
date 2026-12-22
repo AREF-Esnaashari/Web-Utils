@@ -655,5 +655,21 @@
   "audio-waveform-image",
   "audio-spectrogram",
   "audio-to-opus",
-  "audio-tag-editor"
+  "audio-tag-editor",
+  "trim-video",
+  "crop-video",
+  "rotate-flip-video",
+  "resize-video",
+  "mute-video",
+  "video-volume-booster",
+  "video-speed-changer",
+  "video-looper",
+  "add-text-to-video",
+  "compress-video",
+  "video-merger",
+  "images-to-video",
+  "audiogram-video-maker",
+  "video-frame-extractor",
+  "video-thumbnail-grid",
+  "video-metadata"
 ]
