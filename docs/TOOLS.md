@@ -703,6 +703,49 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Browser Info** (/browser-info): See your browser, screen, preferences and supported features. Nothing is sent anywhere. Processing stays in the browser.
 - **Keyboard Event Inspector** (/keyboard-event-inspector): Press any key to see its key, code, keyCode, location and modifiers. Processing stays in the browser.
 - **CSV Splitter** (/csv-splitter): Split a large CSV into smaller files by rows or number of parts. Processing stays in the browser.
+- **WebP To PNG** (/webp-to-png): Convert WebP images to PNG in your browser. Files stay on this device. Processing stays in the browser.
+- **WebP To JPG** (/webp-to-jpg): Convert WebP images to JPG in your browser. Files stay on this device. Processing stays in the browser.
+- **PNG To WebP** (/png-to-webp): Convert PNG images to WebP in your browser. Files stay on this device. Processing stays in the browser.
+- **PNG To JPG** (/png-to-jpg): Convert PNG images to JPG in your browser. Files stay on this device. Processing stays in the browser.
+- **JPG To WebP** (/jpg-to-webp): Convert JPG images to WebP in your browser. Files stay on this device. Processing stays in the browser.
+- **JPG To PNG** (/jpg-to-png): Convert JPG images to PNG in your browser. Files stay on this device. Processing stays in the browser.
+- **BMP To PNG** (/bmp-to-png): Convert BMP images to PNG in your browser. Files stay on this device. Processing stays in the browser.
+- **GIF To PNG** (/gif-to-png): Convert GIF images to PNG in your browser. Files stay on this device. Processing stays in the browser.
+- **GIF To JPG** (/gif-to-jpg): Convert GIF images to JPG in your browser. Files stay on this device. Processing stays in the browser.
+- **AVIF To PNG** (/avif-to-png): Convert AVIF images to PNG in your browser. Files stay on this device. Processing stays in the browser.
+- **AVIF To JPG** (/avif-to-jpg): Convert AVIF images to JPG in your browser. Files stay on this device. Processing stays in the browser.
+- **Image Converter** (/image-converter): Convert images between PNG, JPG and WebP in your browser. Processing stays in the browser.
+- **Grayscale Image** (/grayscale-image): Turn photos black and white with adjustable intensity. Processing stays in the browser.
+- **Sepia Filter** (/sepia-filter): Give photos a warm, antique sepia tone. Processing stays in the browser.
+- **Invert Colors** (/invert-colors): Invert the colours of an image to make a negative. Processing stays in the browser.
+- **Solarize Image** (/solarize-image): Apply a solarize effect that inverts bright tones. Processing stays in the browser.
+- **Posterize Image** (/posterize-image): Reduce an image to a few colour levels for a poster look. Processing stays in the browser.
+- **Threshold Image** (/threshold-image): Convert an image to pure black and white at a brightness threshold. Processing stays in the browser.
+- **Gamma Correction** (/gamma-correction): Brighten or darken midtones with gamma correction. Processing stays in the browser.
+- **Hue Shift** (/hue-shift): Rotate the colours of an image around the colour wheel. Processing stays in the browser.
+- **Colorize Image** (/colorize-image): Tint an image with any colour. Processing stays in the browser.
+- **Duotone Effect** (/duotone-effect): Map an image to two colours for a bold duotone look. Processing stays in the browser.
+- **Vignette Effect** (/vignette-effect): Darken the edges of a photo with a vignette. Processing stays in the browser.
+- **Film Grain** (/film-grain): Add natural film grain noise to a photo. Processing stays in the browser.
+- **Blur Image** (/blur-image): Blur an image with an adjustable radius. Processing stays in the browser.
+- **Sharpen Image** (/sharpen-image): Sharpen blurry photos with an unsharp mask. Processing stays in the browser.
+- **Emboss Effect** (/emboss-effect): Give an image a raised, embossed look. Processing stays in the browser.
+- **Edge Detection** (/edge-detection): Find edges in an image with the Sobel operator. Processing stays in the browser.
+- **Pixel Art Effect** (/pixel-art-effect): Turn a photo into retro pixel art. Processing stays in the browser.
+- **Photo To Sketch** (/photo-to-sketch): Turn a photo into a pencil sketch. Processing stays in the browser.
+- **Image Dithering** (/image-dithering): Dither images to a few colours with Floyd-Steinberg error diffusion. Processing stays in the browser.
+- **Image Filters** (/image-filters): Apply photo filter presets like vintage, warm, cool, noir and vivid. Processing stays in the browser.
+- **Make Image Square** (/make-image-square): Make any image square by padding or cropping. Processing stays in the browser.
+- **Rounded Corners** (/rounded-corners): Round the corners of an image with a transparent background. Processing stays in the browser.
+- **Image Rotator** (/image-rotator): Rotate images by 90, 180 or 270 degrees. Processing stays in the browser.
+- **Image Flipper** (/image-flipper): Flip images horizontally or vertically. Processing stays in the browser.
+- **Remove White Background** (/remove-white-background): Make the white background of an image transparent. Processing stays in the browser.
+- **Remove Solid Background** (/remove-solid-background): Remove a solid-colour background from an image. Processing stays in the browser.
+- **Replace Color** (/replace-color): Replace one colour in an image with another. Processing stays in the browser.
+- **Image To Base64** (/image-to-base64): Convert an image to a Base64 data URL, CSS, HTML or Markdown snippet. Processing stays in the browser.
+- **Image Dimensions** (/image-dimensions): Check an image's width, height, aspect ratio, megapixels and file size. Processing stays in the browser.
+- **Image Histogram** (/image-histogram): See the brightness and RGB histograms of an image and check its exposure. Processing stays in the browser.
+- **Image To ASCII** (/image-to-ascii): Convert a picture into ASCII art text. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.

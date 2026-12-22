@@ -1,16 +1,26 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { pixelArtEffect } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "size",
+        "label": "Pixel size",
+        "defaultValue": "10",
+        "kind": "range",
+        "min": 2,
+        "max": 64
+    },
+    {
+        "id": "levels",
+        "label": "Colour levels (0 = off)",
+        "defaultValue": "0",
+        "kind": "range",
+        "min": 0,
+        "max": 16
+    }
+];
 
 export function PixelArtEffectPage() {
-    return (
-        <FileTool
-            name="Pixel Art Effect"
-            description="Pixel Art Effect edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => pixelArtEffect(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Pixel Art Effect" description="Turn a photo into retro pixel art." controls={CONTROLS} filter="pixelate" />;
 }

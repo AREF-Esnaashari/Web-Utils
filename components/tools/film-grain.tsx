@@ -1,16 +1,32 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { filmGrain } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "amount",
+        "label": "Amount",
+        "defaultValue": "25",
+        "kind": "range",
+        "min": 0,
+        "max": 100
+    },
+    {
+        "id": "seed",
+        "label": "Seed",
+        "defaultValue": "7",
+        "kind": "range",
+        "min": 1,
+        "max": 999
+    },
+    {
+        "id": "mono",
+        "label": "Monochrome grain",
+        "defaultValue": "true",
+        "kind": "checkbox"
+    }
+];
 
 export function FilmGrainPage() {
-    return (
-        <FileTool
-            name="Film Grain"
-            description="Film Grain edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => filmGrain(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Film Grain" description="Add natural film grain noise to a photo." controls={CONTROLS} filter="film-grain" />;
 }

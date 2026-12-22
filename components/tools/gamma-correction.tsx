@@ -1,16 +1,19 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { gammaCorrection } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "gamma",
+        "label": "Gamma",
+        "defaultValue": "1.6",
+        "kind": "range",
+        "min": 0.2,
+        "max": 4,
+        "step": 0.05
+    }
+];
 
 export function GammaCorrectionPage() {
-    return (
-        <FileTool
-            name="Gamma Correction"
-            description="Gamma Correction edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => gammaCorrection(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Gamma Correction" description="Brighten or darken midtones with gamma correction." controls={CONTROLS} filter="gamma" />;
 }

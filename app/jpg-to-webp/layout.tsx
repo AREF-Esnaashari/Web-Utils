@@ -22,11 +22,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "MultimediaApplication",
     featureList: [
-        "Edit or convert images with JPG To WEBP",
+        "Convert JPG images to WebP in your browser. Files stay on this device",
+        "Updates as you type",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Inputs never leave your device",
+        "Free, no signup"
     ],
 };
 

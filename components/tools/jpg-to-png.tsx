@@ -1,16 +1,9 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { jpgToPng } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [];
 
 export function JpgToPngPage() {
-    return (
-        <FileTool
-            name="JPG To PNG"
-            description="JPG To PNG edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => jpgToPng(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="JPG To PNG" description="Convert JPG images to PNG in your browser. Files stay on this device." controls={CONTROLS} outputFormat="png" />;
 }

@@ -1,16 +1,12 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { imageHistogram } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+import { histogramReport } from "@/lib/image/filters";
+
+const CONTROLS: ImageControl[] = [];
+
+const report: NonNullable<Parameters<typeof ImageFilterTool>[0]["report"]> = (img) => histogramReport(img);
 
 export function ImageHistogramPage() {
-    return (
-        <FileTool
-            name="Image Histogram"
-            description="Image Histogram edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => imageHistogram(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Image Histogram" description="See the brightness and RGB histograms of an image and check its exposure." controls={CONTROLS} report={report} reportFile="image-histogram.txt" />;
 }

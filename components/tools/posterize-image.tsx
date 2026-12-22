@@ -1,16 +1,18 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { posterizeImage } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "levels",
+        "label": "Levels per channel",
+        "defaultValue": "4",
+        "kind": "range",
+        "min": 2,
+        "max": 16
+    }
+];
 
 export function PosterizeImagePage() {
-    return (
-        <FileTool
-            name="Posterize Image"
-            description="Posterize Image edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => posterizeImage(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Posterize Image" description="Reduce an image to a few colour levels for a poster look." controls={CONTROLS} filter="posterize" />;
 }

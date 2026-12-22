@@ -1,16 +1,22 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { duotoneEffect } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "dark",
+        "label": "Shadow colour",
+        "defaultValue": "#1e3a8a",
+        "kind": "color"
+    },
+    {
+        "id": "light",
+        "label": "Highlight colour",
+        "defaultValue": "#fbbf24",
+        "kind": "color"
+    }
+];
 
 export function DuotoneEffectPage() {
-    return (
-        <FileTool
-            name="Duotone Effect"
-            description="Duotone Effect edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => duotoneEffect(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Duotone Effect" description="Map an image to two colours for a bold duotone look." controls={CONTROLS} filter="duotone" />;
 }

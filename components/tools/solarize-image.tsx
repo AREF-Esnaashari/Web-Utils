@@ -1,16 +1,18 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { solarizeImage } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "threshold",
+        "label": "Threshold",
+        "defaultValue": "128",
+        "kind": "range",
+        "min": 0,
+        "max": 255
+    }
+];
 
 export function SolarizeImagePage() {
-    return (
-        <FileTool
-            name="Solarize Image"
-            description="Solarize Image edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => solarizeImage(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Solarize Image" description="Apply a solarize effect that inverts bright tones." controls={CONTROLS} filter="solarize" />;
 }

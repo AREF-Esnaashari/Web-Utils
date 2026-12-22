@@ -1,4 +1,5 @@
 import type { WorkerHandlerContext } from "@/lib/workers/tool-worker-handler";
+import { applyFilter, type FilterName, type FilterParams } from "@/lib/image/filters";
 
 export interface ImageAdjustments {
     brightness: number;
@@ -74,6 +75,14 @@ export type ImageJob =
           pixels: ArrayBuffer;
           size: number;
           angle: number;
+      }
+    | {
+          op: "filter";
+          width: number;
+          height: number;
+          pixels: ArrayBuffer;
+          filter: FilterName;
+          params: FilterParams;
       };
 
 export interface ImageJobResult {
@@ -548,6 +557,12 @@ export async function applyImageJob(job: ImageJob, ctx: WorkerHandlerContext): P
             const output = halftonePixels(width, height, pixels, size, angle);
             ctx?.reportProgress(1, "Halftone applied.", "filters");
             return { width, height, pixels: output };
+        }
+        case "filter": {
+            ctx?.reportProgress(0.1, "Applying filter…", "filters");
+            const out = applyFilter(job.filter, { width: job.width, height: job.height, pixels: pixelsOf(job.pixels) }, job.params);
+            ctx?.reportProgress(1, "Filter applied.", "filters");
+            return { width: out.width, height: out.height, pixels: asArrayBuffer(out.pixels) };
         }
     }
 }

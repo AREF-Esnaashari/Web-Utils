@@ -1,16 +1,24 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { embossEffect } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "strength",
+        "label": "Strength (%)",
+        "defaultValue": "100",
+        "kind": "range",
+        "min": 10,
+        "max": 300
+    },
+    {
+        "id": "gray",
+        "label": "Grey emboss",
+        "defaultValue": "true",
+        "kind": "checkbox"
+    }
+];
 
 export function EmbossEffectPage() {
-    return (
-        <FileTool
-            name="Emboss Effect"
-            description="Emboss Effect edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => embossEffect(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Emboss Effect" description="Give an image a raised, embossed look." controls={CONTROLS} filter="emboss" />;
 }

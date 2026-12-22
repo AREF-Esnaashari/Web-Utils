@@ -1,16 +1,24 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { removeSolidBackground } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "color",
+        "label": "Background colour",
+        "defaultValue": "#ffffff",
+        "kind": "color"
+    },
+    {
+        "id": "tolerance",
+        "label": "Tolerance (%)",
+        "defaultValue": "15",
+        "kind": "range",
+        "min": 1,
+        "max": 60
+    }
+];
 
 export function RemoveSolidBackgroundPage() {
-    return (
-        <FileTool
-            name="Remove Solid Background"
-            description="Remove Solid Background edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => removeSolidBackground(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Remove Solid Background" description="Remove a solid-colour background from an image." controls={CONTROLS} filter="remove-color" />;
 }

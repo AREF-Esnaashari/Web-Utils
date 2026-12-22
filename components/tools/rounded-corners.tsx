@@ -1,16 +1,18 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { roundedCorners } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "radius",
+        "label": "Corner radius (%)",
+        "defaultValue": "15",
+        "kind": "range",
+        "min": 0,
+        "max": 100
+    }
+];
 
 export function RoundedCornersPage() {
-    return (
-        <FileTool
-            name="Rounded Corners"
-            description="Rounded Corners edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => roundedCorners(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Rounded Corners" description="Round the corners of an image with a transparent background." controls={CONTROLS} filter="rounded-corners" />;
 }

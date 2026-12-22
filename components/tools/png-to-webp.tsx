@@ -1,16 +1,9 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { pngToWebp } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [];
 
 export function PngToWebpPage() {
-    return (
-        <FileTool
-            name="PNG To WEBP"
-            description="PNG To WEBP edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => pngToWebp(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="PNG To WebP" description="Convert PNG images to WebP in your browser. Files stay on this device." controls={CONTROLS} outputFormat="webp" />;
 }

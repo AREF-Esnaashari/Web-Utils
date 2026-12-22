@@ -1,16 +1,9 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { gifToPng } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [];
 
 export function GifToPngPage() {
-    return (
-        <FileTool
-            name="GIF To PNG"
-            description="GIF To PNG edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => gifToPng(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="GIF To PNG" description="Convert GIF images to PNG in your browser. Files stay on this device." controls={CONTROLS} outputFormat="png" />;
 }

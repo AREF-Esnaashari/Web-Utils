@@ -1,16 +1,18 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { photoToSketch } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "detail",
+        "label": "Line softness",
+        "defaultValue": "8",
+        "kind": "range",
+        "min": 1,
+        "max": 30
+    }
+];
 
 export function PhotoToSketchPage() {
-    return (
-        <FileTool
-            name="Photo To Sketch"
-            description="Photo To Sketch edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => photoToSketch(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Photo To Sketch" description="Turn a photo into a pencil sketch." controls={CONTROLS} filter="sketch" />;
 }
