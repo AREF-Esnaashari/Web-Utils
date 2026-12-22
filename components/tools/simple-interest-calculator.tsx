@@ -1,15 +1,33 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { simpleInterestCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateSimpleInterest } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "principal",
+        label: "Principal",
+        defaultValue: "10000"
+    },
+    {
+        id: "rate",
+        label: "Annual interest rate (%)",
+        defaultValue: "5"
+    },
+    {
+        id: "years",
+        label: "Time (years)",
+        defaultValue: "3"
+    }
+];
 
 export function SimpleInterestCalculatorPage() {
     return (
-        <FormTool
+        <CalculatorTool
             name="Simple Interest Calculator"
-            description="Simple Interest Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => simpleInterestCalculator(fields)}
+            description="Calculate simple interest and the total amount from principal, rate and time."
+            fields={FIELDS}
+            compute={calculateSimpleInterest}
         />
     );
 }
