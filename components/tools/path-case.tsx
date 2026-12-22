@@ -1,14 +1,15 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { pathCase } from "@/lib/tools/text";
+import { CaseTool } from "@/components/tool-kit/case-tool";
 
 export function PathCasePage() {
     return (
-        <TextTool
+        <CaseTool
             name="Path Case"
-            description="Path Case transforms pasted text on this device."
-            transform={(text, fields) => pathCase(text, fields)}
+            description="Convert words or identifiers to path/case, separating words with forward slashes."
+            mode="path"
+            filename="path-case.txt"
+            placeholder="Type phrases or identifiers, one per line"
         />
     );
 }
