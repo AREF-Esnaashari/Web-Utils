@@ -29,6 +29,150 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/audio-tempo-changer": {
+        toolName: "Audio Tempo Changer",
+        pagePath: "/audio-tempo-changer",
+        what: "Speed up or slow down audio without changing its pitch.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "WSOLA time-stretching cuts the audio into overlapping 40 ms windows and re-spaces them, choosing each splice point where the waveforms line up, so pitch is kept." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-pitch-shifter"],
+    },
+    "/audio-pitch-shifter": {
+        toolName: "Audio Pitch Shifter",
+        pagePath: "/audio-pitch-shifter",
+        what: "Raise or lower the pitch of audio while keeping its length.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The audio is time-stretched by the pitch ratio with WSOLA and then resampled back to the original length, which moves the pitch without changing the tempo." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-tempo-changer"],
+    },
+    "/audio-joiner": {
+        toolName: "Audio Joiner",
+        pagePath: "/audio-joiner",
+        what: "Join several audio files into one track, with an optional gap or crossfade.",
+        steps: [
+            "Choose the files in the order to join them.",
+            "Set a gap or crossfade.",
+            "Download the joined WAV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each file is decoded by the browser at one sample rate and the samples are placed end to end, with a linear crossfade where the clips overlap." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-spectrogram","/audio-to-opus"],
+    },
+    "/audio-mixer": {
+        toolName: "Audio Mixer",
+        pagePath: "/audio-mixer",
+        what: "Mix several audio tracks into one, with a volume for each.",
+        steps: [
+            "Choose two or more tracks.",
+            "Set a volume for each track.",
+            "Download the mixed WAV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Tracks are decoded, scaled by their gain and summed sample by sample; the result is normalised to a -1 dBFS peak so it never clips." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-to-opus","/audio-tag-editor"],
+    },
+    "/audio-waveform-image": {
+        toolName: "Audio Waveform Image",
+        pagePath: "/audio-waveform-image",
+        what: "Turn an audio file into a waveform PNG image.",
+        steps: [
+            "Choose an audio file.",
+            "Pick the size and colours.",
+            "Download the PNG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The peak level of each column of samples is measured and drawn as a bar, scaled to the loudest point." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-tag-editor","/audio-joiner"],
+    },
+    "/audio-spectrogram": {
+        toolName: "Audio Spectrogram",
+        pagePath: "/audio-spectrogram",
+        what: "Render a spectrogram image showing frequencies over time.",
+        steps: [
+            "Choose an audio file.",
+            "Pick the size and FFT settings.",
+            "Download the PNG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A Hann-windowed FFT is taken at each column and the magnitude in decibels is mapped to a perceptual colour ramp." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-joiner","/audio-mixer"],
+    },
+    "/audio-to-opus": {
+        toolName: "Audio To OPUS",
+        pagePath: "/audio-to-opus",
+        what: "Convert audio to small, high-quality Opus files.",
+        steps: [
+            "Choose an audio file.",
+            "Pick a bitrate.",
+            "Download the .opus file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser's WebCodecs Opus encoder compresses 48 kHz audio and the packets are wrapped in a standard Ogg container." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-mixer","/audio-waveform-image"],
+    },
+    "/audio-tag-editor": {
+        toolName: "Audio Tag Editor",
+        pagePath: "/audio-tag-editor",
+        what: "Edit MP3 ID3 tags: title, artist, album, year, track, genre and cover art.",
+        steps: [
+            "Choose an MP3 (and optionally a JPG or PNG cover).",
+            "Fill in the tags.",
+            "Download the tagged MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The old ID3v2 tag is removed and a new ID3v2.3 tag with UTF-16 text frames and an optional APIC cover is written in front of the unchanged audio." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-waveform-image","/audio-spectrogram"],
+    },
     "/ssh-key-generator": {
         toolName: "SSH Key Generator",
         pagePath: "/ssh-key-generator",

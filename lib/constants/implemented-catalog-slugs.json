@@ -647,5 +647,13 @@
   "epub-to-text",
   "office-metadata-remover",
   "gpx-kml-geojson-converter",
-  "geojson-viewer"
+  "geojson-viewer",
+  "audio-tempo-changer",
+  "audio-pitch-shifter",
+  "audio-joiner",
+  "audio-mixer",
+  "audio-waveform-image",
+  "audio-spectrogram",
+  "audio-to-opus",
+  "audio-tag-editor"
 ]

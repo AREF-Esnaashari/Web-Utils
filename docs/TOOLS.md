@@ -865,6 +865,14 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Office Metadata Remover** (/office-metadata-remover): Remove author, company and revision metadata from DOCX, XLSX and PPTX files. Processing stays in the browser.
 - **GPX KML GEOJSON Converter** (/gpx-kml-geojson-converter): Convert GPS tracks between GPX, KML and GeoJSON. Processing stays in the browser.
 - **GEOJSON Viewer** (/geojson-viewer): Summarise GeoJSON, GPX or KML files and preview them as an SVG map. Processing stays in the browser.
+- **Audio Tempo Changer** (/audio-tempo-changer): Speed up or slow down audio without changing its pitch. Processing stays in the browser.
+- **Audio Pitch Shifter** (/audio-pitch-shifter): Raise or lower the pitch of audio while keeping its length. Processing stays in the browser.
+- **Audio Joiner** (/audio-joiner): Join several audio files into one track, with an optional gap or crossfade. Processing stays in the browser.
+- **Audio Mixer** (/audio-mixer): Mix several audio tracks into one, with a volume for each. Processing stays in the browser.
+- **Audio Waveform Image** (/audio-waveform-image): Turn an audio file into a waveform PNG image. Processing stays in the browser.
+- **Audio Spectrogram** (/audio-spectrogram): Render a spectrogram image showing frequencies over time. Processing stays in the browser.
+- **Audio To OPUS** (/audio-to-opus): Convert audio to small, high-quality Opus files. Processing stays in the browser.
+- **Audio Tag Editor** (/audio-tag-editor): Edit MP3 ID3 tags: title, artist, album, year, track, genre and cover art. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.
