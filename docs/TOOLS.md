@@ -774,6 +774,40 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **DTMF Tone Generator** (/dtmf-tone-generator): Generate telephone touch-tone (DTMF) sounds for any number. Processing stays in the browser.
 - **Metronome** (/metronome): Generate a metronome click track at any tempo and time signature. Processing stays in the browser.
 - **Speaker Test** (/speaker-test): Test your left and right speakers or headphones. Processing stays in the browser.
+- **Reverse PDF Pages** (/reverse-pdf-pages): Reverse the page order of a PDF. Processing stays in the browser.
+- **Remove PDF Page Ranges** (/remove-pdf-page-ranges): Delete pages or page ranges from a PDF. Processing stays in the browser.
+- **Extract Odd Even Pages** (/extract-odd-even-pages): Keep only the odd or the even pages of a PDF. Processing stays in the browser.
+- **Reorder PDF Pages** (/reorder-pdf-pages): Rearrange PDF pages into any order. Processing stays in the browser.
+- **Resize PDF To A4** (/resize-pdf-to-a4): Fit every page of a PDF onto A4 paper. Processing stays in the browser.
+- **Resize PDF To Letter** (/resize-pdf-to-letter): Fit every page of a PDF onto US Letter paper. Processing stays in the browser.
+- **Resize PDF Pages** (/resize-pdf-pages): Change the page size of a PDF to A4, Letter, Legal, A3, A5 or Tabloid. Processing stays in the browser.
+- **Split PDF By Size** (/split-pdf-by-size): Split a large PDF into files under a size limit, for email attachments. Processing stays in the browser.
+- **Split PDF Spreads** (/split-pdf-spreads): Split two-page scanned spreads into single pages. Processing stays in the browser.
+- **PDF N-Up** (/pdf-n-up): Print 2, 4, 6 or 9 PDF pages on one sheet. Processing stays in the browser.
+- **PDF Booklet** (/pdf-booklet): Arrange a PDF as a printable, foldable booklet. Processing stays in the browser.
+- **PDF Bates Numbering** (/pdf-bates-numbering): Add Bates numbers to every page of a PDF for legal documents. Processing stays in the browser.
+- **PDF Date Stamp** (/pdf-date-stamp): Stamp a date (and optional label and page numbers) on every PDF page. Processing stays in the browser.
+- **Watermark PDF** (/watermark-pdf): Add a diagonal text watermark to every page of a PDF. Processing stays in the browser.
+- **Remove PDF Metadata** (/remove-pdf-metadata): Strip the author, title, software and dates from a PDF. Processing stays in the browser.
+- **PDF Metadata Editor** (/pdf-metadata-editor): Edit a PDF's title, author, subject, keywords, creator and producer. Processing stays in the browser.
+- **PDF Version Checker** (/pdf-version-checker): Check the PDF version, linearization and incremental updates of PDF files. Processing stays in the browser.
+- **PDF Form Fields Inspector** (/pdf-form-fields-inspector): List every form field in a PDF with its type, value and options. Processing stays in the browser.
+- **PDF Link Extractor** (/pdf-link-extractor): Extract every web link from a PDF. Processing stays in the browser.
+- **PDF Annotations Exporter** (/pdf-annotations-exporter): Export comments, highlights and notes from a PDF as text. Processing stays in the browser.
+- **PDF Attachment Extractor** (/pdf-attachment-extractor): Extract files embedded inside a PDF. Processing stays in the browser.
+- **PDF Size Analyzer** (/pdf-size-analyzer): See what makes a PDF large: images, fonts or page content. Processing stays in the browser.
+- **PDF Font Inspector** (/pdf-font-inspector): List the fonts in a PDF and whether they are embedded. Processing stays in the browser.
+- **PDF Color Space Inspector** (/pdf-color-space-inspector): Check whether a PDF uses RGB, CMYK, grayscale or spot colours. Processing stays in the browser.
+- **PDF Structure Inspector** (/pdf-structure-inspector): Inspect a PDF's pages, sizes, objects, forms, bookmarks, tags and metadata. Processing stays in the browser.
+- **PDF Accessibility Checker** (/pdf-accessibility-checker): Check a PDF for common accessibility problems. Processing stays in the browser.
+- **PDF Word Counter** (/pdf-word-counter): Count the words, characters and pages in PDF files. Processing stays in the browser.
+- **Search Multiple PDFs** (/search-multiple-pdfs): Search for a word or phrase across many PDF files at once. Processing stays in the browser.
+- **Remove Blank PDF Pages** (/remove-blank-pdf-pages): Find and delete blank pages from a PDF. Processing stays in the browser.
+- **PNG To PDF** (/png-to-pdf): Combine PNG images into a PDF. Processing stays in the browser.
+- **JPG To PDF** (/jpg-to-pdf): Combine JPG photos into a PDF. Processing stays in the browser.
+- **CSV To PDF** (/csv-to-pdf): Turn a CSV spreadsheet into a printable PDF table. Processing stays in the browser.
+- **Text To PDF** (/text-to-pdf): Convert a plain-text file to a PDF. Processing stays in the browser.
+- **Markdown To PDF** (/markdown-to-pdf): Convert a Markdown file to a clean, readable PDF. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.

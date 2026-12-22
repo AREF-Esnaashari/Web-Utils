@@ -1,16 +1,15 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { removePdfMetadata } from "@/lib/tools/pdf";
+import { FileTool, type FileToolField } from "@/components/tool-kit/file-tool";
+
+const FIELDS: FileToolField[] = [];
+
+async function runTool(files: File[]) {
+    const { removeMetadata } = await import("@/lib/pdf/tools");
+    const inputs = await Promise.all(files.map(async (file) => ({ name: file.name, type: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })));
+    return removeMetadata(inputs);
+}
 
 export function RemovePdfMetadataPage() {
-    return (
-        <FileTool
-            name="Remove PDF Metadata"
-            description="Remove PDF Metadata edits a PDF in this browser. The file never leaves the device."
-            accept="application/pdf,.pdf"
-            multiple={false}
-            runTool={(files, fields, text) => removePdfMetadata(files, fields, text)}
-        />
-    );
+    return <FileTool name="Remove PDF Metadata" description="Strip the author, title, software and dates from a PDF." accept="application/pdf,.pdf" multiple={false} fields={FIELDS} runTool={runTool} />;
 }

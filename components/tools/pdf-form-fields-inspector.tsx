@@ -1,16 +1,15 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { pdfFormFieldsInspector } from "@/lib/tools/pdf";
+import { FileTool, type FileToolField } from "@/components/tool-kit/file-tool";
+
+const FIELDS: FileToolField[] = [];
+
+async function runTool(files: File[]) {
+    const { formFields } = await import("@/lib/pdf/tools");
+    const inputs = await Promise.all(files.map(async (file) => ({ name: file.name, type: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })));
+    return formFields(inputs);
+}
 
 export function PdfFormFieldsInspectorPage() {
-    return (
-        <FileTool
-            name="PDF Form Fields Inspector"
-            description="PDF Form Fields Inspector edits a PDF in this browser. The file never leaves the device."
-            accept="application/pdf,.pdf"
-            multiple={false}
-            runTool={(files, fields, text) => pdfFormFieldsInspector(files, fields, text)}
-        />
-    );
+    return <FileTool name="PDF Form Fields Inspector" description="List every form field in a PDF with its type, value and options." accept="application/pdf,.pdf" multiple={false} fields={FIELDS} runTool={runTool} />;
 }

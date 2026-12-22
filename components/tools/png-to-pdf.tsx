@@ -1,16 +1,15 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { pngToPdf } from "@/lib/tools/pdf";
+import { FileTool, type FileToolField } from "@/components/tool-kit/file-tool";
+
+const FIELDS: FileToolField[] = [];
+
+async function runTool(files: File[]) {
+    const { imagesIntoPdf } = await import("@/lib/pdf/tools");
+    const inputs = await Promise.all(files.map(async (file) => ({ name: file.name, type: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })));
+    return imagesIntoPdf(inputs);
+}
 
 export function PngToPdfPage() {
-    return (
-        <FileTool
-            name="PNG To PDF"
-            description="PNG To PDF edits a PDF in this browser. The file never leaves the device."
-            accept="application/pdf,.pdf,image/*,.txt,.md,.csv,.html"
-            multiple={false}
-            runTool={(files, fields, text) => pngToPdf(files, fields, text)}
-        />
-    );
+    return <FileTool name="PNG To PDF" description="Combine PNG images into a PDF." accept="image/png,.png" multiple={true} fields={FIELDS} runTool={runTool} />;
 }

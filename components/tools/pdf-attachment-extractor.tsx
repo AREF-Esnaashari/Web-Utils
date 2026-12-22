@@ -1,17 +1,15 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { pdfAttachmentExtractor } from "@/lib/tools/pdf";
+import { FileTool, type FileToolField } from "@/components/tool-kit/file-tool";
+
+const FIELDS: FileToolField[] = [];
+
+async function runTool(files: File[]) {
+    const { extractAttachments } = await import("@/lib/pdf/tools");
+    const inputs = await Promise.all(files.map(async (file) => ({ name: file.name, type: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })));
+    return extractAttachments(inputs);
+}
 
 export function PdfAttachmentExtractorPage() {
-    return (
-        <FileTool
-            name="PDF Attachment Extractor"
-            description="PDF Attachment Extractor edits a PDF in this browser. The file never leaves the device."
-            accept="application/pdf,.pdf"
-            multiple={false}
-            fields={[{"id":"a","label":"Start page","type":"number","placeholder":"1"},{"id":"b","label":"End page","type":"number","placeholder":"1"}]}
-            runTool={(files, fields, text) => pdfAttachmentExtractor(files, fields, text)}
-        />
-    );
+    return <FileTool name="PDF Attachment Extractor" description="Extract files embedded inside a PDF." accept="application/pdf,.pdf" multiple={false} fields={FIELDS} runTool={runTool} />;
 }
