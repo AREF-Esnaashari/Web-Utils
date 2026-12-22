@@ -20,11 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "DeveloperApplication",
     featureList: [
-        "Run CSS Playground on code and developer data",
+        "Write HTML and CSS and see the result live in a sandboxed preview",
+        "Updates as you type",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Inputs never leave your device",
+        "Free, no signup"
     ],
 };
 

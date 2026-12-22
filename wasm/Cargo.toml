@@ -4,6 +4,7 @@ members = [
     "crates/hash",
     "crates/brute_force",
     "crates/sql",
+    "crates/kdf",
 ]
 resolver = "2"
 
@@ -16,3 +17,6 @@ opt-level = "z"
 
 [profile.release.package.rusqlite]
 opt-level = "z"
+
+[profile.release.package.kdf]
+opt-level = "s"

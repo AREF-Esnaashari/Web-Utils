@@ -4,6 +4,8 @@
  * metronome). Every function returns new buffers.
  */
 
+import { pitchShift, timeStretch } from "./stretch";
+
 export interface AudioData {
     sampleRate: number;
     channels: Float32Array[];
@@ -321,6 +323,10 @@ export function processAudio(a: AudioData, op: string, p: AudioParams): AudioDat
             return removeVocals(a, p.keepBass !== false && p.keepBass !== "false");
         case "voice":
             return voiceChange(a, String(p.preset ?? "chipmunk"));
+        case "tempo":
+            return timeStretch(a, n(p, "tempo", 100) / 100);
+        case "pitch":
+            return pitchShift(a, n(p, "semitones", 0) + n(p, "cents", 0) / 100);
         default:
             throw new Error(`Unknown audio operation "${op}".`);
     }

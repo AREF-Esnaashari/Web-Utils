@@ -1,15 +1,17 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { colorGamutChecker } from "@/lib/tools/design";
+import { FormTool, type FormToolField } from "@/components/tool-kit/form-tool";
+import { checkColorGamut } from "@/lib/text-utilities";
+
+const FIELDS: FormToolField[] = [
+    {
+        "id": "colors",
+        "label": "Colours (one per line)",
+        "type": "textarea",
+        "defaultValue": "#ff0000\noklch(0.7 0.25 150)\ncolor(display-p3 1 0 0)"
+    }
+];
 
 export function ColorGamutCheckerPage() {
-    return (
-        <FormTool
-            name="Color Gamut Checker"
-            description="Color Gamut Checker generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => colorGamutChecker(fields)}
-        />
-    );
+    return <FormTool name="Color Gamut Checker" description="Check whether colours fit in sRGB, Display P3 and Rec. 2020." fields={FIELDS} calculate={(fields) => checkColorGamut(fields)} />;
 }

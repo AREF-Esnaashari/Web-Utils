@@ -20,11 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "SecurityApplication",
     featureList: [
-        "Check hashes, encoding and privacy with ARGON2 Hash",
+        "Hash passwords with Argon2id, Argon2i or Argon2d, or verify an Argon2 hash",
+        "Generate with one click",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Inputs never leave your device",
+        "Free, no signup"
     ],
 };
 

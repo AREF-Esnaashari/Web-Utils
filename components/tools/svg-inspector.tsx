@@ -1,12 +1,17 @@
 "use client";
 
-import { ComingSoonTool } from "@/components/tool-kit/coming-soon";
+import { FormTool, type FormToolField } from "@/components/tool-kit/form-tool";
+import { inspectSvg } from "@/lib/svg-tools";
+
+const FIELDS: FormToolField[] = [
+    {
+        "id": "svg",
+        "label": "SVG markup",
+        "type": "textarea",
+        "defaultValue": ""
+    }
+];
 
 export function SvgInspectorPage() {
-    return (
-        <ComingSoonTool
-            name="SVG Inspector"
-            description="SVG Inspector generates CSS or design output in this browser."
-        />
-    );
+    return <FormTool name="SVG Inspector" description="Inspect SVG size, viewBox, elements, colours and security risks." fields={FIELDS} calculate={(fields) => inspectSvg(fields)} />;
 }

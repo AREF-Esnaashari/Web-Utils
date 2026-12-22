@@ -1,16 +1,15 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { videoMetadata } from "@/lib/tools/audio";
+import { FileTool, type FileToolField } from "@/components/tool-kit/file-tool";
+
+const FIELDS: FileToolField[] = [];
+
+async function runTool(files: File[]) {
+    const { videoMetadata } = await import("@/lib/video/frames");
+    const inputs = await Promise.all(files.map(async (file) => ({ name: file.name, type: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })));
+    return videoMetadata(inputs);
+}
 
 export function VideoMetadataPage() {
-    return (
-        <FileTool
-            name="Video Metadata"
-            description="Video Metadata works with audio or video in this browser."
-            accept="audio/*,video/*"
-            multiple={false}
-            runTool={(files, fields, text) => videoMetadata(files, fields, text)}
-        />
-    );
+    return <FileTool name="Video Metadata" description="Show duration, resolution, bitrate, container and codecs of a video file." accept="video/*,.mp4,.webm,.mov,.mkv,.m4v" multiple={false} fields={FIELDS} runTool={runTool} />;
 }

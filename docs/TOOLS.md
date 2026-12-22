@@ -826,6 +826,163 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Palette From Image** (/palette-from-image): Generate a colour palette from a photo as CSS, JSON or Tailwind. Processing stays in the browser.
 - **Image Metadata Viewer** (/image-metadata-viewer): View EXIF, GPS and text metadata inside JPG, PNG and WebP files. Processing stays in the browser.
 - **EXIF Viewer** (/exif-viewer): Read camera, lens, exposure and GPS EXIF data from photos. Processing stays in the browser.
+- **Image Cropper** (/image-cropper): Crop images to an exact aspect ratio such as 1:1, 16:9 or 4:5. Processing stays in the browser.
+- **Add Background To Image** (/add-background-to-image): Fill transparent areas of a PNG with a solid colour. Processing stays in the browser.
+- **Mac Window Frame** (/mac-window-frame): Wrap screenshots in a macOS-style window with traffic-light buttons. Processing stays in the browser.
+- **Windows Window Frame** (/windows-window-frame): Wrap screenshots in a Windows-style window with minimise, maximise and close buttons. Processing stays in the browser.
+- **Browser Mockup** (/browser-mockup): Put a screenshot inside a browser window with an address bar. Processing stays in the browser.
+- **Phone Mockup** (/phone-mockup): Place a screenshot inside a phone or tablet frame. Processing stays in the browser.
+- **Laptop Mockup** (/laptop-mockup): Place a screenshot on a laptop screen. Processing stays in the browser.
+- **Split Image In Half** (/split-image-in-half): Cut an image into left and right or top and bottom halves. Processing stays in the browser.
+- **Social Image Resizer** (/social-image-resizer): Resize images to exact Instagram, Facebook, X, LinkedIn, YouTube and Pinterest sizes. Processing stays in the browser.
+- **Profile Picture Maker** (/profile-picture-maker): Make round or square profile pictures with an optional coloured ring. Processing stays in the browser.
+- **Color Blindness Simulator** (/color-blindness-simulator): See how an image looks with protanopia, deuteranopia, tritanopia or achromatopsia. Processing stays in the browser.
+- **PNG To ICO** (/png-to-ico): Convert PNG images to Windows ICO icons with several sizes. Processing stays in the browser.
+- **Image To ICO** (/image-to-ico): Convert JPG, PNG or WebP images to ICO icon files. Processing stays in the browser.
+- **Favicon Generator** (/favicon-generator): Make a favicon.ico with 16, 32 and 48 pixel sizes from any image. Processing stays in the browser.
+- **BCRYPT Generator** (/bcrypt-generator): Hash passwords with bcrypt or check a password against a bcrypt hash. Processing stays in the browser.
+- **ARGON2 Hash** (/argon2-hash): Hash passwords with Argon2id, Argon2i or Argon2d, or verify an Argon2 hash. Processing stays in the browser.
+- **SSH Key Generator** (/ssh-key-generator): Generate Ed25519 or RSA SSH key pairs in your browser. Processing stays in the browser.
+- **Csr Generator** (/csr-generator): Create a certificate signing request and private key for TLS certificates. Processing stays in the browser.
+- **Certificate Decoder** (/certificate-decoder): Decode PEM certificates and CSRs: subject, issuer, dates, SANs and fingerprints. Processing stays in the browser.
+- **Crypto Recipe Workbench** (/crypto-recipe-workbench): Chain encode, decode, hash and XOR steps, one per line, like a recipe. Processing stays in the browser.
+- **Curl Converter** (/curl-converter): Convert cURL commands to fetch, axios, Python requests, Go or PHP. Processing stays in the browser.
+- **Typescript To Javascript** (/typescript-to-javascript): Strip TypeScript types and get plain JavaScript. Processing stays in the browser.
+- **Javascript Minifier** (/javascript-minifier): Remove whitespace and comments from JavaScript. Processing stays in the browser.
+- **Javascript Formatter** (/javascript-formatter): Format JavaScript and TypeScript with Prettier. Processing stays in the browser.
+- **ASCII Art Banner** (/ascii-art-banner): Turn text into large ASCII art banners. Processing stays in the browser.
+- **Color Gamut Checker** (/color-gamut-checker): Check whether colours fit in sRGB, Display P3 and Rec. 2020. Processing stays in the browser.
+- **RSS Feed Viewer** (/rss-feed-viewer): Read RSS and Atom feeds as a clean list of titles, dates and links. Processing stays in the browser.
+- **SVG Optimizer** (/svg-optimizer): Shrink SVG files by removing editor metadata, comments and extra precision. Processing stays in the browser.
+- **SVG Inspector** (/svg-inspector): Inspect SVG size, viewBox, elements, colours and security risks. Processing stays in the browser.
+- **SVG Path Editor** (/svg-path-editor): Scale, move and round SVG path data and get its bounds. Processing stays in the browser.
+- **SVG Sprite Builder** (/svg-sprite-builder): Combine SVG icons into one sprite with <symbol> elements. Processing stays in the browser.
+- **SVG To PNG** (/svg-to-png): Convert SVG to PNG at any scale. Processing stays in the browser.
+- **SVG To JPG** (/svg-to-jpg): Convert SVG to JPG with a background colour. Processing stays in the browser.
+- **SVG To WEBP** (/svg-to-webp): Convert SVG to WebP images. Processing stays in the browser.
+- **File Checksum** (/file-checksum): Compute CRC32, SHA-1, SHA-256, SHA-384 and SHA-512 checksums of files. Processing stays in the browser.
+- **EPUB To Text** (/epub-to-text): Extract the text of an EPUB e-book in reading order. Processing stays in the browser.
+- **Office Metadata Remover** (/office-metadata-remover): Remove author, company and revision metadata from DOCX, XLSX and PPTX files. Processing stays in the browser.
+- **GPX KML GEOJSON Converter** (/gpx-kml-geojson-converter): Convert GPS tracks between GPX, KML and GeoJSON. Processing stays in the browser.
+- **GEOJSON Viewer** (/geojson-viewer): Summarise GeoJSON, GPX or KML files and preview them as an SVG map. Processing stays in the browser.
+- **Audio Tempo Changer** (/audio-tempo-changer): Speed up or slow down audio without changing its pitch. Processing stays in the browser.
+- **Audio Pitch Shifter** (/audio-pitch-shifter): Raise or lower the pitch of audio while keeping its length. Processing stays in the browser.
+- **Audio Joiner** (/audio-joiner): Join several audio files into one track, with an optional gap or crossfade. Processing stays in the browser.
+- **Audio Mixer** (/audio-mixer): Mix several audio tracks into one, with a volume for each. Processing stays in the browser.
+- **Audio Waveform Image** (/audio-waveform-image): Turn an audio file into a waveform PNG image. Processing stays in the browser.
+- **Audio Spectrogram** (/audio-spectrogram): Render a spectrogram image showing frequencies over time. Processing stays in the browser.
+- **Audio To OPUS** (/audio-to-opus): Convert audio to small, high-quality Opus files. Processing stays in the browser.
+- **Audio Tag Editor** (/audio-tag-editor): Edit MP3 ID3 tags: title, artist, album, year, track, genre and cover art. Processing stays in the browser.
+- **Trim Video** (/trim-video): Cut a video to a start and end time. Processing stays in the browser.
+- **Crop Video** (/crop-video): Crop a video to 16:9, 9:16, 1:1, 4:5 or custom edges. Processing stays in the browser.
+- **Rotate Flip Video** (/rotate-flip-video): Rotate a video 90°, 180° or 270°, or mirror it. Processing stays in the browser.
+- **Resize Video** (/resize-video): Scale videos down to 1080p, 720p, 480p or 360p. Processing stays in the browser.
+- **Mute Video** (/mute-video): Remove the sound from a video. Processing stays in the browser.
+- **Video Volume Booster** (/video-volume-booster): Make a quiet video louder, or turn it down. Processing stays in the browser.
+- **Video Speed Changer** (/video-speed-changer): Speed up or slow down a video from 0.25× to 4×. Processing stays in the browser.
+- **Video Looper** (/video-looper): Repeat a video or a section of it several times. Processing stays in the browser.
+- **Add Text To Video** (/add-text-to-video): Burn a caption or title into a video. Processing stays in the browser.
+- **Compress Video** (/compress-video): Make video files smaller by lowering the resolution and bitrate. Processing stays in the browser.
+- **Video Merger** (/video-merger): Join several videos into one file. Processing stays in the browser.
+- **Images To Video** (/images-to-video): Turn photos into a slideshow video with fades and music. Processing stays in the browser.
+- **Audiogram Video Maker** (/audiogram-video-maker): Turn audio into a video with animated level bars for social media. Processing stays in the browser.
+- **Video Frame Extractor** (/video-frame-extractor): Save frames from a video as PNG or JPG images. Processing stays in the browser.
+- **Video Thumbnail Grid** (/video-thumbnail-grid): Make a contact-sheet image of evenly spaced video frames. Processing stays in the browser.
+- **Video Metadata** (/video-metadata): Show duration, resolution, bitrate, container and codecs of a video file. Processing stays in the browser.
+- **Images To GIF** (/images-to-gif): Turn a set of images into an animated GIF. Processing stays in the browser.
+- **GIF Maker** (/gif-maker): Make animated GIFs from photos or screenshots. Processing stays in the browser.
+- **JPG To GIF** (/jpg-to-gif): Convert JPG photos to GIF images. Processing stays in the browser.
+- **PNG To GIF** (/png-to-gif): Convert PNG images to GIF. Processing stays in the browser.
+- **GIF Frame Extractor** (/gif-frame-extractor): Split an animated GIF into PNG frames. Processing stays in the browser.
+- **GIF Speed Changer** (/gif-speed-changer): Speed up or slow down an animated GIF without losing quality. Processing stays in the browser.
+- **GIF Resizer Optimizer** (/gif-resizer-optimizer): Resize animated GIFs and shrink them by reducing colours or frames. Processing stays in the browser.
+- **Add Text To GIF** (/add-text-to-gif): Add a meme-style caption to every frame of a GIF. Processing stays in the browser.
+- **Extract Audio From Video** (/extract-audio-from-video): Pull the soundtrack out of a video as an MP3 file. Processing stays in the browser.
+- **Stitch Screenshots Vertical** (/stitch-screenshots-vertical): Join screenshots top to bottom into one tall image. Processing stays in the browser.
+- **Stitch Images Horizontal** (/stitch-images-horizontal): Join images side by side into one wide image. Processing stays in the browser.
+- **Photo Collage Maker** (/photo-collage-maker): Arrange photos in a grid collage. Processing stays in the browser.
+- **Contact Sheet** (/contact-sheet): Make a contact sheet of many images with their file names. Processing stays in the browser.
+- **Image Splitter** (/image-splitter): Split an image into a grid of tiles, for example for Instagram grids. Processing stays in the browser.
+- **Poster Splitter** (/poster-splitter): Split a large image into printable pages with an overlap for gluing. Processing stays in the browser.
+- **Batch Image Resizer** (/batch-image-resizer): Resize many images at once by size or percentage. Processing stays in the browser.
+- **Batch Image Converter** (/batch-image-converter): Convert many images to PNG, JPG or WebP at once. Processing stays in the browser.
+- **Batch Image Compressor** (/batch-image-compressor): Compress many images at once. Processing stays in the browser.
+- **Batch Image Rotate** (/batch-image-rotate): Rotate or flip many images at once. Processing stays in the browser.
+- **Batch Crop To Ratio** (/batch-crop-to-ratio): Crop many images to the same aspect ratio. Processing stays in the browser.
+- **Batch Image Transform** (/batch-image-transform): Apply a chain of filters to many images, like grayscale then resize. Processing stays in the browser.
+- **Compress Image To Size** (/compress-image-to-size): Compress an image to a target size such as 100 KB. Processing stays in the browser.
+- **Image Overlay** (/image-overlay): Layer one image over another with opacity and blend modes. Processing stays in the browser.
+- **Add Logo To Image** (/add-logo-to-image): Put your logo on a photo in any corner. Processing stays in the browser.
+- **Image Watermark** (/image-watermark): Watermark images with text or a logo, single or tiled. Processing stays in the browser.
+- **Add Text To Image** (/add-text-to-image): Write text on an image with outline, colour and position. Processing stays in the browser.
+- **Add Caption To Image** (/add-caption-to-image): Add a caption bar above or below a photo. Processing stays in the browser.
+- **Meme Generator** (/meme-generator): Make classic memes with top and bottom text. Processing stays in the browser.
+- **Image DPI Changer** (/image-dpi-changer): Change the DPI stored in PNG and JPG files without resampling. Processing stays in the browser.
+- **Image Steganography** (/image-steganography): Hide a secret text message inside an image, or reveal one. Processing stays in the browser.
+- **App Icon Generator** (/app-icon-generator): Generate iOS, Android and web app icons from one image. Processing stays in the browser.
+- **Passport Photo Maker** (/passport-photo-maker): Make passport and visa photos at the right size, with a 6×4 print sheet. Processing stays in the browser.
+- **Image To SVG Tracer** (/image-to-svg-tracer): Convert logos, icons and pixel art into SVG vector files. Processing stays in the browser.
+- **Signature Extractor** (/signature-extractor): Turn a photo of a signature into a clean transparent PNG. Processing stays in the browser.
+- **Screenshot Studio** (/screenshot-studio): Make screenshots look polished with a gradient background, padding, rounded corners and shadow. Processing stays in the browser.
+- **PDF To PNG** (/pdf-to-png): Convert PDF pages to PNG images. Processing stays in the browser.
+- **PDF To JPG** (/pdf-to-jpg): Convert PDF pages to JPG images. Processing stays in the browser.
+- **PDF To WEBP** (/pdf-to-webp): Convert PDF pages to WebP images. Processing stays in the browser.
+- **PDF To Images** (/pdf-to-images): Turn every PDF page into PNG, JPG or WebP images. Processing stays in the browser.
+- **PDF To Long Image** (/pdf-to-long-image): Stack PDF pages into one tall image. Processing stays in the browser.
+- **Rasterize PDF** (/rasterize-pdf): Flatten a PDF so every page becomes an image. Processing stays in the browser.
+- **PDF Scan Effect** (/pdf-scan-effect): Make a PDF look like it was printed and scanned. Processing stays in the browser.
+- **PDF To Markdown** (/pdf-to-markdown): Convert PDF text to Markdown with headings and lists. Processing stays in the browser.
+- **PDF To HTML** (/pdf-to-html): Convert a PDF to clean, semantic HTML. Processing stays in the browser.
+- **PDF To CSV** (/pdf-to-csv): Extract tables from a PDF into a CSV file. Processing stays in the browser.
+- **PDF Table Extractor** (/pdf-table-extractor): Pull tables out of PDFs as CSV for Excel or Sheets. Processing stays in the browser.
+- **PDF To EPUB** (/pdf-to-epub): Convert a text PDF into a reflowable EPUB e-book. Processing stays in the browser.
+- **PDF To DOCX** (/pdf-to-docx): Convert PDF text to an editable Word document. Processing stays in the browser.
+- **PDF To PPTX** (/pdf-to-pptx): Turn PDF pages into PowerPoint slides. Processing stays in the browser.
+- **Redact PDF** (/redact-pdf): Permanently black out words, emails and phone numbers in a PDF. Processing stays in the browser.
+- **Protect PDF** (/protect-pdf): Add a password to a PDF with AES encryption. Processing stays in the browser.
+- **Unlock PDF** (/unlock-pdf): Remove the password from a PDF you can open. Processing stays in the browser.
+- **Change PDF Password** (/change-pdf-password): Change or remove the password of a PDF. Processing stays in the browser.
+- **Restrict PDF Permissions** (/restrict-pdf-permissions): Block printing, copying or editing of a PDF while keeping it open to read. Processing stays in the browser.
+- **Sign PDF** (/sign-pdf): Place your signature image on a PDF. Processing stays in the browser.
+- **PDF Letterhead Overlay** (/pdf-letterhead-overlay): Put your letterhead PDF behind every page of a document. Processing stays in the browser.
+- **PDF Bookmarks Editor** (/pdf-bookmarks-editor): Add a bookmark outline to a PDF. Processing stays in the browser.
+- **Split PDF By Bookmarks** (/split-pdf-by-bookmarks): Split a PDF into one file per top-level bookmark. Processing stays in the browser.
+- **PDF Page Organizer** (/pdf-page-organizer): Reorder, rotate and delete PDF pages in one step. Processing stays in the browser.
+- **HTML To PDF** (/html-to-pdf): Convert an HTML file to a PDF using your browser's layout. Processing stays in the browser.
+- **DOCX To PDF** (/docx-to-pdf): Convert Word documents to PDF in your browser. Processing stays in the browser.
+- **PPTX To PDF** (/pptx-to-pdf): Convert PowerPoint slide text into a PDF handout. Processing stays in the browser.
+- **HEIC To PDF** (/heic-to-pdf): Combine iPhone HEIC photos into a PDF. Processing stays in the browser.
+- **HEIC To JPG** (/heic-to-jpg): Convert iPhone HEIC photos to JPG. Processing stays in the browser.
+- **HEIC To PNG** (/heic-to-png): Convert HEIC photos to lossless PNG. Processing stays in the browser.
+- **HEIC To WEBP** (/heic-to-webp): Convert HEIC photos to WebP. Processing stays in the browser.
+- **Social Image Maker** (/social-image-maker): Design Open Graph, Instagram, X, LinkedIn and YouTube images with a headline and brand. Processing stays in the browser.
+- **Quote Card Maker** (/quote-card-maker): Turn a quote into a shareable image card with the author's name. Processing stays in the browser.
+- **Business Card Maker** (/business-card-maker): Design a print-ready business card at 300 DPI. Processing stays in the browser.
+- **Text Favicon** (/text-favicon): Make a favicon from letters or an emoji, as PNG and favicon.ico. Processing stays in the browser.
+- **Placeholder Image Generator** (/placeholder-image-generator): Create placeholder images of any size as PNG, JPG or SVG. Processing stays in the browser.
+- **Invoice Generator** (/invoice-generator): Create a professional invoice with line items, discount and tax, ready to print or download. Processing stays in the browser.
+- **Label Sheet Printer** (/label-sheet-printer): Print address labels on Avery sheets as a ready-to-print PDF. Processing stays in the browser.
+- **Gantt Chart Maker** (/gantt-chart-maker): Type tasks with dates and durations and get a Gantt chart as SVG or PNG. Processing stays in the browser.
+- **Browser Fingerprint Viewer** (/browser-fingerprint-viewer): See what your browser reveals to every website it visits. Processing stays in the browser.
+- **Pixel Art Editor** (/pixel-art-editor): Draw pixel art on a grid with pen, fill and eyedropper, and export a crisp PNG. Processing stays in the browser.
+- **Font Preview** (/font-preview): Preview text in installed fonts or font files you load, at several sizes. Processing stays in the browser.
+- **Font Pairing** (/font-pairing): Try heading and body font combinations with a type scale and copy the CSS. Processing stays in the browser.
+- **Word Cloud Generator** (/word-cloud-generator): Turn text into a word cloud where frequent words are bigger. Processing stays in the browser.
+- **Typing Speed Test** (/typing-speed-test): Measure your typing speed in words per minute and your accuracy. Processing stays in the browser.
+- **Rich Text To Markdown** (/rich-text-to-markdown): Paste formatted text from Docs, Word or the web and get clean Markdown. Processing stays in the browser.
+- **CSS Playground** (/css-playground): Write HTML and CSS and see the result live in a sandboxed preview. Processing stays in the browser.
+- **Virtual Piano** (/virtual-piano): Play the piano with your mouse, touch screen or computer keyboard. Processing stays in the browser.
+- **Text To Speech** (/text-to-speech): Read text aloud with your device's voices, with speed and pitch control. Processing stays in the browser.
+- **Sound Level Meter** (/sound-level-meter): Measure noise with your microphone and see the level in decibels. Processing stays in the browser.
+- **Hearing Test** (/hearing-test): Check which frequencies you can hear in each ear, using headphones. Processing stays in the browser.
+- **Guitar Tuner** (/guitar-tuner): Tune guitar, bass or ukulele with your microphone. Processing stays in the browser.
+- **Drum Machine** (/drum-machine): Program beats on a 16-step sequencer with synthesized drums. Processing stays in the browser.
+- **Image Viewer** (/image-viewer): View images with zoom, pan, rotate and flip, and browse several at once. Processing stays in the browser.
+- **Image Compare** (/image-compare): Compare two images with a slider, side by side, blinking or a difference map. Processing stays in the browser.
+- **BASE64 To Image** (/base64-to-image): Paste a Base64 string or data URL to preview and download the image. Processing stays in the browser.
+- **Read PDF Aloud** (/read-pdf-aloud): Listen to a PDF read aloud with the current paragraph highlighted. Processing stays in the browser.
+- **Link In Bio Builder** (/link-in-bio-builder): Build a simple link-in-bio page as a single HTML file you can host anywhere. Processing stays in the browser.
+- **EXIF Editor** (/exif-editor): Edit the description, artist, copyright and dates stored in a JPG photo. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.

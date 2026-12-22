@@ -1,0 +1,15 @@
+{
+  "name": "kdf",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "kdf_bg.wasm",
+    "kdf.js",
+    "kdf.d.ts"
+  ],
+  "main": "kdf.js",
+  "types": "kdf.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

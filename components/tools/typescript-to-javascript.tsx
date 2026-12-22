@@ -1,15 +1,49 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { typescriptToJavascript } from "@/lib/tools/developer";
+import { FormTool, type FormToolField } from "@/components/tool-kit/form-tool";
+import { typescriptToJavascript } from "@/lib/code-tools";
+
+const FIELDS: FormToolField[] = [
+    {
+        "id": "code",
+        "label": "TypeScript",
+        "type": "textarea",
+        "defaultValue": "interface User { name: string }\nexport const greet = (u: User): string => `Hi ${u.name}`;"
+    },
+    {
+        "id": "jsx",
+        "label": "Contains JSX",
+        "type": "select",
+        "defaultValue": "no",
+        "options": [
+            {
+                "value": "no",
+                "label": "No"
+            },
+            {
+                "value": "yes",
+                "label": "Yes (TSX)"
+            }
+        ]
+    },
+    {
+        "id": "format",
+        "label": "Format output",
+        "type": "select",
+        "defaultValue": "yes",
+        "options": [
+            {
+                "value": "yes",
+                "label": "Yes"
+            },
+            {
+                "value": "no",
+                "label": "No"
+            }
+        ]
+    }
+];
 
 export function TypescriptToJavascriptPage() {
-    return (
-        <TextTool
-            name="Typescript To Javascript"
-            description="Typescript To Javascript runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => typescriptToJavascript(text, fields)}
-        />
-    );
+    return <FormTool name="Typescript To Javascript" description="Strip TypeScript types and get plain JavaScript." fields={FIELDS} calculate={(fields) => typescriptToJavascript(fields)} />;
 }

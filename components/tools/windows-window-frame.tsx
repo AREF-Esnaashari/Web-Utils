@@ -1,16 +1,56 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { windowsWindowFrame } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "style",
+        "label": "Window style",
+        "defaultValue": "windows",
+        "kind": "select",
+        "options": [
+            {
+                "value": "mac",
+                "label": "macOS"
+            },
+            {
+                "value": "windows",
+                "label": "Windows"
+            },
+            {
+                "value": "browser",
+                "label": "Browser"
+            }
+        ]
+    },
+    {
+        "id": "dark",
+        "label": "Dark title bar",
+        "defaultValue": "false",
+        "kind": "checkbox"
+    },
+    {
+        "id": "margin",
+        "label": "Margin (%)",
+        "defaultValue": "6",
+        "kind": "range",
+        "min": 0,
+        "max": 20
+    },
+    {
+        "id": "transparent",
+        "label": "Transparent background",
+        "defaultValue": "true",
+        "kind": "checkbox"
+    },
+    {
+        "id": "background",
+        "label": "Background colour",
+        "defaultValue": "#e5e7eb",
+        "kind": "color"
+    }
+];
 
 export function WindowsWindowFramePage() {
-    return (
-        <FileTool
-            name="Windows Window Frame"
-            description="Windows Window Frame edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => windowsWindowFrame(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Windows Window Frame" description="Wrap screenshots in a Windows-style window with minimise, maximise and close buttons." controls={CONTROLS} filter="window" defaultFormat="png" />;
 }

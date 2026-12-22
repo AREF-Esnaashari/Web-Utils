@@ -9,6 +9,7 @@ import { stringifyCsv, parseCsv } from "@/lib/csv";
 import { formatCents, parseAmount } from "@/lib/tools/expense-report";
 
 export type DocumentKind =
+    | "invoice"
     | "bill"
     | "receipt"
     | "quote"
@@ -54,6 +55,24 @@ export interface DocumentKindConfig {
 }
 
 export const DOCUMENT_KINDS: Record<DocumentKind, DocumentKindConfig> = {
+    invoice: {
+        title: "Invoice",
+        filePrefix: "invoice",
+        numberLabel: "Invoice number",
+        defaultNumber: "INV-001",
+        issueDateLabel: "Invoice date",
+        secondDateLabel: "Due date",
+        secondDateAfterIssue: true,
+        fromLabel: "From",
+        toLabel: "Bill to",
+        priced: true,
+        descriptionLabel: "Item",
+        quantityLabel: "Qty",
+        priceLabel: "Price",
+        allowDiscount: true,
+        allowShippingCharge: false,
+        totalLabel: "Amount due",
+    },
     bill: {
         title: "Bill",
         filePrefix: "bill",

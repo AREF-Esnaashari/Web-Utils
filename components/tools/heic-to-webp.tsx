@@ -1,16 +1,22 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { heicToWebp } from "@/lib/tools/image";
+import { FileTool, type FileToolField } from "@/components/tool-kit/file-tool";
+
+const FIELDS: FileToolField[] = [
+    {
+        "id": "quality",
+        "label": "Quality (1 to 100)",
+        "defaultValue": "90",
+        "type": "number"
+    }
+];
+
+async function runTool(files: File[], fields: Record<string, string>) {
+    const { heicToWebp } = await import("@/lib/image/heic");
+    const inputs = await Promise.all(files.map(async (file) => ({ name: file.name, type: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })));
+    return heicToWebp(inputs, fields);
+}
 
 export function HeicToWebpPage() {
-    return (
-        <FileTool
-            name="HEIC To WEBP"
-            description="HEIC To WEBP edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => heicToWebp(files, fields, text)}
-        />
-    );
+    return <FileTool name="HEIC To WEBP" description="Convert HEIC photos to WebP." accept="image/heic,image/heif,.heic,.heif" multiple={true} fields={FIELDS} runTool={runTool} />;
 }

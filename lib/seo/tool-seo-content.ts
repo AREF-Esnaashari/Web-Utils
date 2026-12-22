@@ -29,6 +29,2832 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/social-image-maker": {
+        toolName: "Social Image Maker",
+        pagePath: "/social-image-maker",
+        what: "Design Open Graph, Instagram, X, LinkedIn and YouTube images with a headline and brand.",
+        steps: [
+            "Fill in the text and pick the colours.",
+            "Watch the live preview.",
+            "Download the image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is drawn on a canvas at the exact pixel size of the chosen platform, with the headline sized to fit." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/quote-card-maker","/business-card-maker"],
+    },
+    "/quote-card-maker": {
+        toolName: "Quote Card Maker",
+        pagePath: "/quote-card-maker",
+        what: "Turn a quote into a shareable image card with the author's name.",
+        steps: [
+            "Fill in the text and pick the colours.",
+            "Watch the live preview.",
+            "Download the image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The quote is wrapped and scaled to fit the card, drawn on a canvas with a large quotation mark and the author line." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/business-card-maker","/text-favicon"],
+    },
+    "/business-card-maker": {
+        toolName: "Business Card Maker",
+        pagePath: "/business-card-maker",
+        what: "Design a print-ready business card at 300 DPI.",
+        steps: [
+            "Enter your name, title and contact details.",
+            "Pick the size, layout and colours.",
+            "Download the PNG and print it."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The card is drawn at 1050 × 600 px (3.5 × 2 in) or 85 × 55 mm, both at 300 DPI, so it prints sharply." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/text-favicon","/placeholder-image-generator"],
+    },
+    "/text-favicon": {
+        toolName: "Text Favicon",
+        pagePath: "/text-favicon",
+        what: "Make a favicon from letters or an emoji, as PNG and favicon.ico.",
+        steps: [
+            "Type one to three letters or an emoji.",
+            "Pick the shape and colours.",
+            "Download the PNG and favicon.ico."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The letters are drawn centred on the shape at each size; the ICO bundles 16, 32 and 48 px PNG versions." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/placeholder-image-generator","/invoice-generator"],
+    },
+    "/placeholder-image-generator": {
+        toolName: "Placeholder Image Generator",
+        pagePath: "/placeholder-image-generator",
+        what: "Create placeholder images of any size as PNG, JPG or SVG.",
+        steps: [
+            "Set the width, height and label.",
+            "Pick the colours.",
+            "Download PNG, JPG or SVG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A solid image of the given size is drawn with its dimensions written in the middle, or exported as a tiny SVG." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/invoice-generator","/label-sheet-printer"],
+    },
+    "/invoice-generator": {
+        toolName: "Invoice Generator",
+        pagePath: "/invoice-generator",
+        what: "Create a professional invoice with line items, discount and tax, ready to print or download.",
+        steps: [
+            "Enter your business and the client.",
+            "Add line items, tax and discount.",
+            "Print or download the invoice."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Totals are computed with exact decimal maths in the browser, and the invoice is rendered as a printable page." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/label-sheet-printer","/gantt-chart-maker"],
+    },
+    "/label-sheet-printer": {
+        toolName: "Label Sheet Printer",
+        pagePath: "/label-sheet-printer",
+        what: "Print address labels on Avery sheets as a ready-to-print PDF.",
+        steps: [
+            "Type the addresses, separated by blank lines.",
+            "Pick the Avery template and skip any used labels.",
+            "Download the PDF and print at actual size."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each label is placed at the template's exact positions in points, and the text is shrunk to fit inside the label." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gantt-chart-maker","/browser-fingerprint-viewer"],
+    },
+    "/gantt-chart-maker": {
+        toolName: "Gantt Chart Maker",
+        pagePath: "/gantt-chart-maker",
+        what: "Type tasks with dates and durations and get a Gantt chart as SVG or PNG.",
+        steps: [
+            "List tasks as name, start date, end date or days.",
+            "Add an optional group to colour them.",
+            "Download the chart as SVG or PNG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Tasks are placed on a day scale with one bar per task, coloured by group, and drawn as SVG." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/browser-fingerprint-viewer","/pixel-art-editor"],
+    },
+    "/browser-fingerprint-viewer": {
+        toolName: "Browser Fingerprint Viewer",
+        pagePath: "/browser-fingerprint-viewer",
+        what: "See what your browser reveals to every website it visits.",
+        steps: [
+            "Open the page.",
+            "Review the signals in each group.",
+            "Compare with other browsers or private mode."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The page reads the same values trackers use (user agent, screen, time zone, canvas and WebGL rendering, fonts) and estimates how identifying they are together." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pixel-art-editor","/font-preview"],
+    },
+    "/pixel-art-editor": {
+        toolName: "Pixel Art Editor",
+        pagePath: "/pixel-art-editor",
+        what: "Draw pixel art on a grid with pen, fill and eyedropper, and export a crisp PNG.",
+        steps: [
+            "Choose a canvas size.",
+            "Draw with the pen, fill and eyedropper.",
+            "Export a PNG at 1×, 8× or 16×."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pixels are stored in a grid and exported with nearest-neighbour scaling so edges stay sharp." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/font-preview","/font-pairing"],
+    },
+    "/font-preview": {
+        toolName: "Font Preview",
+        pagePath: "/font-preview",
+        what: "Preview text in installed fonts or font files you load, at several sizes.",
+        steps: [
+            "Type the sample text.",
+            "Load font files or type an installed font name.",
+            "Compare them at several sizes."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Font files are loaded with the FontFace API straight from your disk and never uploaded." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/font-pairing","/word-cloud-generator"],
+    },
+    "/font-pairing": {
+        toolName: "Font Pairing",
+        pagePath: "/font-pairing",
+        what: "Try heading and body font combinations with a type scale and copy the CSS.",
+        steps: [
+            "Pick a suggested pair or choose two fonts.",
+            "Set the scale and body size.",
+            "Copy the CSS."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Heading sizes follow a modular scale: the body size multiplied by the ratio once, twice and three times." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/word-cloud-generator","/typing-speed-test"],
+    },
+    "/word-cloud-generator": {
+        toolName: "Word Cloud Generator",
+        pagePath: "/word-cloud-generator",
+        what: "Turn text into a word cloud where frequent words are bigger.",
+        steps: [
+            "Paste your text.",
+            "Pick the number of words, colours and shape.",
+            "Download the PNG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Words are counted without common stop words and placed largest first along a spiral, skipping spots that would overlap." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/typing-speed-test","/rich-text-to-markdown"],
+    },
+    "/typing-speed-test": {
+        toolName: "Typing Speed Test",
+        pagePath: "/typing-speed-test",
+        what: "Measure your typing speed in words per minute and your accuracy.",
+        steps: [
+            "Pick 30, 60 or 120 seconds.",
+            "Start typing the text shown.",
+            "See your WPM and accuracy."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "WPM counts correctly typed characters divided by five per minute; accuracy is correct keystrokes over all keystrokes." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/rich-text-to-markdown","/css-playground"],
+    },
+    "/rich-text-to-markdown": {
+        toolName: "Rich Text To Markdown",
+        pagePath: "/rich-text-to-markdown",
+        what: "Paste formatted text from Docs, Word or the web and get clean Markdown.",
+        steps: [
+            "Paste rich text into the left box.",
+            "Check the Markdown on the right.",
+            "Copy it."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The pasted HTML is converted to Markdown headings, lists, links, bold, italics and tables in the browser." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-playground","/virtual-piano"],
+    },
+    "/css-playground": {
+        toolName: "CSS Playground",
+        pagePath: "/css-playground",
+        what: "Write HTML and CSS and see the result live in a sandboxed preview.",
+        steps: [
+            "Edit the HTML.",
+            "Edit the CSS.",
+            "Watch the preview update."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The code is rendered in a sandboxed iframe with scripts disabled, refreshed as you type." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/virtual-piano","/text-to-speech"],
+    },
+    "/virtual-piano": {
+        toolName: "Virtual Piano",
+        pagePath: "/virtual-piano",
+        what: "Play the piano with your mouse, touch screen or computer keyboard.",
+        steps: [
+            "Click or tap the keys, or use your keyboard.",
+            "Change the octave and sound.",
+            "Play."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each key starts Web Audio oscillators at the equal-tempered frequency with a short attack and release." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/text-to-speech","/sound-level-meter"],
+    },
+    "/text-to-speech": {
+        toolName: "Text To Speech",
+        pagePath: "/text-to-speech",
+        what: "Read text aloud with your device's voices, with speed and pitch control.",
+        steps: [
+            "Type or paste text.",
+            "Choose a voice, speed and pitch.",
+            "Press Speak."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser's Speech Synthesis API reads the text sentence by sentence with the voices installed on your device." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/sound-level-meter","/hearing-test"],
+    },
+    "/sound-level-meter": {
+        toolName: "Sound Level Meter",
+        pagePath: "/sound-level-meter",
+        what: "Measure noise with your microphone and see the level in decibels.",
+        steps: [
+            "Press Start and allow the microphone.",
+            "Watch the level, minimum, average and maximum.",
+            "Adjust the calibration if you have a reference meter."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The microphone signal's RMS level in dBFS is shifted by a calibration offset to estimate sound pressure level." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/hearing-test","/guitar-tuner"],
+    },
+    "/hearing-test": {
+        toolName: "Hearing Test",
+        pagePath: "/hearing-test",
+        what: "Check which frequencies you can hear in each ear, using headphones.",
+        steps: [
+            "Put on headphones and set a comfortable volume.",
+            "Answer whether you hear each tone.",
+            "Read your results for both ears."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pure tones from 250 Hz to 15 kHz are played to one ear at a time, getting louder until you hear them." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/guitar-tuner","/drum-machine"],
+    },
+    "/guitar-tuner": {
+        toolName: "Guitar Tuner",
+        pagePath: "/guitar-tuner",
+        what: "Tune guitar, bass or ukulele with your microphone.",
+        steps: [
+            "Pick the tuning.",
+            "Press Start and play one string.",
+            "Tighten or loosen until the needle is centred."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Autocorrelation finds the pitch of the microphone signal and the nearest string's target note is shown in cents." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/drum-machine","/image-viewer"],
+    },
+    "/drum-machine": {
+        toolName: "Drum Machine",
+        pagePath: "/drum-machine",
+        what: "Program beats on a 16-step sequencer with synthesized drums.",
+        steps: [
+            "Click steps to turn drums on or off.",
+            "Set the tempo and swing.",
+            "Press Play."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Kick, snare, claps, hats and toms are synthesized with Web Audio oscillators and filtered noise, scheduled ahead for tight timing." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-viewer","/image-compare"],
+    },
+    "/image-viewer": {
+        toolName: "Image Viewer",
+        pagePath: "/image-viewer",
+        what: "View images with zoom, pan, rotate and flip, and browse several at once.",
+        steps: [
+            "Drop one or more images.",
+            "Zoom with the wheel, drag to pan.",
+            "Use the arrow keys to browse."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Images are shown from local object URLs; zoom, rotation and flipping are CSS transforms, so nothing is re-encoded." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-compare","/base64-to-image"],
+    },
+    "/image-compare": {
+        toolName: "Image Compare",
+        pagePath: "/image-compare",
+        what: "Compare two images with a slider, side by side, blinking or a difference map.",
+        steps: [
+            "Drop the before and after images.",
+            "Pick a comparison mode.",
+            "Drag the slider or read the difference score."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The difference map compares every pixel's colour and highlights changes in red, with the share of changed pixels." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/base64-to-image","/read-pdf-aloud"],
+    },
+    "/base64-to-image": {
+        toolName: "BASE64 To Image",
+        pagePath: "/base64-to-image",
+        what: "Paste a Base64 string or data URL to preview and download the image.",
+        steps: [
+            "Paste Base64 or a data: URL.",
+            "Check the preview and type.",
+            "Download the image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The Base64 is decoded in the browser and the file type is detected from its first bytes." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/read-pdf-aloud","/social-image-maker"],
+    },
+    "/read-pdf-aloud": {
+        toolName: "Read PDF Aloud",
+        pagePath: "/read-pdf-aloud",
+        what: "Listen to a PDF read aloud with the current paragraph highlighted.",
+        steps: [
+            "Choose a text-based PDF.",
+            "Pick a voice and speed.",
+            "Press Play, or click a paragraph to start there."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "pdf.js extracts the text into paragraphs and the browser's speech synthesis reads them one after another." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/social-image-maker","/quote-card-maker"],
+    },
+    "/link-in-bio-builder": {
+        toolName: "Link In Bio Builder",
+        pagePath: "/link-in-bio-builder",
+        what: "Build a simple link-in-bio page as a single HTML file you can host anywhere.",
+        steps: [
+            "Enter your name, bio and links.",
+            "Pick the theme and accent.",
+            "Press Run and save the HTML as index.html."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A self-contained HTML page with your links is generated; host it on GitHub Pages, Netlify or any static host." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: [],
+    },
+    "/exif-editor": {
+        toolName: "EXIF Editor",
+        pagePath: "/exif-editor",
+        what: "Edit the description, artist, copyright and dates stored in a JPG photo.",
+        steps: [
+            "Choose a JPG photo.",
+            "Fill in the fields to change; type - to clear one.",
+            "Download the edited photo."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A new EXIF block is written into the JPG without re-encoding the image. GPS and other camera data are dropped; camera make, model and orientation are kept unless you remove them." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: [],
+    },
+    "/pdf-to-png": {
+        toolName: "PDF To PNG",
+        pagePath: "/pdf-to-png",
+        what: "Convert PDF pages to PNG images.",
+        steps: [
+            "Choose a PDF.",
+            "Pick the resolution and pages.",
+            "Download the images (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "pdf.js renders each page in the browser at the chosen DPI and the canvas is encoded as an image." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-jpg","/pdf-to-webp"],
+    },
+    "/pdf-to-jpg": {
+        toolName: "PDF To JPG",
+        pagePath: "/pdf-to-jpg",
+        what: "Convert PDF pages to JPG images.",
+        steps: [
+            "Choose a PDF.",
+            "Pick the resolution and pages.",
+            "Download the images (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "pdf.js renders each page in the browser at the chosen DPI and the canvas is encoded as an image." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-webp","/pdf-to-images"],
+    },
+    "/pdf-to-webp": {
+        toolName: "PDF To WEBP",
+        pagePath: "/pdf-to-webp",
+        what: "Convert PDF pages to WebP images.",
+        steps: [
+            "Choose a PDF.",
+            "Pick the resolution and pages.",
+            "Download the images (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "pdf.js renders each page in the browser at the chosen DPI and the canvas is encoded as an image." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-images","/pdf-to-long-image"],
+    },
+    "/pdf-to-images": {
+        toolName: "PDF To Images",
+        pagePath: "/pdf-to-images",
+        what: "Turn every PDF page into PNG, JPG or WebP images.",
+        steps: [
+            "Choose a PDF.",
+            "Pick the resolution and pages.",
+            "Download the images (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "pdf.js renders each page in the browser at the chosen DPI and the canvas is encoded as an image." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-long-image","/rasterize-pdf"],
+    },
+    "/pdf-to-long-image": {
+        toolName: "PDF To Long Image",
+        pagePath: "/pdf-to-long-image",
+        what: "Stack PDF pages into one tall image.",
+        steps: [
+            "Choose a PDF.",
+            "Pick the resolution and gap.",
+            "Download the long image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each page is rendered by pdf.js and drawn one below another on a single canvas." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/rasterize-pdf","/pdf-scan-effect"],
+    },
+    "/rasterize-pdf": {
+        toolName: "Rasterize PDF",
+        pagePath: "/rasterize-pdf",
+        what: "Flatten a PDF so every page becomes an image.",
+        steps: [
+            "Choose a PDF.",
+            "Pick the resolution.",
+            "Download the flattened PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pages are rendered to images with pdf.js and placed into a new PDF with pdf-lib, which removes selectable text, forms and layers." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-scan-effect","/pdf-to-markdown"],
+    },
+    "/pdf-scan-effect": {
+        toolName: "PDF Scan Effect",
+        pagePath: "/pdf-scan-effect",
+        what: "Make a PDF look like it was printed and scanned.",
+        steps: [
+            "Choose a PDF.",
+            "Set the tilt, noise and colour.",
+            "Download the scanned-look PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each rendered page is tilted slightly, toned like paper, softened and given film noise, then saved as a JPEG page." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-markdown","/pdf-to-html"],
+    },
+    "/pdf-to-markdown": {
+        toolName: "PDF To Markdown",
+        pagePath: "/pdf-to-markdown",
+        what: "Convert PDF text to Markdown with headings and lists.",
+        steps: [
+            "Choose a PDF.",
+            "Press Run.",
+            "Copy or download the Markdown."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "pdf.js reads positioned text; lines are grouped, larger or bold lines become headings, bullets become lists and paragraphs are rejoined." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-html","/pdf-to-csv"],
+    },
+    "/pdf-to-html": {
+        toolName: "PDF To HTML",
+        pagePath: "/pdf-to-html",
+        what: "Convert a PDF to clean, semantic HTML.",
+        steps: [
+            "Choose a PDF.",
+            "Press Run.",
+            "Download the HTML file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Text is grouped into headings, paragraphs and lists from font sizes and positions, and written as readable HTML." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-csv","/pdf-table-extractor"],
+    },
+    "/pdf-to-csv": {
+        toolName: "PDF To CSV",
+        pagePath: "/pdf-to-csv",
+        what: "Extract tables from a PDF into a CSV file.",
+        steps: [
+            "Choose a PDF with tables.",
+            "Pick the pages.",
+            "Download the CSV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Lines with several text runs are split into columns by clustering their x positions across the page." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-table-extractor","/pdf-to-epub"],
+    },
+    "/pdf-table-extractor": {
+        toolName: "PDF Table Extractor",
+        pagePath: "/pdf-table-extractor",
+        what: "Pull tables out of PDFs as CSV for Excel or Sheets.",
+        steps: [
+            "Choose a PDF.",
+            "Choose the pages with tables.",
+            "Download the CSV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Text positions from pdf.js are grouped into rows by baseline and into columns by shared left edges." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-epub","/pdf-to-docx"],
+    },
+    "/pdf-to-epub": {
+        toolName: "PDF To EPUB",
+        pagePath: "/pdf-to-epub",
+        what: "Convert a text PDF into a reflowable EPUB e-book.",
+        steps: [
+            "Choose a text-based PDF.",
+            "Set the title.",
+            "Download the EPUB."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Headings split the text into chapters, which are written as XHTML files in an EPUB 3 package with a table of contents." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-docx","/pdf-to-pptx"],
+    },
+    "/pdf-to-docx": {
+        toolName: "PDF To DOCX",
+        pagePath: "/pdf-to-docx",
+        what: "Convert PDF text to an editable Word document.",
+        steps: [
+            "Choose a text-based PDF.",
+            "Press Run.",
+            "Open the DOCX in Word, LibreOffice or Google Docs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Headings, paragraphs and list items are detected from the PDF text and written as a Word document with heading styles." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-pptx","/redact-pdf"],
+    },
+    "/pdf-to-pptx": {
+        toolName: "PDF To PPTX",
+        pagePath: "/pdf-to-pptx",
+        what: "Turn PDF pages into PowerPoint slides.",
+        steps: [
+            "Choose a PDF.",
+            "Pick the resolution.",
+            "Download the PPTX."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each page is rendered to an image and placed as a full-slide picture in a new PowerPoint file sized to the page." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/redact-pdf","/pdf-to-png"],
+    },
+    "/redact-pdf": {
+        toolName: "Redact PDF",
+        pagePath: "/redact-pdf",
+        what: "Permanently black out words, emails and phone numbers in a PDF.",
+        steps: [
+            "Choose a PDF.",
+            "List the words, and turn on email or phone redaction.",
+            "Download the redacted PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Matches are located in the PDF text, every page is rendered to an image with black boxes over them, and the image pages replace the originals so no hidden text remains." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-png","/pdf-to-jpg"],
+    },
+    "/protect-pdf": {
+        toolName: "Protect PDF",
+        pagePath: "/protect-pdf",
+        what: "Add a password to a PDF with AES encryption.",
+        steps: [
+            "Choose a PDF.",
+            "Type a password twice and choose the permissions.",
+            "Download the protected PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The file is encrypted with the PDF standard security handler (AES-128, revision 4) in the browser; the password never leaves this device." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/sign-pdf","/pdf-letterhead-overlay"],
+    },
+    "/unlock-pdf": {
+        toolName: "Unlock PDF",
+        pagePath: "/unlock-pdf",
+        what: "Remove the password from a PDF you can open.",
+        steps: [
+            "Choose the protected PDF.",
+            "Enter its password.",
+            "Download the unlocked copy."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The password unlocks the file key, every string and stream is decrypted and the file is saved without encryption. Files with compressed object streams are rebuilt as images." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-letterhead-overlay","/pdf-bookmarks-editor"],
+    },
+    "/change-pdf-password": {
+        toolName: "Change PDF Password",
+        pagePath: "/change-pdf-password",
+        what: "Change or remove the password of a PDF.",
+        steps: [
+            "Choose the PDF.",
+            "Enter the current and new passwords.",
+            "Download the updated PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The file is decrypted with the current password and encrypted again with the new one using AES-128." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-bookmarks-editor","/split-pdf-by-bookmarks"],
+    },
+    "/restrict-pdf-permissions": {
+        toolName: "Restrict PDF Permissions",
+        pagePath: "/restrict-pdf-permissions",
+        what: "Block printing, copying or editing of a PDF while keeping it open to read.",
+        steps: [
+            "Choose a PDF.",
+            "Set an owner password and choose what to block.",
+            "Download the restricted PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The PDF is encrypted with an empty open password and permission flags; compliant viewers enforce the limits." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/split-pdf-by-bookmarks","/pdf-page-organizer"],
+    },
+    "/sign-pdf": {
+        toolName: "Sign PDF",
+        pagePath: "/sign-pdf",
+        what: "Place your signature image on a PDF.",
+        steps: [
+            "Choose the PDF and your signature image (PNG or JPG).",
+            "Pick the page and position.",
+            "Download the signed PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The signature image is embedded and drawn on the chosen pages with pdf-lib, with an optional name and date line." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-page-organizer","/html-to-pdf"],
+    },
+    "/pdf-letterhead-overlay": {
+        toolName: "PDF Letterhead Overlay",
+        pagePath: "/pdf-letterhead-overlay",
+        what: "Put your letterhead PDF behind every page of a document.",
+        steps: [
+            "Choose the document, then the letterhead PDF.",
+            "Pick the pages and layer.",
+            "Download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The letterhead's first page (and second page for later pages, if it has one) is embedded as a form XObject and drawn under each page's content." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/html-to-pdf","/docx-to-pdf"],
+    },
+    "/pdf-bookmarks-editor": {
+        toolName: "PDF Bookmarks Editor",
+        pagePath: "/pdf-bookmarks-editor",
+        what: "Add a bookmark outline to a PDF.",
+        steps: [
+            "Choose a PDF.",
+            "Write one bookmark per line, e.g. Chapter 1 | 3.",
+            "Download the bookmarked PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The lines are parsed into a nested outline and written as the PDF's /Outlines tree, with the viewer set to show bookmarks." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/docx-to-pdf","/pptx-to-pdf"],
+    },
+    "/split-pdf-by-bookmarks": {
+        toolName: "Split PDF By Bookmarks",
+        pagePath: "/split-pdf-by-bookmarks",
+        what: "Split a PDF into one file per top-level bookmark.",
+        steps: [
+            "Choose a PDF that has bookmarks.",
+            "Press Run.",
+            "Download the chapter PDFs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "pdf.js resolves each top-level bookmark to its page, and pdf-lib copies the pages between bookmarks into separate files." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pptx-to-pdf","/heic-to-pdf"],
+    },
+    "/pdf-page-organizer": {
+        toolName: "PDF Page Organizer",
+        pagePath: "/pdf-page-organizer",
+        what: "Reorder, rotate and delete PDF pages in one step.",
+        steps: [
+            "Choose a PDF.",
+            "List the pages in the new order; add r, l or u to rotate and x to delete.",
+            "Download the organised PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pages are copied in the order given, rotated by 90° (r), -90° (l) or 180° (u); pages not listed are dropped." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/heic-to-pdf","/protect-pdf"],
+    },
+    "/html-to-pdf": {
+        toolName: "HTML To PDF",
+        pagePath: "/html-to-pdf",
+        what: "Convert an HTML file to a PDF using your browser's layout.",
+        steps: [
+            "Choose an .html file.",
+            "Pick paper size, orientation and margin.",
+            "Download the PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The HTML (with scripts removed) is laid out off-screen by the browser, captured as an image and cut into PDF pages." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/protect-pdf","/unlock-pdf"],
+    },
+    "/docx-to-pdf": {
+        toolName: "DOCX To PDF",
+        pagePath: "/docx-to-pdf",
+        what: "Convert Word documents to PDF in your browser.",
+        steps: [
+            "Choose a .docx file.",
+            "Pick paper size and margins.",
+            "Download the PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The document's headings, paragraphs, lists and tables are converted to HTML, laid out by the browser and paged into a PDF." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/unlock-pdf","/change-pdf-password"],
+    },
+    "/pptx-to-pdf": {
+        toolName: "PPTX To PDF",
+        pagePath: "/pptx-to-pdf",
+        what: "Convert PowerPoint slide text into a PDF handout.",
+        steps: [
+            "Choose a .pptx file.",
+            "Pick the paper size.",
+            "Download the PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each slide's title and text are read from the PPTX XML and laid out as one landscape page per slide." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/change-pdf-password","/restrict-pdf-permissions"],
+    },
+    "/heic-to-pdf": {
+        toolName: "HEIC To PDF",
+        pagePath: "/heic-to-pdf",
+        what: "Combine iPhone HEIC photos into a PDF.",
+        steps: [
+            "Choose HEIC photos.",
+            "Pick the page size.",
+            "Download the PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser's own HEIC decoder reads each photo, which is embedded as a JPEG page. This needs Safari, or Chrome or Edge on a device with HEVC support." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/restrict-pdf-permissions","/sign-pdf"],
+    },
+    "/heic-to-jpg": {
+        toolName: "HEIC To JPG",
+        pagePath: "/heic-to-jpg",
+        what: "Convert iPhone HEIC photos to JPG.",
+        steps: [
+            "Choose HEIC photos.",
+            "Set the quality.",
+            "Download the JPGs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser's built-in HEIC decoder reads the photo and the canvas encodes JPG. Works in Safari, and in Chrome or Edge with HEVC support." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/heic-to-png","/heic-to-webp"],
+    },
+    "/heic-to-png": {
+        toolName: "HEIC To PNG",
+        pagePath: "/heic-to-png",
+        what: "Convert HEIC photos to lossless PNG.",
+        steps: [
+            "Choose HEIC photos.",
+            "Press Run.",
+            "Download the PNGs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the HEIC image and saves it as PNG. Works in Safari, and in Chrome or Edge with HEVC support." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/heic-to-webp","/heic-to-jpg"],
+    },
+    "/heic-to-webp": {
+        toolName: "HEIC To WEBP",
+        pagePath: "/heic-to-webp",
+        what: "Convert HEIC photos to WebP.",
+        steps: [
+            "Choose HEIC photos.",
+            "Set the quality.",
+            "Download the WebP files."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the HEIC image and encodes WebP. Works in Safari, and in Chrome or Edge with HEVC support." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/heic-to-jpg","/heic-to-png"],
+    },
+    "/stitch-screenshots-vertical": {
+        toolName: "Stitch Screenshots Vertical",
+        pagePath: "/stitch-screenshots-vertical",
+        what: "Join screenshots top to bottom into one tall image.",
+        steps: [
+            "Choose screenshots in order.",
+            "Set the gap and background.",
+            "Download the stitched image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Images are scaled to the widest width and drawn one below another on a single canvas." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/stitch-images-horizontal","/photo-collage-maker"],
+    },
+    "/stitch-images-horizontal": {
+        toolName: "Stitch Images Horizontal",
+        pagePath: "/stitch-images-horizontal",
+        what: "Join images side by side into one wide image.",
+        steps: [
+            "Choose images in order.",
+            "Set the gap and background.",
+            "Download the stitched image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Images are scaled to the tallest height and placed left to right on one canvas." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/photo-collage-maker","/contact-sheet"],
+    },
+    "/photo-collage-maker": {
+        toolName: "Photo Collage Maker",
+        pagePath: "/photo-collage-maker",
+        what: "Arrange photos in a grid collage.",
+        steps: [
+            "Choose 2 to 36 photos.",
+            "Pick the size, gap and corners.",
+            "Download the collage."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Photos are placed in an even grid, each cropped to fill its cell, on a canvas of the chosen size." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/contact-sheet","/image-splitter"],
+    },
+    "/contact-sheet": {
+        toolName: "Contact Sheet",
+        pagePath: "/contact-sheet",
+        what: "Make a contact sheet of many images with their file names.",
+        steps: [
+            "Choose the images.",
+            "Set the columns and thumbnail size.",
+            "Download the sheet."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each image is fitted into a square thumbnail with its file name underneath, in a grid." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-splitter","/poster-splitter"],
+    },
+    "/image-splitter": {
+        toolName: "Image Splitter",
+        pagePath: "/image-splitter",
+        what: "Split an image into a grid of tiles, for example for Instagram grids.",
+        steps: [
+            "Choose an image.",
+            "Set the rows and columns.",
+            "Download the tiles."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is divided into equal rectangles, each saved as its own file." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/poster-splitter","/batch-image-resizer"],
+    },
+    "/poster-splitter": {
+        toolName: "Poster Splitter",
+        pagePath: "/poster-splitter",
+        what: "Split a large image into printable pages with an overlap for gluing.",
+        steps: [
+            "Choose a large image.",
+            "Set the number of pages and overlap.",
+            "Print each tile and glue them together."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is cut into a grid; each tile extends into its neighbours by the overlap so the pages can be aligned." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/batch-image-resizer","/batch-image-converter"],
+    },
+    "/batch-image-resizer": {
+        toolName: "Batch Image Resizer",
+        pagePath: "/batch-image-resizer",
+        what: "Resize many images at once by size or percentage.",
+        steps: [
+            "Choose the images.",
+            "Set the options.",
+            "Download the results (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Every image is resampled with the browser's high-quality scaler and re-encoded." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/batch-image-converter","/batch-image-compressor"],
+    },
+    "/batch-image-converter": {
+        toolName: "Batch Image Converter",
+        pagePath: "/batch-image-converter",
+        what: "Convert many images to PNG, JPG or WebP at once.",
+        steps: [
+            "Choose the images.",
+            "Set the options.",
+            "Download the results (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each image is decoded and re-encoded in the chosen format by the browser." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/batch-image-compressor","/batch-image-rotate"],
+    },
+    "/batch-image-compressor": {
+        toolName: "Batch Image Compressor",
+        pagePath: "/batch-image-compressor",
+        what: "Compress many images at once.",
+        steps: [
+            "Choose the images.",
+            "Set the options.",
+            "Download the results (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Images are re-encoded at the chosen quality, and shrunk if larger than the maximum side; metadata is dropped." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/batch-image-rotate","/batch-crop-to-ratio"],
+    },
+    "/batch-image-rotate": {
+        toolName: "Batch Image Rotate",
+        pagePath: "/batch-image-rotate",
+        what: "Rotate or flip many images at once.",
+        steps: [
+            "Choose the images.",
+            "Set the options.",
+            "Download the results (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each image is turned in quarter steps on a canvas, so there is no quality loss from interpolation." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/batch-crop-to-ratio","/batch-image-transform"],
+    },
+    "/batch-crop-to-ratio": {
+        toolName: "Batch Crop To Ratio",
+        pagePath: "/batch-crop-to-ratio",
+        what: "Crop many images to the same aspect ratio.",
+        steps: [
+            "Choose the images.",
+            "Set the options.",
+            "Download the results (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The largest area with the ratio is cut from each image at the chosen anchor." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/batch-image-transform","/compress-image-to-size"],
+    },
+    "/batch-image-transform": {
+        toolName: "Batch Image Transform",
+        pagePath: "/batch-image-transform",
+        what: "Apply a chain of filters to many images, like grayscale then resize.",
+        steps: [
+            "Choose the images.",
+            "Set the options.",
+            "Download the results (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each step names one of the site's pixel filters (grayscale, sepia, blur radius=3, crop-ratio ratio=16:9, resize maxSide=800 and more) and they run in order on every image." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/compress-image-to-size","/image-overlay"],
+    },
+    "/compress-image-to-size": {
+        toolName: "Compress Image To Size",
+        pagePath: "/compress-image-to-size",
+        what: "Compress an image to a target size such as 100 KB.",
+        steps: [
+            "Choose an image.",
+            "Enter the target size in KB.",
+            "Download the compressed image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A binary search finds the highest quality that fits; if even low quality is too big, the image is scaled down step by step." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-overlay","/add-logo-to-image"],
+    },
+    "/image-overlay": {
+        toolName: "Image Overlay",
+        pagePath: "/image-overlay",
+        what: "Layer one image over another with opacity and blend modes.",
+        steps: [
+            "Choose the base image, then the overlay.",
+            "Set size, opacity and blend.",
+            "Download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The overlay is scaled, positioned and drawn with the chosen alpha and canvas blend mode." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/add-logo-to-image","/image-watermark"],
+    },
+    "/add-logo-to-image": {
+        toolName: "Add Logo To Image",
+        pagePath: "/add-logo-to-image",
+        what: "Put your logo on a photo in any corner.",
+        steps: [
+            "Choose the photo, then the logo (PNG with transparency works best).",
+            "Set size, position and opacity.",
+            "Download the branded image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The logo is scaled relative to the photo width and drawn at the chosen corner with a margin." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-watermark","/add-text-to-image"],
+    },
+    "/image-watermark": {
+        toolName: "Image Watermark",
+        pagePath: "/image-watermark",
+        what: "Watermark images with text or a logo, single or tiled.",
+        steps: [
+            "Choose a photo (and optionally a logo as the second file).",
+            "Type the text and pick the style.",
+            "Download the watermarked image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Text (or the logo) is drawn semi-transparently at a corner, or repeated diagonally across the whole image." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/add-text-to-image","/add-caption-to-image"],
+    },
+    "/add-text-to-image": {
+        toolName: "Add Text To Image",
+        pagePath: "/add-text-to-image",
+        what: "Write text on an image with outline, colour and position.",
+        steps: [
+            "Choose an image.",
+            "Type the text and style it.",
+            "Download the image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Text is wrapped to the image width and drawn on a canvas with an optional outline and box." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/add-caption-to-image","/meme-generator"],
+    },
+    "/add-caption-to-image": {
+        toolName: "Add Caption To Image",
+        pagePath: "/add-caption-to-image",
+        what: "Add a caption bar above or below a photo.",
+        steps: [
+            "Choose a photo.",
+            "Type the caption.",
+            "Download the captioned image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A solid bar is added above or below the photo and the caption is wrapped and centred inside it." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/meme-generator","/image-dpi-changer"],
+    },
+    "/meme-generator": {
+        toolName: "Meme Generator",
+        pagePath: "/meme-generator",
+        what: "Make classic memes with top and bottom text.",
+        steps: [
+            "Choose an image.",
+            "Type the top and bottom text.",
+            "Download the meme."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Text is drawn in a bold Impact-style font with a black outline, wrapped to fit the width." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-dpi-changer","/image-steganography"],
+    },
+    "/image-dpi-changer": {
+        toolName: "Image DPI Changer",
+        pagePath: "/image-dpi-changer",
+        what: "Change the DPI stored in PNG and JPG files without resampling.",
+        steps: [
+            "Choose PNG or JPG images.",
+            "Pick the DPI.",
+            "Download the updated files."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Only the resolution field changes: the PNG pHYs chunk or the JPEG JFIF density. The pixels and quality stay the same." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-steganography","/app-icon-generator"],
+    },
+    "/image-steganography": {
+        toolName: "Image Steganography",
+        pagePath: "/image-steganography",
+        what: "Hide a secret text message inside an image, or reveal one.",
+        steps: [
+            "Choose an image.",
+            "Type a message (or switch to reveal).",
+            "Download the PNG that carries the message."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The message is stored in the lowest bit of each red, green and blue value after a short header, which is invisible to the eye. Saving as JPG destroys it." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/app-icon-generator","/passport-photo-maker"],
+    },
+    "/app-icon-generator": {
+        toolName: "App Icon Generator",
+        pagePath: "/app-icon-generator",
+        what: "Generate iOS, Android and web app icons from one image.",
+        steps: [
+            "Choose a square image of at least 1024 px.",
+            "Set the background and padding.",
+            "Download the ZIP of icons."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is drawn at every size iOS, Android and browsers ask for, plus a multi-size favicon.ico and a manifest snippet." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/passport-photo-maker","/image-to-svg-tracer"],
+    },
+    "/passport-photo-maker": {
+        toolName: "Passport Photo Maker",
+        pagePath: "/passport-photo-maker",
+        what: "Make passport and visa photos at the right size, with a 6×4 print sheet.",
+        steps: [
+            "Choose a front-facing photo on a plain background.",
+            "Pick the size and adjust zoom and position.",
+            "Download the photo and the print sheet."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The photo is cropped to the official size at 600 DPI and tiled onto a 6×4 inch sheet for printing." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-to-svg-tracer","/stitch-screenshots-vertical"],
+    },
+    "/image-to-svg-tracer": {
+        toolName: "Image To SVG Tracer",
+        pagePath: "/image-to-svg-tracer",
+        what: "Convert logos, icons and pixel art into SVG vector files.",
+        steps: [
+            "Choose a logo, icon or pixel-art image.",
+            "Set colours and detail.",
+            "Download the SVG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Colours are reduced and runs of same-coloured pixels are merged into filled rectangles, grouped into one path per colour." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/stitch-screenshots-vertical","/stitch-images-horizontal"],
+    },
+    "/signature-extractor": {
+        toolName: "Signature Extractor",
+        pagePath: "/signature-extractor",
+        what: "Turn a photo of a signature into a clean transparent PNG.",
+        steps: [
+            "Photograph or scan the signature on white paper.",
+            "Adjust the threshold until the paper disappears.",
+            "Download the transparent PNG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pixels lighter than the threshold become transparent with a soft edge, the ink can be recoloured and the result is cropped to the signature." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/screenshot-studio"],
+    },
+    "/screenshot-studio": {
+        toolName: "Screenshot Studio",
+        pagePath: "/screenshot-studio",
+        what: "Make screenshots look polished with a gradient background, padding, rounded corners and shadow.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The screenshot gets rounded corners and a soft shadow and is placed on a diagonal gradient with padding." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/signature-extractor"],
+    },
+    "/images-to-gif": {
+        toolName: "Images To GIF",
+        pagePath: "/images-to-gif",
+        what: "Turn a set of images into an animated GIF.",
+        steps: [
+            "Choose images in playback order.",
+            "Set the delay, size and colours.",
+            "Download the animated GIF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each image is drawn to the same frame size, a shared 256-colour palette is built from all frames and the GIF is LZW-encoded in the browser." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gif-maker","/jpg-to-gif"],
+    },
+    "/gif-maker": {
+        toolName: "GIF Maker",
+        pagePath: "/gif-maker",
+        what: "Make animated GIFs from photos or screenshots.",
+        steps: [
+            "Choose the frames in order.",
+            "Pick the speed and size.",
+            "Download the GIF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Frames are scaled to one size, quantised to a common palette and encoded as a looping GIF, all on this device." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/jpg-to-gif","/png-to-gif"],
+    },
+    "/jpg-to-gif": {
+        toolName: "JPG To GIF",
+        pagePath: "/jpg-to-gif",
+        what: "Convert JPG photos to GIF images.",
+        steps: [
+            "Choose JPG files.",
+            "Pick the colour count.",
+            "Download the GIFs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each photo is reduced to a palette of up to 256 colours and saved as a GIF." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/png-to-gif","/gif-frame-extractor"],
+    },
+    "/png-to-gif": {
+        toolName: "PNG To GIF",
+        pagePath: "/png-to-gif",
+        what: "Convert PNG images to GIF.",
+        steps: [
+            "Choose PNG files.",
+            "Pick the background and colours.",
+            "Download the GIFs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Transparent areas are flattened onto the background colour and the image is saved with a palette of up to 256 colours." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gif-frame-extractor","/gif-speed-changer"],
+    },
+    "/gif-frame-extractor": {
+        toolName: "GIF Frame Extractor",
+        pagePath: "/gif-frame-extractor",
+        what: "Split an animated GIF into PNG frames.",
+        steps: [
+            "Choose an animated GIF.",
+            "Press Run.",
+            "Download the frames (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The GIF is decoded in the browser, applying each frame's disposal and transparency, and every full frame is saved as PNG." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gif-speed-changer","/gif-resizer-optimizer"],
+    },
+    "/gif-speed-changer": {
+        toolName: "GIF Speed Changer",
+        pagePath: "/gif-speed-changer",
+        what: "Speed up or slow down an animated GIF without losing quality.",
+        steps: [
+            "Choose a GIF.",
+            "Enter a speed such as 50% or 200%.",
+            "Download the new GIF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Only the frame delays in the GIF's control blocks are rewritten, so the pictures are untouched." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gif-resizer-optimizer","/add-text-to-gif"],
+    },
+    "/gif-resizer-optimizer": {
+        toolName: "GIF Resizer Optimizer",
+        pagePath: "/gif-resizer-optimizer",
+        what: "Resize animated GIFs and shrink them by reducing colours or frames.",
+        steps: [
+            "Choose a GIF.",
+            "Set the width, colours and frames to keep.",
+            "Download the smaller GIF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Frames are decoded, box-downscaled, optionally thinned (merging their delays) and re-encoded with a smaller palette." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/add-text-to-gif","/images-to-gif"],
+    },
+    "/add-text-to-gif": {
+        toolName: "Add Text To GIF",
+        pagePath: "/add-text-to-gif",
+        what: "Add a meme-style caption to every frame of a GIF.",
+        steps: [
+            "Choose a GIF.",
+            "Type the caption and pick the style.",
+            "Download the captioned GIF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each decoded frame is drawn to a canvas, the outlined caption is painted on top and the frames are re-encoded with their original timing." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/images-to-gif","/gif-maker"],
+    },
+    "/extract-audio-from-video": {
+        toolName: "Extract Audio From Video",
+        pagePath: "/extract-audio-from-video",
+        what: "Pull the soundtrack out of a video as an MP3 file.",
+        steps: [
+            "Choose a video.",
+            "Pick the MP3 quality.",
+            "Download the MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the video's audio track and an MP3 encoder (LAME) compresses it, all on this device." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: [],
+    },
+    "/trim-video": {
+        toolName: "Trim Video",
+        pagePath: "/trim-video",
+        what: "Cut a video to a start and end time.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Only the chosen range is played and recorded. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/crop-video","/rotate-flip-video"],
+    },
+    "/crop-video": {
+        toolName: "Crop Video",
+        pagePath: "/crop-video",
+        what: "Crop a video to 16:9, 9:16, 1:1, 4:5 or custom edges.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The chosen area of each frame is drawn to a canvas of that size. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/rotate-flip-video","/resize-video"],
+    },
+    "/rotate-flip-video": {
+        toolName: "Rotate Flip Video",
+        pagePath: "/rotate-flip-video",
+        what: "Rotate a video 90°, 180° or 270°, or mirror it.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each frame is rotated and flipped on a canvas, swapping width and height for quarter turns. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/resize-video","/mute-video"],
+    },
+    "/resize-video": {
+        toolName: "Resize Video",
+        pagePath: "/resize-video",
+        what: "Scale videos down to 1080p, 720p, 480p or 360p.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Frames are scaled so the longest side fits the chosen size, keeping the aspect ratio. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/mute-video","/video-volume-booster"],
+    },
+    "/mute-video": {
+        toolName: "Mute Video",
+        pagePath: "/mute-video",
+        what: "Remove the sound from a video.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Only the picture is recorded, so the output has no audio track. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/video-volume-booster","/video-speed-changer"],
+    },
+    "/video-volume-booster": {
+        toolName: "Video Volume Booster",
+        pagePath: "/video-volume-booster",
+        what: "Make a quiet video louder, or turn it down.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The audio runs through a Web Audio gain node; boosts pass a limiter at -1 dB so they do not clip. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/video-speed-changer","/video-looper"],
+    },
+    "/video-speed-changer": {
+        toolName: "Video Speed Changer",
+        pagePath: "/video-speed-changer",
+        what: "Speed up or slow down a video from 0.25× to 4×.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The video plays at the chosen rate while it is recorded; the browser keeps the voice pitch unless you turn that off." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/video-looper","/add-text-to-video"],
+    },
+    "/video-looper": {
+        toolName: "Video Looper",
+        pagePath: "/video-looper",
+        what: "Repeat a video or a section of it several times.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The section is played from the start again for each repeat and recorded as one continuous file." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/add-text-to-video","/compress-video"],
+    },
+    "/add-text-to-video": {
+        toolName: "Add Text To Video",
+        pagePath: "/add-text-to-video",
+        what: "Burn a caption or title into a video.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The text is drawn with an outline (and an optional box) on every frame before it is recorded. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/compress-video","/video-merger"],
+    },
+    "/compress-video": {
+        toolName: "Compress Video",
+        pagePath: "/compress-video",
+        what: "Make video files smaller by lowering the resolution and bitrate.",
+        steps: [
+            "Choose a video.",
+            "Adjust the settings.",
+            "Press Render video, then download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The video is re-encoded at the chosen size with a bitrate from the quality, or calculated from the target size. Rendering redraws each frame on a canvas while the video plays and records it with MediaRecorder, so it takes as long as the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/video-merger","/images-to-video"],
+    },
+    "/video-merger": {
+        toolName: "Video Merger",
+        pagePath: "/video-merger",
+        what: "Join several videos into one file.",
+        steps: [
+            "Choose the videos in order.",
+            "Pick the output resolution.",
+            "Press Render video and download the merged file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The videos play one after another onto one canvas the size of the first, with letterboxing for other shapes, and the sound is recorded too." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/images-to-video","/audiogram-video-maker"],
+    },
+    "/images-to-video": {
+        toolName: "Images To Video",
+        pagePath: "/images-to-video",
+        what: "Turn photos into a slideshow video with fades and music.",
+        steps: [
+            "Choose images in order, and optionally a music file.",
+            "Set the timing and size.",
+            "Press Render video and download it."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each image is drawn for the chosen time with a crossfade into the next, and an optional audio file plays underneath." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audiogram-video-maker","/trim-video"],
+    },
+    "/audiogram-video-maker": {
+        toolName: "Audiogram Video Maker",
+        pagePath: "/audiogram-video-maker",
+        what: "Turn audio into a video with animated level bars for social media.",
+        steps: [
+            "Choose an audio file, and optionally a background image.",
+            "Set the size, title and colours.",
+            "Press Render video and download it."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "An analyser node measures the frequency levels while the audio plays and they are drawn as bars, over an optional background image, then recorded with the sound." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/trim-video","/crop-video"],
+    },
+    "/video-frame-extractor": {
+        toolName: "Video Frame Extractor",
+        pagePath: "/video-frame-extractor",
+        what: "Save frames from a video as PNG or JPG images.",
+        steps: [
+            "Choose a video.",
+            "Pick which frames to save.",
+            "Download the images (or a ZIP for many)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser seeks to each time, draws the frame at full resolution on a canvas and encodes it." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/video-metadata","/video-thumbnail-grid"],
+    },
+    "/video-thumbnail-grid": {
+        toolName: "Video Thumbnail Grid",
+        pagePath: "/video-thumbnail-grid",
+        what: "Make a contact-sheet image of evenly spaced video frames.",
+        steps: [
+            "Choose a video.",
+            "Set the grid size.",
+            "Download the image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Frames are sampled evenly across the duration and drawn into a grid with their timestamps." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/video-frame-extractor","/video-metadata"],
+    },
+    "/video-metadata": {
+        toolName: "Video Metadata",
+        pagePath: "/video-metadata",
+        what: "Show duration, resolution, bitrate, container and codecs of a video file.",
+        steps: [
+            "Choose a video.",
+            "Press Run.",
+            "Read the report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "MP4 boxes or the WebM header are read from the file bytes for the container, codecs and creation date, and the browser reports duration and resolution." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/video-thumbnail-grid","/video-frame-extractor"],
+    },
+    "/audio-tempo-changer": {
+        toolName: "Audio Tempo Changer",
+        pagePath: "/audio-tempo-changer",
+        what: "Speed up or slow down audio without changing its pitch.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "WSOLA time-stretching cuts the audio into overlapping 40 ms windows and re-spaces them, choosing each splice point where the waveforms line up, so pitch is kept." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-pitch-shifter"],
+    },
+    "/audio-pitch-shifter": {
+        toolName: "Audio Pitch Shifter",
+        pagePath: "/audio-pitch-shifter",
+        what: "Raise or lower the pitch of audio while keeping its length.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The audio is time-stretched by the pitch ratio with WSOLA and then resampled back to the original length, which moves the pitch without changing the tempo." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-tempo-changer"],
+    },
+    "/audio-joiner": {
+        toolName: "Audio Joiner",
+        pagePath: "/audio-joiner",
+        what: "Join several audio files into one track, with an optional gap or crossfade.",
+        steps: [
+            "Choose the files in the order to join them.",
+            "Set a gap or crossfade.",
+            "Download the joined WAV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each file is decoded by the browser at one sample rate and the samples are placed end to end, with a linear crossfade where the clips overlap." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-spectrogram","/audio-to-opus"],
+    },
+    "/audio-mixer": {
+        toolName: "Audio Mixer",
+        pagePath: "/audio-mixer",
+        what: "Mix several audio tracks into one, with a volume for each.",
+        steps: [
+            "Choose two or more tracks.",
+            "Set a volume for each track.",
+            "Download the mixed WAV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Tracks are decoded, scaled by their gain and summed sample by sample; the result is normalised to a -1 dBFS peak so it never clips." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-to-opus","/audio-tag-editor"],
+    },
+    "/audio-waveform-image": {
+        toolName: "Audio Waveform Image",
+        pagePath: "/audio-waveform-image",
+        what: "Turn an audio file into a waveform PNG image.",
+        steps: [
+            "Choose an audio file.",
+            "Pick the size and colours.",
+            "Download the PNG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The peak level of each column of samples is measured and drawn as a bar, scaled to the loudest point." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-tag-editor","/audio-joiner"],
+    },
+    "/audio-spectrogram": {
+        toolName: "Audio Spectrogram",
+        pagePath: "/audio-spectrogram",
+        what: "Render a spectrogram image showing frequencies over time.",
+        steps: [
+            "Choose an audio file.",
+            "Pick the size and FFT settings.",
+            "Download the PNG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A Hann-windowed FFT is taken at each column and the magnitude in decibels is mapped to a perceptual colour ramp." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-joiner","/audio-mixer"],
+    },
+    "/audio-to-opus": {
+        toolName: "Audio To OPUS",
+        pagePath: "/audio-to-opus",
+        what: "Convert audio to small, high-quality Opus files.",
+        steps: [
+            "Choose an audio file.",
+            "Pick a bitrate.",
+            "Download the .opus file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser's WebCodecs Opus encoder compresses 48 kHz audio and the packets are wrapped in a standard Ogg container." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-mixer","/audio-waveform-image"],
+    },
+    "/audio-tag-editor": {
+        toolName: "Audio Tag Editor",
+        pagePath: "/audio-tag-editor",
+        what: "Edit MP3 ID3 tags: title, artist, album, year, track, genre and cover art.",
+        steps: [
+            "Choose an MP3 (and optionally a JPG or PNG cover).",
+            "Fill in the tags.",
+            "Download the tagged MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The old ID3v2 tag is removed and a new ID3v2.3 tag with UTF-16 text frames and an optional APIC cover is written in front of the unchanged audio." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-waveform-image","/audio-spectrogram"],
+    },
+    "/ssh-key-generator": {
+        toolName: "SSH Key Generator",
+        pagePath: "/ssh-key-generator",
+        what: "Generate Ed25519 or RSA SSH key pairs in your browser.",
+        steps: [
+            "Pick a key type and comment.",
+            "Press Run.",
+            "Copy the public key to the server and save the private key."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Keys come from the browser's WebCrypto API. The Ed25519 private key is written in OpenSSH format; RSA keys use PKCS#8, which OpenSSH 7.8+ reads." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csr-generator","/certificate-decoder"],
+    },
+    "/csr-generator": {
+        toolName: "Csr Generator",
+        pagePath: "/csr-generator",
+        what: "Create a certificate signing request and private key for TLS certificates.",
+        steps: [
+            "Enter the domain and organisation details.",
+            "Press Run.",
+            "Send the CSR to your certificate authority and keep the private key."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A key pair is generated with WebCrypto, the PKCS#10 request (with subjectAltName) is built in DER and signed with the new private key." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/certificate-decoder","/ssh-key-generator"],
+    },
+    "/certificate-decoder": {
+        toolName: "Certificate Decoder",
+        pagePath: "/certificate-decoder",
+        what: "Decode PEM certificates and CSRs: subject, issuer, dates, SANs and fingerprints.",
+        steps: [
+            "Paste one or more PEM blocks.",
+            "Press Run.",
+            "Read the subject, validity, extensions and fingerprints."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The DER structure is parsed in the browser and SHA-1 and SHA-256 fingerprints come from WebCrypto. Whole chains decode block by block." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/ssh-key-generator","/csr-generator"],
+    },
+    "/crypto-recipe-workbench": {
+        toolName: "Crypto Recipe Workbench",
+        pagePath: "/crypto-recipe-workbench",
+        what: "Chain encode, decode, hash and XOR steps, one per line, like a recipe.",
+        steps: [
+            "Enter the input.",
+            "Write steps such as from-base64, xor key, sha256.",
+            "Press Run to see the output and each step's size."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each line runs one operation on the bytes from the previous line: Base64, hex, binary, URL, HTML, ROT13, Caesar, XOR, SHA digests, HMAC, JWT decode and JSON." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/ascii-art-banner","/color-gamut-checker"],
+    },
+    "/curl-converter": {
+        toolName: "Curl Converter",
+        pagePath: "/curl-converter",
+        what: "Convert cURL commands to fetch, axios, Python requests, Go or PHP.",
+        steps: [
+            "Paste a cURL command.",
+            "Choose the language.",
+            "Press Run and copy the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The command is split like a shell would, then -X, -H, -d, --json, -u and other flags are mapped to the request method, headers and body." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/javascript-minifier","/javascript-formatter"],
+    },
+    "/typescript-to-javascript": {
+        toolName: "Typescript To Javascript",
+        pagePath: "/typescript-to-javascript",
+        what: "Strip TypeScript types and get plain JavaScript.",
+        steps: [
+            "Paste TypeScript.",
+            "Press Run.",
+            "Copy the JavaScript."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Babel's TypeScript preset removes types, interfaces and type-only imports without type checking, then Prettier formats the result." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/javascript-formatter","/curl-converter"],
+    },
+    "/javascript-minifier": {
+        toolName: "Javascript Minifier",
+        pagePath: "/javascript-minifier",
+        what: "Remove whitespace and comments from JavaScript.",
+        steps: [
+            "Paste JavaScript.",
+            "Press Run.",
+            "Copy the minified code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Babel parses the code and prints it in compact form without comments. Variable names are kept, so the output stays debuggable." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/curl-converter","/typescript-to-javascript"],
+    },
+    "/javascript-formatter": {
+        toolName: "Javascript Formatter",
+        pagePath: "/javascript-formatter",
+        what: "Format JavaScript and TypeScript with Prettier.",
+        steps: [
+            "Paste code.",
+            "Choose the style.",
+            "Press Run and copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Prettier's standalone build parses and reprints the code with the chosen indent, quotes and semicolons." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/typescript-to-javascript","/javascript-minifier"],
+    },
+    "/ascii-art-banner": {
+        toolName: "ASCII Art Banner",
+        pagePath: "/ascii-art-banner",
+        what: "Turn text into large ASCII art banners.",
+        steps: [
+            "Type the text.",
+            "Pick a style.",
+            "Press Run and copy the banner."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each letter is drawn from a built-in 5-row block font and the rows are joined side by side." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/rss-feed-viewer","/crypto-recipe-workbench"],
+    },
+    "/color-gamut-checker": {
+        toolName: "Color Gamut Checker",
+        pagePath: "/color-gamut-checker",
+        what: "Check whether colours fit in sRGB, Display P3 and Rec. 2020.",
+        steps: [
+            "Enter colours as hex, rgb(), oklch() or color(display-p3).",
+            "Press Run.",
+            "See which gamuts contain each colour."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each colour is converted to CIE XYZ (D65) and then to linear sRGB, P3 and Rec. 2020; values outside 0 to 1 are out of gamut." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/crypto-recipe-workbench","/ascii-art-banner"],
+    },
+    "/rss-feed-viewer": {
+        toolName: "RSS Feed Viewer",
+        pagePath: "/rss-feed-viewer",
+        what: "Read RSS and Atom feeds as a clean list of titles, dates and links.",
+        steps: [
+            "Open the feed URL and copy its XML.",
+            "Paste it and press Run.",
+            "Read the items."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "RSS 2.0, RSS 1.0 and Atom are parsed in the browser. Browsers block reading other sites directly, so paste the XML." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/ascii-art-banner","/color-gamut-checker"],
+    },
+    "/svg-optimizer": {
+        toolName: "SVG Optimizer",
+        pagePath: "/svg-optimizer",
+        what: "Shrink SVG files by removing editor metadata, comments and extra precision.",
+        steps: [
+            "Paste the SVG.",
+            "Choose the options.",
+            "Press Run and copy the smaller SVG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Comments, metadata, editor namespaces and empty groups are removed, numbers are rounded and whitespace is collapsed. Referenced IDs are always kept." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-to-webp","/svg-inspector"],
+    },
+    "/svg-inspector": {
+        toolName: "SVG Inspector",
+        pagePath: "/svg-inspector",
+        what: "Inspect SVG size, viewBox, elements, colours and security risks.",
+        steps: [
+            "Paste the SVG.",
+            "Press Run.",
+            "Review the report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The markup is scanned for its root attributes, element counts, fill and stroke colours, IDs, text, images and risky content such as scripts." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-optimizer","/svg-path-editor"],
+    },
+    "/svg-path-editor": {
+        toolName: "SVG Path Editor",
+        pagePath: "/svg-path-editor",
+        what: "Scale, move and round SVG path data and get its bounds.",
+        steps: [
+            "Paste path data or a <path> tag.",
+            "Set scale, offset and precision.",
+            "Press Run and copy the new path."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Commands are parsed, converted to absolute coordinates, transformed and rounded. Bounds use the control points." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-inspector","/svg-sprite-builder"],
+    },
+    "/svg-sprite-builder": {
+        toolName: "SVG Sprite Builder",
+        pagePath: "/svg-sprite-builder",
+        what: "Combine SVG icons into one sprite with <symbol> elements.",
+        steps: [
+            "Choose several SVG icons.",
+            "Set an ID prefix.",
+            "Download sprite.svg and use <use href>."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each file becomes a <symbol> with its viewBox and an ID from the file name." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-path-editor","/svg-to-png"],
+    },
+    "/svg-to-png": {
+        toolName: "SVG To PNG",
+        pagePath: "/svg-to-png",
+        what: "Convert SVG to PNG at any scale.",
+        steps: [
+            "Choose SVG files.",
+            "Set the scale or width.",
+            "Download the PNGs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser renders the SVG into a canvas at the chosen size and saves it as PNG with transparency." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-sprite-builder","/svg-to-jpg"],
+    },
+    "/svg-to-jpg": {
+        toolName: "SVG To JPG",
+        pagePath: "/svg-to-jpg",
+        what: "Convert SVG to JPG with a background colour.",
+        steps: [
+            "Choose SVG files.",
+            "Set the size and background.",
+            "Download the JPGs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The SVG is drawn over the background colour on a canvas and encoded as JPG." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-to-png","/svg-to-webp"],
+    },
+    "/svg-to-webp": {
+        toolName: "SVG To WEBP",
+        pagePath: "/svg-to-webp",
+        what: "Convert SVG to WebP images.",
+        steps: [
+            "Choose SVG files.",
+            "Set the size.",
+            "Download the WebP files."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The SVG is rendered to a canvas and encoded as WebP by the browser." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-to-jpg","/svg-optimizer"],
+    },
+    "/file-checksum": {
+        toolName: "File Checksum",
+        pagePath: "/file-checksum",
+        what: "Compute CRC32, SHA-1, SHA-256, SHA-384 and SHA-512 checksums of files.",
+        steps: [
+            "Choose one or more files.",
+            "Optionally paste the published checksum.",
+            "Press Run to compare."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Hashes come from the browser's WebCrypto API and a table-driven CRC32; files are read locally and never uploaded." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gpx-kml-geojson-converter","/geojson-viewer"],
+    },
+    "/epub-to-text": {
+        toolName: "EPUB To Text",
+        pagePath: "/epub-to-text",
+        what: "Extract the text of an EPUB e-book in reading order.",
+        steps: [
+            "Choose an EPUB file.",
+            "Press Run.",
+            "Read or download the text."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The EPUB is unzipped in the browser, the package spine gives the chapter order and the XHTML is converted to plain text." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/geojson-viewer","/file-checksum"],
+    },
+    "/office-metadata-remover": {
+        toolName: "Office Metadata Remover",
+        pagePath: "/office-metadata-remover",
+        what: "Remove author, company and revision metadata from DOCX, XLSX and PPTX files.",
+        steps: [
+            "Choose Office documents.",
+            "Press Run.",
+            "Download the cleaned copies."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The document ZIP is rewritten with blank author, last-modified-by, company, dates and custom properties, and tracked-change authors renamed." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/file-checksum","/epub-to-text"],
+    },
+    "/gpx-kml-geojson-converter": {
+        toolName: "GPX KML GEOJSON Converter",
+        pagePath: "/gpx-kml-geojson-converter",
+        what: "Convert GPS tracks between GPX, KML and GeoJSON.",
+        steps: [
+            "Choose a GPX, KML or GeoJSON file.",
+            "Pick the output format.",
+            "Download the converted file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Waypoints, tracks, routes and polygons are read into GeoJSON features and written out in the chosen format, with track length and bounds." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/epub-to-text","/office-metadata-remover"],
+    },
+    "/geojson-viewer": {
+        toolName: "GEOJSON Viewer",
+        pagePath: "/geojson-viewer",
+        what: "Summarise GeoJSON, GPX or KML files and preview them as an SVG map.",
+        steps: [
+            "Choose a GeoJSON, GPX or KML file.",
+            "Press Run.",
+            "Read the summary and download the SVG preview."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Features are counted, bounds and line lengths computed, and shapes drawn on an equirectangular SVG preview." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/office-metadata-remover","/gpx-kml-geojson-converter"],
+    },
+    "/image-cropper": {
+        toolName: "Image Cropper",
+        pagePath: "/image-cropper",
+        what: "Crop images to an exact aspect ratio such as 1:1, 16:9 or 4:5.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The largest area with the chosen ratio is cut from the image, anchored at the start, centre or end." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/add-background-to-image","/mac-window-frame"],
+    },
+    "/add-background-to-image": {
+        toolName: "Add Background To Image",
+        pagePath: "/add-background-to-image",
+        what: "Fill transparent areas of a PNG with a solid colour.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each pixel is alpha-composited over the background colour, so semi-transparent edges blend smoothly." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/mac-window-frame","/windows-window-frame"],
+    },
+    "/mac-window-frame": {
+        toolName: "Mac Window Frame",
+        pagePath: "/mac-window-frame",
+        what: "Wrap screenshots in a macOS-style window with traffic-light buttons.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The screenshot is placed under a drawn title bar with red, yellow and green buttons, rounded corners and a soft shadow." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/windows-window-frame","/browser-mockup"],
+    },
+    "/windows-window-frame": {
+        toolName: "Windows Window Frame",
+        pagePath: "/windows-window-frame",
+        what: "Wrap screenshots in a Windows-style window with minimise, maximise and close buttons.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The screenshot is placed under a drawn title bar with the three window buttons on the right." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/browser-mockup","/phone-mockup"],
+    },
+    "/browser-mockup": {
+        toolName: "Browser Mockup",
+        pagePath: "/browser-mockup",
+        what: "Put a screenshot inside a browser window with an address bar.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A browser frame with window buttons and an address bar is drawn around the screenshot." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/phone-mockup","/laptop-mockup"],
+    },
+    "/phone-mockup": {
+        toolName: "Phone Mockup",
+        pagePath: "/phone-mockup",
+        what: "Place a screenshot inside a phone or tablet frame.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The screenshot becomes the screen of a drawn device with a bezel, rounded corners and, on phones, a camera notch." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/laptop-mockup","/split-image-in-half"],
+    },
+    "/laptop-mockup": {
+        toolName: "Laptop Mockup",
+        pagePath: "/laptop-mockup",
+        what: "Place a screenshot on a laptop screen.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The screenshot is set into a laptop lid with a bezel and camera dot, above a lighter base." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/split-image-in-half","/social-image-resizer"],
+    },
+    "/split-image-in-half": {
+        toolName: "Split Image In Half",
+        pagePath: "/split-image-in-half",
+        what: "Cut an image into left and right or top and bottom halves.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is cut at its middle; pick each half in turn and download it." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/social-image-resizer","/profile-picture-maker"],
+    },
+    "/social-image-resizer": {
+        toolName: "Social Image Resizer",
+        pagePath: "/social-image-resizer",
+        what: "Resize images to exact Instagram, Facebook, X, LinkedIn, YouTube and Pinterest sizes.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is cropped (or padded) to the slot's aspect ratio and resampled to its exact pixel size." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/profile-picture-maker","/color-blindness-simulator"],
+    },
+    "/profile-picture-maker": {
+        toolName: "Profile Picture Maker",
+        pagePath: "/profile-picture-maker",
+        what: "Make round or square profile pictures with an optional coloured ring.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is centre-cropped to a square, resized, masked to the shape and drawn inside the ring." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/color-blindness-simulator","/png-to-ico"],
+    },
+    "/color-blindness-simulator": {
+        toolName: "Color Blindness Simulator",
+        pagePath: "/color-blindness-simulator",
+        what: "See how an image looks with protanopia, deuteranopia, tritanopia or achromatopsia.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pixels are converted to linear RGB and multiplied by the Machado (2009) simulation matrix for the chosen type, blended by severity." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/png-to-ico","/image-to-ico"],
+    },
+    "/png-to-ico": {
+        toolName: "PNG To ICO",
+        pagePath: "/png-to-ico",
+        what: "Convert PNG images to Windows ICO icons with several sizes.",
+        steps: [
+            "Choose an image.",
+            "Check the preview.",
+            "Download the .ico file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is padded to a square and resized to 16, 32, 48 and 256 pixels; each size is stored as a PNG inside one ICO file." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-to-ico","/favicon-generator"],
+    },
+    "/image-to-ico": {
+        toolName: "Image To ICO",
+        pagePath: "/image-to-ico",
+        what: "Convert JPG, PNG or WebP images to ICO icon files.",
+        steps: [
+            "Choose an image.",
+            "Check the preview.",
+            "Download the .ico file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is padded to a square and stored at seven sizes from 16 to 256 pixels, as PNG entries in one ICO file." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/favicon-generator","/image-cropper"],
+    },
+    "/favicon-generator": {
+        toolName: "Favicon Generator",
+        pagePath: "/favicon-generator",
+        what: "Make a favicon.ico with 16, 32 and 48 pixel sizes from any image.",
+        steps: [
+            "Choose a square logo or image.",
+            "Check the preview.",
+            "Download favicon.ico and place it at your site root."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is padded to a square and resized to 16, 32 and 48 pixels, which browsers pick from for tabs, bookmarks and shortcuts." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-cropper","/add-background-to-image"],
+    },
+    "/bcrypt-generator": {
+        toolName: "BCRYPT Generator",
+        pagePath: "/bcrypt-generator",
+        what: "Hash passwords with bcrypt or check a password against a bcrypt hash.",
+        steps: [
+            "Enter a password and pick a cost.",
+            "Press Run.",
+            "Copy the $2b$ hash, or switch to verify mode to check one."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Hashing runs in a Rust bcrypt implementation compiled to WebAssembly, with a random 16-byte salt from crypto.getRandomValues. Each cost step doubles the work." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/argon2-hash"],
+    },
+    "/argon2-hash": {
+        toolName: "ARGON2 Hash",
+        pagePath: "/argon2-hash",
+        what: "Hash passwords with Argon2id, Argon2i or Argon2d, or verify an Argon2 hash.",
+        steps: [
+            "Enter a password and the cost settings.",
+            "Press Run.",
+            "Copy the PHC-format hash, or verify one."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The RustCrypto Argon2 implementation runs as WebAssembly. Defaults follow the OWASP minimum of 19 MiB memory and 2 iterations." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/bcrypt-generator"],
+    },
     "/auto-white-balance": {
         toolName: "Auto White Balance",
         pagePath: "/auto-white-balance",

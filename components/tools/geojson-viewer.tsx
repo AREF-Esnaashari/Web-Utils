@@ -1,16 +1,15 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { geojsonViewer } from "@/lib/tools/data";
+import { FileTool, type FileToolField } from "@/components/tool-kit/file-tool";
+
+const FIELDS: FileToolField[] = [];
+
+async function runTool(files: File[]) {
+    const { viewGeojson } = await import("@/lib/file-tools");
+    const inputs = await Promise.all(files.map(async (file) => ({ name: file.name, type: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })));
+    return viewGeojson(inputs);
+}
 
 export function GeojsonViewerPage() {
-    return (
-        <FileTool
-            name="GEOJSON Viewer"
-            description="GEOJSON Viewer transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => geojsonViewer(files, fields, text)}
-        />
-    );
+    return <FileTool name="GEOJSON Viewer" description="Summarise GeoJSON, GPX or KML files and preview them as an SVG map." accept=".geojson,.json,.gpx,.kml" multiple={false} fields={FIELDS} runTool={runTool} />;
 }
