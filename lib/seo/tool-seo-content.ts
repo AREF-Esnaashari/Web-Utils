@@ -29,6 +29,289 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/discount-calculator": {
+        toolName: "Discount Calculator",
+        pagePath: "/discount-calculator",
+        what: "Work out the sale price, how much you save and the final price after tax.",
+        steps: [
+          "Enter the original price.",
+          "Enter the discount percentage.",
+          "Optionally add a sales tax rate.",
+          "Read the savings, sale price and final price."
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is it calculated?", answer: "The saving is the price times the discount percentage. Tax, if given, is applied to the discounted price." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/vat-sales-tax-calculator","/profit-margin-calculator"],
+    },
+    "/cagr-calculator": {
+        toolName: "CAGR Calculator",
+        pagePath: "/cagr-calculator",
+        what: "Calculate the compound annual growth rate between a beginning and ending value.",
+        steps: [
+          "Enter the beginning value.",
+          "Enter the ending value.",
+          "Enter the number of years.",
+          "Read the CAGR and total growth."
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is it calculated?", answer: "CAGR is (ending value ÷ beginning value)^(1 ÷ years) − 1, the steady yearly rate that turns the start value into the end value." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/compound-interest-calculator","/roi-calculator"],
+    },
+    "/ctr-calculator": {
+        toolName: "CTR Calculator",
+        pagePath: "/ctr-calculator",
+        what: "Calculate click-through rate from clicks and impressions.",
+        steps: [
+          "Enter the number of clicks.",
+          "Enter the number of impressions.",
+          "Read the click-through rate."
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is it calculated?", answer: "CTR is clicks divided by impressions, shown as a percentage." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/cpc-calculator","/cpm-calculator"],
+    },
+    "/cpm-calculator": {
+        toolName: "CPM Calculator",
+        pagePath: "/cpm-calculator",
+        what: "Calculate the cost per thousand impressions of an ad campaign.",
+        steps: [
+          "Enter the campaign cost.",
+          "Enter the number of impressions.",
+          "Read the CPM."
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is it calculated?", answer: "CPM is the cost divided by impressions, multiplied by 1,000." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/cpc-calculator","/ctr-calculator"],
+    },
+    "/cpc-calculator": {
+        toolName: "CPC Calculator",
+        pagePath: "/cpc-calculator",
+        what: "Calculate the cost per click of an ad campaign.",
+        steps: [
+          "Enter the campaign cost.",
+          "Enter the number of clicks.",
+          "Read the cost per click."
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is it calculated?", answer: "CPC is the total cost divided by the number of clicks." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/cpm-calculator","/ctr-calculator"],
+    },
+    "/conversion-rate-calculator": {
+        toolName: "Conversion Rate Calculator",
+        pagePath: "/conversion-rate-calculator",
+        what: "Calculate the conversion rate, and revenue per visitor and per conversion.",
+        steps: [
+          "Enter the number of visitors.",
+          "Enter the number of conversions.",
+          "Optionally enter the revenue.",
+          "Read the conversion rate."
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is it calculated?", answer: "The conversion rate is conversions divided by visitors, shown as a percentage." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/ctr-calculator","/roas-calculator"],
+    },
+    "/compound-interest-calculator": {
+        toolName: "Compound Interest Calculator",
+        pagePath: "/compound-interest-calculator",
+        what: "Project the future value of savings with compound interest and monthly contributions.",
+        steps: [
+          "Enter the initial deposit.",
+          "Enter the annual interest rate and number of years.",
+          "Choose how often interest compounds.",
+          "Optionally add a monthly contribution.",
+          "Read the future value and interest earned."
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is it calculated?", answer: "Each period the balance grows by the annual rate divided by the number of compounding periods, then the contribution for that period is added." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/simple-interest-calculator","/cagr-calculator"],
+    },
+    "/commission-calculator": {
+        toolName: "Commission Calculator",
+        pagePath: "/commission-calculator",
+        what: "Calculate sales commission and total pay with an optional base salary.",
+        steps: [
+          "Enter the sales amount.",
+          "Enter the commission rate.",
+          "Optionally add base pay.",
+          "Read the commission and total pay."
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is it calculated?", answer: "Commission is the sales amount times the commission rate. Total pay adds any base pay." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/salary-converter","/profit-margin-calculator"],
+    },
+    "/break-even-calculator": {
+        toolName: "Break-Even Calculator",
+        pagePath: "/break-even-calculator",
+        what: "Find how many units you must sell to cover fixed costs.",
+        steps: [
+          "Enter fixed costs.",
+          "Enter the price per unit.",
+          "Enter the variable cost per unit.",
+          "Read the break-even units and revenue."
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is it calculated?", answer: "Break-even units are fixed costs divided by the contribution margin (price minus variable cost), rounded up to a whole unit." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/profit-margin-calculator","/payback-period-calculator"],
+    },
+    "/loan-calculator": {
+        toolName: "Loan Calculator",
+        pagePath: "/loan-calculator",
+        what: "Calculate the monthly payment, total paid and total interest of a loan.",
+        steps: [
+          "Enter the loan amount.",
+          "Enter the annual interest rate.",
+          "Enter the loan term in years.",
+          "Read the monthly payment and total interest."
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is it calculated?", answer: "The monthly payment uses the standard amortization formula with the annual rate divided by 12." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/mortgage-calculator","/emi-calculator"],
+    },
+    "/inflation-calculator": {
+        toolName: "Inflation Calculator",
+        pagePath: "/inflation-calculator",
+        what: "See how inflation changes prices and purchasing power over time.",
+        steps: [
+          "Enter an amount.",
+          "Enter the expected annual inflation rate.",
+          "Enter the number of years.",
+          "Read the future cost and purchasing power."
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is it calculated?", answer: "Prices grow by (1 + rate)^years. Purchasing power is the amount divided by that same factor." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/compound-interest-calculator","/savings-goal-calculator"],
+    },
+    "/meeting-cost-calculator": {
+        toolName: "Meeting Cost Calculator",
+        pagePath: "/meeting-cost-calculator",
+        what: "Estimate what a meeting costs from attendees, hourly cost and duration.",
+        steps: [
+          "Enter the number of attendees.",
+          "Enter the average hourly cost per person.",
+          "Enter the meeting length in minutes.",
+          "Optionally enter how often it repeats each week."
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is it calculated?", answer: "Cost is attendees × hourly cost × hours. A weekly repeat count gives a 52-week yearly cost." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/salary-converter","/freelance-rate-calculator"],
+    },
+    "/freelance-rate-calculator": {
+        toolName: "Freelance Rate Calculator",
+        pagePath: "/freelance-rate-calculator",
+        what: "Work out the hourly and day rate you need to reach a target income.",
+        steps: [
+          "Enter your target take-home income.",
+          "Add yearly business expenses and your tax rate.",
+          "Enter billable hours per week and working weeks per year.",
+          "Read the hourly and day rate."
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is it calculated?", answer: "Revenue needed is income ÷ (1 − tax rate) plus expenses. Divide that by billable hours per year for the hourly rate." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/salary-converter","/meeting-cost-calculator"],
+    },
+    "/eoq-calculator": {
+        toolName: "EOQ Calculator",
+        pagePath: "/eoq-calculator",
+        what: "Calculate the economic order quantity that minimises ordering and holding costs.",
+        steps: [
+          "Enter annual demand in units.",
+          "Enter the cost of placing one order.",
+          "Enter the yearly holding cost per unit.",
+          "Read the EOQ and orders per year."
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is it calculated?", answer: "EOQ is the square root of (2 × annual demand × cost per order ÷ holding cost per unit)." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/break-even-calculator","/profit-margin-calculator"],
+    },
+    "/depreciation-calculator": {
+        toolName: "Depreciation Calculator",
+        pagePath: "/depreciation-calculator",
+        what: "Build a straight-line or double-declining balance depreciation schedule.",
+        steps: [
+          "Enter the asset cost and salvage value.",
+          "Enter the useful life in years.",
+          "Choose a method.",
+          "Read the yearly depreciation and book value."
+        ],
+        errors: [
+            { title: "Check your input", description: "Fields accept plain numbers; commas and currency symbols are ignored. The message under the form names the field to fix." },
+        ],
+        faqs: [
+            { question: "How is it calculated?", answer: "Straight line spreads (cost − salvage) evenly. Double-declining applies twice the straight-line rate to the remaining book value, never going below salvage." },
+            { question: "Does my data leave my device?", answer: "No. Calculations happen locally in your browser." },
+        ],
+        relatedHrefs: ["/payback-period-calculator","/npv-irr-calculator"],
+    },
     "/tip-calculator": {
         toolName: "Tip Calculator",
         pagePath: "/tip-calculator",

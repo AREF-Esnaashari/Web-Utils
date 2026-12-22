@@ -1,15 +1,21 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { cpcCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateCpc } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "cost",
+        "label": "Campaign cost",
+        "defaultValue": "500"
+    },
+    {
+        "id": "clicks",
+        "label": "Clicks",
+        "defaultValue": "400"
+    }
+];
 
 export function CpcCalculatorPage() {
-    return (
-        <FormTool
-            name="Cpc Calculator"
-            description="Cpc Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => cpcCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="CPC Calculator" description="Calculate the cost per click of an ad campaign." fields={FIELDS} compute={calculateCpc} />;
 }

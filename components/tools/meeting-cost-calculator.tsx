@@ -1,15 +1,31 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { meetingCostCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateMeetingCost } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "attendees",
+        "label": "Attendees",
+        "defaultValue": "6"
+    },
+    {
+        "id": "hourly",
+        "label": "Average hourly cost per person",
+        "defaultValue": "50"
+    },
+    {
+        "id": "minutes",
+        "label": "Duration (minutes)",
+        "defaultValue": "60"
+    },
+    {
+        "id": "perWeek",
+        "label": "Meetings per week — optional",
+        "defaultValue": "0"
+    }
+];
 
 export function MeetingCostCalculatorPage() {
-    return (
-        <FormTool
-            name="Meeting Cost Calculator"
-            description="Meeting Cost Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => meetingCostCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Meeting Cost Calculator" description="Estimate what a meeting costs from attendees, hourly cost and duration." fields={FIELDS} compute={calculateMeetingCost} />;
 }

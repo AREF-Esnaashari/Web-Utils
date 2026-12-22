@@ -1,15 +1,26 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { eoqCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateEoq } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "demand",
+        "label": "Annual demand (units)",
+        "defaultValue": "12000"
+    },
+    {
+        "id": "orderCost",
+        "label": "Cost per order",
+        "defaultValue": "50"
+    },
+    {
+        "id": "holding",
+        "label": "Holding cost per unit per year",
+        "defaultValue": "2"
+    }
+];
 
 export function EoqCalculatorPage() {
-    return (
-        <FormTool
-            name="Eoq Calculator"
-            description="Eoq Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => eoqCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="EOQ Calculator" description="Calculate the economic order quantity that minimises ordering and holding costs." fields={FIELDS} compute={calculateEoq} />;
 }

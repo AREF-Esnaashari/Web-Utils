@@ -1,15 +1,26 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { discountCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateDiscount } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "price",
+        "label": "Original price",
+        "defaultValue": "120"
+    },
+    {
+        "id": "discount",
+        "label": "Discount (%)",
+        "defaultValue": "25"
+    },
+    {
+        "id": "tax",
+        "label": "Sales tax (%) — optional",
+        "defaultValue": "0"
+    }
+];
 
 export function DiscountCalculatorPage() {
-    return (
-        <FormTool
-            name="Discount Calculator"
-            description="Discount Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => discountCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Discount Calculator" description="Work out the sale price, how much you save and the final price after tax." fields={FIELDS} compute={calculateDiscount} />;
 }

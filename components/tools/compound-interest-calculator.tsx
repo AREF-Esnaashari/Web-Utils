@@ -1,15 +1,55 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { compoundInterestCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateCompoundInterest } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "principal",
+        "label": "Initial deposit",
+        "defaultValue": "10000"
+    },
+    {
+        "id": "rate",
+        "label": "Annual interest rate (%)",
+        "defaultValue": "6"
+    },
+    {
+        "id": "years",
+        "label": "Years",
+        "defaultValue": "10"
+    },
+    {
+        "id": "frequency",
+        "label": "Compounding",
+        "defaultValue": "12",
+        "kind": "select",
+        "options": [
+            {
+                "value": "1",
+                "label": "Yearly"
+            },
+            {
+                "value": "4",
+                "label": "Quarterly"
+            },
+            {
+                "value": "12",
+                "label": "Monthly"
+            },
+            {
+                "value": "365",
+                "label": "Daily"
+            }
+        ]
+    },
+    {
+        "id": "monthly",
+        "label": "Monthly contribution",
+        "defaultValue": "100"
+    }
+];
 
 export function CompoundInterestCalculatorPage() {
-    return (
-        <FormTool
-            name="Compound Interest Calculator"
-            description="Compound Interest Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => compoundInterestCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Compound Interest Calculator" description="Project the future value of savings with compound interest and monthly contributions." fields={FIELDS} compute={calculateCompoundInterest} />;
 }

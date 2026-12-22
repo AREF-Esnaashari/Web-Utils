@@ -1,15 +1,36 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { freelanceRateCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateFreelanceRate } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "income",
+        "label": "Target take-home income per year",
+        "defaultValue": "60000"
+    },
+    {
+        "id": "expenses",
+        "label": "Yearly business expenses",
+        "defaultValue": "5000"
+    },
+    {
+        "id": "tax",
+        "label": "Tax rate (%)",
+        "defaultValue": "25"
+    },
+    {
+        "id": "hours",
+        "label": "Billable hours per week",
+        "defaultValue": "25"
+    },
+    {
+        "id": "weeks",
+        "label": "Working weeks per year",
+        "defaultValue": "46"
+    }
+];
 
 export function FreelanceRateCalculatorPage() {
-    return (
-        <FormTool
-            name="Freelance Rate Calculator"
-            description="Freelance Rate Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => freelanceRateCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Freelance Rate Calculator" description="Work out the hourly and day rate you need to reach a target income." fields={FIELDS} compute={calculateFreelanceRate} />;
 }

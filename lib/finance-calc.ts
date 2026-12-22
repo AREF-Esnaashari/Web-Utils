@@ -553,3 +553,297 @@ export function calculateRevenue(fields: Fields): CalcResult {
         };
     });
 }
+
+// ---------------------------------------------------------------- Discount
+
+export function calculateDiscount(fields: Fields): CalcResult {
+    return run(() => {
+        const price = num(fields, "price", "Original price", { min: 0 });
+        const discount = num(fields, "discount", "Discount", { min: 0, max: 100 });
+        const tax = num(fields, "tax", "Sales tax", { min: 0, optional: true });
+        const saved = (price * discount) / 100;
+        const sale = price - saved;
+        const taxAmount = (sale * tax) / 100;
+        return {
+            ok: true,
+            rows: [
+                { label: "You save", value: money(saved) },
+                { label: "Sale price", value: money(sale), primary: tax === 0 },
+                { label: "Tax", value: money(taxAmount) },
+                { label: "Final price", value: money(sale + taxAmount), primary: tax > 0 },
+            ],
+        };
+    });
+}
+
+// ---------------------------------------------------------------- CAGR
+
+export function calculateCagr(fields: Fields): CalcResult {
+    return run(() => {
+        const start = num(fields, "start", "Beginning value", { min: 0, exclusiveMin: true });
+        const end = num(fields, "end", "Ending value", { min: 0 });
+        const years = num(fields, "years", "Number of years", { min: 0, exclusiveMin: true });
+        const cagr = ((end / start) ** (1 / years) - 1) * 100;
+        return {
+            ok: true,
+            rows: [
+                { label: "CAGR", value: pct(cagr), primary: true },
+                { label: "Total growth", value: pct(((end - start) / start) * 100) },
+                { label: "Growth multiple", value: `${fixed(end / start)}x` },
+            ],
+        };
+    });
+}
+
+// ---------------------------------------------------------------- Marketing ratios
+
+export function calculateCtr(fields: Fields): CalcResult {
+    return run(() => {
+        const clicks = num(fields, "clicks", "Clicks", { min: 0 });
+        const impressions = num(fields, "impressions", "Impressions", { min: 0, exclusiveMin: true });
+        if (clicks > impressions) fail("Clicks cannot be more than impressions.");
+        return {
+            ok: true,
+            rows: [
+                { label: "Click-through rate", value: pct((clicks / impressions) * 100), primary: true },
+                { label: "Impressions per click", value: clicks > 0 ? fixed(impressions / clicks) : "n/a" },
+            ],
+        };
+    });
+}
+
+export function calculateCpm(fields: Fields): CalcResult {
+    return run(() => {
+        const cost = num(fields, "cost", "Campaign cost", { min: 0 });
+        const impressions = num(fields, "impressions", "Impressions", { min: 0, exclusiveMin: true });
+        return {
+            ok: true,
+            rows: [
+                { label: "CPM (cost per 1,000 impressions)", value: money((cost / impressions) * 1000), primary: true },
+                { label: "Cost per impression", value: fixed(cost / impressions, 4) },
+            ],
+        };
+    });
+}
+
+export function calculateCpc(fields: Fields): CalcResult {
+    return run(() => {
+        const cost = num(fields, "cost", "Campaign cost", { min: 0 });
+        const clicks = num(fields, "clicks", "Clicks", { min: 0, exclusiveMin: true });
+        return { ok: true, rows: [{ label: "Cost per click", value: money(cost / clicks), primary: true }] };
+    });
+}
+
+export function calculateConversionRate(fields: Fields): CalcResult {
+    return run(() => {
+        const visitors = num(fields, "visitors", "Visitors", { min: 0, exclusiveMin: true });
+        const conversions = num(fields, "conversions", "Conversions", { min: 0 });
+        if (conversions > visitors) fail("Conversions cannot be more than visitors.");
+        const revenue = num(fields, "revenue", "Revenue", { min: 0, optional: true });
+        const rows: CalcRow[] = [{ label: "Conversion rate", value: pct((conversions / visitors) * 100), primary: true }];
+        if (revenue > 0) {
+            rows.push({ label: "Revenue per visitor", value: money(revenue / visitors) });
+            if (conversions > 0) rows.push({ label: "Revenue per conversion", value: money(revenue / conversions) });
+        }
+        return { ok: true, rows };
+    });
+}
+
+// ---------------------------------------------------------------- Compound interest
+
+export function calculateCompoundInterest(fields: Fields): CalcResult {
+    return run(() => {
+        const principal = num(fields, "principal", "Initial deposit", { min: 0 });
+        const rate = num(fields, "rate", "Annual interest rate", { min: 0 });
+        const years = num(fields, "years", "Years", { min: 0, exclusiveMin: true, max: 200 });
+        const n = num(fields, "frequency", "Compounding frequency", { min: 1, integer: true });
+        const monthly = num(fields, "monthly", "Monthly contribution", { min: 0, optional: true });
+        const r = rate / 100 / n;
+        const periods = Math.round(years * n);
+        let balance = principal;
+        const perPeriodDeposit = (monthly * 12) / n;
+        for (let i = 0; i < periods; i++) balance = balance * (1 + r) + perPeriodDeposit;
+        const deposited = principal + perPeriodDeposit * periods;
+        return {
+            ok: true,
+            rows: [
+                { label: "Future value", value: money(balance), primary: true },
+                { label: "Total deposited", value: money(deposited) },
+                { label: "Interest earned", value: money(balance - deposited) },
+            ],
+        };
+    });
+}
+
+// ---------------------------------------------------------------- Commission
+
+export function calculateCommission(fields: Fields): CalcResult {
+    return run(() => {
+        const sales = num(fields, "sales", "Sales amount", { min: 0 });
+        const rate = num(fields, "rate", "Commission rate", { min: 0, max: 100 });
+        const base = num(fields, "base", "Base pay", { min: 0, optional: true });
+        const commission = (sales * rate) / 100;
+        return {
+            ok: true,
+            rows: [
+                { label: "Commission", value: money(commission), primary: base === 0 },
+                { label: "Total pay", value: money(base + commission), primary: base > 0 },
+            ],
+        };
+    });
+}
+
+// ---------------------------------------------------------------- Break-even
+
+export function calculateBreakEven(fields: Fields): CalcResult {
+    return run(() => {
+        const fixedCosts = num(fields, "fixed", "Fixed costs", { min: 0 });
+        const price = num(fields, "price", "Price per unit", { min: 0, exclusiveMin: true });
+        const variable = num(fields, "variable", "Variable cost per unit", { min: 0 });
+        const margin = price - variable;
+        if (margin <= 0) fail("Price per unit must be higher than the variable cost per unit.");
+        const units = Math.ceil(fixedCosts / margin);
+        return {
+            ok: true,
+            rows: [
+                { label: "Break-even units", value: units.toLocaleString("en-US"), primary: true },
+                { label: "Break-even revenue", value: money(units * price) },
+                { label: "Contribution margin per unit", value: money(margin) },
+                { label: "Contribution margin ratio", value: pct((margin / price) * 100) },
+            ],
+        };
+    });
+}
+
+// ---------------------------------------------------------------- Loan
+
+export function calculateLoan(fields: Fields): CalcResult {
+    return run(() => {
+        const amount = num(fields, "amount", "Loan amount", { min: 0, exclusiveMin: true });
+        const rate = num(fields, "rate", "Annual interest rate", { min: 0 });
+        const years = num(fields, "years", "Loan term", { min: 0, exclusiveMin: true, max: 100 });
+        const months = Math.round(years * 12);
+        if (months < 1) fail("Loan term must be at least one month.");
+        const payment = amortizedPayment(amount, rate / 100 / 12, months);
+        const total = payment * months;
+        return {
+            ok: true,
+            rows: [
+                { label: "Monthly payment", value: money(payment), primary: true },
+                { label: "Total paid", value: money(total) },
+                { label: "Total interest", value: money(total - amount) },
+                { label: "Number of payments", value: String(months) },
+            ],
+        };
+    });
+}
+
+// ---------------------------------------------------------------- Inflation
+
+export function calculateInflation(fields: Fields): CalcResult {
+    return run(() => {
+        const amount = num(fields, "amount", "Amount", { min: 0 });
+        const rate = num(fields, "rate", "Annual inflation rate", { min: -99 });
+        const years = num(fields, "years", "Years", { min: 0, max: 500 });
+        const factor = (1 + rate / 100) ** years;
+        return {
+            ok: true,
+            rows: [
+                { label: "Future cost of the same goods", value: money(amount * factor), primary: true },
+                { label: "Future purchasing power of this amount", value: money(amount / factor) },
+                { label: "Cumulative inflation", value: pct((factor - 1) * 100) },
+            ],
+        };
+    });
+}
+
+// ---------------------------------------------------------------- Meeting cost
+
+export function calculateMeetingCost(fields: Fields): CalcResult {
+    return run(() => {
+        const attendees = num(fields, "attendees", "Attendees", { min: 1, integer: true });
+        const hourly = num(fields, "hourly", "Average hourly cost", { min: 0 });
+        const minutes = num(fields, "minutes", "Duration in minutes", { min: 0, exclusiveMin: true });
+        const perWeek = num(fields, "perWeek", "Meetings per week", { min: 0, optional: true });
+        const cost = attendees * hourly * (minutes / 60);
+        const rows: CalcRow[] = [
+            { label: "Cost of this meeting", value: money(cost), primary: true },
+            { label: "Cost per minute", value: money(cost / minutes) },
+            { label: "Person-hours", value: fixed((attendees * minutes) / 60) },
+        ];
+        if (perWeek > 0) rows.push({ label: "Yearly cost (52 weeks)", value: money(cost * perWeek * 52) });
+        return { ok: true, rows };
+    });
+}
+
+// ---------------------------------------------------------------- Freelance rate
+
+export function calculateFreelanceRate(fields: Fields): CalcResult {
+    return run(() => {
+        const income = num(fields, "income", "Target take-home income", { min: 0 });
+        const expenses = num(fields, "expenses", "Yearly business expenses", { min: 0, optional: true });
+        const tax = num(fields, "tax", "Tax rate", { min: 0, max: 99 });
+        const hours = num(fields, "hours", "Billable hours per week", { min: 0, exclusiveMin: true, max: 168 });
+        const weeks = num(fields, "weeks", "Working weeks per year", { min: 0, exclusiveMin: true, max: 52 });
+        const gross = income / (1 - tax / 100) + expenses;
+        const billable = hours * weeks;
+        const hourly = gross / billable;
+        return {
+            ok: true,
+            rows: [
+                { label: "Hourly rate", value: money(hourly), primary: true },
+                { label: "Day rate (8 hours)", value: money(hourly * 8) },
+                { label: "Yearly revenue needed", value: money(gross) },
+                { label: "Billable hours per year", value: billable.toLocaleString("en-US") },
+            ],
+        };
+    });
+}
+
+// ---------------------------------------------------------------- EOQ
+
+export function calculateEoq(fields: Fields): CalcResult {
+    return run(() => {
+        const demand = num(fields, "demand", "Annual demand", { min: 0, exclusiveMin: true });
+        const orderCost = num(fields, "orderCost", "Cost per order", { min: 0, exclusiveMin: true });
+        const holding = num(fields, "holding", "Holding cost per unit per year", { min: 0, exclusiveMin: true });
+        const eoq = Math.sqrt((2 * demand * orderCost) / holding);
+        const orders = demand / eoq;
+        return {
+            ok: true,
+            rows: [
+                { label: "Economic order quantity", value: `${fixed(eoq)} units`, primary: true },
+                { label: "Orders per year", value: fixed(orders) },
+                { label: "Days between orders", value: fixed(365 / orders, 1) },
+                { label: "Total yearly ordering + holding cost", value: money(orders * orderCost + (eoq / 2) * holding) },
+            ],
+        };
+    });
+}
+
+// ---------------------------------------------------------------- Depreciation
+
+export function calculateDepreciation(fields: Fields): CalcResult {
+    return run(() => {
+        const cost = num(fields, "cost", "Asset cost", { min: 0, exclusiveMin: true });
+        const salvage = num(fields, "salvage", "Salvage value", { min: 0, optional: true });
+        const life = num(fields, "life", "Useful life in years", { min: 1, max: 100, integer: true });
+        if (salvage > cost) fail("Salvage value cannot be more than the asset cost.");
+        const method = fields.method === "declining" ? "declining" : "straight";
+        const rows: CalcRow[] = [];
+        let book = cost;
+        for (let year = 1; year <= life; year++) {
+            let dep =
+                method === "straight" ? (cost - salvage) / life : year === life ? book - salvage : Math.min(book * (2 / life), book - salvage);
+            dep = Math.max(dep, 0);
+            book -= dep;
+            rows.push({ label: `Year ${year}`, value: `${money(dep)} (book value ${money(book)})` });
+        }
+        const first = method === "straight" ? (cost - salvage) / life : Math.min(cost * (2 / life), cost - salvage);
+        return {
+            ok: true,
+            rows: [{ label: "First-year depreciation", value: money(first), primary: true }, ...rows],
+            note: method === "declining" ? "Double-declining balance; the final year writes the book value down to salvage." : undefined,
+        };
+    });
+}

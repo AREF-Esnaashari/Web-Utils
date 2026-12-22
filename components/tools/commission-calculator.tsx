@@ -1,15 +1,26 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { commissionCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateCommission } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "sales",
+        "label": "Sales amount",
+        "defaultValue": "50000"
+    },
+    {
+        "id": "rate",
+        "label": "Commission rate (%)",
+        "defaultValue": "5"
+    },
+    {
+        "id": "base",
+        "label": "Base pay — optional",
+        "defaultValue": "0"
+    }
+];
 
 export function CommissionCalculatorPage() {
-    return (
-        <FormTool
-            name="Commission Calculator"
-            description="Commission Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => commissionCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Commission Calculator" description="Calculate sales commission and total pay with an optional base salary." fields={FIELDS} compute={calculateCommission} />;
 }

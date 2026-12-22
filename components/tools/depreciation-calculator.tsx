@@ -1,15 +1,42 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { depreciationCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateDepreciation } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "cost",
+        "label": "Asset cost",
+        "defaultValue": "10000"
+    },
+    {
+        "id": "salvage",
+        "label": "Salvage value",
+        "defaultValue": "1000"
+    },
+    {
+        "id": "life",
+        "label": "Useful life (years)",
+        "defaultValue": "5"
+    },
+    {
+        "id": "method",
+        "label": "Method",
+        "defaultValue": "straight",
+        "kind": "select",
+        "options": [
+            {
+                "value": "straight",
+                "label": "Straight line"
+            },
+            {
+                "value": "declining",
+                "label": "Double-declining balance"
+            }
+        ]
+    }
+];
 
 export function DepreciationCalculatorPage() {
-    return (
-        <FormTool
-            name="Depreciation Calculator"
-            description="Depreciation Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => depreciationCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Depreciation Calculator" description="Build a straight-line or double-declining balance depreciation schedule." fields={FIELDS} compute={calculateDepreciation} />;
 }

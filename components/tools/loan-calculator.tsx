@@ -1,15 +1,26 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { loanCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateLoan } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "amount",
+        "label": "Loan amount",
+        "defaultValue": "25000"
+    },
+    {
+        "id": "rate",
+        "label": "Annual interest rate (%)",
+        "defaultValue": "7"
+    },
+    {
+        "id": "years",
+        "label": "Loan term (years)",
+        "defaultValue": "5"
+    }
+];
 
 export function LoanCalculatorPage() {
-    return (
-        <FormTool
-            name="Loan Calculator"
-            description="Loan Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => loanCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Loan Calculator" description="Calculate the monthly payment, total paid and total interest of a loan." fields={FIELDS} compute={calculateLoan} />;
 }

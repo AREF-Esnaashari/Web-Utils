@@ -1,15 +1,26 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { breakEvenCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateBreakEven } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "fixed",
+        "label": "Fixed costs",
+        "defaultValue": "10000"
+    },
+    {
+        "id": "price",
+        "label": "Price per unit",
+        "defaultValue": "50"
+    },
+    {
+        "id": "variable",
+        "label": "Variable cost per unit",
+        "defaultValue": "30"
+    }
+];
 
 export function BreakEvenCalculatorPage() {
-    return (
-        <FormTool
-            name="Break EVEN Calculator"
-            description="Break EVEN Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => breakEvenCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Break-Even Calculator" description="Find how many units you must sell to cover fixed costs." fields={FIELDS} compute={calculateBreakEven} />;
 }

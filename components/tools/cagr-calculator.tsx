@@ -1,15 +1,26 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { cagrCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateCagr } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "start",
+        "label": "Beginning value",
+        "defaultValue": "10000"
+    },
+    {
+        "id": "end",
+        "label": "Ending value",
+        "defaultValue": "20000"
+    },
+    {
+        "id": "years",
+        "label": "Number of years",
+        "defaultValue": "5"
+    }
+];
 
 export function CagrCalculatorPage() {
-    return (
-        <FormTool
-            name="Cagr Calculator"
-            description="Cagr Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => cagrCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="CAGR Calculator" description="Calculate the compound annual growth rate between a beginning and ending value." fields={FIELDS} compute={calculateCagr} />;
 }

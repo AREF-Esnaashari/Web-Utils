@@ -1,15 +1,21 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { ctrCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateCtr } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "clicks",
+        "label": "Clicks",
+        "defaultValue": "250"
+    },
+    {
+        "id": "impressions",
+        "label": "Impressions",
+        "defaultValue": "10000"
+    }
+];
 
 export function CtrCalculatorPage() {
-    return (
-        <FormTool
-            name="Ctr Calculator"
-            description="Ctr Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => ctrCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="CTR Calculator" description="Calculate click-through rate from clicks and impressions." fields={FIELDS} compute={calculateCtr} />;
 }

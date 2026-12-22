@@ -1,15 +1,26 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { conversionRateCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateConversionRate } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "visitors",
+        "label": "Visitors",
+        "defaultValue": "5000"
+    },
+    {
+        "id": "conversions",
+        "label": "Conversions",
+        "defaultValue": "150"
+    },
+    {
+        "id": "revenue",
+        "label": "Revenue — optional",
+        "defaultValue": "0"
+    }
+];
 
 export function ConversionRateCalculatorPage() {
-    return (
-        <FormTool
-            name="Conversion Rate Calculator"
-            description="Conversion Rate Calculator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => conversionRateCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Conversion Rate Calculator" description="Calculate the conversion rate, and revenue per visitor and per conversion." fields={FIELDS} compute={calculateConversionRate} />;
 }

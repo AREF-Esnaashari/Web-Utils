@@ -358,6 +358,21 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Markup Calculator** (/markup-calculator): Calculate selling price, profit, markup percentage, and gross margin. Processing stays in the browser.
 - **Keyword Density Checker** (/keyword-density-checker): Measure word frequency, 2-word phrase density, and target keyword usage. Processing stays in the browser.
 - **Social Image Size Guide** (/social-image-size-guide): Recommended image sizes and aspect ratios for Instagram, Facebook, X, LinkedIn, YouTube, Pinterest, TikTok and Threads, filterable by platform, plus a check of how a given width × height (typed or read from a local image) fits each placement and what to crop. Processing stays in the browser.
+- **Discount Calculator** (/discount-calculator): Work out the sale price, how much you save and the final price after tax. Processing stays in the browser.
+- **CAGR Calculator** (/cagr-calculator): Calculate the compound annual growth rate between a beginning and ending value. Processing stays in the browser.
+- **CTR Calculator** (/ctr-calculator): Calculate click-through rate from clicks and impressions. Processing stays in the browser.
+- **CPM Calculator** (/cpm-calculator): Calculate the cost per thousand impressions of an ad campaign. Processing stays in the browser.
+- **CPC Calculator** (/cpc-calculator): Calculate the cost per click of an ad campaign. Processing stays in the browser.
+- **Conversion Rate Calculator** (/conversion-rate-calculator): Calculate the conversion rate, and revenue per visitor and per conversion. Processing stays in the browser.
+- **Compound Interest Calculator** (/compound-interest-calculator): Project the future value of savings with compound interest and monthly contributions. Processing stays in the browser.
+- **Commission Calculator** (/commission-calculator): Calculate sales commission and total pay with an optional base salary. Processing stays in the browser.
+- **Break-Even Calculator** (/break-even-calculator): Find how many units you must sell to cover fixed costs. Processing stays in the browser.
+- **Loan Calculator** (/loan-calculator): Calculate the monthly payment, total paid and total interest of a loan. Processing stays in the browser.
+- **Inflation Calculator** (/inflation-calculator): See how inflation changes prices and purchasing power over time. Processing stays in the browser.
+- **Meeting Cost Calculator** (/meeting-cost-calculator): Estimate what a meeting costs from attendees, hourly cost and duration. Processing stays in the browser.
+- **Freelance Rate Calculator** (/freelance-rate-calculator): Work out the hourly and day rate you need to reach a target income. Processing stays in the browser.
+- **EOQ Calculator** (/eoq-calculator): Calculate the economic order quantity that minimises ordering and holding costs. Processing stays in the browser.
+- **Depreciation Calculator** (/depreciation-calculator): Build a straight-line or double-declining balance depreciation schedule. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.
