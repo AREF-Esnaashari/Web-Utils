@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/extract-hashtags",
     title: "Extract Hashtags",
-    description: "Extract Hashtags runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "List every #hashtag in text in any script, skipping URL fragments and HTML entities. Free, private and runs in your browser.",
     keywords: [
         "extract hashtags",
         "extract",
@@ -20,9 +20,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Extract Hashtags",
+        "Works in any script",
+        "Skips URL fragments",
+        "Frequency sort",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
         "Nothing is uploaded",
         "Free, no signup",
     ],
