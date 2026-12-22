@@ -36,6 +36,14 @@ import {
     generatePasswords,
 } from "@/lib/password-generator";
 import {
+    PIN_GROUP_SIZES,
+    PIN_MODES,
+    PIN_SEPARATORS,
+    formatPinsJson,
+    generatePins,
+    type PinGroupSize,
+} from "@/lib/pin-generator";
+import {
     SECRET_KEY_FORMATS,
     SECRET_KEY_SEPARATORS,
     formatSecretKeysJson,
@@ -681,6 +689,49 @@ export const TOOLS: ToolDef[] = [
                 );
             } catch (e) {
                 throw new ToolInputError(e instanceof Error ? e.message : "Invalid password options.");
+            }
+        },
+    },
+    {
+        name: "generate_pin",
+        title: "Generate numeric or alphanumeric PINs",
+        description: "Generate cryptographically random numeric, non-zero, hexadecimal, or alphanumeric PIN codes via Web Crypto with configurable length, grouping separators, uniqueness, and weak-pattern filtering.",
+        inputSchema: {
+            type: "object",
+            properties: {
+                mode: { type: "string", enum: [...PIN_MODES], default: "numeric" },
+                length: { type: "integer", minimum: 3, maximum: 32, default: 6 },
+                groupSize: { type: "integer", enum: [...PIN_GROUP_SIZES], default: 0 },
+                separator: { type: "string", enum: [...PIN_SEPARATORS], default: "none" },
+                uniqueCharacters: { type: "boolean", default: false },
+                avoidSequential: { type: "boolean", default: false },
+                excludeAmbiguous: { type: "boolean", default: false },
+                count: { type: "integer", minimum: 1, maximum: 100, default: 1 },
+            },
+        },
+        run: (a) => {
+            const num = (key: string): number | undefined => {
+                const v = a[key];
+                if (v === undefined) return undefined;
+                if (typeof v !== "number") throw new ToolInputError(`"${key}" must be a number.`);
+                return v;
+            };
+            const groupSizeVal = num("groupSize");
+            try {
+                return formatPinsJson(
+                    generatePins({
+                        mode: oneOf(a, "mode", PIN_MODES, "numeric"),
+                        length: num("length"),
+                        groupSize: groupSizeVal as PinGroupSize | undefined,
+                        separator: oneOf(a, "separator", PIN_SEPARATORS, "none"),
+                        uniqueCharacters: bool(a, "uniqueCharacters", false),
+                        avoidSequential: bool(a, "avoidSequential", false),
+                        excludeAmbiguous: bool(a, "excludeAmbiguous", false),
+                        count: num("count"),
+                    }),
+                );
+            } catch (e) {
+                throw new ToolInputError(e instanceof Error ? e.message : "Invalid PIN options.");
             }
         },
     },

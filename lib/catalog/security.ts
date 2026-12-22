@@ -20,6 +20,11 @@ import {
     generatePasswords,
     parsePasswordGeneratorOptionsFromFields,
 } from "@/lib/password-generator";
+import {
+    formatPinsReport,
+    generatePins,
+    parsePinOptionsFromFields,
+} from "@/lib/pin-generator";
 export async function runSecurity(slug: string, input: CatalogRunInput): Promise<CatalogRunResult> {
     if (input.files.length) {
         const file = input.files[0];
@@ -49,6 +54,10 @@ export async function runSecurity(slug: string, input: CatalogRunInput): Promise
     if (slug === "password-generator") {
         const result = generatePasswords(parsePasswordGeneratorOptionsFromFields(input.fields));
         return { text: formatPasswordsReport(result) };
+    }
+    if (slug === "pin-generator") {
+        const result = generatePins(parsePinOptionsFromFields(input.fields));
+        return { text: formatPinsReport(result) };
     }
     if (has(slug, "base64") && has(slug, "decrypt", "decode")) return { text: base64ToUtf8(text) };
     if (has(slug, "hash", "checksum", "sha", "md5", "bcrypt", "argon")) return { text: await hashText(text || " ", "SHA-256") };
