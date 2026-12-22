@@ -20,6 +20,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Vendored/generated output, not app source.
     "wasm/pkg/**",
+    "public/ocr/**",
     // Locally installed agent skill files (gitignored), not part of this app.
     ".agents/**",
     ".claude/**",

@@ -30,10 +30,10 @@ export async function bcryptTool(fields: Fields): Promise<string> {
 export async function argon2Tool(fields: Fields): Promise<string> {
     const password = fields.password ?? "";
     if (!password) throw new Error("Enter a password.");
+    const hash = (fields.hash ?? "").trim();
+    if (fields.mode === "verify" && !hash.startsWith("$argon2")) throw new Error("Paste an Argon2 hash that starts with $argon2.");
     const kdf = await getKdfWasm();
     if (fields.mode === "verify") {
-        const hash = (fields.hash ?? "").trim();
-        if (!hash.startsWith("$argon2")) throw new Error("Paste an Argon2 hash that starts with $argon2.");
         return kdf.argon2Verify(password, hash) ? "Match: the password fits this hash." : "No match: the password does not fit this hash.";
     }
     const memory = clampInt(fields.memory, 19456, 8, 262144, "Memory (KiB)");

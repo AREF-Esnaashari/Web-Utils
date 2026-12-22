@@ -1,16 +1,15 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { comparePdfs } from "@/lib/tools/pdf";
+import { FileTool, type FileToolField } from "@/components/tool-kit/file-tool";
+
+const FIELDS: FileToolField[] = [];
+
+async function runTool(files: File[]) {
+    const { comparePdfs } = await import("@/lib/pdf/more");
+    const inputs = await Promise.all(files.map(async (file) => ({ name: file.name, type: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })));
+    return comparePdfs(inputs);
+}
 
 export function ComparePdfsPage() {
-    return (
-        <FileTool
-            name="Compare Pdfs"
-            description="Compare Pdfs edits a PDF in this browser. The file never leaves the device."
-            accept="application/pdf,.pdf"
-            multiple={false}
-            runTool={(files, fields, text) => comparePdfs(files, fields, text)}
-        />
-    );
+    return <FileTool name="Compare Pdfs" description="Find text differences between two PDF versions, page by page." accept="application/pdf,.pdf" multiple={true} fields={FIELDS} runTool={runTool} />;
 }

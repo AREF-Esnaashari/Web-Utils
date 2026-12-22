@@ -1,17 +1,12 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { imageColorBlindnessPreview } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    { id: "type", label: "Colour vision", defaultValue: "deuteranopia", kind: "select", options: [{ value: "protanopia", label: "Protanopia (no red cones)" }, { value: "deuteranopia", label: "Deuteranopia (no green cones)" }, { value: "tritanopia", label: "Tritanopia (no blue cones)" }, { value: "achromatopsia", label: "Achromatopsia (no colour)" }] },
+    { id: "severity", label: "Severity (%)", defaultValue: "100", kind: "range", min: 0, max: 100 },
+];
 
 export function ImageColorBlindnessPreviewPage() {
-    return (
-        <FileTool
-            name="Image Color Blindness Preview"
-            description="Image Color Blindness Preview edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            fields={[{ id: "mode", label: "Color Blindness Mode (deuteranopia, protanopia or tritanopia)", placeholder: "deuteranopia" }]}
-            runTool={(files, fields, text) => imageColorBlindnessPreview(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Image Color Blindness Preview" description="Preview how an image or design looks to people with colour vision deficiency." filter="cvd" controls={CONTROLS} />;
 }

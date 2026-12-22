@@ -3462,6 +3462,12 @@
     "category": "calc"
   },
   {
+    "slug": "ideal-weight-calculator",
+    "name": "Ideal Weight Calculator",
+    "description": "Estimate ideal body weight from height with the Devine, Robinson, Miller and Hamwi formulas, in your browser.",
+    "category": "calc"
+  },
+  {
     "slug": "body-fat-calculator",
     "name": "Body Fat Calculator",
     "description": "Body Fat Calculator runs in your browser. Files stay on this device.",

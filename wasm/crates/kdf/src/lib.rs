@@ -46,9 +46,34 @@ pub fn argon2_verify(password: &str, hash: &str) -> Result<bool, JsError> {
     Ok(Argon2::default().verify_password(password.as_bytes(), &parsed).is_ok())
 }
 
+/// AES-256 in CTR mode with a little-endian counter starting at 1, as WinZip AES (AE-2) requires.
+#[wasm_bindgen(js_name = aesCtrLe)]
+pub fn aes_ctr_le(key: &[u8], data: &[u8]) -> Result<Vec<u8>, JsError> {
+    use ctr::cipher::{KeyIvInit, StreamCipher};
+    type Ctr = ctr::Ctr128LE<aes::Aes256>;
+    if key.len() != 32 {
+        return Err(err("The key must be 32 bytes."));
+    }
+    let mut iv = [0u8; 16];
+    iv[0] = 1;
+    let mut cipher = Ctr::new(key.into(), &iv.into());
+    let mut out = data.to_vec();
+    cipher.apply_keystream(&mut out);
+    Ok(out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn aes_ctr_round_trips() {
+        let key = [7u8; 32];
+        let data = b"hello winzip aes".repeat(5);
+        let once = aes_ctr_le(&key, &data).unwrap();
+        assert_ne!(once, data);
+        assert_eq!(aes_ctr_le(&key, &once).unwrap(), data);
+    }
 
     #[test]
     fn bcrypt_round_trip() {

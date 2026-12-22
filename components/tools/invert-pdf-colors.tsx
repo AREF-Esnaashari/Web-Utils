@@ -1,16 +1,41 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { invertPdfColors } from "@/lib/tools/pdf";
+import { FileTool, type FileToolField } from "@/components/tool-kit/file-tool";
+
+const FIELDS: FileToolField[] = [
+    {
+        "id": "dpi",
+        "label": "Resolution",
+        "type": "select",
+        "defaultValue": "150",
+        "options": [
+            {
+                "value": "100",
+                "label": "100"
+            },
+            {
+                "value": "150",
+                "label": "150"
+            },
+            {
+                "value": "200",
+                "label": "200"
+            }
+        ]
+    },
+    {
+        "id": "password",
+        "label": "Password (if any)",
+        "defaultValue": ""
+    }
+];
+
+async function runTool(files: File[], fields: Record<string, string>) {
+    const { invertPdf } = await import("@/lib/pdf/render");
+    const inputs = await Promise.all(files.map(async (file) => ({ name: file.name, type: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })));
+    return invertPdf(inputs, fields);
+}
 
 export function InvertPdfColorsPage() {
-    return (
-        <FileTool
-            name="Invert PDF Colors"
-            description="Invert PDF Colors edits a PDF in this browser. The file never leaves the device."
-            accept="application/pdf,.pdf"
-            multiple={false}
-            runTool={(files, fields, text) => invertPdfColors(files, fields, text)}
-        />
-    );
+    return <FileTool name="Invert PDF Colors" description="Invert PDF colours for a dark reading mode or night printing." accept="application/pdf,.pdf" multiple={false} fields={FIELDS} runTool={runTool} />;
 }

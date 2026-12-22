@@ -983,6 +983,79 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Read PDF Aloud** (/read-pdf-aloud): Listen to a PDF read aloud with the current paragraph highlighted. Processing stays in the browser.
 - **Link In Bio Builder** (/link-in-bio-builder): Build a simple link-in-bio page as a single HTML file you can host anywhere. Processing stays in the browser.
 - **EXIF Editor** (/exif-editor): Edit the description, artist, copyright and dates stored in a JPG photo. Processing stays in the browser.
+- **Ideal Weight Calculator** (/ideal-weight-calculator): Estimate ideal body weight from height with the Devine, Robinson, Miller and Hamwi formulas. Processing stays in the browser.
+- **Italic Text Generator** (/italic-text-generator): Turn text into 𝘪𝘵𝘢𝘭𝘪𝘤 Unicode letters you can paste anywhere. Processing stays in the browser.
+- **Small Caps Generator** (/small-caps-generator): Convert text to sᴍᴀʟʟ ᴄᴀᴘs Unicode letters. Processing stays in the browser.
+- **Strikethrough Text** (/strikethrough-text): Cross out text with s̶t̶r̶i̶k̶e̶t̶h̶r̶o̶u̶g̶h̶ that works in any app. Processing stays in the browser.
+- **Upside Down Text** (/upside-down-text): Flip text upside down: ʇxǝʇ uʍop ǝpısdn. Processing stays in the browser.
+- **Line Break Formatter** (/line-break-formatter): Keep line breaks and paragraph spacing in Instagram, LinkedIn and TikTok captions. Processing stays in the browser.
+- **Instagram Post Image** (/instagram-post-image): Resize photos to Instagram's 1080×1080 post size. Processing stays in the browser.
+- **Instagram Story Image** (/instagram-story-image): Fit photos to Instagram and TikTok's 1080×1920 story size. Processing stays in the browser.
+- **LinkedIn Banner Image** (/linkedin-banner-image): Make a 1584×396 LinkedIn profile banner from any photo. Processing stays in the browser.
+- **LinkedIn Post Image** (/linkedin-post-image): Resize images to LinkedIn's 1200×627 link and post size. Processing stays in the browser.
+- **Open Graph Image Maker** (/open-graph-image-maker): Resize images to the 1200×630 Open Graph size used by link previews. Processing stays in the browser.
+- **Pinterest Pin Image** (/pinterest-pin-image): Fit images to Pinterest's 1000×1500 pin size. Processing stays in the browser.
+- **X Header Image** (/x-header-image): Make a 1500×500 X (Twitter) header from any photo. Processing stays in the browser.
+- **X Post Image** (/x-post-image): Resize images to X's 1600×900 in-feed size. Processing stays in the browser.
+- **Youtube Banner Image** (/youtube-banner-image): Make a 2560×1440 YouTube channel banner, safe area included. Processing stays in the browser.
+- **Youtube Thumbnail Image** (/youtube-thumbnail-image): Resize images to YouTube's 1280×720 thumbnail size. Processing stays in the browser.
+- **Instagram Carousel Splitter** (/instagram-carousel-splitter): Split a wide panorama into seamless Instagram carousel slides. Processing stays in the browser.
+- **Batch Image Processor** (/batch-image-processor): Run a chain of image filters on many images at once. Processing stays in the browser.
+- **Checksum File Tool** (/checksum-file-tool): Verify downloads by computing CRC32 and SHA checksums. Processing stays in the browser.
+- **File Type Detector** (/file-type-detector): Find out what a file really is from its contents, not its extension. Processing stays in the browser.
+- **File Inspector** (/file-inspector): Inspect a file's type, size, hash, entropy and first bytes. Processing stays in the browser.
+- **Hex Viewer** (/hex-viewer): View any file as a hex dump with offsets and ASCII. Processing stays in the browser.
+- **BOM Remover** (/bom-remover): Remove or add the byte order mark (BOM) in text files. Processing stays in the browser.
+- **Line Ending Converter** (/line-ending-converter): Convert line endings between Windows (CRLF), Unix (LF) and old Mac (CR). Processing stays in the browser.
+- **Text Encoding Converter** (/text-encoding-converter): Convert text files between UTF-8, UTF-16, Windows-1252, Latin-1 and other encodings. Processing stays in the browser.
+- **Gzip Tool** (/gzip-tool): Compress files to .gz or decompress gzip files. Processing stays in the browser.
+- **File Splitter Joiner** (/file-splitter-joiner): Split large files into parts and join them back. Processing stays in the browser.
+- **Dummy File Generator** (/dummy-file-generator): Create files of any size for upload and storage testing. Processing stays in the browser.
+- **File Compare** (/file-compare): Compare two files: text line diff or binary byte comparison. Processing stays in the browser.
+- **Duplicate File Finder** (/duplicate-file-finder): Find identical files by content hash, whatever their names. Processing stays in the browser.
+- **Batch File Rename** (/batch-file-rename): Rename many files with patterns, numbering and find/replace. Processing stays in the browser.
+- **ZIP Browser** (/zip-browser): Look inside ZIP files and extract only the files you need. Processing stays in the browser.
+- **Encrypted ZIP Creator** (/encrypted-zip-creator): Create AES-256 password-protected ZIP files. Processing stays in the browser.
+- **Torrent File Inspector** (/torrent-file-inspector): Read a .torrent file: name, files, size, trackers and magnet link. Processing stays in the browser.
+- **Plist Viewer** (/plist-viewer): View XML and binary Apple property lists as readable JSON. Processing stays in the browser.
+- **PE ELF Inspector** (/pe-elf-inspector): Inspect Windows .exe/.dll and Linux ELF binaries. Processing stays in the browser.
+- **APK Inspector** (/apk-inspector): Read an Android APK's package name, version, SDKs and permissions. Processing stays in the browser.
+- **ICS Calendar Tool** (/ics-calendar-tool): Read .ics calendar files as a list and CSV, or create an event file. Processing stays in the browser.
+- **VCF Contacts Converter** (/vcf-contacts-converter): Convert vCard contacts to CSV, or CSV to vCard. Processing stays in the browser.
+- **EML Viewer** (/eml-viewer): Open .eml email files: headers, body, attachments and authentication. Processing stays in the browser.
+- **Outlook MSG Viewer** (/outlook-msg-viewer): Open Outlook .msg files without Outlook. Processing stays in the browser.
+- **ODT Viewer** (/odt-viewer): Read OpenDocument text (.odt) files and save them as HTML. Processing stays in the browser.
+- **DOCX Viewer** (/docx-viewer): Read Word .docx files in the browser and save them as HTML or Markdown. Processing stays in the browser.
+- **Notebook Viewer** (/notebook-viewer): View Jupyter .ipynb notebooks with outputs, and export HTML or Python. Processing stays in the browser.
+- **MIME Type Lookup** (/mime-type-lookup): Find the MIME type of a file extension, or the extensions of a MIME type. Processing stays in the browser.
+- **Folder Size Analyzer** (/folder-size-analyzer): Find which folders and file types take up the most space, without uploading anything. Processing stays in the browser.
+- **Folder Tree Generator** (/folder-tree-generator): Turn a folder into a text tree for READMEs, docs and support tickets. Processing stays in the browser.
+- **Folder Overview** (/folder-overview): Summarise a folder: file counts, sizes, types, largest files and structure. Processing stays in the browser.
+- **QR Code Generator** (/qr-code-generator): Make QR codes for links, text, Wi-Fi, email, phone and contacts. Processing stays in the browser.
+- **Signature Generator** (/signature-generator): Draw or type a signature and download it as a transparent PNG. Processing stays in the browser.
+- **Add Image To PDF** (/add-image-to-pdf): Place an image or logo on PDF pages. Processing stays in the browser.
+- **Combine PDF And Images** (/combine-pdf-and-images): Merge PDFs and images into one PDF in any order. Processing stays in the browser.
+- **PDF Header Footer** (/pdf-header-footer): Add headers and footers with page numbers, dates and file names. Processing stays in the browser.
+- **Add PDF Page Numbers** (/add-pdf-page-numbers): Number PDF pages in any corner, with Roman numerals or 'Page X of Y'. Processing stays in the browser.
+- **Add PDF Margins** (/add-pdf-margins): Add white space around every PDF page for binding or notes. Processing stays in the browser.
+- **Crop PDF** (/crop-pdf): Trim the edges of PDF pages. Processing stays in the browser.
+- **Delete PDF Pages** (/delete-pdf-pages): Delete selected pages from a PDF. Processing stays in the browser.
+- **Extract PDF Pages** (/extract-pdf-pages): Pull chosen pages out of a PDF into a new file. Processing stays in the browser.
+- **Duplicate PDF Pages** (/duplicate-pdf-pages): Repeat pages in a PDF, after themselves or at the end. Processing stays in the browser.
+- **Insert Blank PDF Pages** (/insert-blank-pdf-pages): Insert blank pages anywhere in a PDF. Processing stays in the browser.
+- **Interleave PDF Scans** (/interleave-pdf-scans): Merge separately scanned front and back pages into one double-sided PDF. Processing stays in the browser.
+- **Fill PDF Form** (/fill-pdf-form): Fill in PDF form fields and optionally flatten them. Processing stays in the browser.
+- **PDF Editor** (/pdf-editor): Add text and notes anywhere on PDF pages. Processing stays in the browser.
+- **Extract PDF Images** (/extract-pdf-images): Save the images embedded in a PDF at full resolution. Processing stays in the browser.
+- **Compress PDF** (/compress-pdf): Make PDFs smaller, losslessly or by downsampling pages. Processing stays in the browser.
+- **Compress PDF To Size** (/compress-pdf-to-size): Shrink a PDF under a target size, like 1 MB for email. Processing stays in the browser.
+- **Grayscale PDF** (/grayscale-pdf): Convert a colour PDF to black and white for printing. Processing stays in the browser.
+- **Invert PDF Colors** (/invert-pdf-colors): Invert PDF colours for a dark reading mode or night printing. Processing stays in the browser.
+- **Compare Pdfs** (/compare-pdfs): Find text differences between two PDF versions, page by page. Processing stays in the browser.
+- **OCR PDF** (/ocr-pdf): Make scanned PDFs searchable with OCR, entirely in your browser. Processing stays in the browser.
+- **Image To Text** (/image-to-text): Extract text from images and screenshots with OCR. Processing stays in the browser.
+- **Receipt Scanner** (/receipt-scanner): Read receipts with OCR and export the items and total to CSV. Processing stays in the browser.
+- **Parquet Viewer** (/parquet-viewer): Open Apache Parquet files: schema, row groups and rows, with CSV and JSON export. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.

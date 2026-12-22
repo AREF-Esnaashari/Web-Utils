@@ -1,14 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { smallCapsGenerator } from "@/lib/tools/text";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { smallCapsText } from "@/lib/text-styles";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: smallCapsText(text) };
+}
 
 export function SmallCapsGeneratorPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Small Caps Generator"
-            description="Small Caps Generator builds social or marketing text on this device."
-            transform={(text, fields) => smallCapsGenerator(text, fields)}
+            description="Convert text to sᴍᴀʟʟ ᴄᴀᴘs Unicode letters."
+            options={OPTIONS}
+            compute={compute}
+            filename="small-caps-generator.txt"
         />
     );
 }

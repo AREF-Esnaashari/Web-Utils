@@ -1,15 +1,7 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { svgToReactComponent } from "@/lib/tools/design";
+import { ComingSoonTool } from "@/components/tool-kit/coming-soon";
 
 export function SvgToReactComponentPage() {
-    return (
-        <FormTool
-            name="SVG To React Component"
-            description="SVG To React Component generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => svgToReactComponent(fields)}
-        />
-    );
+    return <ComingSoonTool name="SVG To React Component" description="Convert SVG markup into a typed React component. This tool is coming soon." />;
 }
