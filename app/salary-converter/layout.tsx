@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/salary-converter",
     title: "Salary Converter",
-    description: "Salary Converter runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Convert pay between hourly, daily, weekly, bi-weekly, monthly and annual amounts. Free, private and runs in your browser with no signup.",
     keywords: [
         "salary converter",
         "salary",
@@ -20,10 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Salary Converter",
+        "Six pay periods",
+        "Custom hours, days and weeks",
+        "Gross or net amounts",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };

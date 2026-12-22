@@ -1,15 +1,71 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { salaryConverter } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateSalary } from "@/lib/finance-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "amount",
+        label: "Pay amount",
+        defaultValue: "60000"
+    },
+    {
+        id: "period",
+        label: "Pay period",
+        defaultValue: "annual",
+        kind: "select",
+        options: [
+            {
+                value: "hourly",
+                label: "Hourly"
+            },
+            {
+                value: "daily",
+                label: "Daily"
+            },
+            {
+                value: "weekly",
+                label: "Weekly"
+            },
+            {
+                value: "biweekly",
+                label: "Bi-weekly"
+            },
+            {
+                value: "monthly",
+                label: "Monthly"
+            },
+            {
+                value: "annual",
+                label: "Annual"
+            }
+        ]
+    },
+    {
+        id: "hours",
+        label: "Hours per week",
+        defaultValue: "40"
+    },
+    {
+        id: "days",
+        label: "Days per week",
+        defaultValue: "5"
+    },
+    {
+        id: "weeks",
+        label: "Weeks per year",
+        defaultValue: "52",
+        hint: "Use fewer weeks to account for unpaid leave."
+    }
+];
 
 export function SalaryConverterPage() {
     return (
-        <FormTool
+        <CalculatorTool
             name="Salary Converter"
-            description="Salary Converter handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => salaryConverter(fields)}
+            description="Convert pay between hourly, daily, weekly, bi-weekly, monthly and annual amounts."
+            fields={FIELDS}
+            compute={calculateSalary}
         />
     );
 }
