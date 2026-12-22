@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/packing-slip-generator",
     title: "Packing Slip Generator",
-    description: "Packing Slip Generator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Make a packing slip with SKUs and ordered, shipped and backordered quantities, no prices. Print or download. Free and private.",
     keywords: [
         "packing slip generator",
         "packing",
@@ -21,10 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Packing Slip Generator",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "SKU, ordered and shipped quantities",
+        "Backordered count per line and in total",
+        "No prices shown",
+        "Packed by and received by signature lines",
+        "Print or save as PDF, HTML and CSV download",
         "Free, no signup",
     ],
 };
