@@ -29,6 +29,618 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/reverse-pdf-pages": {
+        toolName: "Reverse PDF Pages",
+        pagePath: "/reverse-pdf-pages",
+        what: "Reverse the page order of a PDF.",
+        steps: [
+            "Choose a PDF.",
+            "No options are needed.",
+            "Press Run and download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pages are copied into a new PDF in reverse order; content, links and fonts are kept." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/remove-pdf-page-ranges","/extract-odd-even-pages"],
+    },
+    "/remove-pdf-page-ranges": {
+        toolName: "Remove PDF Page Ranges",
+        pagePath: "/remove-pdf-page-ranges",
+        what: "Delete pages or page ranges from a PDF.",
+        steps: [
+            "Choose a PDF.",
+            "Enter the pages to remove.",
+            "Press Run and download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The remaining pages are copied into a new PDF; ranges like 8- run to the last page." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/extract-odd-even-pages","/reorder-pdf-pages"],
+    },
+    "/extract-odd-even-pages": {
+        toolName: "Extract Odd Even Pages",
+        pagePath: "/extract-odd-even-pages",
+        what: "Keep only the odd or the even pages of a PDF.",
+        steps: [
+            "Choose a PDF.",
+            "Choose odd or even pages.",
+            "Press Run and download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pages are copied by position, which is handy for manual double-sided printing." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/reorder-pdf-pages","/resize-pdf-to-a4"],
+    },
+    "/reorder-pdf-pages": {
+        toolName: "Reorder PDF Pages",
+        pagePath: "/reorder-pdf-pages",
+        what: "Rearrange PDF pages into any order.",
+        steps: [
+            "Choose a PDF.",
+            "Type the new order of page numbers.",
+            "Press Run and download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pages are copied in the order you list; a page can be repeated and pages you leave out are dropped." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/resize-pdf-to-a4","/resize-pdf-to-letter"],
+    },
+    "/resize-pdf-to-a4": {
+        toolName: "Resize PDF To A4",
+        pagePath: "/resize-pdf-to-a4",
+        what: "Fit every page of a PDF onto A4 paper.",
+        steps: [
+            "Choose a PDF.",
+            "Pick the orientation and margin.",
+            "Press Run and download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each page is scaled to fit the target size and centred, so nothing is cropped." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/resize-pdf-to-letter","/resize-pdf-pages"],
+    },
+    "/resize-pdf-to-letter": {
+        toolName: "Resize PDF To Letter",
+        pagePath: "/resize-pdf-to-letter",
+        what: "Fit every page of a PDF onto US Letter paper.",
+        steps: [
+            "Choose a PDF.",
+            "Pick the orientation and margin.",
+            "Press Run and download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each page is scaled to fit 8.5 × 11 in and centred, so nothing is cropped." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/resize-pdf-pages","/split-pdf-by-size"],
+    },
+    "/resize-pdf-pages": {
+        toolName: "Resize PDF Pages",
+        pagePath: "/resize-pdf-pages",
+        what: "Change the page size of a PDF to A4, Letter, Legal, A3, A5 or Tabloid.",
+        steps: [
+            "Choose a PDF.",
+            "Choose the page size.",
+            "Press Run and download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each page is embedded into a new page of the chosen size, scaled to fit and centred." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/split-pdf-by-size","/split-pdf-spreads"],
+    },
+    "/split-pdf-by-size": {
+        toolName: "Split PDF By Size",
+        pagePath: "/split-pdf-by-size",
+        what: "Split a large PDF into files under a size limit, for email attachments.",
+        steps: [
+            "Choose a PDF.",
+            "Set the maximum file size.",
+            "Press Run and download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pages are added to each part until the next page would push it over the limit." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/split-pdf-spreads","/pdf-n-up"],
+    },
+    "/split-pdf-spreads": {
+        toolName: "Split PDF Spreads",
+        pagePath: "/split-pdf-spreads",
+        what: "Split two-page scanned spreads into single pages.",
+        steps: [
+            "Choose a PDF.",
+            "Choose where to cut.",
+            "Press Run and download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each page is duplicated and the crop box of each copy is set to one half, so the output is lossless." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-n-up","/pdf-booklet"],
+    },
+    "/pdf-n-up": {
+        toolName: "PDF N-Up",
+        pagePath: "/pdf-n-up",
+        what: "Print 2, 4, 6 or 9 PDF pages on one sheet.",
+        steps: [
+            "Choose a PDF.",
+            "Choose pages per sheet and paper size.",
+            "Press Run and download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pages are embedded as vector content, scaled into a grid on each sheet." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-booklet","/pdf-bates-numbering"],
+    },
+    "/pdf-booklet": {
+        toolName: "PDF Booklet",
+        pagePath: "/pdf-booklet",
+        what: "Arrange a PDF as a printable, foldable booklet.",
+        steps: [
+            "Choose a PDF.",
+            "Press Run.",
+            "Print double-sided (flip on the short edge) and fold."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pages are imposed two per sheet in saddle-stitch order, with blank pages added to make a multiple of four." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-bates-numbering","/pdf-date-stamp"],
+    },
+    "/pdf-bates-numbering": {
+        toolName: "PDF Bates Numbering",
+        pagePath: "/pdf-bates-numbering",
+        what: "Add Bates numbers to every page of a PDF for legal documents.",
+        steps: [
+            "Choose a PDF.",
+            "Set the prefix, start number and position.",
+            "Press Run and download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each page gets a sequential, zero-padded identifier drawn as real text." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-date-stamp","/watermark-pdf"],
+    },
+    "/pdf-date-stamp": {
+        toolName: "PDF Date Stamp",
+        pagePath: "/pdf-date-stamp",
+        what: "Stamp a date (and optional label and page numbers) on every PDF page.",
+        steps: [
+            "Choose a PDF.",
+            "Choose the date, label and position.",
+            "Press Run and download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The text is drawn on each page with an embedded standard font." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/watermark-pdf","/remove-pdf-metadata"],
+    },
+    "/watermark-pdf": {
+        toolName: "Watermark PDF",
+        pagePath: "/watermark-pdf",
+        what: "Add a diagonal text watermark to every page of a PDF.",
+        steps: [
+            "Choose a PDF.",
+            "Enter the text and adjust opacity and angle.",
+            "Press Run and download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The text is drawn centred and rotated on top of each page with transparency." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/remove-pdf-metadata","/pdf-metadata-editor"],
+    },
+    "/remove-pdf-metadata": {
+        toolName: "Remove PDF Metadata",
+        pagePath: "/remove-pdf-metadata",
+        what: "Strip the author, title, software and dates from a PDF.",
+        steps: [
+            "Choose a PDF.",
+            "No options are needed.",
+            "Press Run and download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The document information dictionary and XMP metadata stream are removed before saving." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-metadata-editor","/pdf-version-checker"],
+    },
+    "/pdf-metadata-editor": {
+        toolName: "PDF Metadata Editor",
+        pagePath: "/pdf-metadata-editor",
+        what: "Edit a PDF's title, author, subject, keywords, creator and producer.",
+        steps: [
+            "Choose a PDF.",
+            "Fill in the fields to change (empty ones are left as they are).",
+            "Press Run and download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The document information dictionary is updated and the modification date set to now." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-version-checker","/pdf-form-fields-inspector"],
+    },
+    "/pdf-version-checker": {
+        toolName: "PDF Version Checker",
+        pagePath: "/pdf-version-checker",
+        what: "Check the PDF version, linearization and incremental updates of PDF files.",
+        steps: [
+            "Choose a PDF.",
+            "Press Run.",
+            "Read the report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The %PDF header and the catalog's /Version entry give the version; markers in the file reveal fast web view and later edits." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-form-fields-inspector","/pdf-link-extractor"],
+    },
+    "/pdf-form-fields-inspector": {
+        toolName: "PDF Form Fields Inspector",
+        pagePath: "/pdf-form-fields-inspector",
+        what: "List every form field in a PDF with its type, value and options.",
+        steps: [
+            "Choose a PDF.",
+            "Press Run.",
+            "Read the report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The AcroForm is read with pdf-lib and each text field, checkbox, radio group and list is listed." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-link-extractor","/pdf-annotations-exporter"],
+    },
+    "/pdf-link-extractor": {
+        toolName: "PDF Link Extractor",
+        pagePath: "/pdf-link-extractor",
+        what: "Extract every web link from a PDF.",
+        steps: [
+            "Choose a PDF.",
+            "Press Run.",
+            "Read the report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Link annotations are scanned on every page for URI actions." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-annotations-exporter","/pdf-attachment-extractor"],
+    },
+    "/pdf-annotations-exporter": {
+        toolName: "PDF Annotations Exporter",
+        pagePath: "/pdf-annotations-exporter",
+        what: "Export comments, highlights and notes from a PDF as text.",
+        steps: [
+            "Choose a PDF.",
+            "Press Run.",
+            "Read the report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Every annotation except links and form widgets is listed with its page, type, author and text." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-attachment-extractor","/pdf-size-analyzer"],
+    },
+    "/pdf-attachment-extractor": {
+        toolName: "PDF Attachment Extractor",
+        pagePath: "/pdf-attachment-extractor",
+        what: "Extract files embedded inside a PDF.",
+        steps: [
+            "Choose a PDF.",
+            "Press Run.",
+            "Download the attached files."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The EmbeddedFiles name tree is walked and each embedded file stream is decoded and saved." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-size-analyzer","/pdf-font-inspector"],
+    },
+    "/pdf-size-analyzer": {
+        toolName: "PDF Size Analyzer",
+        pagePath: "/pdf-size-analyzer",
+        what: "See what makes a PDF large: images, fonts or page content.",
+        steps: [
+            "Choose a PDF.",
+            "Press Run.",
+            "Read the report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Every stream in the file is classified by type and its stored size is added up." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-font-inspector","/pdf-color-space-inspector"],
+    },
+    "/pdf-font-inspector": {
+        toolName: "PDF Font Inspector",
+        pagePath: "/pdf-font-inspector",
+        what: "List the fonts in a PDF and whether they are embedded.",
+        steps: [
+            "Choose a PDF.",
+            "Press Run.",
+            "Read the report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Font resources on every page (and in form XObjects) are read with their type, embedding and the pages they appear on." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-color-space-inspector","/pdf-structure-inspector"],
+    },
+    "/pdf-color-space-inspector": {
+        toolName: "PDF Color Space Inspector",
+        pagePath: "/pdf-color-space-inspector",
+        what: "Check whether a PDF uses RGB, CMYK, grayscale or spot colours.",
+        steps: [
+            "Choose a PDF.",
+            "Press Run.",
+            "Read the report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Image streams and named colour spaces are inspected, and the output intent shows whether a print profile is set." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-structure-inspector","/pdf-accessibility-checker"],
+    },
+    "/pdf-structure-inspector": {
+        toolName: "PDF Structure Inspector",
+        pagePath: "/pdf-structure-inspector",
+        what: "Inspect a PDF's pages, sizes, objects, forms, bookmarks, tags and metadata.",
+        steps: [
+            "Choose a PDF.",
+            "Press Run.",
+            "Read the report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The document catalog and page tree are read to summarise what the PDF contains." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-accessibility-checker","/pdf-word-counter"],
+    },
+    "/pdf-accessibility-checker": {
+        toolName: "PDF Accessibility Checker",
+        pagePath: "/pdf-accessibility-checker",
+        what: "Check a PDF for common accessibility problems.",
+        steps: [
+            "Choose a PDF.",
+            "Press Run.",
+            "Read the report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "It checks for tags, language, title, real text, embedded fonts and bookmarks, the basics of PDF/UA." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-word-counter","/search-multiple-pdfs"],
+    },
+    "/pdf-word-counter": {
+        toolName: "PDF Word Counter",
+        pagePath: "/pdf-word-counter",
+        what: "Count the words, characters and pages in PDF files.",
+        steps: [
+            "Choose one or more PDFs.",
+            "Press Run.",
+            "Read the counts."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Text is extracted from each page's content stream and words are counted with Unicode-aware rules." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/search-multiple-pdfs","/remove-blank-pdf-pages"],
+    },
+    "/search-multiple-pdfs": {
+        toolName: "Search Multiple PDFs",
+        pagePath: "/search-multiple-pdfs",
+        what: "Search for a word or phrase across many PDF files at once.",
+        steps: [
+            "Choose several PDFs.",
+            "Type what to search for.",
+            "Press Run and read the matches."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Text is extracted from every file and each match is shown with surrounding context." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/remove-blank-pdf-pages","/png-to-pdf"],
+    },
+    "/remove-blank-pdf-pages": {
+        toolName: "Remove Blank PDF Pages",
+        pagePath: "/remove-blank-pdf-pages",
+        what: "Find and delete blank pages from a PDF.",
+        steps: [
+            "Choose a PDF.",
+            "No options are needed.",
+            "Press Run and download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A page counts as blank when its content stream draws no text, shapes or images and it has no annotations." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/png-to-pdf","/jpg-to-pdf"],
+    },
+    "/png-to-pdf": {
+        toolName: "PNG To PDF",
+        pagePath: "/png-to-pdf",
+        what: "Combine PNG images into a PDF.",
+        steps: [
+            "Choose one or more PNG images.",
+            "Press Run.",
+            "Download the PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each image becomes one page at its own size; images are embedded without re-compressing." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/jpg-to-pdf","/csv-to-pdf"],
+    },
+    "/jpg-to-pdf": {
+        toolName: "JPG To PDF",
+        pagePath: "/jpg-to-pdf",
+        what: "Combine JPG photos into a PDF.",
+        steps: [
+            "Choose one or more JPG images.",
+            "Press Run.",
+            "Download the PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each photo becomes one page at its own size; JPEG data is embedded as-is with no quality loss." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csv-to-pdf","/text-to-pdf"],
+    },
+    "/csv-to-pdf": {
+        toolName: "CSV To PDF",
+        pagePath: "/csv-to-pdf",
+        what: "Turn a CSV spreadsheet into a printable PDF table.",
+        steps: [
+            "Choose a CSV file.",
+            "Optionally set a title.",
+            "Press Run and download the PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The CSV is parsed (commas, semicolons or tabs) and laid out as a table across as many pages as needed." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/text-to-pdf","/markdown-to-pdf"],
+    },
+    "/text-to-pdf": {
+        toolName: "Text To PDF",
+        pagePath: "/text-to-pdf",
+        what: "Convert a plain-text file to a PDF.",
+        steps: [
+            "Choose a .txt file.",
+            "Press Run.",
+            "Download the PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Lines are wrapped to the page width and paginated with a standard font." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/markdown-to-pdf","/reverse-pdf-pages"],
+    },
+    "/markdown-to-pdf": {
+        toolName: "Markdown To PDF",
+        pagePath: "/markdown-to-pdf",
+        what: "Convert a Markdown file to a clean, readable PDF.",
+        steps: [
+            "Choose a .md file.",
+            "Press Run.",
+            "Download the PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Markdown syntax is simplified to readable text (headings, lists, links) and wrapped across pages." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/reverse-pdf-pages","/remove-pdf-page-ranges"],
+    },
     "/reverse-audio": {
         toolName: "Reverse Audio",
         pagePath: "/reverse-audio",

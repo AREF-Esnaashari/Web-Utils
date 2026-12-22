@@ -14,8 +14,12 @@ import { ToolFrame } from "@/components/tool-kit/frame";
 export interface FileToolField {
     id: string;
     label: string;
-    type?: "text" | "number";
+    type?: "text" | "number" | "select";
     placeholder?: string;
+    /** Initial value. */
+    defaultValue?: string;
+    /** Choices for a "select" field. */
+    options?: { value: string; label: string }[];
 }
 
 export interface FileToolResult {
@@ -42,7 +46,9 @@ export function FileTool({
 }) {
     const { t } = useI18n();
     const [files, setFiles] = useState<File[]>([]);
-    const [extra, setExtra] = useState<Record<string, string>>({});
+    const [extra, setExtra] = useState<Record<string, string>>(() =>
+        Object.fromEntries((fields ?? []).filter((field) => field.defaultValue !== undefined).map((field) => [field.id, field.defaultValue as string])),
+    );
     const text = "";
     const [result, setResult] = useState("");
     const [error, setError] = useState<string | null>(null);
@@ -90,13 +96,28 @@ export function FileTool({
                 {fields?.map((field) => (
                     <div key={field.id} className="space-y-2">
                         <Label htmlFor={`tool-${field.id}`}>{field.label}</Label>
-                        <Input
-                            id={`tool-${field.id}`}
-                            type={field.type === "number" ? "number" : "text"}
-                            placeholder={field.placeholder}
-                            value={extra[field.id] ?? ""}
-                            onChange={(event) => setExtra((current) => ({ ...current, [field.id]: event.target.value }))}
-                        />
+                        {field.type === "select" ? (
+                            <select
+                                id={`tool-${field.id}`}
+                                className="block h-9 w-full rounded-md border bg-background px-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                value={extra[field.id] ?? field.options?.[0]?.value ?? ""}
+                                onChange={(event) => setExtra((current) => ({ ...current, [field.id]: event.target.value }))}
+                            >
+                                {(field.options ?? []).map((option) => (
+                                    <option key={option.value} value={option.value}>
+                                        {option.label}
+                                    </option>
+                                ))}
+                            </select>
+                        ) : (
+                            <Input
+                                id={`tool-${field.id}`}
+                                type={field.type === "number" ? "number" : "text"}
+                                placeholder={field.placeholder}
+                                value={extra[field.id] ?? ""}
+                                onChange={(event) => setExtra((current) => ({ ...current, [field.id]: event.target.value }))}
+                            />
+                        )}
                     </div>
                 ))}
                 <Button type="button" disabled={busy || (!allowEmpty && files.length === 0)} onClick={() => void run()}>
