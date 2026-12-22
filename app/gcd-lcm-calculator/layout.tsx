@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/gcd-lcm-calculator",
-    title: "Gcd Lcm Calculator",
-    description: "Gcd Lcm Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "GCD and LCM Calculator",
+    description: "Find the greatest common divisor and least common multiple of two or more whole numbers. Free and runs in your browser.",
     keywords: [
         "gcd lcm calculator",
         "gcd",
@@ -21,10 +21,9 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Gcd Lcm Calculator",
+        "Find the greatest common divisor and least common multiple of two or more whole numbers.",
+        "Updates as you type",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
         "Free, no signup",
     ],
 };

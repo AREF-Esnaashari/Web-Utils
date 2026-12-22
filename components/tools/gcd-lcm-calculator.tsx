@@ -1,15 +1,18 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { gcdLcmCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateGcdLcm } from "@/lib/math-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "numbers",
+        label: "Numbers",
+        defaultValue: "12, 18, 30",
+        kind: "textarea",
+        hint: "Separate with commas, spaces or new lines."
+    }
+];
 
 export function GcdLcmCalculatorPage() {
-    return (
-        <FormTool
-            name="Gcd Lcm Calculator"
-            description="Gcd Lcm Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => gcdLcmCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="GCD and LCM Calculator" description="Find the greatest common divisor and least common multiple of two or more whole numbers." fields={FIELDS} compute={calculateGcdLcm} />;
 }
