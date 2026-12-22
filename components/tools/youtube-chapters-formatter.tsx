@@ -17,8 +17,6 @@ import {
 } from "@/lib/youtube-chapters-formatter";
 import { OptionSelect } from "@/components/tool-kit/option-select";
 
-const SELECT_CLASS =
-    "block w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 function formatLength(seconds: number | null): string {
     if (seconds === null) return "—";

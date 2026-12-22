@@ -8,7 +8,7 @@ This document outlines the architectural patterns, runtime execution models, and
 
 Traditional web utility sites often rely on server-side processing, introducing network latency, security risks, and potential data leakage. Web Utils operates on a strictly **client-first paradigm**:
 
-```
+```text
 [ User Browser ]
   ├── Static Assets & JS Chunks (Next.js 16 / Turbopack)
   ├── Sandboxed Execution Engine
@@ -63,7 +63,7 @@ No code, database schemas, uploaded images, or credentials ever leave the client
 
 The full rules live in [Project Structure](./STRUCTURE.md); this is the map.
 
-```
+```text
 Web-Utils/
 ├── app/                        # Routes only: one top-level folder per tool
 │   ├── <slug>/                 # layout.tsx (metadata) + page.tsx (thin)
