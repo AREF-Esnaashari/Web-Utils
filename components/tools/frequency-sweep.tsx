@@ -1,15 +1,58 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { frequencySweep } from "@/lib/tools/audio";
+import { AudioTool, type AudioControl } from "@/components/tool-kit/audio-tool";
+
+const CONTROLS: AudioControl[] = [
+    {
+        "id": "from",
+        "label": "From (Hz)",
+        "defaultValue": "20",
+        "kind": "range",
+        "min": 1,
+        "max": 20000
+    },
+    {
+        "id": "to",
+        "label": "To (Hz)",
+        "defaultValue": "20000",
+        "kind": "range",
+        "min": 1,
+        "max": 22000
+    },
+    {
+        "id": "scale",
+        "label": "Sweep",
+        "defaultValue": "log",
+        "kind": "select",
+        "options": [
+            {
+                "value": "log",
+                "label": "Logarithmic"
+            },
+            {
+                "value": "linear",
+                "label": "Linear"
+            }
+        ]
+    },
+    {
+        "id": "duration",
+        "label": "Duration (s)",
+        "defaultValue": "10",
+        "kind": "range",
+        "min": 1,
+        "max": 120
+    },
+    {
+        "id": "volume",
+        "label": "Volume (%)",
+        "defaultValue": "40",
+        "kind": "range",
+        "min": 1,
+        "max": 100
+    }
+];
 
 export function FrequencySweepPage() {
-    return (
-        <FormTool
-            name="Frequency Sweep"
-            description="Frequency Sweep works with audio or video in this browser."
-            fields={[{"id":"hz","label":"Frequency (Hz)","type":"number","placeholder":"440"},{"id":"seconds","label":"Seconds","type":"number","placeholder":"2"}]}
-            calculate={(fields) => frequencySweep(fields)}
-        />
-    );
+    return <AudioTool name="Frequency Sweep" description="Generate a sine sweep (chirp) to test speakers and hearing." controls={CONTROLS} mode="synth" op="sweep" filename="sweep" />;
 }

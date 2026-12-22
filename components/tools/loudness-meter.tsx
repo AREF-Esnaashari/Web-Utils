@@ -1,16 +1,10 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { loudnessMeter } from "@/lib/tools/audio";
+import { AudioTool, type AudioControl } from "@/components/tool-kit/audio-tool";
+import { loudnessReport } from "@/lib/audio/dsp";
+
+const CONTROLS: AudioControl[] = [];
 
 export function LoudnessMeterPage() {
-    return (
-        <FileTool
-            name="Loudness Meter"
-            description="Loudness Meter works with audio or video in this browser."
-            accept="audio/*,video/*"
-            multiple={false}
-            runTool={(files, fields, text) => loudnessMeter(files, fields, text)}
-        />
-    );
+    return <AudioTool name="Loudness Meter" description="Measure integrated loudness (LUFS) and the gain needed for Spotify, Apple Music and broadcast." controls={CONTROLS} mode="report" report={loudnessReport} />;
 }

@@ -1,15 +1,48 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { metronome } from "@/lib/tools/audio";
+import { AudioTool, type AudioControl } from "@/components/tool-kit/audio-tool";
+
+const CONTROLS: AudioControl[] = [
+    {
+        "id": "bpm",
+        "label": "Tempo (BPM)",
+        "defaultValue": "120",
+        "kind": "range",
+        "min": 20,
+        "max": 300
+    },
+    {
+        "id": "beats",
+        "label": "Beats per bar",
+        "defaultValue": "4",
+        "kind": "range",
+        "min": 1,
+        "max": 12
+    },
+    {
+        "id": "bars",
+        "label": "Bars",
+        "defaultValue": "8",
+        "kind": "range",
+        "min": 1,
+        "max": 64
+    },
+    {
+        "id": "accent",
+        "label": "Accent the first beat",
+        "defaultValue": "true",
+        "kind": "checkbox"
+    },
+    {
+        "id": "volume",
+        "label": "Volume (%)",
+        "defaultValue": "70",
+        "kind": "range",
+        "min": 1,
+        "max": 100
+    }
+];
 
 export function MetronomePage() {
-    return (
-        <FormTool
-            name="Metronome"
-            description="Metronome works with audio or video in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => metronome(fields)}
-        />
-    );
+    return <AudioTool name="Metronome" description="Generate a metronome click track at any tempo and time signature." controls={CONTROLS} mode="synth" op="metronome" filename="metronome" />;
 }
