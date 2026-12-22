@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/timesheet-to-invoice",
     title: "Timesheet To Invoice",
-    description: "Timesheet To Invoice runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Turn timesheet hours into an invoice. Paste CSV, set hourly rates, add tax and discount, then print or download. Free and private.",
     keywords: [
         "timesheet to invoice",
         "timesheet",
@@ -21,10 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Timesheet To Invoice",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Paste timesheet CSV or tab-separated rows",
+        "Hours as decimals or h:mm",
+        "Per-row or default hourly rate",
+        "Total hours, tax, discount and amount due",
+        "Print or save as PDF, HTML and CSV download",
         "Free, no signup",
     ],
 };
