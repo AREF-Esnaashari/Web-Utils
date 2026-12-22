@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/hashtag-suggester",
     title: "Hashtag Suggester",
-    description: "Hashtag Suggester runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Suggest hashtags from your post text by ranking its keywords and phrases. Free, private and runs in your browser.",
     keywords: [
         "hashtag suggester",
         "hashtag",
@@ -20,9 +20,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Build social and marketing assets with Hashtag Suggester",
+        "Keyword and phrase ranking",
+        "CamelCase or lowercase tags",
+        "Choose how many tags",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
         "Nothing is uploaded",
         "Free, no signup",
     ],
