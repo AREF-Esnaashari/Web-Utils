@@ -1,8 +1,14 @@
 import { RevenueCalculatorPage } from "@/components/tools/revenue-calculator";
+import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
+import { ToolHelp } from "@/components/tool-kit/tool-seo-section";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("revenue-calculator");
 
 export default function Page() {
-    return <RevenueCalculatorPage />;
+    return (
+        <ToolPageShell toolSlot={<RevenueCalculatorPage />}>
+            <ToolHelp path="/revenue-calculator" />
+        </ToolPageShell>
+    );
 }

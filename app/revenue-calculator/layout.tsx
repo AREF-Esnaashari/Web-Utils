@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/revenue-calculator",
     title: "Revenue Calculator",
-    description: "Revenue Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Calculate gross and net revenue, gross profit and margin from price and units sold. Free, private and runs in your browser with no signup.",
     keywords: [
         "revenue calculator",
         "revenue",
@@ -20,10 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Revenue Calculator",
+        "Gross and net revenue",
+        "Gross profit and margin",
+        "Discounts and unit cost",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };
