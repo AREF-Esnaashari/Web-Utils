@@ -29,6 +29,148 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/ratio-calculator": {
+        toolName: "Ratio Calculator",
+        pagePath: "/ratio-calculator",
+        what: "Simplify ratios, scale them and split an amount in a given ratio.",
+        steps: [
+            "Enter a ratio such as 4:6.",
+            "Optionally enter an amount to split or a value to scale to.",
+            "Read the simplified and scaled ratios."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Parts are scaled to whole numbers and divided by their greatest common divisor. Splitting divides the amount by each part's share of the total." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/proportion-calculator","/prime-checker"],
+    },
+    "/proportion-calculator": {
+        toolName: "Proportion Calculator",
+        pagePath: "/proportion-calculator",
+        what: "Solve A/B = C/D for the missing value.",
+        steps: [
+            "Fill in three of A, B, C and D.",
+            "Leave the unknown empty.",
+            "Read the missing value."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Cross-multiplication: A × D = B × C, so the missing value is the product of two known values divided by the third." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/prime-checker","/linear-equation-solver"],
+    },
+    "/prime-checker": {
+        toolName: "Prime Checker",
+        pagePath: "/prime-checker",
+        what: "Check whether a number is prime and see its prime factors.",
+        steps: [
+            "Enter a whole number (up to 40 digits).",
+            "Read whether it is prime, its factors and the nearest primes."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A deterministic Miller-Rabin test decides primality; trial division finds small factors." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/linear-equation-solver","/ratio-calculator"],
+    },
+    "/linear-equation-solver": {
+        toolName: "Linear Equation Solver",
+        pagePath: "/linear-equation-solver",
+        what: "Solve linear equations in one variable, like 3x + 5 = 20.",
+        steps: [
+            "Type an equation with one variable.",
+            "Read the solution and a check."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Variable terms are collected on the left and constants on the right, then both sides are divided by the coefficient." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/ratio-calculator","/proportion-calculator"],
+    },
+    "/swot-analysis": {
+        toolName: "SWOT Analysis",
+        pagePath: "/swot-analysis",
+        what: "Build a SWOT analysis with TOWS strategy prompts, ready to copy as Markdown.",
+        steps: [
+            "Enter items for each quadrant, separated by semicolons.",
+            "Press Run.",
+            "Copy the Markdown."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each quadrant becomes a list, and TOWS prompts pair strengths and weaknesses with opportunities and threats." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/nda-generator","/short-video-safe-zones"],
+    },
+    "/privacy-policy-generator": {
+        toolName: "Privacy Policy Generator",
+        pagePath: "/privacy-policy-generator",
+        what: "Generate a starter privacy policy for a website or app.",
+        steps: [
+            "Fill in your company and contact details.",
+            "List the data and providers you use.",
+            "Press Run and review the draft."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Sections are filled from your answers. It is a starting template, not legal advice." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/short-video-safe-zones","/swot-analysis"],
+    },
+    "/nda-generator": {
+        toolName: "NDA Generator",
+        pagePath: "/nda-generator",
+        what: "Generate a mutual or one-way non-disclosure agreement draft.",
+        steps: [
+            "Enter both parties and the purpose.",
+            "Choose mutual or one-way and the term.",
+            "Press Run and review the draft."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Standard NDA clauses are filled in with your parties, purpose, term and governing law. It is a starting template, not legal advice." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/swot-analysis","/privacy-policy-generator"],
+    },
+    "/short-video-safe-zones": {
+        toolName: "Short Video Safe Zones",
+        pagePath: "/short-video-safe-zones",
+        what: "Find the safe area for text and faces in TikTok, Reels and Shorts videos.",
+        steps: [
+            "Choose a platform.",
+            "Enter your frame size.",
+            "Keep key text inside the safe area."
+        ],
+        errors: [
+            { title: "Check your input", description: "Enter the values; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Typical overlay margins for each app (status bar, captions and action buttons) are scaled from a 1080 × 1920 frame to your size." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/privacy-policy-generator","/nda-generator"],
+    },
     "/uuid-generator": {
         toolName: "UUID Generator",
         pagePath: "/uuid-generator",

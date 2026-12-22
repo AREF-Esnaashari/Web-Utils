@@ -1,15 +1,16 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { primeChecker } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { primeCheck } from "@/lib/math-solvers";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "n",
+        "label": "Number",
+        "defaultValue": "97"
+    }
+];
 
 export function PrimeCheckerPage() {
-    return (
-        <FormTool
-            name="Prime Checker"
-            description="Prime Checker calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"10"}]}
-            calculate={(fields) => primeChecker(fields)}
-        />
-    );
+    return <CalculatorTool name="Prime Checker" description="Check whether a number is prime and see its prime factors." fields={FIELDS} compute={primeCheck} />;
 }
