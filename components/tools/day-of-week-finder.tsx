@@ -1,15 +1,17 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { dayOfWeekFinder } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { dayOfWeek } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "date",
+        "label": "Date",
+        "defaultValue": "2000-01-01",
+        "hint": "YYYY-MM-DD"
+    }
+];
 
 export function DayOfWeekFinderPage() {
-    return (
-        <FormTool
-            name="Day Of Week Finder"
-            description="Day Of Week Finder calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Date","type":"text","placeholder":"2000-01-01"}]}
-            calculate={(fields) => dayOfWeekFinder(fields)}
-        />
-    );
+    return <CalculatorTool name="Day Of Week Finder" description="Find which day of the week any date falls on." fields={FIELDS} compute={dayOfWeek} />;
 }

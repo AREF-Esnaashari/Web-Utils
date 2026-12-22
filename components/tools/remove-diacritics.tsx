@@ -1,14 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { removeDiacritics } from "@/lib/tools/text";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { removeDiacritics } from "@/lib/text-tools";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: removeDiacritics(text) };
+}
 
 export function RemoveDiacriticsPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Remove Diacritics"
-            description="Remove Diacritics transforms pasted text on this device."
-            transform={(text, fields) => removeDiacritics(text, fields)}
+            description="Strip accents and diacritics from letters (é to e, ñ to n, ß to ss)."
+            options={OPTIONS}
+            compute={compute}
+            filename="remove-diacritics.txt"
         />
     );
 }

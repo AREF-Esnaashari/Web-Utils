@@ -1,15 +1,29 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { regexEscape } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { escapeRegex } from "@/lib/dev-codecs";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "perLine",
+        "label": "Escape each line separately",
+        "kind": "checkbox",
+        "defaultValue": "false"
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: escapeRegex(text, values) };
+}
 
 export function RegexEscapePage() {
     return (
-        <TextTool
-            name="REGEX Escape"
-            description="REGEX Escape runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => regexEscape(text, fields)}
+        <LiveTextTool
+            name="Regex Escape"
+            description="Escape special characters so text matches literally in a regular expression."
+            options={OPTIONS}
+            compute={compute}
+            filename="regex-escape.txt"
         />
     );
 }

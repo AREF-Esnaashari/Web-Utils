@@ -1,15 +1,57 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { bigNumberCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { bigNumber } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "a",
+        "label": "First number",
+        "defaultValue": "123456789012345678901234567890"
+    },
+    {
+        "id": "op",
+        "label": "Operation",
+        "defaultValue": "multiply",
+        "kind": "select",
+        "options": [
+            {
+                "value": "add",
+                "label": "Add (+)"
+            },
+            {
+                "value": "subtract",
+                "label": "Subtract (−)"
+            },
+            {
+                "value": "multiply",
+                "label": "Multiply (×)"
+            },
+            {
+                "value": "divide",
+                "label": "Divide (÷, integer)"
+            },
+            {
+                "value": "mod",
+                "label": "Remainder (mod)"
+            },
+            {
+                "value": "power",
+                "label": "Power (^)"
+            },
+            {
+                "value": "gcd",
+                "label": "Greatest common divisor"
+            }
+        ]
+    },
+    {
+        "id": "b",
+        "label": "Second number",
+        "defaultValue": "987654321"
+    }
+];
 
 export function BigNumberCalculatorPage() {
-    return (
-        <FormTool
-            name="Big Number Calculator"
-            description="Big Number Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => bigNumberCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Big Number Calculator" description="Add, subtract, multiply, divide and raise huge integers exactly." fields={FIELDS} compute={bigNumber} />;
 }

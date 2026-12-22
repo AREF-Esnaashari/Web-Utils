@@ -1,8 +1,14 @@
 import { NdjsonConverterPage } from "@/components/tools/ndjson-converter";
+import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
+import { ToolHelp } from "@/components/tool-kit/tool-seo-section";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("ndjson-converter");
 
 export default function Page() {
-    return <NdjsonConverterPage />;
+    return (
+        <ToolPageShell toolSlot={<NdjsonConverterPage />}>
+            <ToolHelp path="/ndjson-converter" />
+        </ToolPageShell>
+    );
 }

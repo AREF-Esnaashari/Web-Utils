@@ -1,8 +1,14 @@
 import { WeekNumberPage } from "@/components/tools/week-number";
+import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
+import { ToolHelp } from "@/components/tool-kit/tool-seo-section";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("week-number");
 
 export default function Page() {
-    return <WeekNumberPage />;
+    return (
+        <ToolPageShell toolSlot={<WeekNumberPage />}>
+            <ToolHelp path="/week-number" />
+        </ToolPageShell>
+    );
 }

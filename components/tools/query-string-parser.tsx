@@ -1,15 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { queryStringParser } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { parseQueryString } from "@/lib/dev-codecs";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: parseQueryString(text) };
+}
 
 export function QueryStringParserPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Query String Parser"
-            description="Query String Parser runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => queryStringParser(text, fields)}
+            description="Parse a URL or query string into readable JSON."
+            options={OPTIONS}
+            compute={compute}
+            filename="query-string-parser.txt"
         />
     );
 }

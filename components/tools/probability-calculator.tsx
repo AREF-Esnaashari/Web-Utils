@@ -1,15 +1,23 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { probabilityCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { probability } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "a",
+        "label": "P(A)",
+        "defaultValue": "0.5",
+        "hint": "From 0 to 1"
+    },
+    {
+        "id": "b",
+        "label": "P(B)",
+        "defaultValue": "0.3",
+        "hint": "From 0 to 1"
+    }
+];
 
 export function ProbabilityCalculatorPage() {
-    return (
-        <FormTool
-            name="Probability Calculator"
-            description="Probability Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => probabilityCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Probability Calculator" description="Calculate and, or, not and either-or probabilities of two independent events." fields={FIELDS} compute={probability} />;
 }

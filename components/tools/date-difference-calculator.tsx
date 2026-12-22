@@ -1,15 +1,39 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { dateDifferenceCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { dateDifference } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "start",
+        "label": "Start date",
+        "defaultValue": "2025-01-01",
+        "hint": "YYYY-MM-DD"
+    },
+    {
+        "id": "end",
+        "label": "End date",
+        "defaultValue": "2025-12-31",
+        "hint": "YYYY-MM-DD"
+    },
+    {
+        "id": "include",
+        "label": "Include end date",
+        "defaultValue": "false",
+        "kind": "select",
+        "options": [
+            {
+                "value": "false",
+                "label": "No"
+            },
+            {
+                "value": "true",
+                "label": "Yes"
+            }
+        ]
+    }
+];
 
 export function DateDifferenceCalculatorPage() {
-    return (
-        <FormTool
-            name="Date Difference Calculator"
-            description="Date Difference Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Start date","type":"text","placeholder":"2000-01-01"},{"id":"b","label":"End date or days","type":"text","placeholder":"2026-12-12"}]}
-            calculate={(fields) => dateDifferenceCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Date Difference Calculator" description="Count the days, weeks, months and weekdays between two dates." fields={FIELDS} compute={dateDifference} />;
 }

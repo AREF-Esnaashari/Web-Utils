@@ -1,15 +1,39 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { htmlMinifier } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { minifyHtml } from "@/lib/dev-codecs";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "comments",
+        "label": "Comments",
+        "kind": "select",
+        "defaultValue": "true",
+        "options": [
+            {
+                "value": "true",
+                "label": "Remove"
+            },
+            {
+                "value": "false",
+                "label": "Keep"
+            }
+        ]
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: minifyHtml(text, values) };
+}
 
 export function HtmlMinifierPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="HTML Minifier"
-            description="HTML Minifier runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => htmlMinifier(text, fields)}
+            description="Minify HTML by removing comments and whitespace between tags."
+            options={OPTIONS}
+            compute={compute}
+            filename="html-minifier.txt"
         />
     );
 }

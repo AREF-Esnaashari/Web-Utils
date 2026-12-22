@@ -1,15 +1,21 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { exponentRootCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { exponentRoot } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "base",
+        "label": "Base (x)",
+        "defaultValue": "2"
+    },
+    {
+        "id": "exponent",
+        "label": "Exponent or root (n)",
+        "defaultValue": "10"
+    }
+];
 
 export function ExponentRootCalculatorPage() {
-    return (
-        <FormTool
-            name="Exponent Root Calculator"
-            description="Exponent Root Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => exponentRootCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Exponent Root Calculator" description="Calculate powers, nth roots, square and cube roots." fields={FIELDS} compute={exponentRoot} />;
 }

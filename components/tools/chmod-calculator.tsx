@@ -1,15 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { chmodCalculator } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { chmod } from "@/lib/dev-codecs";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "stats", rows: chmod(text) };
+}
 
 export function ChmodCalculatorPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Chmod Calculator"
-            description="Chmod Calculator runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => chmodCalculator(text, fields)}
+            description="Convert between octal (755) and symbolic (rwxr-xr-x) file permissions."
+            options={OPTIONS}
+            compute={compute}
+            filename="chmod-calculator.txt"
         />
     );
 }

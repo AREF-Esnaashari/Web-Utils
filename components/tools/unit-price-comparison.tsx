@@ -1,15 +1,41 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { unitPriceComparison } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { unitPrice } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "aPrice",
+        "label": "Item A price",
+        "defaultValue": "4.99"
+    },
+    {
+        "id": "aQty",
+        "label": "Item A quantity",
+        "defaultValue": "500"
+    },
+    {
+        "id": "bPrice",
+        "label": "Item B price",
+        "defaultValue": "8.49"
+    },
+    {
+        "id": "bQty",
+        "label": "Item B quantity",
+        "defaultValue": "1000"
+    },
+    {
+        "id": "cPrice",
+        "label": "Item C price (optional)",
+        "defaultValue": ""
+    },
+    {
+        "id": "cQty",
+        "label": "Item C quantity (optional)",
+        "defaultValue": ""
+    }
+];
 
 export function UnitPriceComparisonPage() {
-    return (
-        <FormTool
-            name="Unit Price Comparison"
-            description="Unit Price Comparison calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Total","type":"number","placeholder":"100"},{"id":"b","label":"People / count","type":"number","placeholder":"4"}]}
-            calculate={(fields) => unitPriceComparison(fields)}
-        />
-    );
+    return <CalculatorTool name="Unit Price Comparison" description="Compare price per unit to find the best value." fields={FIELDS} compute={unitPrice} />;
 }

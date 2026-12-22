@@ -1,15 +1,43 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { unicodeCodePoints } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { unicodeCodePoints } from "@/lib/dev-codecs";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "format",
+        "label": "Format",
+        "kind": "select",
+        "defaultValue": "u+",
+        "options": [
+            {
+                "value": "u+",
+                "label": "U+XXXX"
+            },
+            {
+                "value": "hex",
+                "label": "Hex"
+            },
+            {
+                "value": "decimal",
+                "label": "Decimal"
+            }
+        ]
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: unicodeCodePoints(text, values) };
+}
 
 export function UnicodeCodePointsPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Unicode Code Points"
-            description="Unicode Code Points runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => unicodeCodePoints(text, fields)}
+            description="List the Unicode code point of every character."
+            options={OPTIONS}
+            compute={compute}
+            filename="unicode-code-points.txt"
         />
     );
 }

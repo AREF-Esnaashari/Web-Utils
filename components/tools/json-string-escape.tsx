@@ -1,16 +1,29 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { jsonStringEscape } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { jsonStringEscape } from "@/lib/data-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "quotes",
+        "label": "Wrap in double quotes",
+        "kind": "checkbox",
+        "defaultValue": "false"
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: jsonStringEscape(text, values) };
+}
 
 export function JsonStringEscapePage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="JSON String Escape"
-            description="JSON String Escape transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => jsonStringEscape(files, fields, text)}
+            description="Escape text so it can be placed inside a JSON string."
+            options={OPTIONS}
+            compute={compute}
+            filename="json-string-escape.txt"
         />
     );
 }

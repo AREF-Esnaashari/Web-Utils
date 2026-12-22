@@ -1,16 +1,45 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { jsonSchemaGenerator } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { jsonSchema } from "@/lib/data-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "title",
+        "label": "Schema title",
+        "kind": "text",
+        "defaultValue": "Root"
+    },
+    {
+        "id": "required",
+        "label": "Required keys",
+        "kind": "select",
+        "defaultValue": "true",
+        "options": [
+            {
+                "value": "true",
+                "label": "Mark all keys required"
+            },
+            {
+                "value": "false",
+                "label": "Leave optional"
+            }
+        ]
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: jsonSchema(text, values) };
+}
 
 export function JsonSchemaGeneratorPage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="JSON Schema Generator"
-            description="JSON Schema Generator transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => jsonSchemaGenerator(files, fields, text)}
+            description="Generate a JSON Schema (draft 2020-12) from sample JSON."
+            options={OPTIONS}
+            compute={compute}
+            filename="json-schema-generator.txt"
         />
     );
 }

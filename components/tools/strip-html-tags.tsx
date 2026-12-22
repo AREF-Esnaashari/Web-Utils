@@ -1,14 +1,29 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { stripHtmlTags } from "@/lib/tools/text";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { stripHtmlTags } from "@/lib/text-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "keepBreaks",
+        "label": "Keep line breaks for <br>, <p> and block tags",
+        "kind": "checkbox",
+        "defaultValue": "true"
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: stripHtmlTags(text, values) };
+}
 
 export function StripHtmlTagsPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Strip HTML Tags"
-            description="Strip HTML Tags transforms pasted text on this device."
-            transform={(text, fields) => stripHtmlTags(text, fields)}
+            description="Remove HTML tags, scripts and comments and decode entities to plain text."
+            options={OPTIONS}
+            compute={compute}
+            filename="strip-html-tags.txt"
         />
     );
 }

@@ -1,15 +1,23 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { ageCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { ageCalc } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "birth",
+        "label": "Date of birth",
+        "defaultValue": "1990-06-15",
+        "hint": "YYYY-MM-DD"
+    },
+    {
+        "id": "asOf",
+        "label": "Age on (empty = today)",
+        "defaultValue": "",
+        "hint": "YYYY-MM-DD"
+    }
+];
 
 export function AgeCalculatorPage() {
-    return (
-        <FormTool
-            name="Age Calculator"
-            description="Age Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Start date","type":"text","placeholder":"2000-01-01"},{"id":"b","label":"End date or days","type":"text","placeholder":"2026-12-12"}]}
-            calculate={(fields) => ageCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Age Calculator" description="Calculate exact age in years, months and days, and days to the next birthday." fields={FIELDS} compute={ageCalc} />;
 }

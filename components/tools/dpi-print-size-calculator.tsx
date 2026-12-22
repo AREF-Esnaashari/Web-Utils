@@ -1,15 +1,26 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { dpiPrintSizeCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { dpiPrintSize } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "width",
+        "label": "Width (px)",
+        "defaultValue": "3000"
+    },
+    {
+        "id": "height",
+        "label": "Height (px)",
+        "defaultValue": "2000"
+    },
+    {
+        "id": "dpi",
+        "label": "DPI",
+        "defaultValue": "300"
+    }
+];
 
 export function DpiPrintSizeCalculatorPage() {
-    return (
-        <FormTool
-            name="DPI Print Size Calculator"
-            description="DPI Print Size Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => dpiPrintSizeCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="DPI Print Size Calculator" description="Work out the print size of an image from its pixels and DPI." fields={FIELDS} compute={dpiPrintSize} />;
 }

@@ -1,16 +1,55 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { dotenvIniConverter } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { dotenvIniConvert } from "@/lib/data-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "direction",
+        "label": "Direction",
+        "kind": "select",
+        "defaultValue": "env-to-ini",
+        "options": [
+            {
+                "value": "env-to-ini",
+                "label": ".env to INI"
+            },
+            {
+                "value": "ini-to-env",
+                "label": "INI to .env"
+            }
+        ]
+    },
+    {
+        "id": "sections",
+        "label": "SECTION__KEY names",
+        "kind": "select",
+        "defaultValue": "false",
+        "options": [
+            {
+                "value": "false",
+                "label": "Keep as keys"
+            },
+            {
+                "value": "true",
+                "label": "Map to INI sections"
+            }
+        ]
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: dotenvIniConvert(text, values) };
+}
 
 export function DotenvIniConverterPage() {
     return (
-        <FileTool
-            name="Dotenv Ini Converter"
-            description="Dotenv Ini Converter transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => dotenvIniConverter(files, fields, text)}
+        <LiveTextTool
+            name="Dotenv INI Converter"
+            description="Convert .env files to INI and INI files to .env."
+            options={OPTIONS}
+            compute={compute}
+            filename="dotenv-ini-converter.txt"
         />
     );
 }

@@ -1,16 +1,65 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { jsonToSql } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { jsonToSql } from "@/lib/data-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "table",
+        "label": "Table name",
+        "kind": "text",
+        "defaultValue": "my_table"
+    },
+    {
+        "id": "dialect",
+        "label": "SQL dialect",
+        "kind": "select",
+        "defaultValue": "postgres",
+        "options": [
+            {
+                "value": "postgres",
+                "label": "PostgreSQL / SQLite"
+            },
+            {
+                "value": "mysql",
+                "label": "MySQL"
+            },
+            {
+                "value": "sqlserver",
+                "label": "SQL Server"
+            }
+        ]
+    },
+    {
+        "id": "batch",
+        "label": "Statements",
+        "kind": "select",
+        "defaultValue": "multi",
+        "options": [
+            {
+                "value": "multi",
+                "label": "One INSERT per row"
+            },
+            {
+                "value": "single",
+                "label": "Single multi-row INSERT"
+            }
+        ]
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: jsonToSql(text, values) };
+}
 
 export function JsonToSqlPage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="JSON To SQL"
-            description="JSON To SQL transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => jsonToSql(files, fields, text)}
+            description="Generate SQL INSERT statements from a JSON array of objects."
+            options={OPTIONS}
+            compute={compute}
+            filename="json-to-sql.txt"
         />
     );
 }

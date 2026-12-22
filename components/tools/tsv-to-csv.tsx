@@ -1,16 +1,22 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { tsvToCsv } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { tsvToCsv } from "@/lib/data-tools";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: tsvToCsv(text) };
+}
 
 export function TsvToCsvPage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="TSV To CSV"
-            description="TSV To CSV transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => tsvToCsv(files, fields, text)}
+            description="Convert tab-separated values to CSV."
+            options={OPTIONS}
+            compute={compute}
+            filename="tsv-to-csv.txt"
         />
     );
 }

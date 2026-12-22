@@ -1,15 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { semverParser } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { parseSemver } from "@/lib/dev-codecs";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "stats", rows: parseSemver(text) };
+}
 
 export function SemverParserPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Semver Parser"
-            description="Semver Parser runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => semverParser(text, fields)}
+            description="Parse a semantic version into major, minor, patch, pre-release and build."
+            options={OPTIONS}
+            compute={compute}
+            filename="semver-parser.txt"
         />
     );
 }

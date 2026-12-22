@@ -1,15 +1,50 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { numberBaseConverter } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { numberBase } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "value",
+        "label": "Number",
+        "defaultValue": "255"
+    },
+    {
+        "id": "base",
+        "label": "Input base",
+        "defaultValue": "10",
+        "kind": "select",
+        "options": [
+            {
+                "value": "2",
+                "label": "Binary (2)"
+            },
+            {
+                "value": "8",
+                "label": "Octal (8)"
+            },
+            {
+                "value": "10",
+                "label": "Decimal (10)"
+            },
+            {
+                "value": "16",
+                "label": "Hex (16)"
+            },
+            {
+                "value": "36",
+                "label": "Base 36"
+            }
+        ]
+    },
+    {
+        "id": "to",
+        "label": "Extra output base (optional)",
+        "defaultValue": "",
+        "hint": "Any base from 2 to 36"
+    }
+];
 
 export function NumberBaseConverterPage() {
-    return (
-        <FormTool
-            name="Number Base Converter"
-            description="Number Base Converter calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => numberBaseConverter(fields)}
-        />
-    );
+    return <CalculatorTool name="Number Base Converter" description="Convert numbers between binary, octal, decimal, hex and any base from 2 to 36." fields={FIELDS} compute={numberBase} />;
 }

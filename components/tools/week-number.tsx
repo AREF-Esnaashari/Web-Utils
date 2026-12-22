@@ -1,15 +1,17 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { weekNumber } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { weekNumber } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "date",
+        "label": "Date (empty = today)",
+        "defaultValue": "",
+        "hint": "YYYY-MM-DD"
+    }
+];
 
 export function WeekNumberPage() {
-    return (
-        <FormTool
-            name="Week Number"
-            description="Week Number calculates the result in this browser. Nothing is uploaded."
-            fields={[]}
-            calculate={(fields) => weekNumber(fields)}
-        />
-    );
+    return <CalculatorTool name="Week Number" description="Find the ISO 8601 week number of any date." fields={FIELDS} compute={weekNumber} />;
 }

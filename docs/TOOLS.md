@@ -373,6 +373,114 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Freelance Rate Calculator** (/freelance-rate-calculator): Work out the hourly and day rate you need to reach a target income. Processing stays in the browser.
 - **EOQ Calculator** (/eoq-calculator): Calculate the economic order quantity that minimises ordering and holding costs. Processing stays in the browser.
 - **Depreciation Calculator** (/depreciation-calculator): Build a straight-line or double-declining balance depreciation schedule. Processing stays in the browser.
+- **Word Wrap** (/word-wrap): Wrap long lines at a chosen width without splitting words. Processing stays in the browser.
+- **Whitespace Visualizer** (/whitespace-visualizer): Show spaces, tabs, line breaks and invisible characters in text. Processing stays in the browser.
+- **Unicode Normalizer** (/unicode-normalizer): Convert text to NFC, NFD, NFKC or NFKD Unicode normalization form. Processing stays in the browser.
+- **Text Repeater** (/text-repeater): Repeat text any number of times with a separator. Processing stays in the browser.
+- **Text Cleaner** (/text-cleaner): Trim lines, collapse spaces, drop empty lines and remove invisible characters. Processing stays in the browser.
+- **Text Analyzer** (/text-analyzer): Count words, sentences, paragraphs and unique words, with reading time. Processing stays in the browser.
+- **Strip HTML Tags** (/strip-html-tags): Remove HTML tags, scripts and comments and decode entities to plain text. Processing stays in the browser.
+- **Smart Quotes To Straight** (/smart-quotes-to-straight): Replace curly quotes and primes with straight ASCII quotes. Processing stays in the browser.
+- **Slug Generator** (/slug-generator): Turn titles into URL-friendly slugs, one per line. Processing stays in the browser.
+- **ROT13** (/rot13): Encode or decode text with the ROT13 letter-rotation cipher. Processing stays in the browser.
+- **Reverse Text** (/reverse-text): Reverse text by characters, words or lines. Processing stays in the browser.
+- **Repeated Phrase Finder** (/repeated-phrase-finder): Find word sequences that repeat in your text. Processing stays in the browser.
+- **Remove Diacritics** (/remove-diacritics): Strip accents and diacritics from letters (é to e, ñ to n, ß to ss). Processing stays in the browser.
+- **Palindrome Checker** (/palindrome-checker): Check whether words or phrases read the same backwards. Processing stays in the browser.
+- **NATO Phonetic Alphabet** (/nato-phonetic-alphabet): Spell text with the NATO phonetic alphabet (Alfa, Bravo, Charlie). Processing stays in the browser.
+- **Morse Code Translator** (/morse-code-translator): Translate text to Morse code and Morse code back to text. Processing stays in the browser.
+- **Markdown TOC Generator** (/markdown-toc-generator): Build a linked table of contents from Markdown headings. Processing stays in the browser.
+- **Markdown Link Extractor** (/markdown-link-extractor): List every link in a Markdown document. Processing stays in the browser.
+- **Markdown Table Generator** (/markdown-table-generator): Turn CSV, TSV or pipe-separated rows into a Markdown table. Processing stays in the browser.
+- **Letter Frequency** (/letter-frequency): Count how often each letter and digit appears. Processing stays in the browser.
+- **Duplicate Word Finder** (/duplicate-word-finder): Find repeated words and accidental doubles like 'the the'. Processing stays in the browser.
+- **HTML Entity Decoder** (/html-entity-decoder): Decode HTML entities like &amp;, &#39; and &eacute; to characters. Processing stays in the browser.
+- **URL Decoder** (/url-decoder): Decode percent-encoded URLs and query strings. Processing stays in the browser.
+- **UTM Remover** (/utm-remover): Strip utm_source, utm_medium and other UTM parameters from links. Processing stays in the browser.
+- **Tracking Link Cleaner** (/tracking-link-cleaner): Remove UTM, fbclid, gclid and other tracking parameters from links. Processing stays in the browser.
+- **Query String Parser** (/query-string-parser): Parse a URL or query string into readable JSON. Processing stays in the browser.
+- **Query String Builder** (/query-string-builder): Build an encoded query string from key=value lines or JSON. Processing stays in the browser.
+- **Text To Binary** (/text-to-binary): Convert text to binary (8-bit UTF-8 bytes). Processing stays in the browser.
+- **Text To Octal** (/text-to-octal): Convert text to octal UTF-8 byte values. Processing stays in the browser.
+- **Text To Hex** (/text-to-hex): Convert text to hexadecimal UTF-8 bytes. Processing stays in the browser.
+- **Text To ASCII Codes** (/text-to-ascii-codes): Convert each character to its ASCII or Unicode code number. Processing stays in the browser.
+- **Hex To Text** (/hex-to-text): Decode hexadecimal bytes back to UTF-8 text. Processing stays in the browser.
+- **Base64 Decoder** (/base64-decoder): Decode Base64 or Base64URL to text. Processing stays in the browser.
+- **Base32 Codec** (/base32-codec): Encode text to Base32 (RFC 4648) or decode Base32. Processing stays in the browser.
+- **Base58 Base85 Codec** (/base58-base85-codec): Encode and decode Base58 (Bitcoin alphabet) and Ascii85. Processing stays in the browser.
+- **Unicode Escape Converter** (/unicode-escape-converter): Escape text to \uXXXX sequences or unescape them back. Processing stays in the browser.
+- **Unicode Code Points** (/unicode-code-points): List the Unicode code point of every character. Processing stays in the browser.
+- **Unicode Character Inspector** (/unicode-character-inspector): Inspect each character's code point, UTF-8 and UTF-16 bytes and category. Processing stays in the browser.
+- **String Escaper** (/string-escaper): Escape or unescape strings for JSON, JavaScript, HTML, SQL, CSV and URLs. Processing stays in the browser.
+- **Regex Escape** (/regex-escape): Escape special characters so text matches literally in a regular expression. Processing stays in the browser.
+- **CSS Minifier** (/css-minifier): Minify CSS by removing comments and whitespace. Processing stays in the browser.
+- **SQL Minifier** (/sql-minifier): Minify SQL by stripping comments and collapsing whitespace. Processing stays in the browser.
+- **HTML Minifier** (/html-minifier): Minify HTML by removing comments and whitespace between tags. Processing stays in the browser.
+- **JSON To TypeScript** (/json-to-typescript): Generate TypeScript interfaces from a JSON sample. Processing stays in the browser.
+- **Git Branch Name Generator** (/git-branch-name-generator): Turn issue titles into clean git branch names. Processing stays in the browser.
+- **Semver Parser** (/semver-parser): Parse a semantic version into major, minor, patch, pre-release and build. Processing stays in the browser.
+- **Chmod Calculator** (/chmod-calculator): Convert between octal (755) and symbolic (rwxr-xr-x) file permissions. Processing stays in the browser.
+- **Punycode Converter** (/punycode-converter): Convert international domain names to Punycode (xn--) and back. Processing stays in the browser.
+- **Common Ports Reference** (/common-ports-reference): Look up common TCP and UDP port numbers and their services. Processing stays in the browser.
+- **TSV To CSV** (/tsv-to-csv): Convert tab-separated values to CSV. Processing stays in the browser.
+- **CSV To TSV** (/csv-to-tsv): Convert CSV to tab-separated values. Processing stays in the browser.
+- **CSV Delimiter Converter** (/csv-delimiter-converter): Change a CSV's delimiter between comma, semicolon, tab and pipe. Processing stays in the browser.
+- **CSV Transpose** (/csv-transpose): Swap the rows and columns of a CSV. Processing stays in the browser.
+- **CSV Duplicate Rows** (/csv-duplicate-rows): Remove or list duplicate rows in a CSV. Processing stays in the browser.
+- **CSV Random Sample** (/csv-random-sample): Pick a random sample of rows from a CSV. Processing stays in the browser.
+- **CSV Missing Values** (/csv-missing-values): Count empty and missing values in each CSV column. Processing stays in the browser.
+- **CSV Cleaner** (/csv-cleaner): Trim cells, drop empty rows and columns and remove duplicate rows. Processing stays in the browser.
+- **CSV Formatter** (/csv-formatter): Re-format CSV with consistent quoting or as an aligned text table. Processing stays in the browser.
+- **CSV Analyzer** (/csv-analyzer): Profile a CSV: row and column counts, types, unique and missing values. Processing stays in the browser.
+- **CSV Sort Filter** (/csv-sort-filter): Sort CSV rows by a column and filter rows containing text. Processing stays in the browser.
+- **CSV Split Column** (/csv-split-column): Split one CSV column into several by a separator. Processing stays in the browser.
+- **CSV Merge Columns** (/csv-merge-columns): Combine two or more CSV columns into one. Processing stays in the browser.
+- **CSV To SQL** (/csv-to-sql): Generate SQL INSERT statements (and CREATE TABLE) from CSV. Processing stays in the browser.
+- **JSON To SQL** (/json-to-sql): Generate SQL INSERT statements from a JSON array of objects. Processing stays in the browser.
+- **SQL IN Clause Generator** (/sql-in-clause-generator): Turn a list of values into a SQL IN (...) clause. Processing stays in the browser.
+- **JSON To CSV** (/json-to-csv): Convert a JSON array of objects to CSV. Processing stays in the browser.
+- **CSV JSON Converter** (/csv-json-converter): Convert CSV to JSON objects or arrays, or JSON back to CSV. Processing stays in the browser.
+- **JSON Flatten** (/json-flatten): Flatten nested JSON into a single level with dotted keys. Processing stays in the browser.
+- **JSON Unflatten** (/json-unflatten): Rebuild nested JSON from dotted keys like a.b.c. Processing stays in the browser.
+- **JSON String Escape** (/json-string-escape): Escape text so it can be placed inside a JSON string. Processing stays in the browser.
+- **JSON String Unescape** (/json-string-unescape): Turn an escaped JSON string back into plain text. Processing stays in the browser.
+- **JSON Minifier** (/json-minifier): Minify JSON by removing all whitespace. Processing stays in the browser.
+- **JSON Sort Keys** (/json-sort-keys): Sort the keys of JSON objects alphabetically, at every level. Processing stays in the browser.
+- **JSON Validator** (/json-validator): Check whether JSON is valid and find the line and column of errors. Processing stays in the browser.
+- **JSON To XML** (/json-to-xml): Convert JSON to XML. Processing stays in the browser.
+- **NDJSON Converter** (/ndjson-converter): Convert between a JSON array and newline-delimited JSON (NDJSON, JSON Lines). Processing stays in the browser.
+- **JSON Schema Generator** (/json-schema-generator): Generate a JSON Schema (draft 2020-12) from sample JSON. Processing stays in the browser.
+- **Frequency Counter** (/frequency-counter): Count how often each line, word or character appears. Processing stays in the browser.
+- **Dotenv INI Converter** (/dotenv-ini-converter): Convert .env files to INI and INI files to .env. Processing stays in the browser.
+- **Length Converter** (/length-converter): Convert between metres, feet, inches, miles, kilometres and more. Processing stays in the browser.
+- **Weight Converter** (/weight-converter): Convert between kilograms, pounds, ounces, grams, stone and more. Processing stays in the browser.
+- **Temperature Converter** (/temperature-converter): Convert between Celsius, Fahrenheit and Kelvin. Processing stays in the browser.
+- **Volume Converter** (/volume-converter): Convert between litres, gallons, cups, millilitres and more. Processing stays in the browser.
+- **Area Converter** (/area-converter): Convert between square metres, square feet, acres, hectares and more. Processing stays in the browser.
+- **Speed Converter** (/speed-converter): Convert between km/h, mph, m/s, knots and more. Processing stays in the browser.
+- **Data Size Converter** (/data-size-converter): Convert between bytes, KB, MB, GB, TB and binary KiB, MiB and GiB. Processing stays in the browser.
+- **Cooking Converter** (/cooking-converter): Convert cups, tablespoons, teaspoons, millilitres and grams for recipes. Processing stays in the browser.
+- **Number Base Converter** (/number-base-converter): Convert numbers between binary, octal, decimal, hex and any base from 2 to 36. Processing stays in the browser.
+- **Number To Words** (/number-to-words): Spell out numbers in English words, cheque style and as ordinals. Processing stays in the browser.
+- **Big Number Calculator** (/big-number-calculator): Add, subtract, multiply, divide and raise huge integers exactly. Processing stays in the browser.
+- **Bitwise Calculator** (/bitwise-calculator): Compute AND, OR, XOR, NOT and bit shifts in decimal, hex and binary. Processing stays in the browser.
+- **Fraction Calculator** (/fraction-calculator): Add, subtract, multiply and divide fractions and mixed numbers. Processing stays in the browser.
+- **Exponent Root Calculator** (/exponent-root-calculator): Calculate powers, nth roots, square and cube roots. Processing stays in the browser.
+- **Probability Calculator** (/probability-calculator): Calculate and, or, not and either-or probabilities of two independent events. Processing stays in the browser.
+- **Aspect Ratio Calculator** (/aspect-ratio-calculator): Find an aspect ratio and resize while keeping proportions. Processing stays in the browser.
+- **DPI Print Size Calculator** (/dpi-print-size-calculator): Work out the print size of an image from its pixels and DPI. Processing stays in the browser.
+- **Running Pace Calculator** (/running-pace-calculator): Calculate running pace per km and mile, speed and race finish times. Processing stays in the browser.
+- **Speed Distance Time** (/speed-distance-time): Solve for speed, distance or time from the other two. Processing stays in the browser.
+- **Duration Calculator** (/duration-calculator): Find the time between two clock times, minus breaks. Processing stays in the browser.
+- **Sleep Calculator** (/sleep-calculator): Find bedtimes or wake-up times that line up with 90-minute sleep cycles. Processing stays in the browser.
+- **Day Of Week Finder** (/day-of-week-finder): Find which day of the week any date falls on. Processing stays in the browser.
+- **Week Number** (/week-number): Find the ISO 8601 week number of any date. Processing stays in the browser.
+- **Add Subtract Days** (/add-subtract-days): Add or subtract days, weeks, months, years or business days from a date. Processing stays in the browser.
+- **Date Difference Calculator** (/date-difference-calculator): Count the days, weeks, months and weekdays between two dates. Processing stays in the browser.
+- **Age Calculator** (/age-calculator): Calculate exact age in years, months and days, and days to the next birthday. Processing stays in the browser.
+- **Unix Timestamp Converter** (/unix-timestamp-converter): Convert Unix timestamps to dates and dates to Unix time. Processing stays in the browser.
+- **Final Grade Calculator** (/final-grade-calculator): Find the score you need on a final exam to reach a target grade. Processing stays in the browser.
+- **Unit Price Comparison** (/unit-price-comparison): Compare price per unit to find the best value. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.

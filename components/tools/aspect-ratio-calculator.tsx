@@ -1,15 +1,31 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { aspectRatioCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { aspectRatio } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "width",
+        "label": "Width",
+        "defaultValue": "1920"
+    },
+    {
+        "id": "height",
+        "label": "Height",
+        "defaultValue": "1080"
+    },
+    {
+        "id": "newWidth",
+        "label": "New width (optional)",
+        "defaultValue": ""
+    },
+    {
+        "id": "newHeight",
+        "label": "New height (optional)",
+        "defaultValue": ""
+    }
+];
 
 export function AspectRatioCalculatorPage() {
-    return (
-        <FormTool
-            name="Aspect Ratio Calculator"
-            description="Aspect Ratio Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => aspectRatioCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Aspect Ratio Calculator" description="Find an aspect ratio and resize while keeping proportions." fields={FIELDS} compute={aspectRatio} />;
 }

@@ -1,15 +1,29 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { urlDecoder } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { urlDecode } from "@/lib/dev-codecs";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "plus",
+        "label": "Treat + as a space",
+        "kind": "checkbox",
+        "defaultValue": "true"
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: urlDecode(text, values) };
+}
 
 export function UrlDecoderPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="URL Decoder"
-            description="URL Decoder runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => urlDecoder(text, fields)}
+            description="Decode percent-encoded URLs and query strings."
+            options={OPTIONS}
+            compute={compute}
+            filename="url-decoder.txt"
         />
     );
 }

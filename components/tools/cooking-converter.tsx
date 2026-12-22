@@ -1,15 +1,112 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { cookingConverter } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { cookingConvert } from "@/lib/everyday-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        "id": "amount",
+        "label": "Amount",
+        "defaultValue": "1"
+    },
+    {
+        "id": "from",
+        "label": "Unit",
+        "defaultValue": "cup",
+        "kind": "select",
+        "options": [
+            {
+                "value": "tsp",
+                "label": "Teaspoon"
+            },
+            {
+                "value": "tbsp",
+                "label": "Tablespoon"
+            },
+            {
+                "value": "floz",
+                "label": "Fluid ounce"
+            },
+            {
+                "value": "cup",
+                "label": "Cup (US)"
+            },
+            {
+                "value": "metriccup",
+                "label": "Cup (metric)"
+            },
+            {
+                "value": "pint",
+                "label": "Pint"
+            },
+            {
+                "value": "quart",
+                "label": "Quart"
+            },
+            {
+                "value": "gallon",
+                "label": "Gallon"
+            },
+            {
+                "value": "ml",
+                "label": "Millilitre"
+            },
+            {
+                "value": "l",
+                "label": "Litre"
+            }
+        ]
+    },
+    {
+        "id": "ingredient",
+        "label": "Ingredient (for grams)",
+        "defaultValue": "water",
+        "kind": "select",
+        "options": [
+            {
+                "value": "water",
+                "label": "Water"
+            },
+            {
+                "value": "milk",
+                "label": "Milk"
+            },
+            {
+                "value": "flour",
+                "label": "Flour"
+            },
+            {
+                "value": "sugar",
+                "label": "Sugar"
+            },
+            {
+                "value": "brownsugar",
+                "label": "Brown sugar"
+            },
+            {
+                "value": "butter",
+                "label": "Butter"
+            },
+            {
+                "value": "oil",
+                "label": "Oil"
+            },
+            {
+                "value": "honey",
+                "label": "Honey"
+            },
+            {
+                "value": "rice",
+                "label": "Rice"
+            },
+            {
+                "value": "salt",
+                "label": "Salt"
+            }
+        ]
+    }
+];
 
 export function CookingConverterPage() {
-    return (
-        <FormTool
-            name="Cooking Converter"
-            description="Cooking Converter calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => cookingConverter(fields)}
-        />
-    );
+    return <CalculatorTool name="Cooking Converter" description="Convert cups, tablespoons, teaspoons, millilitres and grams for recipes." fields={FIELDS} compute={cookingConvert} />;
 }

@@ -1,15 +1,22 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { base64Decoder } from "@/lib/tools/developer";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { base64Decode } from "@/lib/dev-codecs";
+
+const OPTIONS: LiveTextOption[] = [];
+
+function compute(text: string): LiveTextResult {
+    return { kind: "text", text: base64Decode(text) };
+}
 
 export function Base64DecoderPage() {
     return (
-        <TextTool
-            name="BASE64 Decoder"
-            description="BASE64 Decoder runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => base64Decoder(text, fields)}
+        <LiveTextTool
+            name="Base64 Decoder"
+            description="Decode Base64 or Base64URL to text."
+            options={OPTIONS}
+            compute={compute}
+            filename="base64-decoder.txt"
         />
     );
 }

@@ -1,16 +1,49 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { jsonToCsv } from "@/lib/tools/data";
+import { LiveTextTool, type LiveTextOption, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { jsonToCsvText } from "@/lib/data-tools";
+
+const OPTIONS: LiveTextOption[] = [
+    {
+        "id": "flatten",
+        "label": "Flatten nested objects (a.b columns)",
+        "kind": "checkbox",
+        "defaultValue": "true"
+    },
+    {
+        "id": "to",
+        "label": "Delimiter",
+        "kind": "select",
+        "defaultValue": "comma",
+        "options": [
+            {
+                "value": "comma",
+                "label": "Comma"
+            },
+            {
+                "value": "semicolon",
+                "label": "Semicolon"
+            },
+            {
+                "value": "tab",
+                "label": "Tab"
+            }
+        ]
+    }
+];
+
+function compute(text: string, values: Record<string, string>): LiveTextResult {
+    return { kind: "text", text: jsonToCsvText(text, values) };
+}
 
 export function JsonToCsvPage() {
     return (
-        <FileTool
+        <LiveTextTool
             name="JSON To CSV"
-            description="JSON To CSV transforms tables or structured data locally."
-            accept=".csv,.tsv,.json,.xlsx,.xml,.yaml,.yml,.txt,text/*,application/json"
-            multiple={false}
-            runTool={(files, fields, text) => jsonToCsv(files, fields, text)}
+            description="Convert a JSON array of objects to CSV."
+            options={OPTIONS}
+            compute={compute}
+            filename="json-to-csv.txt"
         />
     );
 }
