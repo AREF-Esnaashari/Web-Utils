@@ -1,12 +1,7 @@
 "use client";
 
-import { ComingSoonTool } from "@/components/tool-kit/coming-soon";
+import { VideoToMp3Page } from "@/components/tool-kit/video-to-mp3-tool";
 
 export function M4aToMp3Page() {
-    return (
-        <ComingSoonTool
-            name="M4a To MP3"
-            description="M4a To MP3 works with audio or video in this browser."
-        />
-    );
+    return <VideoToMp3Page name="M4A To MP3" description="Convert M4A and AAC audio to MP3 in your browser. Files stay on this device." />;
 }

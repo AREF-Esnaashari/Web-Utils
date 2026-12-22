@@ -581,6 +581,42 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Privacy Policy Generator** (/privacy-policy-generator): Generate a starter privacy policy for a website or app. Processing stays in the browser.
 - **NDA Generator** (/nda-generator): Generate a mutual or one-way non-disclosure agreement draft. Processing stays in the browser.
 - **Short Video Safe Zones** (/short-video-safe-zones): Find the safe area for text and faces in TikTok, Reels and Shorts videos. Processing stays in the browser.
+- **Box Shadow Generator** (/box-shadow-generator): Design CSS box shadows with a live preview. Processing stays in the browser.
+- **Text Shadow Generator** (/text-shadow-generator): Create CSS text shadows with a live preview. Processing stays in the browser.
+- **Border Radius Generator** (/border-radius-generator): Set each corner's radius and copy the CSS border-radius. Processing stays in the browser.
+- **Dashed Border Generator** (/dashed-border-generator): Create dashed borders with custom dash length, gap and corner radius. Processing stays in the browser.
+- **CSS Triangle Generator** (/css-triangle-generator): Make pure-CSS triangles pointing in any direction. Processing stays in the browser.
+- **CSS Gradient Generator** (/css-gradient-generator): Build linear, radial and conic CSS gradients with up to four colours. Processing stays in the browser.
+- **Gradient Text Generator** (/gradient-text-generator): Fill text with a CSS gradient using background-clip. Processing stays in the browser.
+- **Mesh Gradient Generator** (/mesh-gradient-generator): Create soft mesh gradients from layered radial gradients. Processing stays in the browser.
+- **CSS Pattern Generator** (/css-pattern-generator): Generate dot, grid, stripe, checkerboard and zigzag CSS background patterns. Processing stays in the browser.
+- **CSS Noise Generator** (/css-noise-generator): Add a film-grain noise texture to any background with CSS. Processing stays in the browser.
+- **Noise Texture Generator** (/noise-texture-generator): Generate tileable SVG noise textures for backgrounds. Processing stays in the browser.
+- **Background Generator** (/background-generator): Generate aurora, sunset, spotlight and wave CSS backgrounds. Processing stays in the browser.
+- **Glassmorphism Generator** (/glassmorphism-generator): Create frosted-glass CSS cards with backdrop blur. Processing stays in the browser.
+- **Neumorphism Generator** (/neumorphism-generator): Generate soft-UI neumorphic shadows for flat, concave, convex and pressed shapes. Processing stays in the browser.
+- **Neo Brutalism Generator** (/neo-brutalism-generator): Create bold neo-brutalist boxes and buttons with hard shadows. Processing stays in the browser.
+- **CSS Button Generator** (/css-button-generator): Design CSS buttons with hover and focus styles. Processing stays in the browser.
+- **Scrollbar Styler** (/scrollbar-styler): Style scrollbars with CSS for Chrome, Edge, Safari and Firefox. Processing stays in the browser.
+- **Clip Path Maker** (/clip-path-maker): Clip elements into triangles, stars, hexagons and custom polygons. Processing stays in the browser.
+- **CSS Loader Generator** (/css-loader-generator): Create pure-CSS loading spinners, dots, bars and pulses. Processing stays in the browser.
+- **CSS Keyframes Generator** (/css-keyframes-generator): Generate CSS @keyframes animations like fade, slide, bounce and shake. Processing stays in the browser.
+- **Cubic Bezier Editor** (/cubic-bezier-editor): Design custom CSS easing curves with cubic-bezier(). Processing stays in the browser.
+- **CSS Grid Generator** (/css-grid-generator): Generate CSS grid layouts with columns, rows and gaps. Processing stays in the browser.
+- **Flexbox Playground** (/flexbox-playground): Experiment with flexbox direction, wrap, justify, align and gap. Processing stays in the browser.
+- **SVG Blob Generator** (/svg-blob-generator): Generate random organic SVG blob shapes. Processing stays in the browser.
+- **CSS Blob Generator** (/css-blob-generator): Make organic blob shapes with pure CSS border-radius. Processing stays in the browser.
+- **SVG Wave Generator** (/svg-wave-generator): Generate layered SVG wave dividers for page sections. Processing stays in the browser.
+- **Pattern Generator** (/pattern-generator): Create seamless SVG patterns of circles, squares, lines and waves. Processing stays in the browser.
+- **CSS Filter From Color** (/css-filter-from-color): Find the CSS filter that turns a black icon into any colour. Processing stays in the browser.
+- **Dark Mode Palette Generator** (/dark-mode-palette-generator): Generate light and dark theme CSS variables from a brand colour. Processing stays in the browser.
+- **WAV To MP3** (/wav-to-mp3): Convert WAV audio to MP3 in your browser. Files stay on this device. Processing stays in the browser.
+- **OGG To MP3** (/ogg-to-mp3): Convert OGG and Opus audio to MP3 in your browser. Files stay on this device. Processing stays in the browser.
+- **M4A To MP3** (/m4a-to-mp3): Convert M4A and AAC audio to MP3 in your browser. Files stay on this device. Processing stays in the browser.
+- **MP3 To WAV** (/mp3-to-wav): Convert MP3 audio to uncompressed WAV in your browser. Files stay on this device. Processing stays in the browser.
+- **MP4 To WebM** (/mp4-to-webm): Convert MP4 video to WebM in your browser. Files stay on this device. Processing stays in the browser.
+- **MOV To MP4** (/mov-to-mp4): Convert MOV video to MP4 in your browser. Files stay on this device. Processing stays in the browser.
+- **WebM To MP4** (/webm-to-mp4): Convert WebM video to MP4 in your browser. Files stay on this device. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.

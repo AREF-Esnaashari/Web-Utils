@@ -1,15 +1,86 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { clipPathMaker } from "@/lib/tools/design";
+import { CssPreviewTool, type CssPreviewField } from "@/components/tool-kit/css-preview-tool";
+import { clipPath } from "@/lib/css-generators";
+
+const FIELDS: CssPreviewField[] = [
+    {
+        "id": "shape",
+        "label": "Shape",
+        "defaultValue": "hexagon",
+        "kind": "select",
+        "options": [
+            {
+                "value": "triangle",
+                "label": "triangle"
+            },
+            {
+                "value": "rhombus",
+                "label": "rhombus"
+            },
+            {
+                "value": "pentagon",
+                "label": "pentagon"
+            },
+            {
+                "value": "hexagon",
+                "label": "hexagon"
+            },
+            {
+                "value": "octagon",
+                "label": "octagon"
+            },
+            {
+                "value": "star",
+                "label": "star"
+            },
+            {
+                "value": "arrow",
+                "label": "arrow"
+            },
+            {
+                "value": "chevron",
+                "label": "chevron"
+            },
+            {
+                "value": "message",
+                "label": "message"
+            },
+            {
+                "value": "circle",
+                "label": "circle"
+            },
+            {
+                "value": "ellipse",
+                "label": "ellipse"
+            },
+            {
+                "value": "inset",
+                "label": "inset"
+            }
+        ]
+    },
+    {
+        "id": "custom",
+        "label": "Custom polygon (optional)",
+        "defaultValue": "",
+        "kind": "textarea",
+        "hint": "x y pairs separated by commas, e.g. 0% 0%, 100% 0%, 50% 100%"
+    },
+    {
+        "id": "c1",
+        "label": "Colour 1",
+        "defaultValue": "#22d3ee",
+        "kind": "color"
+    },
+    {
+        "id": "c2",
+        "label": "Colour 2",
+        "defaultValue": "#6366f1",
+        "kind": "color"
+    }
+];
 
 export function ClipPathMakerPage() {
-    return (
-        <FormTool
-            name="Clip Path Maker"
-            description="Clip Path Maker generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => clipPathMaker(fields)}
-        />
-    );
+    return <CssPreviewTool name="Clip Path Maker" description="Clip elements into triangles, stars, hexagons and custom polygons." fields={FIELDS} generate={clipPath} filename="clip-path-maker.css" />;
 }

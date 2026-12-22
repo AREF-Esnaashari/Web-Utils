@@ -29,6 +29,654 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/box-shadow-generator": {
+        toolName: "Box Shadow Generator",
+        pagePath: "/box-shadow-generator",
+        what: "Design CSS box shadows with a live preview.",
+        steps: [
+            "Adjust the shadow controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "box-shadow takes x and y offsets, blur, spread and a colour; the opacity is applied to the colour as rgb() with alpha." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/text-shadow-generator","/border-radius-generator"],
+    },
+    "/text-shadow-generator": {
+        toolName: "Text Shadow Generator",
+        pagePath: "/text-shadow-generator",
+        what: "Create CSS text shadows with a live preview.",
+        steps: [
+            "Adjust the shadow controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "text-shadow takes x and y offsets, a blur radius and a colour." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/border-radius-generator","/dashed-border-generator"],
+    },
+    "/border-radius-generator": {
+        toolName: "Border Radius Generator",
+        pagePath: "/border-radius-generator",
+        what: "Set each corner's radius and copy the CSS border-radius.",
+        steps: [
+            "Adjust the corner controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Four equal corners collapse to one value; otherwise the order is top-left, top-right, bottom-right, bottom-left." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/dashed-border-generator","/css-triangle-generator"],
+    },
+    "/dashed-border-generator": {
+        toolName: "Dashed Border Generator",
+        pagePath: "/dashed-border-generator",
+        what: "Create dashed borders with custom dash length, gap and corner radius.",
+        steps: [
+            "Adjust the border controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The border is drawn by an inline SVG background with stroke-dasharray, which gives exact control over dashes and gaps." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-triangle-generator","/css-gradient-generator"],
+    },
+    "/css-triangle-generator": {
+        toolName: "CSS Triangle Generator",
+        pagePath: "/css-triangle-generator",
+        what: "Make pure-CSS triangles pointing in any direction.",
+        steps: [
+            "Adjust the triangle controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A zero-size element with three transparent borders and one coloured border draws a triangle." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-gradient-generator","/gradient-text-generator"],
+    },
+    "/css-gradient-generator": {
+        toolName: "CSS Gradient Generator",
+        pagePath: "/css-gradient-generator",
+        what: "Build linear, radial and conic CSS gradients with up to four colours.",
+        steps: [
+            "Adjust the gradient controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Colour stops are listed with their positions; linear uses the angle, conic starts from it and radial spreads from the centre." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gradient-text-generator","/mesh-gradient-generator"],
+    },
+    "/gradient-text-generator": {
+        toolName: "Gradient Text Generator",
+        pagePath: "/gradient-text-generator",
+        what: "Fill text with a CSS gradient using background-clip.",
+        steps: [
+            "Adjust the gradient controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The gradient is painted as the background and clipped to the text with background-clip: text and a transparent text fill." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/mesh-gradient-generator","/css-pattern-generator"],
+    },
+    "/mesh-gradient-generator": {
+        toolName: "Mesh Gradient Generator",
+        pagePath: "/mesh-gradient-generator",
+        what: "Create soft mesh gradients from layered radial gradients.",
+        steps: [
+            "Adjust the mesh controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Four radial gradients anchored at the corners fade into each other over the base colour." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-pattern-generator","/css-noise-generator"],
+    },
+    "/css-pattern-generator": {
+        toolName: "CSS Pattern Generator",
+        pagePath: "/css-pattern-generator",
+        what: "Generate dot, grid, stripe, checkerboard and zigzag CSS background patterns.",
+        steps: [
+            "Adjust the pattern controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each pattern is built from repeating CSS gradients, so it needs no image files." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-noise-generator","/noise-texture-generator"],
+    },
+    "/css-noise-generator": {
+        toolName: "CSS Noise Generator",
+        pagePath: "/css-noise-generator",
+        what: "Add a film-grain noise texture to any background with CSS.",
+        steps: [
+            "Adjust the noise controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "An inline SVG feTurbulence filter is layered over the base colour as a background image." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/noise-texture-generator","/background-generator"],
+    },
+    "/noise-texture-generator": {
+        toolName: "Noise Texture Generator",
+        pagePath: "/noise-texture-generator",
+        what: "Generate tileable SVG noise textures for backgrounds.",
+        steps: [
+            "Adjust the noise controls.",
+            "Check the preview.",
+            "Download the SVG tile."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The texture is an SVG feTurbulence filter with stitchTiles, so the tile repeats seamlessly." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/background-generator","/glassmorphism-generator"],
+    },
+    "/background-generator": {
+        toolName: "Background Generator",
+        pagePath: "/background-generator",
+        what: "Generate aurora, sunset, spotlight and wave CSS backgrounds.",
+        steps: [
+            "Adjust the background controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each style layers CSS gradients; no images are used." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/glassmorphism-generator","/neumorphism-generator"],
+    },
+    "/glassmorphism-generator": {
+        toolName: "Glassmorphism Generator",
+        pagePath: "/glassmorphism-generator",
+        what: "Create frosted-glass CSS cards with backdrop blur.",
+        steps: [
+            "Adjust the glass controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "backdrop-filter blurs what is behind the element, and a translucent background and light border give the glass edge." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/neumorphism-generator","/neo-brutalism-generator"],
+    },
+    "/neumorphism-generator": {
+        toolName: "Neumorphism Generator",
+        pagePath: "/neumorphism-generator",
+        what: "Generate soft-UI neumorphic shadows for flat, concave, convex and pressed shapes.",
+        steps: [
+            "Adjust the shadow controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A darker and a lighter shadow are cast in opposite directions from the surface colour." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/neo-brutalism-generator","/css-button-generator"],
+    },
+    "/neo-brutalism-generator": {
+        toolName: "Neo Brutalism Generator",
+        pagePath: "/neo-brutalism-generator",
+        what: "Create bold neo-brutalist boxes and buttons with hard shadows.",
+        steps: [
+            "Adjust the style controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A solid border plus an unblurred offset box-shadow gives the flat, high-contrast look." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-button-generator","/scrollbar-styler"],
+    },
+    "/css-button-generator": {
+        toolName: "CSS Button Generator",
+        pagePath: "/css-button-generator",
+        what: "Design CSS buttons with hover and focus styles.",
+        steps: [
+            "Adjust the button controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The CSS includes the button, a hover lift and a visible focus outline for keyboard users." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/scrollbar-styler","/clip-path-maker"],
+    },
+    "/scrollbar-styler": {
+        toolName: "Scrollbar Styler",
+        pagePath: "/scrollbar-styler",
+        what: "Style scrollbars with CSS for Chrome, Edge, Safari and Firefox.",
+        steps: [
+            "Adjust the scrollbar controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "It outputs both the standard scrollbar-color and scrollbar-width properties and the ::-webkit-scrollbar rules." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/clip-path-maker","/css-loader-generator"],
+    },
+    "/clip-path-maker": {
+        toolName: "Clip Path Maker",
+        pagePath: "/clip-path-maker",
+        what: "Clip elements into triangles, stars, hexagons and custom polygons.",
+        steps: [
+            "Adjust the shape controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "clip-path hides everything outside the shape; polygons use percentage points relative to the element." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-loader-generator","/css-keyframes-generator"],
+    },
+    "/css-loader-generator": {
+        toolName: "CSS Loader Generator",
+        pagePath: "/css-loader-generator",
+        what: "Create pure-CSS loading spinners, dots, bars and pulses.",
+        steps: [
+            "Adjust the loader controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each loader is a few elements animated with CSS @keyframes; no JavaScript or images." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-keyframes-generator","/cubic-bezier-editor"],
+    },
+    "/css-keyframes-generator": {
+        toolName: "CSS Keyframes Generator",
+        pagePath: "/css-keyframes-generator",
+        what: "Generate CSS @keyframes animations like fade, slide, bounce and shake.",
+        steps: [
+            "Adjust the animation controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The @keyframes rule and an animation shorthand are generated together." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/cubic-bezier-editor","/css-grid-generator"],
+    },
+    "/cubic-bezier-editor": {
+        toolName: "Cubic Bezier Editor",
+        pagePath: "/cubic-bezier-editor",
+        what: "Design custom CSS easing curves with cubic-bezier().",
+        steps: [
+            "Adjust the curve controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The two control points shape how progress changes over time; y values outside 0-1 create overshoot." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-grid-generator","/flexbox-playground"],
+    },
+    "/css-grid-generator": {
+        toolName: "CSS Grid Generator",
+        pagePath: "/css-grid-generator",
+        what: "Generate CSS grid layouts with columns, rows and gaps.",
+        steps: [
+            "Adjust the grid controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "grid-template-columns uses repeat() with equal fractions, or auto-fill with minmax() for a responsive grid." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/flexbox-playground","/svg-blob-generator"],
+    },
+    "/flexbox-playground": {
+        toolName: "Flexbox Playground",
+        pagePath: "/flexbox-playground",
+        what: "Experiment with flexbox direction, wrap, justify, align and gap.",
+        steps: [
+            "Adjust the flexbox controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each control maps to one flex container property, and the preview shows how the items respond." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-blob-generator","/css-blob-generator"],
+    },
+    "/svg-blob-generator": {
+        toolName: "SVG Blob Generator",
+        pagePath: "/svg-blob-generator",
+        what: "Generate random organic SVG blob shapes.",
+        steps: [
+            "Adjust the blob controls.",
+            "Change the seed for new shapes.",
+            "Download the SVG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Points are placed around a circle at random distances, then joined with smooth quadratic curves." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-blob-generator","/svg-wave-generator"],
+    },
+    "/css-blob-generator": {
+        toolName: "CSS Blob Generator",
+        pagePath: "/css-blob-generator",
+        what: "Make organic blob shapes with pure CSS border-radius.",
+        steps: [
+            "Adjust the blob controls.",
+            "Check the live preview.",
+            "Copy or download the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The eight-value border-radius syntax gives each corner its own horizontal and vertical radius." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-wave-generator","/pattern-generator"],
+    },
+    "/svg-wave-generator": {
+        toolName: "SVG Wave Generator",
+        pagePath: "/svg-wave-generator",
+        what: "Generate layered SVG wave dividers for page sections.",
+        steps: [
+            "Adjust the wave controls.",
+            "Check the preview.",
+            "Download the SVG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each layer is a path of quadratic curves alternating above and below a baseline, with increasing opacity." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pattern-generator","/css-filter-from-color"],
+    },
+    "/pattern-generator": {
+        toolName: "Pattern Generator",
+        pagePath: "/pattern-generator",
+        what: "Create seamless SVG patterns of circles, squares, lines and waves.",
+        steps: [
+            "Choose a shape and tile size.",
+            "Pick colours.",
+            "Download the SVG pattern."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "An SVG <pattern> tile is repeated across the canvas; use the SVG as a repeating background." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-filter-from-color","/dark-mode-palette-generator"],
+    },
+    "/css-filter-from-color": {
+        toolName: "CSS Filter From Color",
+        pagePath: "/css-filter-from-color",
+        what: "Find the CSS filter that turns a black icon into any colour.",
+        steps: [
+            "Pick the target colour.",
+            "Check the preview against the target.",
+            "Copy the filter."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A search tries combinations of invert, sepia, saturate, hue-rotate, brightness and contrast until black matches the target colour." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/dark-mode-palette-generator","/box-shadow-generator"],
+    },
+    "/dark-mode-palette-generator": {
+        toolName: "Dark Mode Palette Generator",
+        pagePath: "/dark-mode-palette-generator",
+        what: "Generate light and dark theme CSS variables from a brand colour.",
+        steps: [
+            "Pick your brand colour.",
+            "Choose a neutral tone.",
+            "Copy the CSS variables."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Light and dark sets of background, surface, text, muted, border and primary variables are output for prefers-color-scheme and a data-theme toggle." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/box-shadow-generator","/text-shadow-generator"],
+    },
+    "/wav-to-mp3": {
+        toolName: "WAV To MP3",
+        pagePath: "/wav-to-mp3",
+        what: "Convert WAV audio to MP3 in your browser. Files stay on this device.",
+        steps: [
+            "Choose a WAV file.",
+            "Pick a bitrate.",
+            "Download the MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The audio is decoded by the browser and encoded to MP3 with a JavaScript LAME encoder, entirely on your device." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/m4a-to-mp3","/ogg-to-mp3"],
+    },
+    "/ogg-to-mp3": {
+        toolName: "OGG To MP3",
+        pagePath: "/ogg-to-mp3",
+        what: "Convert OGG and Opus audio to MP3 in your browser. Files stay on this device.",
+        steps: [
+            "Choose an OGG file.",
+            "Pick a bitrate.",
+            "Download the MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The audio is decoded by the browser and encoded to MP3 with a JavaScript LAME encoder, entirely on your device." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/wav-to-mp3","/m4a-to-mp3"],
+    },
+    "/m4a-to-mp3": {
+        toolName: "M4A To MP3",
+        pagePath: "/m4a-to-mp3",
+        what: "Convert M4A and AAC audio to MP3 in your browser. Files stay on this device.",
+        steps: [
+            "Choose an M4A file.",
+            "Pick a bitrate.",
+            "Download the MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The audio is decoded by the browser and encoded to MP3 with a JavaScript LAME encoder, entirely on your device." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/ogg-to-mp3","/wav-to-mp3"],
+    },
+    "/mp3-to-wav": {
+        toolName: "MP3 To WAV",
+        pagePath: "/mp3-to-wav",
+        what: "Convert MP3 audio to uncompressed WAV in your browser. Files stay on this device.",
+        steps: [
+            "Choose an MP3 file.",
+            "Keep WAV selected.",
+            "Convert and download."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the MP3 and writes the samples as 16-bit PCM WAV on your device." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/webm-to-mp4","/mp4-to-webm"],
+    },
+    "/mp4-to-webm": {
+        toolName: "MP4 To WebM",
+        pagePath: "/mp4-to-webm",
+        what: "Convert MP4 video to WebM in your browser. Files stay on this device.",
+        steps: [
+            "Choose an MP4 file.",
+            "Pick resolution and quality.",
+            "Convert and download the WebM."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The video is played into a canvas and re-recorded with the browser's MediaRecorder as VP9 or VP8 WebM." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/mp3-to-wav","/mov-to-mp4"],
+    },
+    "/mov-to-mp4": {
+        toolName: "MOV To MP4",
+        pagePath: "/mov-to-mp4",
+        what: "Convert MOV video to MP4 in your browser. Files stay on this device.",
+        steps: [
+            "Choose a MOV file.",
+            "Pick resolution and quality.",
+            "Convert and download the MP4."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The video is re-recorded with the browser's MediaRecorder; MP4 output needs a browser that can record H.264 (Chrome, Edge or Safari)." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/mp4-to-webm","/webm-to-mp4"],
+    },
+    "/webm-to-mp4": {
+        toolName: "WebM To MP4",
+        pagePath: "/webm-to-mp4",
+        what: "Convert WebM video to MP4 in your browser. Files stay on this device.",
+        steps: [
+            "Choose a WebM file.",
+            "Pick resolution and quality.",
+            "Convert and download the MP4."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The video is re-recorded with the browser's MediaRecorder; MP4 output needs a browser that can record H.264 (Chrome, Edge or Safari)." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/mov-to-mp4","/mp3-to-wav"],
+    },
     "/ratio-calculator": {
         toolName: "Ratio Calculator",
         pagePath: "/ratio-calculator",
