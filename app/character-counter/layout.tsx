@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/character-counter",
     title: "Character Counter",
-    description: "Character Counter runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Count characters with and without spaces, plus letters, digits, words and bytes, against an optional limit. Free, private and runs in your browser with no signup.",
     keywords: [
         "character counter",
         "character",
@@ -20,10 +20,13 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Character Counter",
+        "Characters with and without spaces",
+        "Letters, digits, spaces and punctuation",
+        "Emoji-aware counting",
+        "UTF-8 byte size",
+        "Optional character limit with characters left",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Text never leaves your device",
         "Free, no signup",
     ],
 };
