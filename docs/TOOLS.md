@@ -842,6 +842,29 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Favicon Generator** (/favicon-generator): Make a favicon.ico with 16, 32 and 48 pixel sizes from any image. Processing stays in the browser.
 - **BCRYPT Generator** (/bcrypt-generator): Hash passwords with bcrypt or check a password against a bcrypt hash. Processing stays in the browser.
 - **ARGON2 Hash** (/argon2-hash): Hash passwords with Argon2id, Argon2i or Argon2d, or verify an Argon2 hash. Processing stays in the browser.
+- **SSH Key Generator** (/ssh-key-generator): Generate Ed25519 or RSA SSH key pairs in your browser. Processing stays in the browser.
+- **Csr Generator** (/csr-generator): Create a certificate signing request and private key for TLS certificates. Processing stays in the browser.
+- **Certificate Decoder** (/certificate-decoder): Decode PEM certificates and CSRs: subject, issuer, dates, SANs and fingerprints. Processing stays in the browser.
+- **Crypto Recipe Workbench** (/crypto-recipe-workbench): Chain encode, decode, hash and XOR steps, one per line, like a recipe. Processing stays in the browser.
+- **Curl Converter** (/curl-converter): Convert cURL commands to fetch, axios, Python requests, Go or PHP. Processing stays in the browser.
+- **Typescript To Javascript** (/typescript-to-javascript): Strip TypeScript types and get plain JavaScript. Processing stays in the browser.
+- **Javascript Minifier** (/javascript-minifier): Remove whitespace and comments from JavaScript. Processing stays in the browser.
+- **Javascript Formatter** (/javascript-formatter): Format JavaScript and TypeScript with Prettier. Processing stays in the browser.
+- **ASCII Art Banner** (/ascii-art-banner): Turn text into large ASCII art banners. Processing stays in the browser.
+- **Color Gamut Checker** (/color-gamut-checker): Check whether colours fit in sRGB, Display P3 and Rec. 2020. Processing stays in the browser.
+- **RSS Feed Viewer** (/rss-feed-viewer): Read RSS and Atom feeds as a clean list of titles, dates and links. Processing stays in the browser.
+- **SVG Optimizer** (/svg-optimizer): Shrink SVG files by removing editor metadata, comments and extra precision. Processing stays in the browser.
+- **SVG Inspector** (/svg-inspector): Inspect SVG size, viewBox, elements, colours and security risks. Processing stays in the browser.
+- **SVG Path Editor** (/svg-path-editor): Scale, move and round SVG path data and get its bounds. Processing stays in the browser.
+- **SVG Sprite Builder** (/svg-sprite-builder): Combine SVG icons into one sprite with <symbol> elements. Processing stays in the browser.
+- **SVG To PNG** (/svg-to-png): Convert SVG to PNG at any scale. Processing stays in the browser.
+- **SVG To JPG** (/svg-to-jpg): Convert SVG to JPG with a background colour. Processing stays in the browser.
+- **SVG To WEBP** (/svg-to-webp): Convert SVG to WebP images. Processing stays in the browser.
+- **File Checksum** (/file-checksum): Compute CRC32, SHA-1, SHA-256, SHA-384 and SHA-512 checksums of files. Processing stays in the browser.
+- **EPUB To Text** (/epub-to-text): Extract the text of an EPUB e-book in reading order. Processing stays in the browser.
+- **Office Metadata Remover** (/office-metadata-remover): Remove author, company and revision metadata from DOCX, XLSX and PPTX files. Processing stays in the browser.
+- **GPX KML GEOJSON Converter** (/gpx-kml-geojson-converter): Convert GPS tracks between GPX, KML and GeoJSON. Processing stays in the browser.
+- **GEOJSON Viewer** (/geojson-viewer): Summarise GeoJSON, GPX or KML files and preview them as an SVG map. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.

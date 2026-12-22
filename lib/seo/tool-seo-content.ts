@@ -29,6 +29,420 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/ssh-key-generator": {
+        toolName: "SSH Key Generator",
+        pagePath: "/ssh-key-generator",
+        what: "Generate Ed25519 or RSA SSH key pairs in your browser.",
+        steps: [
+            "Pick a key type and comment.",
+            "Press Run.",
+            "Copy the public key to the server and save the private key."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Keys come from the browser's WebCrypto API. The Ed25519 private key is written in OpenSSH format; RSA keys use PKCS#8, which OpenSSH 7.8+ reads." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/csr-generator","/certificate-decoder"],
+    },
+    "/csr-generator": {
+        toolName: "Csr Generator",
+        pagePath: "/csr-generator",
+        what: "Create a certificate signing request and private key for TLS certificates.",
+        steps: [
+            "Enter the domain and organisation details.",
+            "Press Run.",
+            "Send the CSR to your certificate authority and keep the private key."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A key pair is generated with WebCrypto, the PKCS#10 request (with subjectAltName) is built in DER and signed with the new private key." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/certificate-decoder","/ssh-key-generator"],
+    },
+    "/certificate-decoder": {
+        toolName: "Certificate Decoder",
+        pagePath: "/certificate-decoder",
+        what: "Decode PEM certificates and CSRs: subject, issuer, dates, SANs and fingerprints.",
+        steps: [
+            "Paste one or more PEM blocks.",
+            "Press Run.",
+            "Read the subject, validity, extensions and fingerprints."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The DER structure is parsed in the browser and SHA-1 and SHA-256 fingerprints come from WebCrypto. Whole chains decode block by block." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/ssh-key-generator","/csr-generator"],
+    },
+    "/crypto-recipe-workbench": {
+        toolName: "Crypto Recipe Workbench",
+        pagePath: "/crypto-recipe-workbench",
+        what: "Chain encode, decode, hash and XOR steps, one per line, like a recipe.",
+        steps: [
+            "Enter the input.",
+            "Write steps such as from-base64, xor key, sha256.",
+            "Press Run to see the output and each step's size."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each line runs one operation on the bytes from the previous line: Base64, hex, binary, URL, HTML, ROT13, Caesar, XOR, SHA digests, HMAC, JWT decode and JSON." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/ascii-art-banner","/color-gamut-checker"],
+    },
+    "/curl-converter": {
+        toolName: "Curl Converter",
+        pagePath: "/curl-converter",
+        what: "Convert cURL commands to fetch, axios, Python requests, Go or PHP.",
+        steps: [
+            "Paste a cURL command.",
+            "Choose the language.",
+            "Press Run and copy the code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The command is split like a shell would, then -X, -H, -d, --json, -u and other flags are mapped to the request method, headers and body." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/javascript-minifier","/javascript-formatter"],
+    },
+    "/typescript-to-javascript": {
+        toolName: "Typescript To Javascript",
+        pagePath: "/typescript-to-javascript",
+        what: "Strip TypeScript types and get plain JavaScript.",
+        steps: [
+            "Paste TypeScript.",
+            "Press Run.",
+            "Copy the JavaScript."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Babel's TypeScript preset removes types, interfaces and type-only imports without type checking, then Prettier formats the result." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/javascript-formatter","/curl-converter"],
+    },
+    "/javascript-minifier": {
+        toolName: "Javascript Minifier",
+        pagePath: "/javascript-minifier",
+        what: "Remove whitespace and comments from JavaScript.",
+        steps: [
+            "Paste JavaScript.",
+            "Press Run.",
+            "Copy the minified code."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Babel parses the code and prints it in compact form without comments. Variable names are kept, so the output stays debuggable." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/curl-converter","/typescript-to-javascript"],
+    },
+    "/javascript-formatter": {
+        toolName: "Javascript Formatter",
+        pagePath: "/javascript-formatter",
+        what: "Format JavaScript and TypeScript with Prettier.",
+        steps: [
+            "Paste code.",
+            "Choose the style.",
+            "Press Run and copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Prettier's standalone build parses and reprints the code with the chosen indent, quotes and semicolons." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/typescript-to-javascript","/javascript-minifier"],
+    },
+    "/ascii-art-banner": {
+        toolName: "ASCII Art Banner",
+        pagePath: "/ascii-art-banner",
+        what: "Turn text into large ASCII art banners.",
+        steps: [
+            "Type the text.",
+            "Pick a style.",
+            "Press Run and copy the banner."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each letter is drawn from a built-in 5-row block font and the rows are joined side by side." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/rss-feed-viewer","/crypto-recipe-workbench"],
+    },
+    "/color-gamut-checker": {
+        toolName: "Color Gamut Checker",
+        pagePath: "/color-gamut-checker",
+        what: "Check whether colours fit in sRGB, Display P3 and Rec. 2020.",
+        steps: [
+            "Enter colours as hex, rgb(), oklch() or color(display-p3).",
+            "Press Run.",
+            "See which gamuts contain each colour."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each colour is converted to CIE XYZ (D65) and then to linear sRGB, P3 and Rec. 2020; values outside 0 to 1 are out of gamut." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/crypto-recipe-workbench","/ascii-art-banner"],
+    },
+    "/rss-feed-viewer": {
+        toolName: "RSS Feed Viewer",
+        pagePath: "/rss-feed-viewer",
+        what: "Read RSS and Atom feeds as a clean list of titles, dates and links.",
+        steps: [
+            "Open the feed URL and copy its XML.",
+            "Paste it and press Run.",
+            "Read the items."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "RSS 2.0, RSS 1.0 and Atom are parsed in the browser. Browsers block reading other sites directly, so paste the XML." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/ascii-art-banner","/color-gamut-checker"],
+    },
+    "/svg-optimizer": {
+        toolName: "SVG Optimizer",
+        pagePath: "/svg-optimizer",
+        what: "Shrink SVG files by removing editor metadata, comments and extra precision.",
+        steps: [
+            "Paste the SVG.",
+            "Choose the options.",
+            "Press Run and copy the smaller SVG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Comments, metadata, editor namespaces and empty groups are removed, numbers are rounded and whitespace is collapsed. Referenced IDs are always kept." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-to-webp","/svg-inspector"],
+    },
+    "/svg-inspector": {
+        toolName: "SVG Inspector",
+        pagePath: "/svg-inspector",
+        what: "Inspect SVG size, viewBox, elements, colours and security risks.",
+        steps: [
+            "Paste the SVG.",
+            "Press Run.",
+            "Review the report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The markup is scanned for its root attributes, element counts, fill and stroke colours, IDs, text, images and risky content such as scripts." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-optimizer","/svg-path-editor"],
+    },
+    "/svg-path-editor": {
+        toolName: "SVG Path Editor",
+        pagePath: "/svg-path-editor",
+        what: "Scale, move and round SVG path data and get its bounds.",
+        steps: [
+            "Paste path data or a <path> tag.",
+            "Set scale, offset and precision.",
+            "Press Run and copy the new path."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Commands are parsed, converted to absolute coordinates, transformed and rounded. Bounds use the control points." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-inspector","/svg-sprite-builder"],
+    },
+    "/svg-sprite-builder": {
+        toolName: "SVG Sprite Builder",
+        pagePath: "/svg-sprite-builder",
+        what: "Combine SVG icons into one sprite with <symbol> elements.",
+        steps: [
+            "Choose several SVG icons.",
+            "Set an ID prefix.",
+            "Download sprite.svg and use <use href>."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each file becomes a <symbol> with its viewBox and an ID from the file name." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-path-editor","/svg-to-png"],
+    },
+    "/svg-to-png": {
+        toolName: "SVG To PNG",
+        pagePath: "/svg-to-png",
+        what: "Convert SVG to PNG at any scale.",
+        steps: [
+            "Choose SVG files.",
+            "Set the scale or width.",
+            "Download the PNGs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser renders the SVG into a canvas at the chosen size and saves it as PNG with transparency." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-sprite-builder","/svg-to-jpg"],
+    },
+    "/svg-to-jpg": {
+        toolName: "SVG To JPG",
+        pagePath: "/svg-to-jpg",
+        what: "Convert SVG to JPG with a background colour.",
+        steps: [
+            "Choose SVG files.",
+            "Set the size and background.",
+            "Download the JPGs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The SVG is drawn over the background colour on a canvas and encoded as JPG." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-to-png","/svg-to-webp"],
+    },
+    "/svg-to-webp": {
+        toolName: "SVG To WEBP",
+        pagePath: "/svg-to-webp",
+        what: "Convert SVG to WebP images.",
+        steps: [
+            "Choose SVG files.",
+            "Set the size.",
+            "Download the WebP files."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The SVG is rendered to a canvas and encoded as WebP by the browser." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-to-jpg","/svg-optimizer"],
+    },
+    "/file-checksum": {
+        toolName: "File Checksum",
+        pagePath: "/file-checksum",
+        what: "Compute CRC32, SHA-1, SHA-256, SHA-384 and SHA-512 checksums of files.",
+        steps: [
+            "Choose one or more files.",
+            "Optionally paste the published checksum.",
+            "Press Run to compare."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Hashes come from the browser's WebCrypto API and a table-driven CRC32; files are read locally and never uploaded." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gpx-kml-geojson-converter","/geojson-viewer"],
+    },
+    "/epub-to-text": {
+        toolName: "EPUB To Text",
+        pagePath: "/epub-to-text",
+        what: "Extract the text of an EPUB e-book in reading order.",
+        steps: [
+            "Choose an EPUB file.",
+            "Press Run.",
+            "Read or download the text."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The EPUB is unzipped in the browser, the package spine gives the chapter order and the XHTML is converted to plain text." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/geojson-viewer","/file-checksum"],
+    },
+    "/office-metadata-remover": {
+        toolName: "Office Metadata Remover",
+        pagePath: "/office-metadata-remover",
+        what: "Remove author, company and revision metadata from DOCX, XLSX and PPTX files.",
+        steps: [
+            "Choose Office documents.",
+            "Press Run.",
+            "Download the cleaned copies."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The document ZIP is rewritten with blank author, last-modified-by, company, dates and custom properties, and tracked-change authors renamed." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/file-checksum","/epub-to-text"],
+    },
+    "/gpx-kml-geojson-converter": {
+        toolName: "GPX KML GEOJSON Converter",
+        pagePath: "/gpx-kml-geojson-converter",
+        what: "Convert GPS tracks between GPX, KML and GeoJSON.",
+        steps: [
+            "Choose a GPX, KML or GeoJSON file.",
+            "Pick the output format.",
+            "Download the converted file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Waypoints, tracks, routes and polygons are read into GeoJSON features and written out in the chosen format, with track length and bounds." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/epub-to-text","/office-metadata-remover"],
+    },
+    "/geojson-viewer": {
+        toolName: "GEOJSON Viewer",
+        pagePath: "/geojson-viewer",
+        what: "Summarise GeoJSON, GPX or KML files and preview them as an SVG map.",
+        steps: [
+            "Choose a GeoJSON, GPX or KML file.",
+            "Press Run.",
+            "Read the summary and download the SVG preview."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Features are counted, bounds and line lengths computed, and shapes drawn on an equirectangular SVG preview." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/office-metadata-remover","/gpx-kml-geojson-converter"],
+    },
     "/image-cropper": {
         toolName: "Image Cropper",
         pagePath: "/image-cropper",

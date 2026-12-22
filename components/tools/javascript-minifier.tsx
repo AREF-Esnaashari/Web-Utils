@@ -1,15 +1,33 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { javascriptMinifier } from "@/lib/tools/developer";
+import { FormTool, type FormToolField } from "@/components/tool-kit/form-tool";
+import { minifyJavascript } from "@/lib/code-tools";
+
+const FIELDS: FormToolField[] = [
+    {
+        "id": "code",
+        "label": "JavaScript",
+        "type": "textarea",
+        "defaultValue": "// add two numbers\nfunction add(a, b) {\n    return a + b;\n}"
+    },
+    {
+        "id": "comments",
+        "label": "Comments",
+        "type": "select",
+        "defaultValue": "remove",
+        "options": [
+            {
+                "value": "remove",
+                "label": "Remove"
+            },
+            {
+                "value": "keep",
+                "label": "Keep"
+            }
+        ]
+    }
+];
 
 export function JavascriptMinifierPage() {
-    return (
-        <TextTool
-            name="Javascript Minifier"
-            description="Javascript Minifier runs on code and developer data in this tab."
-            fields={[]}
-            transform={(text, fields) => javascriptMinifier(text, fields)}
-        />
-    );
+    return <FormTool name="Javascript Minifier" description="Remove whitespace and comments from JavaScript." fields={FIELDS} calculate={(fields) => minifyJavascript(fields)} />;
 }

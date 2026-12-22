@@ -1,14 +1,18 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { rssFeedViewer } from "@/lib/tools/text";
+import { FormTool, type FormToolField } from "@/components/tool-kit/form-tool";
+import { viewFeed } from "@/lib/text-utilities";
+
+const FIELDS: FormToolField[] = [
+    {
+        "id": "xml",
+        "label": "Feed XML",
+        "type": "textarea",
+        "defaultValue": "",
+        "placeholder": "Paste the feed XML (open the feed URL and copy the page source)."
+    }
+];
 
 export function RssFeedViewerPage() {
-    return (
-        <TextTool
-            name="RSS Feed Viewer"
-            description="RSS Feed Viewer builds social or marketing text on this device."
-            transform={(text, fields) => rssFeedViewer(text, fields)}
-        />
-    );
+    return <FormTool name="RSS Feed Viewer" description="Read RSS and Atom feeds as a clean list of titles, dates and links." fields={FIELDS} calculate={(fields) => viewFeed(fields)} />;
 }

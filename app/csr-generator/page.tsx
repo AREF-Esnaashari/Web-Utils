@@ -1,8 +1,14 @@
 import { CsrGeneratorPage } from "@/components/tools/csr-generator";
+import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
+import { ToolHelp } from "@/components/tool-kit/tool-seo-section";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("csr-generator");
 
 export default function Page() {
-    return <CsrGeneratorPage />;
+    return (
+        <ToolPageShell toolSlot={<CsrGeneratorPage />}>
+            <ToolHelp path="/csr-generator" />
+        </ToolPageShell>
+    );
 }
