@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/logarithm-calculator",
     title: "Logarithm Calculator",
-    description: "Logarithm Calculator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Calculate the logarithm of a number in any base, plus natural log, log10 and log2. Free and runs in your browser.",
     keywords: [
         "logarithm calculator",
         "logarithm",
@@ -20,10 +20,9 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Logarithm Calculator",
+        "Calculate the logarithm of a number in any base, plus natural log, log10 and log2.",
+        "Updates as you type",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
         "Free, no signup",
     ],
 };

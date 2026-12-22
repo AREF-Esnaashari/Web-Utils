@@ -1,15 +1,21 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { logarithmCalculator } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculateLogarithm } from "@/lib/math-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "x",
+        label: "Number",
+        defaultValue: "1000"
+    },
+    {
+        id: "base",
+        label: "Base",
+        defaultValue: "10"
+    }
+];
 
 export function LogarithmCalculatorPage() {
-    return (
-        <FormTool
-            name="Logarithm Calculator"
-            description="Logarithm Calculator calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => logarithmCalculator(fields)}
-        />
-    );
+    return <CalculatorTool name="Logarithm Calculator" description="Calculate the logarithm of a number in any base, plus natural log, log10 and log2." fields={FIELDS} compute={calculateLogarithm} />;
 }
