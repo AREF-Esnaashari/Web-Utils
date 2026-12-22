@@ -20,11 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "MultimediaApplication",
     featureList: [
-        "Process audio or video with Drum Machine",
+        "Program beats on a 16-step sequencer with synthesized drums",
+        "Updates as you type",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Inputs never leave your device",
+        "Free, no signup"
     ],
 };
 

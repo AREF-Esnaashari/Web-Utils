@@ -29,6 +29,510 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/social-image-maker": {
+        toolName: "Social Image Maker",
+        pagePath: "/social-image-maker",
+        what: "Design Open Graph, Instagram, X, LinkedIn and YouTube images with a headline and brand.",
+        steps: [
+            "Fill in the text and pick the colours.",
+            "Watch the live preview.",
+            "Download the image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is drawn on a canvas at the exact pixel size of the chosen platform, with the headline sized to fit." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/quote-card-maker","/business-card-maker"],
+    },
+    "/quote-card-maker": {
+        toolName: "Quote Card Maker",
+        pagePath: "/quote-card-maker",
+        what: "Turn a quote into a shareable image card with the author's name.",
+        steps: [
+            "Fill in the text and pick the colours.",
+            "Watch the live preview.",
+            "Download the image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The quote is wrapped and scaled to fit the card, drawn on a canvas with a large quotation mark and the author line." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/business-card-maker","/text-favicon"],
+    },
+    "/business-card-maker": {
+        toolName: "Business Card Maker",
+        pagePath: "/business-card-maker",
+        what: "Design a print-ready business card at 300 DPI.",
+        steps: [
+            "Enter your name, title and contact details.",
+            "Pick the size, layout and colours.",
+            "Download the PNG and print it."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The card is drawn at 1050 × 600 px (3.5 × 2 in) or 85 × 55 mm, both at 300 DPI, so it prints sharply." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/text-favicon","/placeholder-image-generator"],
+    },
+    "/text-favicon": {
+        toolName: "Text Favicon",
+        pagePath: "/text-favicon",
+        what: "Make a favicon from letters or an emoji, as PNG and favicon.ico.",
+        steps: [
+            "Type one to three letters or an emoji.",
+            "Pick the shape and colours.",
+            "Download the PNG and favicon.ico."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The letters are drawn centred on the shape at each size; the ICO bundles 16, 32 and 48 px PNG versions." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/placeholder-image-generator","/invoice-generator"],
+    },
+    "/placeholder-image-generator": {
+        toolName: "Placeholder Image Generator",
+        pagePath: "/placeholder-image-generator",
+        what: "Create placeholder images of any size as PNG, JPG or SVG.",
+        steps: [
+            "Set the width, height and label.",
+            "Pick the colours.",
+            "Download PNG, JPG or SVG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A solid image of the given size is drawn with its dimensions written in the middle, or exported as a tiny SVG." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/invoice-generator","/label-sheet-printer"],
+    },
+    "/invoice-generator": {
+        toolName: "Invoice Generator",
+        pagePath: "/invoice-generator",
+        what: "Create a professional invoice with line items, discount and tax, ready to print or download.",
+        steps: [
+            "Enter your business and the client.",
+            "Add line items, tax and discount.",
+            "Print or download the invoice."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Totals are computed with exact decimal maths in the browser, and the invoice is rendered as a printable page." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/label-sheet-printer","/gantt-chart-maker"],
+    },
+    "/label-sheet-printer": {
+        toolName: "Label Sheet Printer",
+        pagePath: "/label-sheet-printer",
+        what: "Print address labels on Avery sheets as a ready-to-print PDF.",
+        steps: [
+            "Type the addresses, separated by blank lines.",
+            "Pick the Avery template and skip any used labels.",
+            "Download the PDF and print at actual size."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each label is placed at the template's exact positions in points, and the text is shrunk to fit inside the label." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gantt-chart-maker","/browser-fingerprint-viewer"],
+    },
+    "/gantt-chart-maker": {
+        toolName: "Gantt Chart Maker",
+        pagePath: "/gantt-chart-maker",
+        what: "Type tasks with dates and durations and get a Gantt chart as SVG or PNG.",
+        steps: [
+            "List tasks as name, start date, end date or days.",
+            "Add an optional group to colour them.",
+            "Download the chart as SVG or PNG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Tasks are placed on a day scale with one bar per task, coloured by group, and drawn as SVG." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/browser-fingerprint-viewer","/pixel-art-editor"],
+    },
+    "/browser-fingerprint-viewer": {
+        toolName: "Browser Fingerprint Viewer",
+        pagePath: "/browser-fingerprint-viewer",
+        what: "See what your browser reveals to every website it visits.",
+        steps: [
+            "Open the page.",
+            "Review the signals in each group.",
+            "Compare with other browsers or private mode."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The page reads the same values trackers use (user agent, screen, time zone, canvas and WebGL rendering, fonts) and estimates how identifying they are together." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pixel-art-editor","/font-preview"],
+    },
+    "/pixel-art-editor": {
+        toolName: "Pixel Art Editor",
+        pagePath: "/pixel-art-editor",
+        what: "Draw pixel art on a grid with pen, fill and eyedropper, and export a crisp PNG.",
+        steps: [
+            "Choose a canvas size.",
+            "Draw with the pen, fill and eyedropper.",
+            "Export a PNG at 1×, 8× or 16×."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pixels are stored in a grid and exported with nearest-neighbour scaling so edges stay sharp." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/font-preview","/font-pairing"],
+    },
+    "/font-preview": {
+        toolName: "Font Preview",
+        pagePath: "/font-preview",
+        what: "Preview text in installed fonts or font files you load, at several sizes.",
+        steps: [
+            "Type the sample text.",
+            "Load font files or type an installed font name.",
+            "Compare them at several sizes."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Font files are loaded with the FontFace API straight from your disk and never uploaded." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/font-pairing","/word-cloud-generator"],
+    },
+    "/font-pairing": {
+        toolName: "Font Pairing",
+        pagePath: "/font-pairing",
+        what: "Try heading and body font combinations with a type scale and copy the CSS.",
+        steps: [
+            "Pick a suggested pair or choose two fonts.",
+            "Set the scale and body size.",
+            "Copy the CSS."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Heading sizes follow a modular scale: the body size multiplied by the ratio once, twice and three times." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/word-cloud-generator","/typing-speed-test"],
+    },
+    "/word-cloud-generator": {
+        toolName: "Word Cloud Generator",
+        pagePath: "/word-cloud-generator",
+        what: "Turn text into a word cloud where frequent words are bigger.",
+        steps: [
+            "Paste your text.",
+            "Pick the number of words, colours and shape.",
+            "Download the PNG."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Words are counted without common stop words and placed largest first along a spiral, skipping spots that would overlap." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/typing-speed-test","/rich-text-to-markdown"],
+    },
+    "/typing-speed-test": {
+        toolName: "Typing Speed Test",
+        pagePath: "/typing-speed-test",
+        what: "Measure your typing speed in words per minute and your accuracy.",
+        steps: [
+            "Pick 30, 60 or 120 seconds.",
+            "Start typing the text shown.",
+            "See your WPM and accuracy."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "WPM counts correctly typed characters divided by five per minute; accuracy is correct keystrokes over all keystrokes." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/rich-text-to-markdown","/css-playground"],
+    },
+    "/rich-text-to-markdown": {
+        toolName: "Rich Text To Markdown",
+        pagePath: "/rich-text-to-markdown",
+        what: "Paste formatted text from Docs, Word or the web and get clean Markdown.",
+        steps: [
+            "Paste rich text into the left box.",
+            "Check the Markdown on the right.",
+            "Copy it."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The pasted HTML is converted to Markdown headings, lists, links, bold, italics and tables in the browser." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/css-playground","/virtual-piano"],
+    },
+    "/css-playground": {
+        toolName: "CSS Playground",
+        pagePath: "/css-playground",
+        what: "Write HTML and CSS and see the result live in a sandboxed preview.",
+        steps: [
+            "Edit the HTML.",
+            "Edit the CSS.",
+            "Watch the preview update."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The code is rendered in a sandboxed iframe with scripts disabled, refreshed as you type." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/virtual-piano","/text-to-speech"],
+    },
+    "/virtual-piano": {
+        toolName: "Virtual Piano",
+        pagePath: "/virtual-piano",
+        what: "Play the piano with your mouse, touch screen or computer keyboard.",
+        steps: [
+            "Click or tap the keys, or use your keyboard.",
+            "Change the octave and sound.",
+            "Play."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each key starts Web Audio oscillators at the equal-tempered frequency with a short attack and release." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/text-to-speech","/sound-level-meter"],
+    },
+    "/text-to-speech": {
+        toolName: "Text To Speech",
+        pagePath: "/text-to-speech",
+        what: "Read text aloud with your device's voices, with speed and pitch control.",
+        steps: [
+            "Type or paste text.",
+            "Choose a voice, speed and pitch.",
+            "Press Speak."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser's Speech Synthesis API reads the text sentence by sentence with the voices installed on your device." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/sound-level-meter","/hearing-test"],
+    },
+    "/sound-level-meter": {
+        toolName: "Sound Level Meter",
+        pagePath: "/sound-level-meter",
+        what: "Measure noise with your microphone and see the level in decibels.",
+        steps: [
+            "Press Start and allow the microphone.",
+            "Watch the level, minimum, average and maximum.",
+            "Adjust the calibration if you have a reference meter."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The microphone signal's RMS level in dBFS is shifted by a calibration offset to estimate sound pressure level." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/hearing-test","/guitar-tuner"],
+    },
+    "/hearing-test": {
+        toolName: "Hearing Test",
+        pagePath: "/hearing-test",
+        what: "Check which frequencies you can hear in each ear, using headphones.",
+        steps: [
+            "Put on headphones and set a comfortable volume.",
+            "Answer whether you hear each tone.",
+            "Read your results for both ears."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pure tones from 250 Hz to 15 kHz are played to one ear at a time, getting louder until you hear them." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/guitar-tuner","/drum-machine"],
+    },
+    "/guitar-tuner": {
+        toolName: "Guitar Tuner",
+        pagePath: "/guitar-tuner",
+        what: "Tune guitar, bass or ukulele with your microphone.",
+        steps: [
+            "Pick the tuning.",
+            "Press Start and play one string.",
+            "Tighten or loosen until the needle is centred."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Autocorrelation finds the pitch of the microphone signal and the nearest string's target note is shown in cents." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/drum-machine","/image-viewer"],
+    },
+    "/drum-machine": {
+        toolName: "Drum Machine",
+        pagePath: "/drum-machine",
+        what: "Program beats on a 16-step sequencer with synthesized drums.",
+        steps: [
+            "Click steps to turn drums on or off.",
+            "Set the tempo and swing.",
+            "Press Play."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Kick, snare, claps, hats and toms are synthesized with Web Audio oscillators and filtered noise, scheduled ahead for tight timing." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-viewer","/image-compare"],
+    },
+    "/image-viewer": {
+        toolName: "Image Viewer",
+        pagePath: "/image-viewer",
+        what: "View images with zoom, pan, rotate and flip, and browse several at once.",
+        steps: [
+            "Drop one or more images.",
+            "Zoom with the wheel, drag to pan.",
+            "Use the arrow keys to browse."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Images are shown from local object URLs; zoom, rotation and flipping are CSS transforms, so nothing is re-encoded." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-compare","/base64-to-image"],
+    },
+    "/image-compare": {
+        toolName: "Image Compare",
+        pagePath: "/image-compare",
+        what: "Compare two images with a slider, side by side, blinking or a difference map.",
+        steps: [
+            "Drop the before and after images.",
+            "Pick a comparison mode.",
+            "Drag the slider or read the difference score."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The difference map compares every pixel's colour and highlights changes in red, with the share of changed pixels." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/base64-to-image","/read-pdf-aloud"],
+    },
+    "/base64-to-image": {
+        toolName: "BASE64 To Image",
+        pagePath: "/base64-to-image",
+        what: "Paste a Base64 string or data URL to preview and download the image.",
+        steps: [
+            "Paste Base64 or a data: URL.",
+            "Check the preview and type.",
+            "Download the image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The Base64 is decoded in the browser and the file type is detected from its first bytes." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/read-pdf-aloud","/social-image-maker"],
+    },
+    "/read-pdf-aloud": {
+        toolName: "Read PDF Aloud",
+        pagePath: "/read-pdf-aloud",
+        what: "Listen to a PDF read aloud with the current paragraph highlighted.",
+        steps: [
+            "Choose a text-based PDF.",
+            "Pick a voice and speed.",
+            "Press Play, or click a paragraph to start there."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "pdf.js extracts the text into paragraphs and the browser's speech synthesis reads them one after another." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/social-image-maker","/quote-card-maker"],
+    },
+    "/link-in-bio-builder": {
+        toolName: "Link In Bio Builder",
+        pagePath: "/link-in-bio-builder",
+        what: "Build a simple link-in-bio page as a single HTML file you can host anywhere.",
+        steps: [
+            "Enter your name, bio and links.",
+            "Pick the theme and accent.",
+            "Press Run and save the HTML as index.html."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A self-contained HTML page with your links is generated; host it on GitHub Pages, Netlify or any static host." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: [],
+    },
+    "/exif-editor": {
+        toolName: "EXIF Editor",
+        pagePath: "/exif-editor",
+        what: "Edit the description, artist, copyright and dates stored in a JPG photo.",
+        steps: [
+            "Choose a JPG photo.",
+            "Fill in the fields to change; type - to clear one.",
+            "Download the edited photo."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A new EXIF block is written into the JPG without re-encoding the image. GPS and other camera data are dropped; camera make, model and orientation are kept unless you remove them." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: [],
+    },
     "/pdf-to-png": {
         toolName: "PDF To PNG",
         pagePath: "/pdf-to-png",

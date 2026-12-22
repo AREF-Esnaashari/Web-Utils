@@ -1,15 +1,13 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { invoiceGenerator } from "@/lib/tools/business";
+import { LineItemDocumentTool } from "@/components/tool-kit/line-item-document";
 
 export function InvoiceGeneratorPage() {
     return (
-        <FormTool
+        <LineItemDocumentTool
+            kind="invoice"
             name="Invoice Generator"
-            description="Invoice Generator handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Name / title","type":"text","placeholder":"Acme"},{"id":"b","label":"Amount or details","type":"text","placeholder":"100"},{"id":"c","label":"Notes","type":"text"}]}
-            calculate={(fields) => invoiceGenerator(fields)}
+            description="Create a professional invoice with your details, client, line items, discount and tax, ready to print or download as PDF. Nothing is uploaded."
         />
     );
 }

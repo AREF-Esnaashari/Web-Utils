@@ -955,6 +955,34 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **HEIC To JPG** (/heic-to-jpg): Convert iPhone HEIC photos to JPG. Processing stays in the browser.
 - **HEIC To PNG** (/heic-to-png): Convert HEIC photos to lossless PNG. Processing stays in the browser.
 - **HEIC To WEBP** (/heic-to-webp): Convert HEIC photos to WebP. Processing stays in the browser.
+- **Social Image Maker** (/social-image-maker): Design Open Graph, Instagram, X, LinkedIn and YouTube images with a headline and brand. Processing stays in the browser.
+- **Quote Card Maker** (/quote-card-maker): Turn a quote into a shareable image card with the author's name. Processing stays in the browser.
+- **Business Card Maker** (/business-card-maker): Design a print-ready business card at 300 DPI. Processing stays in the browser.
+- **Text Favicon** (/text-favicon): Make a favicon from letters or an emoji, as PNG and favicon.ico. Processing stays in the browser.
+- **Placeholder Image Generator** (/placeholder-image-generator): Create placeholder images of any size as PNG, JPG or SVG. Processing stays in the browser.
+- **Invoice Generator** (/invoice-generator): Create a professional invoice with line items, discount and tax, ready to print or download. Processing stays in the browser.
+- **Label Sheet Printer** (/label-sheet-printer): Print address labels on Avery sheets as a ready-to-print PDF. Processing stays in the browser.
+- **Gantt Chart Maker** (/gantt-chart-maker): Type tasks with dates and durations and get a Gantt chart as SVG or PNG. Processing stays in the browser.
+- **Browser Fingerprint Viewer** (/browser-fingerprint-viewer): See what your browser reveals to every website it visits. Processing stays in the browser.
+- **Pixel Art Editor** (/pixel-art-editor): Draw pixel art on a grid with pen, fill and eyedropper, and export a crisp PNG. Processing stays in the browser.
+- **Font Preview** (/font-preview): Preview text in installed fonts or font files you load, at several sizes. Processing stays in the browser.
+- **Font Pairing** (/font-pairing): Try heading and body font combinations with a type scale and copy the CSS. Processing stays in the browser.
+- **Word Cloud Generator** (/word-cloud-generator): Turn text into a word cloud where frequent words are bigger. Processing stays in the browser.
+- **Typing Speed Test** (/typing-speed-test): Measure your typing speed in words per minute and your accuracy. Processing stays in the browser.
+- **Rich Text To Markdown** (/rich-text-to-markdown): Paste formatted text from Docs, Word or the web and get clean Markdown. Processing stays in the browser.
+- **CSS Playground** (/css-playground): Write HTML and CSS and see the result live in a sandboxed preview. Processing stays in the browser.
+- **Virtual Piano** (/virtual-piano): Play the piano with your mouse, touch screen or computer keyboard. Processing stays in the browser.
+- **Text To Speech** (/text-to-speech): Read text aloud with your device's voices, with speed and pitch control. Processing stays in the browser.
+- **Sound Level Meter** (/sound-level-meter): Measure noise with your microphone and see the level in decibels. Processing stays in the browser.
+- **Hearing Test** (/hearing-test): Check which frequencies you can hear in each ear, using headphones. Processing stays in the browser.
+- **Guitar Tuner** (/guitar-tuner): Tune guitar, bass or ukulele with your microphone. Processing stays in the browser.
+- **Drum Machine** (/drum-machine): Program beats on a 16-step sequencer with synthesized drums. Processing stays in the browser.
+- **Image Viewer** (/image-viewer): View images with zoom, pan, rotate and flip, and browse several at once. Processing stays in the browser.
+- **Image Compare** (/image-compare): Compare two images with a slider, side by side, blinking or a difference map. Processing stays in the browser.
+- **BASE64 To Image** (/base64-to-image): Paste a Base64 string or data URL to preview and download the image. Processing stays in the browser.
+- **Read PDF Aloud** (/read-pdf-aloud): Listen to a PDF read aloud with the current paragraph highlighted. Processing stays in the browser.
+- **Link In Bio Builder** (/link-in-bio-builder): Build a simple link-in-bio page as a single HTML file you can host anywhere. Processing stays in the browser.
+- **EXIF Editor** (/exif-editor): Edit the description, artist, copyright and dates stored in a JPG photo. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.

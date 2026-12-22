@@ -1,16 +1,16 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { placeholderImageGenerator } from "@/lib/tools/image";
+import { CanvasGeneratorTool, type GeneratorField } from "@/components/tool-kit/canvas-generator-tool";
+
+const FIELDS: GeneratorField[] = [
+    { id: "width", label: "Width (px)", defaultValue: "1200", kind: "number" },
+    { id: "height", label: "Height (px)", defaultValue: "630", kind: "number" },
+    { id: "label", label: "Label (blank = size)", defaultValue: "" },
+    { id: "color1", label: "Background", defaultValue: "#cbd5e1", kind: "color" },
+    { id: "textColor", label: "Text colour", defaultValue: "#475569", kind: "color" },
+    { id: "cross", label: "Diagonal lines", defaultValue: "no", kind: "select", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
+];
 
 export function PlaceholderImageGeneratorPage() {
-    return (
-        <FileTool
-            name="Placeholder Image Generator"
-            description="Placeholder Image Generator edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => placeholderImageGenerator(files, fields, text)}
-        />
-    );
+    return <CanvasGeneratorTool name="Placeholder Image Generator" description="Create placeholder images of any size as PNG, JPG or SVG." design="placeholderImage" fields={FIELDS} fileName="placeholder" extras={["jpg", "svg"]} />;
 }
