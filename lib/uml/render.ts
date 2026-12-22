@@ -25,9 +25,6 @@ export async function renderUml(source: string, dark: boolean): Promise<UmlDiagr
         // click handlers and scripts.
         securityLevel: "strict",
         theme: dark ? "dark" : "default",
-        // Plain SVG text instead of HTML <foreignObject> labels, so the result
-        // renders as an <img> and can be drawn onto a canvas for PNG export.
-        htmlLabels: false,
         // System fonts: an SVG shown as an image can't use the page's web fonts,
         // and text is measured with this font while laying out the diagram.
         fontFamily: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif",

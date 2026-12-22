@@ -40,7 +40,7 @@ export async function compileReactSource(source: string): Promise<string> {
     const result = babel.transform(source, {
         filename: "Component.tsx",
         presets: [
-            ["typescript", { isTSX: true, allExtensions: true, onlyRemoveTypeImports: false }],
+            ["typescript", { onlyRemoveTypeImports: false }],
             ["react", { runtime: "automatic" }],
         ],
         sourceType: "module",

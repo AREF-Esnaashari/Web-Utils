@@ -20,7 +20,7 @@ import {
     FileCode2
 } from "lucide-react";
 import { ContainerProps } from '@/lib/constants/formats';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import {
     DropdownMenu,
     DropdownMenuContent,
