@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/receipt-generator",
     title: "Receipt Generator",
-    description: "Receipt Generator runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Make a payment receipt with items, tax, amount paid, payment method and balance due. Print, PDF or download. Free and private.",
     keywords: [
         "receipt generator",
         "receipt",
@@ -20,10 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Receipt Generator",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Itemized payment receipt",
+        "Amount paid, change given and balance due",
+        "Payment method and invoice reference",
+        "Print or save as PDF, HTML and CSV download",
+        "Runs entirely in your browser, nothing uploaded",
         "Free, no signup",
     ],
 };
