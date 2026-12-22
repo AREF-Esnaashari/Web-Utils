@@ -924,6 +924,37 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Image To SVG Tracer** (/image-to-svg-tracer): Convert logos, icons and pixel art into SVG vector files. Processing stays in the browser.
 - **Signature Extractor** (/signature-extractor): Turn a photo of a signature into a clean transparent PNG. Processing stays in the browser.
 - **Screenshot Studio** (/screenshot-studio): Make screenshots look polished with a gradient background, padding, rounded corners and shadow. Processing stays in the browser.
+- **PDF To PNG** (/pdf-to-png): Convert PDF pages to PNG images. Processing stays in the browser.
+- **PDF To JPG** (/pdf-to-jpg): Convert PDF pages to JPG images. Processing stays in the browser.
+- **PDF To WEBP** (/pdf-to-webp): Convert PDF pages to WebP images. Processing stays in the browser.
+- **PDF To Images** (/pdf-to-images): Turn every PDF page into PNG, JPG or WebP images. Processing stays in the browser.
+- **PDF To Long Image** (/pdf-to-long-image): Stack PDF pages into one tall image. Processing stays in the browser.
+- **Rasterize PDF** (/rasterize-pdf): Flatten a PDF so every page becomes an image. Processing stays in the browser.
+- **PDF Scan Effect** (/pdf-scan-effect): Make a PDF look like it was printed and scanned. Processing stays in the browser.
+- **PDF To Markdown** (/pdf-to-markdown): Convert PDF text to Markdown with headings and lists. Processing stays in the browser.
+- **PDF To HTML** (/pdf-to-html): Convert a PDF to clean, semantic HTML. Processing stays in the browser.
+- **PDF To CSV** (/pdf-to-csv): Extract tables from a PDF into a CSV file. Processing stays in the browser.
+- **PDF Table Extractor** (/pdf-table-extractor): Pull tables out of PDFs as CSV for Excel or Sheets. Processing stays in the browser.
+- **PDF To EPUB** (/pdf-to-epub): Convert a text PDF into a reflowable EPUB e-book. Processing stays in the browser.
+- **PDF To DOCX** (/pdf-to-docx): Convert PDF text to an editable Word document. Processing stays in the browser.
+- **PDF To PPTX** (/pdf-to-pptx): Turn PDF pages into PowerPoint slides. Processing stays in the browser.
+- **Redact PDF** (/redact-pdf): Permanently black out words, emails and phone numbers in a PDF. Processing stays in the browser.
+- **Protect PDF** (/protect-pdf): Add a password to a PDF with AES encryption. Processing stays in the browser.
+- **Unlock PDF** (/unlock-pdf): Remove the password from a PDF you can open. Processing stays in the browser.
+- **Change PDF Password** (/change-pdf-password): Change or remove the password of a PDF. Processing stays in the browser.
+- **Restrict PDF Permissions** (/restrict-pdf-permissions): Block printing, copying or editing of a PDF while keeping it open to read. Processing stays in the browser.
+- **Sign PDF** (/sign-pdf): Place your signature image on a PDF. Processing stays in the browser.
+- **PDF Letterhead Overlay** (/pdf-letterhead-overlay): Put your letterhead PDF behind every page of a document. Processing stays in the browser.
+- **PDF Bookmarks Editor** (/pdf-bookmarks-editor): Add a bookmark outline to a PDF. Processing stays in the browser.
+- **Split PDF By Bookmarks** (/split-pdf-by-bookmarks): Split a PDF into one file per top-level bookmark. Processing stays in the browser.
+- **PDF Page Organizer** (/pdf-page-organizer): Reorder, rotate and delete PDF pages in one step. Processing stays in the browser.
+- **HTML To PDF** (/html-to-pdf): Convert an HTML file to a PDF using your browser's layout. Processing stays in the browser.
+- **DOCX To PDF** (/docx-to-pdf): Convert Word documents to PDF in your browser. Processing stays in the browser.
+- **PPTX To PDF** (/pptx-to-pdf): Convert PowerPoint slide text into a PDF handout. Processing stays in the browser.
+- **HEIC To PDF** (/heic-to-pdf): Combine iPhone HEIC photos into a PDF. Processing stays in the browser.
+- **HEIC To JPG** (/heic-to-jpg): Convert iPhone HEIC photos to JPG. Processing stays in the browser.
+- **HEIC To PNG** (/heic-to-png): Convert HEIC photos to lossless PNG. Processing stays in the browser.
+- **HEIC To WEBP** (/heic-to-webp): Convert HEIC photos to WebP. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.

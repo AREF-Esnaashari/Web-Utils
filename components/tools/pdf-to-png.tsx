@@ -1,16 +1,50 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { pdfToPng } from "@/lib/tools/pdf";
+import { FileTool, type FileToolField } from "@/components/tool-kit/file-tool";
+
+const FIELDS: FileToolField[] = [
+    {
+        "id": "dpi",
+        "label": "Resolution",
+        "type": "select",
+        "defaultValue": "150",
+        "options": [
+            {
+                "value": "72",
+                "label": "72 DPI (screen)"
+            },
+            {
+                "value": "150",
+                "label": "150 DPI"
+            },
+            {
+                "value": "200",
+                "label": "200 DPI"
+            },
+            {
+                "value": "300",
+                "label": "300 DPI (print)"
+            }
+        ]
+    },
+    {
+        "id": "pages",
+        "label": "Pages (e.g. 1-3, 5; blank = all)",
+        "defaultValue": ""
+    },
+    {
+        "id": "password",
+        "label": "Password (if the PDF has one)",
+        "defaultValue": ""
+    }
+];
+
+async function runTool(files: File[], fields: Record<string, string>) {
+    const { pdfToPng } = await import("@/lib/pdf/render");
+    const inputs = await Promise.all(files.map(async (file) => ({ name: file.name, type: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })));
+    return pdfToPng(inputs, fields);
+}
 
 export function PdfToPngPage() {
-    return (
-        <FileTool
-            name="PDF To PNG"
-            description="PDF To PNG edits a PDF in this browser. The file never leaves the device."
-            accept="application/pdf,.pdf,image/*,.txt,.md,.csv,.html"
-            multiple={false}
-            runTool={(files, fields, text) => pdfToPng(files, fields, text)}
-        />
-    );
+    return <FileTool name="PDF To PNG" description="Convert PDF pages to PNG images." accept="application/pdf,.pdf" multiple={false} fields={FIELDS} runTool={runTool} />;
 }

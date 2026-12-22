@@ -29,6 +29,564 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/pdf-to-png": {
+        toolName: "PDF To PNG",
+        pagePath: "/pdf-to-png",
+        what: "Convert PDF pages to PNG images.",
+        steps: [
+            "Choose a PDF.",
+            "Pick the resolution and pages.",
+            "Download the images (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "pdf.js renders each page in the browser at the chosen DPI and the canvas is encoded as an image." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-jpg","/pdf-to-webp"],
+    },
+    "/pdf-to-jpg": {
+        toolName: "PDF To JPG",
+        pagePath: "/pdf-to-jpg",
+        what: "Convert PDF pages to JPG images.",
+        steps: [
+            "Choose a PDF.",
+            "Pick the resolution and pages.",
+            "Download the images (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "pdf.js renders each page in the browser at the chosen DPI and the canvas is encoded as an image." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-webp","/pdf-to-images"],
+    },
+    "/pdf-to-webp": {
+        toolName: "PDF To WEBP",
+        pagePath: "/pdf-to-webp",
+        what: "Convert PDF pages to WebP images.",
+        steps: [
+            "Choose a PDF.",
+            "Pick the resolution and pages.",
+            "Download the images (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "pdf.js renders each page in the browser at the chosen DPI and the canvas is encoded as an image." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-images","/pdf-to-long-image"],
+    },
+    "/pdf-to-images": {
+        toolName: "PDF To Images",
+        pagePath: "/pdf-to-images",
+        what: "Turn every PDF page into PNG, JPG or WebP images.",
+        steps: [
+            "Choose a PDF.",
+            "Pick the resolution and pages.",
+            "Download the images (a ZIP for more than 12)."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "pdf.js renders each page in the browser at the chosen DPI and the canvas is encoded as an image." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-long-image","/rasterize-pdf"],
+    },
+    "/pdf-to-long-image": {
+        toolName: "PDF To Long Image",
+        pagePath: "/pdf-to-long-image",
+        what: "Stack PDF pages into one tall image.",
+        steps: [
+            "Choose a PDF.",
+            "Pick the resolution and gap.",
+            "Download the long image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each page is rendered by pdf.js and drawn one below another on a single canvas." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/rasterize-pdf","/pdf-scan-effect"],
+    },
+    "/rasterize-pdf": {
+        toolName: "Rasterize PDF",
+        pagePath: "/rasterize-pdf",
+        what: "Flatten a PDF so every page becomes an image.",
+        steps: [
+            "Choose a PDF.",
+            "Pick the resolution.",
+            "Download the flattened PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pages are rendered to images with pdf.js and placed into a new PDF with pdf-lib, which removes selectable text, forms and layers." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-scan-effect","/pdf-to-markdown"],
+    },
+    "/pdf-scan-effect": {
+        toolName: "PDF Scan Effect",
+        pagePath: "/pdf-scan-effect",
+        what: "Make a PDF look like it was printed and scanned.",
+        steps: [
+            "Choose a PDF.",
+            "Set the tilt, noise and colour.",
+            "Download the scanned-look PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each rendered page is tilted slightly, toned like paper, softened and given film noise, then saved as a JPEG page." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-markdown","/pdf-to-html"],
+    },
+    "/pdf-to-markdown": {
+        toolName: "PDF To Markdown",
+        pagePath: "/pdf-to-markdown",
+        what: "Convert PDF text to Markdown with headings and lists.",
+        steps: [
+            "Choose a PDF.",
+            "Press Run.",
+            "Copy or download the Markdown."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "pdf.js reads positioned text; lines are grouped, larger or bold lines become headings, bullets become lists and paragraphs are rejoined." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-html","/pdf-to-csv"],
+    },
+    "/pdf-to-html": {
+        toolName: "PDF To HTML",
+        pagePath: "/pdf-to-html",
+        what: "Convert a PDF to clean, semantic HTML.",
+        steps: [
+            "Choose a PDF.",
+            "Press Run.",
+            "Download the HTML file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Text is grouped into headings, paragraphs and lists from font sizes and positions, and written as readable HTML." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-csv","/pdf-table-extractor"],
+    },
+    "/pdf-to-csv": {
+        toolName: "PDF To CSV",
+        pagePath: "/pdf-to-csv",
+        what: "Extract tables from a PDF into a CSV file.",
+        steps: [
+            "Choose a PDF with tables.",
+            "Pick the pages.",
+            "Download the CSV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Lines with several text runs are split into columns by clustering their x positions across the page." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-table-extractor","/pdf-to-epub"],
+    },
+    "/pdf-table-extractor": {
+        toolName: "PDF Table Extractor",
+        pagePath: "/pdf-table-extractor",
+        what: "Pull tables out of PDFs as CSV for Excel or Sheets.",
+        steps: [
+            "Choose a PDF.",
+            "Choose the pages with tables.",
+            "Download the CSV."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Text positions from pdf.js are grouped into rows by baseline and into columns by shared left edges." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-epub","/pdf-to-docx"],
+    },
+    "/pdf-to-epub": {
+        toolName: "PDF To EPUB",
+        pagePath: "/pdf-to-epub",
+        what: "Convert a text PDF into a reflowable EPUB e-book.",
+        steps: [
+            "Choose a text-based PDF.",
+            "Set the title.",
+            "Download the EPUB."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Headings split the text into chapters, which are written as XHTML files in an EPUB 3 package with a table of contents." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-docx","/pdf-to-pptx"],
+    },
+    "/pdf-to-docx": {
+        toolName: "PDF To DOCX",
+        pagePath: "/pdf-to-docx",
+        what: "Convert PDF text to an editable Word document.",
+        steps: [
+            "Choose a text-based PDF.",
+            "Press Run.",
+            "Open the DOCX in Word, LibreOffice or Google Docs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Headings, paragraphs and list items are detected from the PDF text and written as a Word document with heading styles." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-pptx","/redact-pdf"],
+    },
+    "/pdf-to-pptx": {
+        toolName: "PDF To PPTX",
+        pagePath: "/pdf-to-pptx",
+        what: "Turn PDF pages into PowerPoint slides.",
+        steps: [
+            "Choose a PDF.",
+            "Pick the resolution.",
+            "Download the PPTX."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each page is rendered to an image and placed as a full-slide picture in a new PowerPoint file sized to the page." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/redact-pdf","/pdf-to-png"],
+    },
+    "/redact-pdf": {
+        toolName: "Redact PDF",
+        pagePath: "/redact-pdf",
+        what: "Permanently black out words, emails and phone numbers in a PDF.",
+        steps: [
+            "Choose a PDF.",
+            "List the words, and turn on email or phone redaction.",
+            "Download the redacted PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Matches are located in the PDF text, every page is rendered to an image with black boxes over them, and the image pages replace the originals so no hidden text remains." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-to-png","/pdf-to-jpg"],
+    },
+    "/protect-pdf": {
+        toolName: "Protect PDF",
+        pagePath: "/protect-pdf",
+        what: "Add a password to a PDF with AES encryption.",
+        steps: [
+            "Choose a PDF.",
+            "Type a password twice and choose the permissions.",
+            "Download the protected PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The file is encrypted with the PDF standard security handler (AES-128, revision 4) in the browser; the password never leaves this device." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/sign-pdf","/pdf-letterhead-overlay"],
+    },
+    "/unlock-pdf": {
+        toolName: "Unlock PDF",
+        pagePath: "/unlock-pdf",
+        what: "Remove the password from a PDF you can open.",
+        steps: [
+            "Choose the protected PDF.",
+            "Enter its password.",
+            "Download the unlocked copy."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The password unlocks the file key, every string and stream is decrypted and the file is saved without encryption. Files with compressed object streams are rebuilt as images." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-letterhead-overlay","/pdf-bookmarks-editor"],
+    },
+    "/change-pdf-password": {
+        toolName: "Change PDF Password",
+        pagePath: "/change-pdf-password",
+        what: "Change or remove the password of a PDF.",
+        steps: [
+            "Choose the PDF.",
+            "Enter the current and new passwords.",
+            "Download the updated PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The file is decrypted with the current password and encrypted again with the new one using AES-128." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-bookmarks-editor","/split-pdf-by-bookmarks"],
+    },
+    "/restrict-pdf-permissions": {
+        toolName: "Restrict PDF Permissions",
+        pagePath: "/restrict-pdf-permissions",
+        what: "Block printing, copying or editing of a PDF while keeping it open to read.",
+        steps: [
+            "Choose a PDF.",
+            "Set an owner password and choose what to block.",
+            "Download the restricted PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The PDF is encrypted with an empty open password and permission flags; compliant viewers enforce the limits." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/split-pdf-by-bookmarks","/pdf-page-organizer"],
+    },
+    "/sign-pdf": {
+        toolName: "Sign PDF",
+        pagePath: "/sign-pdf",
+        what: "Place your signature image on a PDF.",
+        steps: [
+            "Choose the PDF and your signature image (PNG or JPG).",
+            "Pick the page and position.",
+            "Download the signed PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The signature image is embedded and drawn on the chosen pages with pdf-lib, with an optional name and date line." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pdf-page-organizer","/html-to-pdf"],
+    },
+    "/pdf-letterhead-overlay": {
+        toolName: "PDF Letterhead Overlay",
+        pagePath: "/pdf-letterhead-overlay",
+        what: "Put your letterhead PDF behind every page of a document.",
+        steps: [
+            "Choose the document, then the letterhead PDF.",
+            "Pick the pages and layer.",
+            "Download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The letterhead's first page (and second page for later pages, if it has one) is embedded as a form XObject and drawn under each page's content." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/html-to-pdf","/docx-to-pdf"],
+    },
+    "/pdf-bookmarks-editor": {
+        toolName: "PDF Bookmarks Editor",
+        pagePath: "/pdf-bookmarks-editor",
+        what: "Add a bookmark outline to a PDF.",
+        steps: [
+            "Choose a PDF.",
+            "Write one bookmark per line, e.g. Chapter 1 | 3.",
+            "Download the bookmarked PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The lines are parsed into a nested outline and written as the PDF's /Outlines tree, with the viewer set to show bookmarks." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/docx-to-pdf","/pptx-to-pdf"],
+    },
+    "/split-pdf-by-bookmarks": {
+        toolName: "Split PDF By Bookmarks",
+        pagePath: "/split-pdf-by-bookmarks",
+        what: "Split a PDF into one file per top-level bookmark.",
+        steps: [
+            "Choose a PDF that has bookmarks.",
+            "Press Run.",
+            "Download the chapter PDFs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "pdf.js resolves each top-level bookmark to its page, and pdf-lib copies the pages between bookmarks into separate files." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pptx-to-pdf","/heic-to-pdf"],
+    },
+    "/pdf-page-organizer": {
+        toolName: "PDF Page Organizer",
+        pagePath: "/pdf-page-organizer",
+        what: "Reorder, rotate and delete PDF pages in one step.",
+        steps: [
+            "Choose a PDF.",
+            "List the pages in the new order; add r, l or u to rotate and x to delete.",
+            "Download the organised PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pages are copied in the order given, rotated by 90° (r), -90° (l) or 180° (u); pages not listed are dropped." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/heic-to-pdf","/protect-pdf"],
+    },
+    "/html-to-pdf": {
+        toolName: "HTML To PDF",
+        pagePath: "/html-to-pdf",
+        what: "Convert an HTML file to a PDF using your browser's layout.",
+        steps: [
+            "Choose an .html file.",
+            "Pick paper size, orientation and margin.",
+            "Download the PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The HTML (with scripts removed) is laid out off-screen by the browser, captured as an image and cut into PDF pages." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/protect-pdf","/unlock-pdf"],
+    },
+    "/docx-to-pdf": {
+        toolName: "DOCX To PDF",
+        pagePath: "/docx-to-pdf",
+        what: "Convert Word documents to PDF in your browser.",
+        steps: [
+            "Choose a .docx file.",
+            "Pick paper size and margins.",
+            "Download the PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The document's headings, paragraphs, lists and tables are converted to HTML, laid out by the browser and paged into a PDF." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/unlock-pdf","/change-pdf-password"],
+    },
+    "/pptx-to-pdf": {
+        toolName: "PPTX To PDF",
+        pagePath: "/pptx-to-pdf",
+        what: "Convert PowerPoint slide text into a PDF handout.",
+        steps: [
+            "Choose a .pptx file.",
+            "Pick the paper size.",
+            "Download the PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each slide's title and text are read from the PPTX XML and laid out as one landscape page per slide." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/change-pdf-password","/restrict-pdf-permissions"],
+    },
+    "/heic-to-pdf": {
+        toolName: "HEIC To PDF",
+        pagePath: "/heic-to-pdf",
+        what: "Combine iPhone HEIC photos into a PDF.",
+        steps: [
+            "Choose HEIC photos.",
+            "Pick the page size.",
+            "Download the PDF."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser's own HEIC decoder reads each photo, which is embedded as a JPEG page. This needs Safari, or Chrome or Edge on a device with HEVC support." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/restrict-pdf-permissions","/sign-pdf"],
+    },
+    "/heic-to-jpg": {
+        toolName: "HEIC To JPG",
+        pagePath: "/heic-to-jpg",
+        what: "Convert iPhone HEIC photos to JPG.",
+        steps: [
+            "Choose HEIC photos.",
+            "Set the quality.",
+            "Download the JPGs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser's built-in HEIC decoder reads the photo and the canvas encodes JPG. Works in Safari, and in Chrome or Edge with HEVC support." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/heic-to-png","/heic-to-webp"],
+    },
+    "/heic-to-png": {
+        toolName: "HEIC To PNG",
+        pagePath: "/heic-to-png",
+        what: "Convert HEIC photos to lossless PNG.",
+        steps: [
+            "Choose HEIC photos.",
+            "Press Run.",
+            "Download the PNGs."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the HEIC image and saves it as PNG. Works in Safari, and in Chrome or Edge with HEVC support." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/heic-to-webp","/heic-to-jpg"],
+    },
+    "/heic-to-webp": {
+        toolName: "HEIC To WEBP",
+        pagePath: "/heic-to-webp",
+        what: "Convert HEIC photos to WebP.",
+        steps: [
+            "Choose HEIC photos.",
+            "Set the quality.",
+            "Download the WebP files."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the HEIC image and encodes WebP. Works in Safari, and in Chrome or Edge with HEVC support." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/heic-to-jpg","/heic-to-png"],
+    },
     "/stitch-screenshots-vertical": {
         toolName: "Stitch Screenshots Vertical",
         pagePath: "/stitch-screenshots-vertical",
