@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/reverse-lines",
     title: "Reverse Lines",
-    description: "Reverse Lines runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Flip the order of lines so the last line comes first, optionally reversing each line's characters too. Free, private and runs in your browser with no signup.",
     keywords: [
         "reverse lines",
         "reverse",
@@ -20,10 +20,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Reverse Lines",
+        "Reverse line order instantly",
+        "Optionally mirror characters in each line",
+        "Emoji-safe character reversal",
+        "Live output with copy and download",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Text never leaves your device",
         "Free, no signup",
     ],
 };
