@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - if: github.event.action != 'closed'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Record the pull request
         run: |
@@ -38,7 +38,7 @@ jobs:
           echo "${{ github.event.action }}" > meta/action
 
       - if: github.event.action != 'closed'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -48,7 +48,7 @@ jobs:
 
       - if: github.event.action != 'closed'
         name: Cache Next.js build
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ github.workspace }}/.next/cache
           key: ${{ runner.os }}-nextjs-preview-${{ hashFiles('**/package-lock.json') }}-${{ hashFiles('**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx') }}
@@ -70,7 +70,7 @@ jobs:
           rm -f out/sitemap.xml out/robots.txt
           mv out meta/site
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: preview
           path: meta
