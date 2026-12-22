@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/uppercase",
-    title: "Uppercase",
-    description: "Uppercase runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "Uppercase Converter",
+    description: "Convert text to UPPERCASE instantly, with full Unicode support, copy and .txt download. Free, private and runs entirely in your browser.",
     keywords: [
         "uppercase",
         "text utility",
@@ -18,11 +18,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Uppercase",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Convert any text to UPPERCASE as you type",
+        "Live output while you type, with copy and .txt download",
+        "Unicode aware: accents, ß, Greek and Cyrillic convert correctly",
+        "Runs entirely in your browser; text never leaves your device",
     ],
 };
 

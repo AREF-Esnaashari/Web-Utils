@@ -1,14 +1,15 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { uppercase } from "@/lib/tools/text";
+import { CaseTool } from "@/components/tool-kit/case-tool";
 
 export function UppercasePage() {
     return (
-        <TextTool
+        <CaseTool
             name="Uppercase"
-            description="Uppercase transforms pasted text on this device."
-            transform={(text, fields) => uppercase(text, fields)}
+            description="Convert text to UPPERCASE instantly, with full Unicode support, copy and .txt download."
+            mode="upper"
+            filename="uppercase.txt"
+            placeholder="Type or paste text to convert to UPPERCASE"
         />
     );
 }
