@@ -1,15 +1,13 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { proformaInvoice } from "@/lib/tools/business";
+import { LineItemDocumentTool } from "@/components/tool-kit/line-item-document";
 
 export function ProformaInvoicePage() {
     return (
-        <FormTool
+        <LineItemDocumentTool
+            kind="proforma"
             name="Proforma Invoice"
-            description="Proforma Invoice handles the business calculation or document locally."
-            fields={[{"id":"a","label":"Name / title","type":"text","placeholder":"Acme"},{"id":"b","label":"Amount or details","type":"text","placeholder":"100"},{"id":"c","label":"Notes","type":"text"}]}
-            calculate={(fields) => proformaInvoice(fields)}
+            description="Prepare a proforma invoice with seller, buyer, ship-to, items, tax and shipping as an estimate before a final invoice, ready to print or download. Nothing is uploaded."
         />
     );
 }

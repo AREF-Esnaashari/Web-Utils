@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/proforma-invoice",
     title: "Proforma Invoice",
-    description: "Proforma Invoice runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Prepare a proforma invoice with seller, buyer, items, tax, shipping and validity date. Print, PDF or download. Free and private.",
     keywords: [
         "proforma invoice",
         "proforma",
@@ -20,10 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Proforma Invoice",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Seller, buyer and ship-to details",
+        "Valid-until date and order reference",
+        "Estimated total with discount, tax and shipping",
+        "Clear not-a-tax-invoice notice",
+        "Print or save as PDF, HTML and CSV download",
         "Free, no signup",
     ],
 };
