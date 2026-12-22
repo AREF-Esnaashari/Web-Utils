@@ -1,16 +1,10 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { bpmDetector } from "@/lib/tools/audio";
+import { AudioTool, type AudioControl } from "@/components/tool-kit/audio-tool";
+import { bpmReport } from "@/lib/audio/dsp";
+
+const CONTROLS: AudioControl[] = [];
 
 export function BpmDetectorPage() {
-    return (
-        <FileTool
-            name="Bpm Detector"
-            description="Bpm Detector works with audio or video in this browser."
-            accept="audio/*,video/*"
-            multiple={false}
-            runTool={(files, fields, text) => bpmDetector(files, fields, text)}
-        />
-    );
+    return <AudioTool name="BPM Detector" description="Detect the tempo (BPM) of a song." controls={CONTROLS} mode="report" report={bpmReport} />;
 }

@@ -29,6 +29,507 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/reverse-audio": {
+        toolName: "Reverse Audio",
+        pagePath: "/reverse-audio",
+        what: "Play any audio file backwards.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Every channel's samples are reversed, so the file plays from end to start." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/normalize-audio","/audio-volume"],
+    },
+    "/normalize-audio": {
+        toolName: "Normalize Audio",
+        pagePath: "/normalize-audio",
+        what: "Raise or lower audio so its loudest peak hits a target level.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Every sample is scaled by the same amount so the highest peak reaches the target; the dynamics stay the same." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-volume","/volume-booster"],
+    },
+    "/audio-volume": {
+        toolName: "Audio Volume",
+        pagePath: "/audio-volume",
+        what: "Make audio louder or quieter by a set number of decibels.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Samples are multiplied by the gain; with limiting on, peaks above 90% are rounded off smoothly instead of clipping." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/volume-booster","/audio-fade"],
+    },
+    "/volume-booster": {
+        toolName: "Volume Booster",
+        pagePath: "/volume-booster",
+        what: "Boost quiet audio without harsh clipping.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The audio is amplified and peaks are soft-limited so loud parts don't distort." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-fade","/audio-trimmer"],
+    },
+    "/audio-fade": {
+        toolName: "Audio Fade",
+        pagePath: "/audio-fade",
+        what: "Add fade-in and fade-out to the start and end of audio.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The level ramps from silence over the fade-in and back to silence over the fade-out." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-trimmer","/ringtone-maker"],
+    },
+    "/audio-trimmer": {
+        toolName: "Audio Trimmer",
+        pagePath: "/audio-trimmer",
+        what: "Cut audio to a start and end time.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Only the samples between the start and end times are kept; nothing is re-encoded until you download." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/ringtone-maker","/remove-silence"],
+    },
+    "/ringtone-maker": {
+        toolName: "Ringtone Maker",
+        pagePath: "/ringtone-maker",
+        what: "Cut a 30-second ringtone from any song with a fade-out.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The chosen section is cut out with a short fade-in and a fade-out at the end; download MP3 for phones." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/remove-silence","/audio-speed-changer"],
+    },
+    "/remove-silence": {
+        toolName: "Remove Silence",
+        pagePath: "/remove-silence",
+        what: "Cut silent gaps out of recordings, podcasts and voice notes.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The audio is measured in 10 ms windows; gaps quieter than the threshold and longer than the minimum are removed, leaving a little silence for natural pacing." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-speed-changer","/slowed-reverb-maker"],
+    },
+    "/audio-speed-changer": {
+        toolName: "Audio Speed Changer",
+        pagePath: "/audio-speed-changer",
+        what: "Speed up or slow down audio (pitch changes with speed).",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Audio is resampled, so playing it faster also raises the pitch, like a record player." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/slowed-reverb-maker","/nightcore-maker"],
+    },
+    "/slowed-reverb-maker": {
+        toolName: "Slowed Reverb Maker",
+        pagePath: "/slowed-reverb-maker",
+        what: "Make slowed + reverb versions of songs.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The song is slowed by resampling, then a Freeverb-style reverb (comb and all-pass filters) adds the dreamy space." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/nightcore-maker","/8d-audio-converter"],
+    },
+    "/nightcore-maker": {
+        toolName: "Nightcore Maker",
+        pagePath: "/nightcore-maker",
+        what: "Make nightcore versions: faster and higher-pitched.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Resampling speeds the song up and raises its pitch together, the classic nightcore sound." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/8d-audio-converter","/audio-equalizer"],
+    },
+    "/8d-audio-converter": {
+        toolName: "8D Audio Converter",
+        pagePath: "/8d-audio-converter",
+        what: "Turn songs into 8D audio that circles around your head.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The audio is mixed to mono and panned left-right with a slow sine wave using constant-power panning. Use headphones." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-equalizer","/vocal-remover"],
+    },
+    "/audio-equalizer": {
+        toolName: "Audio Equalizer",
+        pagePath: "/audio-equalizer",
+        what: "Boost or cut bass, mids and treble.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Three biquad filters from the RBJ cookbook (low shelf, peaking, high shelf) shape the tone." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/vocal-remover","/voice-changer"],
+    },
+    "/vocal-remover": {
+        toolName: "Vocal Remover",
+        pagePath: "/vocal-remover",
+        what: "Remove centre-panned vocals to make a karaoke track.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Vocals are usually mixed in the centre, so subtracting the right channel from the left cancels them. Low frequencies are added back so the bass survives. Needs a stereo file." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/voice-changer","/audio-to-wav"],
+    },
+    "/voice-changer": {
+        toolName: "Voice Changer",
+        pagePath: "/voice-changer",
+        what: "Change your voice: chipmunk, deep, robot, telephone, echo or cave.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each preset is a classic effect: resampling for pitch, ring modulation for robot, band-pass filtering for telephone, and delay or reverb for echo and cave." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-to-wav","/audio-to-mp3"],
+    },
+    "/audio-to-wav": {
+        toolName: "Audio To WAV",
+        pagePath: "/audio-to-wav",
+        what: "Convert MP3, M4A, OGG, FLAC and other audio to WAV.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the file and writes it as uncompressed 16-bit PCM WAV." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-to-mp3","/flac-to-mp3"],
+    },
+    "/audio-to-mp3": {
+        toolName: "Audio To MP3",
+        pagePath: "/audio-to-mp3",
+        what: "Convert WAV, M4A, OGG, FLAC and other audio to MP3.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the file and a JavaScript LAME encoder (in a worker) creates the MP3." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/flac-to-mp3","/audio-inspector"],
+    },
+    "/flac-to-mp3": {
+        toolName: "FLAC To MP3",
+        pagePath: "/flac-to-mp3",
+        what: "Convert lossless FLAC files to MP3.",
+        steps: [
+            "Choose an audio file.",
+            "Adjust the settings and press Apply.",
+            "Preview the result and download WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the FLAC file and a JavaScript LAME encoder creates the MP3 at the bitrate you choose." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/audio-inspector","/loudness-meter"],
+    },
+    "/audio-inspector": {
+        toolName: "Audio Inspector",
+        pagePath: "/audio-inspector",
+        what: "See an audio file's duration, sample rate, channels, peak, RMS and loudness.",
+        steps: [
+            "Choose an audio file.",
+            "Read the report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The file is decoded locally and every sample is scanned for peak, RMS, clipping and integrated loudness." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/loudness-meter","/bpm-detector"],
+    },
+    "/loudness-meter": {
+        toolName: "Loudness Meter",
+        pagePath: "/loudness-meter",
+        what: "Measure integrated loudness (LUFS) and the gain needed for Spotify, Apple Music and broadcast.",
+        steps: [
+            "Choose an audio file.",
+            "Read the report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Loudness follows ITU-R BS.1770: K-weighting filters, 400 ms blocks and absolute and relative gating." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/bpm-detector","/tone-generator"],
+    },
+    "/bpm-detector": {
+        toolName: "BPM Detector",
+        pagePath: "/bpm-detector",
+        what: "Detect the tempo (BPM) of a song.",
+        steps: [
+            "Choose an audio file.",
+            "Read the report."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Low-frequency onsets are found from the energy envelope and autocorrelated to find the most regular beat between 70 and 180 BPM." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/tone-generator","/noise-generator"],
+    },
+    "/tone-generator": {
+        toolName: "Tone Generator",
+        pagePath: "/tone-generator",
+        what: "Generate sine, square, sawtooth and triangle tones at any frequency.",
+        steps: [
+            "Set the options.",
+            "Press Generate and listen.",
+            "Download as WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Samples are calculated directly from the waveform formula at 44.1 kHz, with 10 ms fades to avoid clicks." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/noise-generator","/binaural-beats"],
+    },
+    "/noise-generator": {
+        toolName: "Noise Generator",
+        pagePath: "/noise-generator",
+        what: "Generate white, pink or brown noise for focus, sleep or testing.",
+        steps: [
+            "Set the options.",
+            "Press Generate and listen.",
+            "Download as WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "White noise is random samples; pink noise filters it to fall 3 dB per octave and brown noise integrates it for a deeper rumble." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/binaural-beats","/frequency-sweep"],
+    },
+    "/binaural-beats": {
+        toolName: "Binaural Beats",
+        pagePath: "/binaural-beats",
+        what: "Generate binaural beats for focus, relaxation or sleep.",
+        steps: [
+            "Set the options.",
+            "Press Generate and listen.",
+            "Download as WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The left ear gets the carrier frequency and the right ear the carrier plus the beat; the brain hears the difference as a pulse. Use headphones." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/frequency-sweep","/dtmf-tone-generator"],
+    },
+    "/frequency-sweep": {
+        toolName: "Frequency Sweep",
+        pagePath: "/frequency-sweep",
+        what: "Generate a sine sweep (chirp) to test speakers and hearing.",
+        steps: [
+            "Set the options.",
+            "Press Generate and listen.",
+            "Download as WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The frequency rises continuously from start to end; a logarithmic sweep spends equal time in each octave." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/dtmf-tone-generator","/metronome"],
+    },
+    "/dtmf-tone-generator": {
+        toolName: "DTMF Tone Generator",
+        pagePath: "/dtmf-tone-generator",
+        what: "Generate telephone touch-tone (DTMF) sounds for any number.",
+        steps: [
+            "Set the options.",
+            "Press Generate and listen.",
+            "Download as WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each key is the sum of a low (697-941 Hz) and a high (1209-1633 Hz) tone, as defined by the DTMF standard." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/metronome","/speaker-test"],
+    },
+    "/metronome": {
+        toolName: "Metronome",
+        pagePath: "/metronome",
+        what: "Generate a metronome click track at any tempo and time signature.",
+        steps: [
+            "Set the options.",
+            "Press Generate and listen.",
+            "Download as WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Short decaying clicks are placed exactly on each beat; the first beat of each bar is higher-pitched. Loop playback keeps it going." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/speaker-test","/reverse-audio"],
+    },
+    "/speaker-test": {
+        toolName: "Speaker Test",
+        pagePath: "/speaker-test",
+        what: "Test your left and right speakers or headphones.",
+        steps: [
+            "Set the options.",
+            "Press Generate and listen.",
+            "Download as WAV or MP3."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A 440 Hz tone plays on the left channel only, then the right, then both, so you can check each speaker." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/reverse-audio","/normalize-audio"],
+    },
     "/webp-to-png": {
         toolName: "WebP To PNG",
         pagePath: "/webp-to-png",

@@ -1,12 +1,16 @@
 "use client";
 
-import { ComingSoonTool } from "@/components/tool-kit/coming-soon";
+import { AudioTool, type AudioControl } from "@/components/tool-kit/audio-tool";
+
+const CONTROLS: AudioControl[] = [
+    {
+        "id": "keepBass",
+        "label": "Keep bass and kick drum",
+        "defaultValue": "true",
+        "kind": "checkbox"
+    }
+];
 
 export function VocalRemoverPage() {
-    return (
-        <ComingSoonTool
-            name="Vocal Remover"
-            description="Vocal Remover works with audio or video in this browser."
-        />
-    );
+    return <AudioTool name="Vocal Remover" description="Remove centre-panned vocals to make a karaoke track." controls={CONTROLS} mode="process" op="vocals" />;
 }

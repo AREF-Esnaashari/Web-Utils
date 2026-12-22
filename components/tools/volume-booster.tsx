@@ -1,12 +1,25 @@
 "use client";
 
-import { ComingSoonTool } from "@/components/tool-kit/coming-soon";
+import { AudioTool, type AudioControl } from "@/components/tool-kit/audio-tool";
+
+const CONTROLS: AudioControl[] = [
+    {
+        "id": "db",
+        "label": "Boost (dB)",
+        "defaultValue": "9",
+        "kind": "range",
+        "min": 0,
+        "max": 30,
+        "step": 0.5
+    },
+    {
+        "id": "limit",
+        "label": "Soft-limit peaks",
+        "defaultValue": "true",
+        "kind": "checkbox"
+    }
+];
 
 export function VolumeBoosterPage() {
-    return (
-        <ComingSoonTool
-            name="Volume Booster"
-            description="Volume Booster works with audio or video in this browser."
-        />
-    );
+    return <AudioTool name="Volume Booster" description="Boost quiet audio without harsh clipping." controls={CONTROLS} mode="process" op="gain" />;
 }

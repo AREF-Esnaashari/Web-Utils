@@ -1,12 +1,9 @@
 "use client";
 
-import { ComingSoonTool } from "@/components/tool-kit/coming-soon";
+import { AudioTool, type AudioControl } from "@/components/tool-kit/audio-tool";
+
+const CONTROLS: AudioControl[] = [];
 
 export function ReverseAudioPage() {
-    return (
-        <ComingSoonTool
-            name="Reverse Audio"
-            description="Reverse Audio works with audio or video in this browser."
-        />
-    );
+    return <AudioTool name="Reverse Audio" description="Play any audio file backwards." controls={CONTROLS} mode="process" op="reverse" />;
 }

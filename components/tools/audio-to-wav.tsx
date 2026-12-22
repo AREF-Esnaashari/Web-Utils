@@ -1,12 +1,9 @@
 "use client";
 
-import { ComingSoonTool } from "@/components/tool-kit/coming-soon";
+import { AudioTool, type AudioControl } from "@/components/tool-kit/audio-tool";
+
+const CONTROLS: AudioControl[] = [];
 
 export function AudioToWavPage() {
-    return (
-        <ComingSoonTool
-            name="Audio To WAV"
-            description="Audio To WAV works with audio or video in this browser."
-        />
-    );
+    return <AudioTool name="Audio To WAV" description="Convert MP3, M4A, OGG, FLAC and other audio to WAV." controls={CONTROLS} mode="process" />;
 }

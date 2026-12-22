@@ -1,15 +1,47 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { noiseGenerator } from "@/lib/tools/audio";
+import { AudioTool, type AudioControl } from "@/components/tool-kit/audio-tool";
+
+const CONTROLS: AudioControl[] = [
+    {
+        "id": "color",
+        "label": "Noise",
+        "defaultValue": "pink",
+        "kind": "select",
+        "options": [
+            {
+                "value": "white",
+                "label": "White"
+            },
+            {
+                "value": "pink",
+                "label": "Pink"
+            },
+            {
+                "value": "brown",
+                "label": "Brown"
+            }
+        ]
+    },
+    {
+        "id": "duration",
+        "label": "Duration (s)",
+        "defaultValue": "30",
+        "kind": "range",
+        "min": 5,
+        "max": 600,
+        "step": 5
+    },
+    {
+        "id": "volume",
+        "label": "Volume (%)",
+        "defaultValue": "40",
+        "kind": "range",
+        "min": 1,
+        "max": 100
+    }
+];
 
 export function NoiseGeneratorPage() {
-    return (
-        <FormTool
-            name="Noise Generator"
-            description="Noise Generator works with audio or video in this browser."
-            fields={[{"id":"hz","label":"Frequency (Hz)","type":"number","placeholder":"440"},{"id":"seconds","label":"Seconds","type":"number","placeholder":"2"}]}
-            calculate={(fields) => noiseGenerator(fields)}
-        />
-    );
+    return <AudioTool name="Noise Generator" description="Generate white, pink or brown noise for focus, sleep or testing." controls={CONTROLS} mode="synth" op="noise" filename="noise" />;
 }

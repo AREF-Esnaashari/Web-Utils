@@ -1,12 +1,9 @@
 "use client";
 
-import { ComingSoonTool } from "@/components/tool-kit/coming-soon";
+import { AudioTool, type AudioControl } from "@/components/tool-kit/audio-tool";
+
+const CONTROLS: AudioControl[] = [];
 
 export function FlacToMp3Page() {
-    return (
-        <ComingSoonTool
-            name="FLAC To MP3"
-            description="FLAC To MP3 works with audio or video in this browser."
-        />
-    );
+    return <AudioTool name="FLAC To MP3" description="Convert lossless FLAC files to MP3." controls={CONTROLS} mode="process" defaultFormat="mp3" />;
 }

@@ -746,6 +746,34 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Image Dimensions** (/image-dimensions): Check an image's width, height, aspect ratio, megapixels and file size. Processing stays in the browser.
 - **Image Histogram** (/image-histogram): See the brightness and RGB histograms of an image and check its exposure. Processing stays in the browser.
 - **Image To ASCII** (/image-to-ascii): Convert a picture into ASCII art text. Processing stays in the browser.
+- **Reverse Audio** (/reverse-audio): Play any audio file backwards. Processing stays in the browser.
+- **Normalize Audio** (/normalize-audio): Raise or lower audio so its loudest peak hits a target level. Processing stays in the browser.
+- **Audio Volume** (/audio-volume): Make audio louder or quieter by a set number of decibels. Processing stays in the browser.
+- **Volume Booster** (/volume-booster): Boost quiet audio without harsh clipping. Processing stays in the browser.
+- **Audio Fade** (/audio-fade): Add fade-in and fade-out to the start and end of audio. Processing stays in the browser.
+- **Audio Trimmer** (/audio-trimmer): Cut audio to a start and end time. Processing stays in the browser.
+- **Ringtone Maker** (/ringtone-maker): Cut a 30-second ringtone from any song with a fade-out. Processing stays in the browser.
+- **Remove Silence** (/remove-silence): Cut silent gaps out of recordings, podcasts and voice notes. Processing stays in the browser.
+- **Audio Speed Changer** (/audio-speed-changer): Speed up or slow down audio (pitch changes with speed). Processing stays in the browser.
+- **Slowed Reverb Maker** (/slowed-reverb-maker): Make slowed + reverb versions of songs. Processing stays in the browser.
+- **Nightcore Maker** (/nightcore-maker): Make nightcore versions: faster and higher-pitched. Processing stays in the browser.
+- **8D Audio Converter** (/8d-audio-converter): Turn songs into 8D audio that circles around your head. Processing stays in the browser.
+- **Audio Equalizer** (/audio-equalizer): Boost or cut bass, mids and treble. Processing stays in the browser.
+- **Vocal Remover** (/vocal-remover): Remove centre-panned vocals to make a karaoke track. Processing stays in the browser.
+- **Voice Changer** (/voice-changer): Change your voice: chipmunk, deep, robot, telephone, echo or cave. Processing stays in the browser.
+- **Audio To WAV** (/audio-to-wav): Convert MP3, M4A, OGG, FLAC and other audio to WAV. Processing stays in the browser.
+- **Audio To MP3** (/audio-to-mp3): Convert WAV, M4A, OGG, FLAC and other audio to MP3. Processing stays in the browser.
+- **FLAC To MP3** (/flac-to-mp3): Convert lossless FLAC files to MP3. Processing stays in the browser.
+- **Audio Inspector** (/audio-inspector): See an audio file's duration, sample rate, channels, peak, RMS and loudness. Processing stays in the browser.
+- **Loudness Meter** (/loudness-meter): Measure integrated loudness (LUFS) and the gain needed for Spotify, Apple Music and broadcast. Processing stays in the browser.
+- **BPM Detector** (/bpm-detector): Detect the tempo (BPM) of a song. Processing stays in the browser.
+- **Tone Generator** (/tone-generator): Generate sine, square, sawtooth and triangle tones at any frequency. Processing stays in the browser.
+- **Noise Generator** (/noise-generator): Generate white, pink or brown noise for focus, sleep or testing. Processing stays in the browser.
+- **Binaural Beats** (/binaural-beats): Generate binaural beats for focus, relaxation or sleep. Processing stays in the browser.
+- **Frequency Sweep** (/frequency-sweep): Generate a sine sweep (chirp) to test speakers and hearing. Processing stays in the browser.
+- **DTMF Tone Generator** (/dtmf-tone-generator): Generate telephone touch-tone (DTMF) sounds for any number. Processing stays in the browser.
+- **Metronome** (/metronome): Generate a metronome click track at any tempo and time signature. Processing stays in the browser.
+- **Speaker Test** (/speaker-test): Test your left and right speakers or headphones. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.
