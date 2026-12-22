@@ -1,5 +1,6 @@
 import { textFile } from "@/lib/zip-ops";
 import { generateBarcode, parseBarcodeOptionsFromFields } from "@/lib/barcode";
+import { formatQrPayloadReport, parseQrPayload } from "@/lib/qr-scanner";
 import { generateWifiQrCode, parseWifiQrOptionsFromFields } from "@/lib/wifi-qr";
 import { catalogEntry } from "@/lib/catalog";
 import { CatalogRunInput, CatalogRunResult } from "@/lib/catalog/shared";
@@ -29,6 +30,13 @@ export function runBusiness(slug: string, input: CatalogRunInput): CatalogRunRes
                 },
             ],
         };
+    }
+    if (slug === "qr-code-scanner") {
+        const raw = (input.text || input.fields.payload || "").trim();
+        if (!raw) {
+            throw new Error("Select a QR code image or paste QR payload text.");
+        }
+        return { text: formatQrPayloadReport(parseQrPayload(raw)) };
     }
     const name = input.fields.a || "Client";
     const amount = input.fields.b || "0";
