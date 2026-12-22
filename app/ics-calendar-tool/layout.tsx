@@ -21,11 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Zip, unzip and inspect files with ICS Calendar Tool",
+        "Read .ics calendar files as a list and CSV, or create an event file",
+        "Updates as you type",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Inputs never leave your device",
+        "Free, no signup"
     ],
 };
 

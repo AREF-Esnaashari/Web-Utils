@@ -1,16 +1,16 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { mimeTypeLookup } from "@/lib/tools/files";
+import { FormTool, type FormToolField } from "@/components/tool-kit/form-tool";
+import { mimeLookupTool } from "@/lib/file-formats";
+
+const FIELDS: FormToolField[] = [
+    {
+        "id": "query",
+        "label": "Extensions or MIME type",
+        "defaultValue": ".webp .svg application/pdf"
+    }
+];
 
 export function MimeTypeLookupPage() {
-    return (
-        <FileTool
-            name="MIME Type Lookup"
-            description="MIME Type Lookup inspects or converts files in this browser."
-            accept="*/*"
-            multiple={false}
-            runTool={(files, fields, text) => mimeTypeLookup(files, fields, text)}
-        />
-    );
+    return <FormTool name="MIME Type Lookup" description="Find the MIME type of a file extension, or the extensions of a MIME type." fields={FIELDS} calculate={(fields) => mimeLookupTool(fields)} />;
 }

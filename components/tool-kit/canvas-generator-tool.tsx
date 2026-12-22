@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { DESIGNS, placeholderSvg, type DesignName } from "@/lib/graphics/cards";
 import { buildIco } from "@/lib/image/frames";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export interface GeneratorField {
     id: string;
@@ -94,13 +95,7 @@ export function CanvasGeneratorTool({
                                 {f.kind === "textarea" ? (
                                     <textarea id={id} rows={3} className={INPUT} value={v} onChange={(e) => set(e.target.value)} />
                                 ) : f.kind === "select" ? (
-                                    <select id={id} className={INPUT} value={v} onChange={(e) => set(e.target.value)}>
-                                        {(f.options ?? []).map((o) => (
-                                            <option key={o.value} value={o.value}>
-                                                {o.label}
-                                            </option>
-                                        ))}
-                                    </select>
+                                    <OptionSelect id={id} value={v} onValueChange={(v) => set(v)} options={f.options ?? []} />
                                 ) : f.kind === "color" ? (
                                     <input id={id} type="color" className="h-9 w-16 rounded border bg-background" value={v} onChange={(e) => set(e.target.value)} />
                                 ) : (

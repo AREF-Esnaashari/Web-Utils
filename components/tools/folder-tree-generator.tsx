@@ -1,16 +1,7 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { folderTreeGenerator } from "@/lib/tools/files";
+import { FolderTool } from "@/components/tool-kit/folder-tool";
 
 export function FolderTreeGeneratorPage() {
-    return (
-        <FileTool
-            name="Folder Tree Generator"
-            description="Folder Tree Generator inspects or converts files in this browser."
-            accept="*/*"
-            multiple={false}
-            runTool={(files, fields, text) => folderTreeGenerator(files, fields, text)}
-        />
-    );
+    return <FolderTool name="Folder Tree Generator" description="Turn a folder into a text tree for READMEs, docs and support tickets." mode="tree" />;
 }

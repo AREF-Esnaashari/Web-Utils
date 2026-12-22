@@ -1,6 +1,33 @@
 /* @ts-self-types="./kdf.d.ts" */
 
 /**
+ * AES-256 in CTR mode with a little-endian counter starting at 1, as WinZip AES (AE-2) requires.
+ * @param {Uint8Array | number[]} key
+ * @param {Uint8Array | number[]} data
+ * @returns {Uint8Array}
+ */
+export function aesCtrLe(key, data) {
+    let ptr0, len0, ptr1, len1;
+    try {
+        ptr0 = passArray8ToWasm0(key, wasm.__wbindgen_malloc);
+        len0 = WASM_VECTOR_LEN;
+        ptr1 = passArray8ToWasm0(data, wasm.__wbindgen_malloc);
+        len1 = WASM_VECTOR_LEN;
+    } catch (e) {
+        if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+        if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+        throw e;
+    }
+    const ret = wasm.aesCtrLe(ptr0, len0, ptr1, len1);
+    if (ret[3]) {
+        throw takeFromExternrefTable0(ret[2]);
+    }
+    var v3 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+    wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+    return v3;
+}
+
+/**
  * Argon2 hash as a PHC string. `variant` is "argon2id", "argon2i" or "argon2d".
  * @param {string} password
  * @param {Uint8Array | number[]} salt
@@ -153,6 +180,11 @@ function __wbg_get_imports() {
         __proto__: null,
         "./kdf_bg.js": import0,
     };
+}
+
+function getArrayU8FromWasm0(ptr, len) {
+    ptr = ptr >>> 0;
+    return getUint8ArrayMemory0().subarray(ptr / 1, ptr / 1 + len);
 }
 
 function getStringFromWasm0(ptr, len) {

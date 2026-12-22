@@ -14,6 +14,7 @@ import {
     formatIpConversionReport,
     type IpInputMode,
 } from "@/lib/ip-address-converter";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 const INPUT_MODES: { value: IpInputMode; label: string }[] = [
     { value: "auto", label: "Auto-detect" },
@@ -116,18 +117,7 @@ export function IpAddressConverterPage({ help }: { help?: ReactNode }) {
                                 </div>
                                 <div className="min-w-0 space-y-2">
                                     <Label htmlFor="ip-converter-mode">Input format</Label>
-                                    <select
-                                        id="ip-converter-mode"
-                                        value={mode}
-                                        onChange={(event) => setMode(event.target.value as IpInputMode)}
-                                        className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                                    >
-                                        {INPUT_MODES.map((option) => (
-                                            <option key={option.value} value={option.value}>
-                                                {option.label}
-                                            </option>
-                                        ))}
-                                    </select>
+                                    <OptionSelect value={mode} onValueChange={(v) => setMode(v as IpInputMode)} options={(INPUT_MODES) ?? []} />
                                 </div>
                             </div>
 

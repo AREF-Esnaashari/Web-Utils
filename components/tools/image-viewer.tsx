@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { FileDropZone } from "@/components/tool-kit/file-drop-zone";
 import { ToolFrame } from "@/components/tool-kit/frame";
 import { Button } from "@/components/ui/button";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export function ImageViewerPage() {
     const [files, setFiles] = useState<File[]>([]);
@@ -77,11 +78,7 @@ export function ImageViewerPage() {
                         <Button type="button" size="sm" variant="outline" aria-pressed={flip} onClick={() => setFlip((f) => !f)}>
                             Flip
                         </Button>
-                        <select aria-label="Background" className="rounded-md border bg-background p-1.5 text-sm" value={bg} onChange={(e) => setBg(e.target.value as typeof bg)}>
-                            <option value="checker">Checkerboard</option>
-                            <option value="dark">Dark</option>
-                            <option value="light">Light</option>
-                        </select>
+                        <OptionSelect aria-label="Background" value={bg} onValueChange={(v) => setBg(v as typeof bg)} options={[{ value: "checker", label: "Checkerboard" }, { value: "dark", label: "Dark" }, { value: "light", label: "Light" }]} />
                         <Button type="button" size="sm" variant="ghost" onClick={() => setFiles([])}>
                             Close
                         </Button>

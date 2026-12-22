@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useI18n } from "@/components/layout/locale-provider";
 import { ToolFrame } from "@/components/tool-kit/frame";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export interface TextToolField {
     id: string;
@@ -62,18 +63,7 @@ export function TextTool({
                     <div key={field.id} className="space-y-2">
                         <Label htmlFor={`tool-${field.id}`}>{field.label}</Label>
                         {field.type === "select" && field.options?.length ? (
-                            <select
-                                id={`tool-${field.id}`}
-                                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
-                                value={extra[field.id] ?? field.options[0]}
-                                onChange={(event) => setExtra((current) => ({ ...current, [field.id]: event.target.value }))}
-                            >
-                                {field.options.map((option) => (
-                                    <option key={option} value={option}>
-                                        {option}
-                                    </option>
-                                ))}
-                            </select>
+                            <OptionSelect id={`tool-${field.id}`} value={extra[field.id] ?? field.options[0]} onValueChange={(v) => setExtra((current) => ({ ...current, [field.id]: v }))} options={(field.options ?? []).map((option) => ({ value: String(option), label: String(option) }))} />
                         ) : (
                             <Input
                                 id={`tool-${field.id}`}

@@ -64,3 +64,6 @@ Cargo.lock
 # extension build output
 /extension/*/dist/
 /extension/.tools.tmp.mjs
+
+# OCR assets copied from node_modules by scripts/copy-ocr-assets.mjs
+/public/ocr/

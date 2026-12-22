@@ -1,16 +1,15 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { docxViewer } from "@/lib/tools/files";
+import { FileTool, type FileToolField } from "@/components/tool-kit/file-tool";
+
+const FIELDS: FileToolField[] = [];
+
+async function runTool(files: File[]) {
+    const { viewDocx } = await import("@/lib/file-formats");
+    const inputs = await Promise.all(files.map(async (file) => ({ name: file.name, type: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })));
+    return viewDocx(inputs);
+}
 
 export function DocxViewerPage() {
-    return (
-        <FileTool
-            name="DOCX Viewer"
-            description="DOCX Viewer inspects or converts files in this browser."
-            accept="*/*"
-            multiple={false}
-            runTool={(files, fields, text) => docxViewer(files, fields, text)}
-        />
-    );
+    return <FileTool name="DOCX Viewer" description="Read Word .docx files in the browser and save them as HTML or Markdown." accept=".docx" multiple={false} fields={FIELDS} runTool={runTool} />;
 }

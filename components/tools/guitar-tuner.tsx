@@ -5,6 +5,7 @@ import { ToolFrame } from "@/components/tool-kit/frame";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { detectPitch, nearestString, noteFor, TUNINGS } from "@/lib/interactive-helpers";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export function GuitarTunerPage() {
     const [on, setOn] = useState(false);
@@ -75,13 +76,7 @@ export function GuitarTunerPage() {
                 <div className="flex flex-wrap items-end gap-3">
                     <div className="space-y-1">
                         <Label htmlFor="gt-tuning">Tuning</Label>
-                        <select id="gt-tuning" className="rounded-md border bg-background p-2 text-sm" value={tuning} onChange={(e) => setTuning(e.target.value)}>
-                            {Object.entries(TUNINGS).map(([k, t]) => (
-                                <option key={k} value={k}>
-                                    {t.label}
-                                </option>
-                            ))}
-                        </select>
+                        <OptionSelect id={"gt-tuning"} value={tuning} onValueChange={(v) => setTuning(v)} options={(Object.entries(TUNINGS) ?? []).map(([k, t]) => ({ value: String(k), label: String(t.label) }))} />
                     </div>
                     {on ? (
                         <Button type="button" variant="outline" onClick={() => (stop.current(), setOn(false), setHz(null))}>

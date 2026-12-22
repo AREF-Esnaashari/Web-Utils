@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ToolFrame } from "@/components/tool-kit/frame";
 import { CIPHERS, caesarBruteForce, parseShift, runCipher, type CipherId, type CipherMode } from "@/lib/classical-ciphers";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export function ClassicalCiphersPage() {
     const [cipher, setCipher] = useState<CipherId>("caesar");
@@ -44,18 +45,7 @@ export function ClassicalCiphersPage() {
                 <div className="grid gap-4 sm:grid-cols-3">
                     <div className="space-y-2">
                         <Label htmlFor="cipher-type">Cipher</Label>
-                        <select
-                            id="cipher-type"
-                            className="h-9 w-full rounded-md border bg-background px-2 text-sm"
-                            value={cipher}
-                            onChange={(event) => setCipher(event.target.value as CipherId)}
-                        >
-                            {CIPHERS.map((item) => (
-                                <option key={item.id} value={item.id}>
-                                    {item.label}
-                                </option>
-                            ))}
-                        </select>
+                        <OptionSelect value={cipher} onValueChange={(v) => setCipher(v as CipherId)} options={(CIPHERS ?? []).map((item) => ({ value: String(item.id), label: String(item.label) }))} />
                     </div>
                     <div className="space-y-2">
                         <span className="text-sm font-medium">Direction</span>

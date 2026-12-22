@@ -15,9 +15,7 @@ import {
     type ChapterSeparator,
     type TimestampFormat,
 } from "@/lib/youtube-chapters-formatter";
-
-const SELECT_CLASS =
-    "block w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 function formatLength(seconds: number | null): string {
     if (seconds === null) return "—";
@@ -199,31 +197,12 @@ export function YoutubeChaptersFormatterPage() {
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <div className="space-y-1.5">
                         <Label htmlFor="yt-separator">Separator</Label>
-                        <select
-                            id="yt-separator"
-                            value={separator}
-                            onChange={(e) => setSeparator(e.target.value as ChapterSeparator)}
-                            className={SELECT_CLASS}
-                        >
-                            <option value="space">Space (0:00 Intro)</option>
-                            <option value="dash">Dash (0:00 - Intro)</option>
-                            <option value="pipe">Pipe (0:00 | Intro)</option>
-                            <option value="emdash">Em dash (0:00 — Intro)</option>
-                        </select>
+                        <OptionSelect id={"yt-separator"} value={separator} onValueChange={(v) => setSeparator(v as ChapterSeparator)} options={[{ value: "space", label: "Space (0:00 Intro)" }, { value: "dash", label: "Dash (0:00 - Intro)" }, { value: "pipe", label: "Pipe (0:00 | Intro)" }, { value: "emdash", label: "Em dash (0:00 — Intro)" }]} />
                     </div>
 
                     <div className="space-y-1.5">
                         <Label htmlFor="yt-ts-format">Timestamp format</Label>
-                        <select
-                            id="yt-ts-format"
-                            value={timestampFormat}
-                            onChange={(e) => setTimestampFormat(e.target.value as TimestampFormat)}
-                            className={SELECT_CLASS}
-                        >
-                            <option value="auto">Auto (0:00 / 1:05:00)</option>
-                            <option value="mmss">Zero-padded minutes (00:00)</option>
-                            <option value="hhmmss">Always include hours (0:00:00)</option>
-                        </select>
+                        <OptionSelect id={"yt-ts-format"} value={timestampFormat} onValueChange={(v) => setTimestampFormat(v as TimestampFormat)} options={[{ value: "auto", label: "Auto (0:00 / 1:05:00)" }, { value: "mmss", label: "Zero-padded minutes (00:00)" }, { value: "hhmmss", label: "Always include hours (0:00:00)" }]} />
                     </div>
 
                     <div className="space-y-1.5">

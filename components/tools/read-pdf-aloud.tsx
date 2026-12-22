@@ -5,6 +5,7 @@ import { FileDropZone } from "@/components/tool-kit/file-drop-zone";
 import { ToolFrame } from "@/components/tool-kit/frame";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export function ReadPdfAloudPage() {
     const [paras, setParas] = useState<string[]>([]);
@@ -88,13 +89,7 @@ export function ReadPdfAloudPage() {
                             </Button>
                             <div className="space-y-1">
                                 <Label htmlFor="rpa-voice">Voice</Label>
-                                <select id="rpa-voice" className="rounded-md border bg-background p-2 text-sm" value={voice} onChange={(e) => setVoice(e.target.value)}>
-                                    {voices.map((v) => (
-                                        <option key={v.voiceURI} value={v.voiceURI}>
-                                            {v.name} ({v.lang})
-                                        </option>
-                                    ))}
-                                </select>
+                                <OptionSelect id={"rpa-voice"} value={voice} onValueChange={(v) => setVoice(v)} options={(voices ?? []).map((v) => ({ value: String(v.voiceURI), label: String("" + v.name + " (" + v.lang + ")") }))} />
                             </div>
                             <div className="space-y-1">
                                 <Label htmlFor="rpa-rate">Speed {rate.toFixed(1)}×</Label>

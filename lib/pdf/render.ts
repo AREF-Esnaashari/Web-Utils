@@ -164,6 +164,43 @@ async function rebuildAsImages(files: PdfInput[], fields: Fields, effect: (ctx: 
     }
 }
 
+/** Rasterise every page at a DPI and JPEG quality; used by compress-to-size. */
+export async function rasterizePdfAt(f: PdfInput, dpi: number, quality: number): Promise<Uint8Array> {
+    const r = await rebuildAsImages([f], { dpi: String(dpi) }, () => {}, "x", quality);
+    return r.files![0].bytes;
+}
+
+export const grayscalePdf = (files: PdfInput[], fields: Fields = {}) =>
+    rebuildAsImages(files, fields, (ctx, c) => {
+        const d = ctx.getImageData(0, 0, c.width, c.height);
+        for (let i = 0; i < d.data.length; i += 4) {
+            const l = 0.299 * d.data[i] + 0.587 * d.data[i + 1] + 0.114 * d.data[i + 2];
+            d.data[i] = d.data[i + 1] = d.data[i + 2] = l;
+        }
+        ctx.putImageData(d, 0, 0);
+    }, "grayscale", 0.88);
+
+export const invertPdf = (files: PdfInput[], fields: Fields = {}) =>
+    rebuildAsImages(files, fields, (ctx, c) => {
+        const d = ctx.getImageData(0, 0, c.width, c.height);
+        for (let i = 0; i < d.data.length; i += 4) {
+            d.data[i] = 255 - d.data[i];
+            d.data[i + 1] = 255 - d.data[i + 1];
+            d.data[i + 2] = 255 - d.data[i + 2];
+        }
+        ctx.putImageData(d, 0, 0);
+    }, "inverted", 0.88);
+
+/** Text lines of each page, for comparisons. */
+export async function pdfPageTexts(bytes: Uint8Array): Promise<string[][]> {
+    const doc = await openPdf(bytes);
+    try {
+        return (await readPages(doc)).map((p) => p.lines.map(lineText).filter(Boolean));
+    } finally {
+        void doc.loadingTask.destroy();
+    }
+}
+
 export const rasterizePdf = (files: PdfInput[], fields: Fields = {}) => rebuildAsImages(files, fields, () => {}, "flattened", 0.9);
 
 export const scanEffect = (files: PdfInput[], fields: Fields = {}) =>

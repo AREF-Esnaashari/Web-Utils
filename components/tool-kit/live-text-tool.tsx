@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { downloadBytes } from "@/lib/download";
 import { statsToText, type StatRow } from "@/lib/text-stats";
 import { cn } from "@/lib/utils";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export interface LiveTextOption {
     id: string;
@@ -134,18 +135,7 @@ export function LiveTextTool({
                                 <div key={option.id} className="space-y-2">
                                     <Label htmlFor={id}>{option.label}</Label>
                                     {option.kind === "select" ? (
-                                        <select
-                                            id={id}
-                                            className={INPUT_CLASS}
-                                            value={values[option.id]}
-                                            onChange={(e) => update(option.id, e.target.value)}
-                                        >
-                                            {option.options?.map((item) => (
-                                                <option key={item.value} value={item.value}>
-                                                    {item.label}
-                                                </option>
-                                            ))}
-                                        </select>
+                                        <OptionSelect id={id} value={values[option.id]} onValueChange={(v) => update(option.id, v)} options={option.options ?? []} />
                                     ) : (
                                         <input
                                             id={id}

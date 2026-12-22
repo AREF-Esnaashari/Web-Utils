@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { generateBoldText, type BoldStyle } from "@/lib/bold-text";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 const SELECT_CLASS = "block w-full rounded-md border bg-background p-2 text-foreground";
 
@@ -50,10 +51,7 @@ export function BoldTextGeneratorPage() {
 
                 <div className="space-y-2">
                     <Label htmlFor="bold-style">Style</Label>
-                    <select id="bold-style" value={style} onChange={(e) => setStyle(e.target.value as BoldStyle)} className={SELECT_CLASS}>
-                        <option value="serif">Bold serif</option>
-                        <option value="sans">Bold sans serif</option>
-                    </select>
+                    <OptionSelect id={"bold-style"} value={style} onValueChange={(v) => setStyle(v as BoldStyle)} options={[{ value: "serif", label: "Bold serif" }, { value: "sans", label: "Bold sans serif" }]} />
                 </div>
 
                 <div className="space-y-2">

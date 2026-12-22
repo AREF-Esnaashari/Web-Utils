@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { ToolFrame } from "@/components/tool-kit/frame";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 const FONTS = ["Georgia, serif", '"Times New Roman", serif', "Palatino, \"Book Antiqua\", serif", "system-ui, sans-serif", "Arial, Helvetica, sans-serif", "Verdana, sans-serif", '"Trebuchet MS", sans-serif', '"Segoe UI", Roboto, sans-serif', "Impact, sans-serif", "ui-monospace, Menlo, Consolas, monospace", '"Courier New", monospace'];
 const PAIRS: [string, string, string][] = [
@@ -38,24 +39,12 @@ export function FontPairingPage() {
                     {[[`${id}-h`, "Heading font", heading, setHeading], [`${id}-b`, "Body font", body, setBody]].map(([fid, label, val, set]) => (
                         <div key={fid as string} className="space-y-1">
                             <Label htmlFor={fid as string}>{label as string}</Label>
-                            <select id={fid as string} className={SELECT} value={val as string} onChange={(e) => (set as (v: string) => void)(e.target.value)}>
-                                {FONTS.map((f) => (
-                                    <option key={f} value={f}>
-                                        {short(f)}
-                                    </option>
-                                ))}
-                            </select>
+                            <OptionSelect id={fid as string} value={val as string} onValueChange={(v) => (set as (v: string) => void)(v)} options={(FONTS ?? []).map((f) => ({ value: String(f), label: String(short(f)) }))} />
                         </div>
                     ))}
                     <div className="space-y-1">
                         <Label htmlFor={`${id}-r`}>Type scale</Label>
-                        <select id={`${id}-r`} className={SELECT} value={ratio} onChange={(e) => setRatio(e.target.value)}>
-                            {[["1.2", "Minor third 1.2"], ["1.25", "Major third 1.25"], ["1.333", "Perfect fourth 1.333"], ["1.5", "Perfect fifth 1.5"], ["1.618", "Golden ratio 1.618"]].map(([v, l]) => (
-                                <option key={v} value={v}>
-                                    {l}
-                                </option>
-                            ))}
-                        </select>
+                        <OptionSelect id={`${id}-r`} value={ratio} onValueChange={(v) => setRatio(v)} options={[["1.2", "Minor third 1.2"], ["1.25", "Major third 1.25"], ["1.333", "Perfect fourth 1.333"], ["1.5", "Perfect fifth 1.5"], ["1.618", "Golden ratio 1.618"]].map(([v, l]) => ({ value: String(v), label: String(l) }))} />
                     </div>
                     <div className="space-y-1">
                         <Label htmlFor={`${id}-s`}>Body size (px)</Label>

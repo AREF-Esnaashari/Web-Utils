@@ -1,16 +1,7 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { folderSizeAnalyzer } from "@/lib/tools/files";
+import { FolderTool } from "@/components/tool-kit/folder-tool";
 
 export function FolderSizeAnalyzerPage() {
-    return (
-        <FileTool
-            name="Folder Size Analyzer"
-            description="Folder Size Analyzer inspects or converts files in this browser."
-            accept="*/*"
-            multiple={false}
-            runTool={(files, fields, text) => folderSizeAnalyzer(files, fields, text)}
-        />
-    );
+    return <FolderTool name="Folder Size Analyzer" description="Find which folders and file types take up the most space, without uploading anything." mode="sizes" />;
 }

@@ -5,6 +5,7 @@ import { ToolFrame } from "@/components/tool-kit/frame";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { BLANK_CHARACTERS, generateBlankText } from "@/lib/blank-character-copier";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export function BlankCharacterCopierPage() {
     const [selectedId, setSelectedId] = useState(BLANK_CHARACTERS[0].id);
@@ -39,18 +40,7 @@ export function BlankCharacterCopierPage() {
                 <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
                         <Label htmlFor="blank-char-select">Character</Label>
-                        <select
-                            id="blank-char-select"
-                            className="block w-full rounded-md border bg-background p-2 text-sm text-foreground"
-                            value={selectedId}
-                            onChange={(e) => setSelectedId(e.target.value)}
-                        >
-                            {BLANK_CHARACTERS.map((spec) => (
-                                <option key={spec.id} value={spec.id}>
-                                    {spec.name} ({spec.codePoint})
-                                </option>
-                            ))}
-                        </select>
+                        <OptionSelect id={"blank-char-select"} value={selectedId} onValueChange={(v) => setSelectedId(v)} options={(BLANK_CHARACTERS ?? []).map((spec) => ({ value: String(spec.id), label: String("" + spec.name + " (" + spec.codePoint + ")") }))} />
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="blank-char-count">Repeat count (1–500)</Label>

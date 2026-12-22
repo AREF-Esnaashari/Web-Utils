@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ToolFrame } from "@/components/tool-kit/frame";
 import { Label } from "@/components/ui/label";
 import { calculateMarkup, type MarkupMode } from "@/lib/markup-calculator";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export function MarkupCalculatorPage() {
     const [mode, setMode] = useState<MarkupMode>("cost-and-markup");
@@ -20,15 +21,7 @@ export function MarkupCalculatorPage() {
             <div className="space-y-4">
                 <div className="space-y-2">
                     <Label htmlFor="markup-mode">Calculation mode</Label>
-                    <select
-                        id="markup-mode"
-                        className="block w-full rounded-md border bg-background p-2 text-sm text-foreground"
-                        value={mode}
-                        onChange={(e) => setMode(e.target.value as MarkupMode)}
-                    >
-                        <option value="cost-and-markup">Cost &amp; Markup % → Selling Price</option>
-                        <option value="cost-and-price">Cost &amp; Selling Price → Markup % &amp; Margin %</option>
-                    </select>
+                    <OptionSelect id={"markup-mode"} value={mode} onValueChange={(v) => setMode(v as MarkupMode)} options={[{ value: "cost-and-markup", label: "Cost &amp; Markup % → Selling Price" }, { value: "cost-and-price", label: "Cost &amp; Selling Price → Markup % &amp; Margin %" }]} />
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">

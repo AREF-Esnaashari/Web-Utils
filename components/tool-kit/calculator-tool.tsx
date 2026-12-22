@@ -5,6 +5,7 @@ import { ToolFrame } from "@/components/tool-kit/frame";
 import { Label } from "@/components/ui/label";
 import type { CalcResult } from "@/lib/finance-calc";
 import { cn } from "@/lib/utils";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 export interface CalculatorField {
     id: string;
@@ -56,18 +57,7 @@ export function CalculatorTool({
                             <div key={field.id} className={cn("space-y-2", field.kind === "textarea" && "sm:col-span-2")}>
                                 <Label htmlFor={id}>{field.label}</Label>
                                 {field.kind === "select" ? (
-                                    <select
-                                        id={id}
-                                        className={INPUT_CLASS}
-                                        value={values[field.id]}
-                                        onChange={(e) => update(field.id, e.target.value)}
-                                    >
-                                        {field.options?.map((option) => (
-                                            <option key={option.value} value={option.value}>
-                                                {option.label}
-                                            </option>
-                                        ))}
-                                    </select>
+                                    <OptionSelect id={id} value={values[field.id]} onValueChange={(v) => update(field.id, v)} options={field.options ?? []} />
                                 ) : field.kind === "textarea" ? (
                                     <textarea
                                         id={id}

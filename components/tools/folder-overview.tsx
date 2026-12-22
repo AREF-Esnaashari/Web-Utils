@@ -1,16 +1,7 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { folderOverview } from "@/lib/tools/files";
+import { FolderTool } from "@/components/tool-kit/folder-tool";
 
 export function FolderOverviewPage() {
-    return (
-        <FileTool
-            name="Folder Overview"
-            description="Folder Overview inspects or converts files in this browser."
-            accept="*/*"
-            multiple={false}
-            runTool={(files, fields, text) => folderOverview(files, fields, text)}
-        />
-    );
+    return <FolderTool name="Folder Overview" description="Summarise a folder: file counts, sizes, file types, largest files and structure." mode="overview" />;
 }

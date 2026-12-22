@@ -10,7 +10,7 @@ export const FRAME_NAMES = ["crop-ratio", "background", "window", "device", "spl
 export const SOCIAL_SIZES: Record<string, [number, number]> = {
     "instagram-square": [1080, 1080], "instagram-portrait": [1080, 1350], "instagram-story": [1080, 1920],
     "facebook-post": [1200, 630], "facebook-cover": [1640, 624], "x-post": [1600, 900], "x-header": [1500, 500],
-    "linkedin-post": [1200, 627], "linkedin-banner": [1584, 396], "youtube-thumbnail": [1280, 720], "pinterest-pin": [1000, 1500], "tiktok-video": [1080, 1920],
+    "linkedin-post": [1200, 627], "linkedin-banner": [1584, 396], "youtube-thumbnail": [1280, 720], "pinterest-pin": [1000, 1500], "tiktok-video": [1080, 1920], "youtube-banner": [2560, 1440], "open-graph": [1200, 630],
 };
 export type FrameName = (typeof FRAME_NAMES)[number];
 

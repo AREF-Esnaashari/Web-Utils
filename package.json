@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/copy-ocr-assets.mjs",
     "dev": "next dev --turbo",
+    "prebuild": "node scripts/copy-ocr-assets.mjs",
     "build": "next build",
     "start": "serve out",
     "lint": "eslint",
@@ -47,6 +49,7 @@
     "@radix-ui/react-toggle": "^1.2.5",
     "@radix-ui/react-toggle-group": "^1.2.6",
     "@radix-ui/react-tooltip": "^1.5.1",
+    "@tesseract.js-data/eng": "1.0.0",
     "@types/js-yaml": "^4.0.9",
     "@zxing/library": "^0.23.0",
     "class-variance-authority": "^0.7.1",
@@ -56,6 +59,7 @@
     "fflate": "^0.8.4",
     "gsap": "^3.15.1",
     "html-to-image": "^2.2.5",
+    "hyparquet": "1.35.0",
     "input-otp": "^1.5.0",
     "js-interpreter": "^6.0.2",
     "js-yaml": "^5.6.1",
@@ -83,6 +87,7 @@
     "sonner": "^2.0.8",
     "sql-formatter": "^15.10.1",
     "tailwind-merge": "^3.7.3",
+    "tesseract.js": "7.0.0",
     "vaul": "^1.1.2"
   },
   "devDependencies": {

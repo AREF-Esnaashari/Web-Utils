@@ -14,6 +14,7 @@ import {
     type HashtagSuggestOptions,
     type HashtagSuggestion,
 } from "@/lib/hashtag-suggester";
+import { OptionSelect } from "@/components/tool-kit/option-select";
 
 const SAMPLE =
     "Spent the morning at our favourite coffee shop testing a new pour over recipe. Ethiopian beans, light roast, bright and fruity. Coffee lovers, what's your go-to brew method? #coffee";
@@ -82,15 +83,7 @@ export function HashtagSuggesterPage() {
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="hashtag-case">Style</Label>
-                        <select
-                            id="hashtag-case"
-                            className="block w-full rounded-md border bg-background p-2 text-sm text-foreground"
-                            value={options.caseStyle}
-                            onChange={(e) => set("caseStyle", e.target.value as HashtagCase)}
-                        >
-                            <option value="camel">#CamelCase (easier to read)</option>
-                            <option value="lower">#lowercase</option>
-                        </select>
+                        <OptionSelect id={"hashtag-case"} value={options.caseStyle} onValueChange={(v) => set("caseStyle", v as HashtagCase)} options={[{ value: "camel", label: "#CamelCase (easier to read)" }, { value: "lower", label: "#lowercase" }]} />
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="hashtag-min">Minimum word length</Label>
