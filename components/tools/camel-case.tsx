@@ -1,14 +1,15 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { camelCase } from "@/lib/tools/text";
+import { CaseTool } from "@/components/tool-kit/case-tool";
 
 export function CamelCasePage() {
     return (
-        <TextTool
+        <CaseTool
             name="Camel Case"
-            description="Camel Case transforms pasted text on this device."
-            transform={(text, fields) => camelCase(text, fields)}
+            description="Convert words, snake_case or kebab-case names to camelCase, one identifier per line."
+            mode="camel"
+            filename="camel-case.txt"
+            placeholder="Type phrases or identifiers, one per line"
         />
     );
 }

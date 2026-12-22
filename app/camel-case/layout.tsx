@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/camel-case",
-    title: "Camel Case",
-    description: "Camel Case runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "Camel Case Converter",
+    description: "Convert words, snake_case or kebab-case names to camelCase, one identifier per line. Free, private and runs entirely in your browser.",
     keywords: [
         "camel case",
         "camel",
@@ -20,11 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Camel Case",
-        "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
-        "Free, no signup",
+        "Convert phrases and identifiers to camelCase",
+        "Splits words at spaces, punctuation, camelCase humps and acronyms",
+        "Converts one identifier per line with live output, copy and download",
+        "Unicode aware, with an option to remove accents",
+        "Runs entirely in your browser; text never leaves your device",
     ],
 };
 
