@@ -1,16 +1,9 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { bmpToPng } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [];
 
 export function BmpToPngPage() {
-    return (
-        <FileTool
-            name="BMP To PNG"
-            description="BMP To PNG edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => bmpToPng(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="BMP To PNG" description="Convert BMP images to PNG in your browser. Files stay on this device." controls={CONTROLS} outputFormat="png" />;
 }

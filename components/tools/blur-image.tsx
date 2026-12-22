@@ -1,16 +1,18 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { blurImage } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "radius",
+        "label": "Radius (px)",
+        "defaultValue": "4",
+        "kind": "range",
+        "min": 0,
+        "max": 50
+    }
+];
 
 export function BlurImagePage() {
-    return (
-        <FileTool
-            name="Blur Image"
-            description="Blur Image edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => blurImage(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Blur Image" description="Blur an image with an adjustable radius." controls={CONTROLS} filter="blur" />;
 }

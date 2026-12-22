@@ -29,6 +29,778 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/webp-to-png": {
+        toolName: "WebP To PNG",
+        pagePath: "/webp-to-png",
+        what: "Convert WebP images to PNG in your browser. Files stay on this device.",
+        steps: [
+            "Choose a WebP image.",
+            "Check the preview.",
+            "Download the PNG file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the WebP image and re-encodes it as PNG with the Canvas API." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/webp-to-jpg","/png-to-webp"],
+    },
+    "/webp-to-jpg": {
+        toolName: "WebP To JPG",
+        pagePath: "/webp-to-jpg",
+        what: "Convert WebP images to JPG in your browser. Files stay on this device.",
+        steps: [
+            "Choose a WebP image.",
+            "Check the preview.",
+            "Download the JPG file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the WebP image and re-encodes it as JPG with the Canvas API. JPG has no transparency, so transparent areas are filled with the background colour you choose." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/png-to-webp","/png-to-jpg"],
+    },
+    "/png-to-webp": {
+        toolName: "PNG To WebP",
+        pagePath: "/png-to-webp",
+        what: "Convert PNG images to WebP in your browser. Files stay on this device.",
+        steps: [
+            "Choose a PNG image.",
+            "Check the preview.",
+            "Download the WebP file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the PNG image and re-encodes it as WebP with the Canvas API." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/png-to-jpg","/jpg-to-webp"],
+    },
+    "/png-to-jpg": {
+        toolName: "PNG To JPG",
+        pagePath: "/png-to-jpg",
+        what: "Convert PNG images to JPG in your browser. Files stay on this device.",
+        steps: [
+            "Choose a PNG image.",
+            "Check the preview.",
+            "Download the JPG file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the PNG image and re-encodes it as JPG with the Canvas API. JPG has no transparency, so transparent areas are filled with the background colour you choose." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/jpg-to-webp","/jpg-to-png"],
+    },
+    "/jpg-to-webp": {
+        toolName: "JPG To WebP",
+        pagePath: "/jpg-to-webp",
+        what: "Convert JPG images to WebP in your browser. Files stay on this device.",
+        steps: [
+            "Choose a JPG image.",
+            "Check the preview.",
+            "Download the WebP file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the JPG image and re-encodes it as WebP with the Canvas API." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/jpg-to-png","/bmp-to-png"],
+    },
+    "/jpg-to-png": {
+        toolName: "JPG To PNG",
+        pagePath: "/jpg-to-png",
+        what: "Convert JPG images to PNG in your browser. Files stay on this device.",
+        steps: [
+            "Choose a JPG image.",
+            "Check the preview.",
+            "Download the PNG file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the JPG image and re-encodes it as PNG with the Canvas API." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/bmp-to-png","/gif-to-png"],
+    },
+    "/bmp-to-png": {
+        toolName: "BMP To PNG",
+        pagePath: "/bmp-to-png",
+        what: "Convert BMP images to PNG in your browser. Files stay on this device.",
+        steps: [
+            "Choose a BMP image.",
+            "Check the preview.",
+            "Download the PNG file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the BMP image and re-encodes it as PNG with the Canvas API." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gif-to-png","/gif-to-jpg"],
+    },
+    "/gif-to-png": {
+        toolName: "GIF To PNG",
+        pagePath: "/gif-to-png",
+        what: "Convert GIF images to PNG in your browser. Files stay on this device.",
+        steps: [
+            "Choose a GIF image.",
+            "Check the preview.",
+            "Download the PNG file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the GIF image and re-encodes it as PNG with the Canvas API." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gif-to-jpg","/avif-to-png"],
+    },
+    "/gif-to-jpg": {
+        toolName: "GIF To JPG",
+        pagePath: "/gif-to-jpg",
+        what: "Convert GIF images to JPG in your browser. Files stay on this device.",
+        steps: [
+            "Choose a GIF image.",
+            "Check the preview.",
+            "Download the JPG file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the GIF image and re-encodes it as JPG with the Canvas API. JPG has no transparency, so transparent areas are filled with the background colour you choose." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/avif-to-png","/avif-to-jpg"],
+    },
+    "/avif-to-png": {
+        toolName: "AVIF To PNG",
+        pagePath: "/avif-to-png",
+        what: "Convert AVIF images to PNG in your browser. Files stay on this device.",
+        steps: [
+            "Choose a AVIF image.",
+            "Check the preview.",
+            "Download the PNG file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the AVIF image and re-encodes it as PNG with the Canvas API." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/avif-to-jpg","/image-converter"],
+    },
+    "/avif-to-jpg": {
+        toolName: "AVIF To JPG",
+        pagePath: "/avif-to-jpg",
+        what: "Convert AVIF images to JPG in your browser. Files stay on this device.",
+        steps: [
+            "Choose a AVIF image.",
+            "Check the preview.",
+            "Download the JPG file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the AVIF image and re-encodes it as JPG with the Canvas API. JPG has no transparency, so transparent areas are filled with the background colour you choose." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-converter","/grayscale-image"],
+    },
+    "/image-converter": {
+        toolName: "Image Converter",
+        pagePath: "/image-converter",
+        what: "Convert images between PNG, JPG and WebP in your browser.",
+        steps: [
+            "Choose an image (PNG, JPG, WebP, GIF, BMP or AVIF).",
+            "Pick the output format and quality.",
+            "Download the converted image."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The browser decodes the image and re-encodes it with the Canvas API; animated GIFs export their first frame." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/grayscale-image","/sepia-filter"],
+    },
+    "/grayscale-image": {
+        toolName: "Grayscale Image",
+        pagePath: "/grayscale-image",
+        what: "Turn photos black and white with adjustable intensity.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each pixel becomes its perceived brightness (0.299 R + 0.587 G + 0.114 B), blended with the original by the intensity." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/sepia-filter","/invert-colors"],
+    },
+    "/sepia-filter": {
+        toolName: "Sepia Filter",
+        pagePath: "/sepia-filter",
+        what: "Give photos a warm, antique sepia tone.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The classic sepia matrix is applied to red, green and blue, blended with the original by the intensity." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/invert-colors","/solarize-image"],
+    },
+    "/invert-colors": {
+        toolName: "Invert Colors",
+        pagePath: "/invert-colors",
+        what: "Invert the colours of an image to make a negative.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Every red, green and blue value becomes 255 minus its value; transparency is kept." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/solarize-image","/posterize-image"],
+    },
+    "/solarize-image": {
+        toolName: "Solarize Image",
+        pagePath: "/solarize-image",
+        what: "Apply a solarize effect that inverts bright tones.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Channel values above the threshold are inverted, the darkroom solarisation effect." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/posterize-image","/threshold-image"],
+    },
+    "/posterize-image": {
+        toolName: "Posterize Image",
+        pagePath: "/posterize-image",
+        what: "Reduce an image to a few colour levels for a poster look.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each channel is rounded to the nearest of the chosen number of evenly spaced levels." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/threshold-image","/gamma-correction"],
+    },
+    "/threshold-image": {
+        toolName: "Threshold Image",
+        pagePath: "/threshold-image",
+        what: "Convert an image to pure black and white at a brightness threshold.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pixels brighter than the threshold become white and the rest black." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/gamma-correction","/hue-shift"],
+    },
+    "/gamma-correction": {
+        toolName: "Gamma Correction",
+        pagePath: "/gamma-correction",
+        what: "Brighten or darken midtones with gamma correction.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each channel is mapped through v^(1/γ); values above 1 lift the midtones and below 1 darken them, leaving pure black and white unchanged." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/hue-shift","/colorize-image"],
+    },
+    "/hue-shift": {
+        toolName: "Hue Shift",
+        pagePath: "/hue-shift",
+        what: "Rotate the colours of an image around the colour wheel.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each pixel is converted to HSL, its hue rotated and saturation scaled, then converted back." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/colorize-image","/duotone-effect"],
+    },
+    "/colorize-image": {
+        toolName: "Colorize Image",
+        pagePath: "/colorize-image",
+        what: "Tint an image with any colour.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each pixel moves towards the tint colour scaled by its brightness, so shadows stay dark." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/duotone-effect","/vignette-effect"],
+    },
+    "/duotone-effect": {
+        toolName: "Duotone Effect",
+        pagePath: "/duotone-effect",
+        what: "Map an image to two colours for a bold duotone look.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Brightness is mapped onto a gradient from the shadow colour to the highlight colour." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/vignette-effect","/film-grain"],
+    },
+    "/vignette-effect": {
+        toolName: "Vignette Effect",
+        pagePath: "/vignette-effect",
+        what: "Darken the edges of a photo with a vignette.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pixels are darkened with a smooth falloff the further they are from the centre." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/film-grain","/blur-image"],
+    },
+    "/film-grain": {
+        toolName: "Film Grain",
+        pagePath: "/film-grain",
+        what: "Add natural film grain noise to a photo.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Random noise from a seeded generator is added to each pixel, so the same seed gives the same grain." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/blur-image","/sharpen-image"],
+    },
+    "/blur-image": {
+        toolName: "Blur Image",
+        pagePath: "/blur-image",
+        what: "Blur an image with an adjustable radius.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Three passes of a separable box blur approximate a Gaussian blur, and they run in a background worker." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/sharpen-image","/emboss-effect"],
+    },
+    "/sharpen-image": {
+        toolName: "Sharpen Image",
+        pagePath: "/sharpen-image",
+        what: "Sharpen blurry photos with an unsharp mask.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "An unsharp mask adds back the difference between the image and a blurred copy, boosting edges." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/emboss-effect","/edge-detection"],
+    },
+    "/emboss-effect": {
+        toolName: "Emboss Effect",
+        pagePath: "/emboss-effect",
+        what: "Give an image a raised, embossed look.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A directional 3×3 kernel highlights edges as if lit from one side." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/edge-detection","/pixel-art-effect"],
+    },
+    "/edge-detection": {
+        toolName: "Edge Detection",
+        pagePath: "/edge-detection",
+        what: "Find edges in an image with the Sobel operator.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The Sobel operator measures horizontal and vertical brightness changes; strong changes become bright edges." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/pixel-art-effect","/photo-to-sketch"],
+    },
+    "/pixel-art-effect": {
+        toolName: "Pixel Art Effect",
+        pagePath: "/pixel-art-effect",
+        what: "Turn a photo into retro pixel art.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is split into blocks averaged to one colour; optional posterising limits the palette." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/photo-to-sketch","/image-dithering"],
+    },
+    "/photo-to-sketch": {
+        toolName: "Photo To Sketch",
+        pagePath: "/photo-to-sketch",
+        what: "Turn a photo into a pencil sketch.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The classic colour-dodge method: greyscale, invert, blur, then divide the greyscale by the inverted blur." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-dithering","/image-filters"],
+    },
+    "/image-dithering": {
+        toolName: "Image Dithering",
+        pagePath: "/image-dithering",
+        what: "Dither images to a few colours with Floyd-Steinberg error diffusion.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each pixel is rounded to the nearest level and the rounding error is spread to neighbouring pixels." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-filters","/make-image-square"],
+    },
+    "/image-filters": {
+        toolName: "Image Filters",
+        pagePath: "/image-filters",
+        what: "Apply photo filter presets like vintage, warm, cool, noir and vivid.",
+        steps: [
+            "Choose an image.",
+            "Pick a filter and strength.",
+            "Download the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each preset is a per-pixel colour transform, blended with the original by the strength." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/make-image-square","/rounded-corners"],
+    },
+    "/make-image-square": {
+        toolName: "Make Image Square",
+        pagePath: "/make-image-square",
+        what: "Make any image square by padding or cropping.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Padding centres the image on a square canvas the size of its longer side; cropping keeps the centre square of its shorter side." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/rounded-corners","/image-rotator"],
+    },
+    "/rounded-corners": {
+        toolName: "Rounded Corners",
+        pagePath: "/rounded-corners",
+        what: "Round the corners of an image with a transparent background.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pixels outside the rounded rectangle become transparent, with one-pixel anti-aliasing on the curve." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-rotator","/image-flipper"],
+    },
+    "/image-rotator": {
+        toolName: "Image Rotator",
+        pagePath: "/image-rotator",
+        what: "Rotate images by 90, 180 or 270 degrees.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pixels are remapped exactly, so rotating by right angles never loses quality." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-flipper","/remove-white-background"],
+    },
+    "/image-flipper": {
+        toolName: "Image Flipper",
+        pagePath: "/image-flipper",
+        what: "Flip images horizontally or vertically.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pixels are mirrored exactly along the chosen axis." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/remove-white-background","/remove-solid-background"],
+    },
+    "/remove-white-background": {
+        toolName: "Remove White Background",
+        pagePath: "/remove-white-background",
+        what: "Make the white background of an image transparent.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Near-white pixels become transparent, fading in over the softness range for smooth edges. Download as PNG or WebP to keep transparency." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/remove-solid-background","/replace-color"],
+    },
+    "/remove-solid-background": {
+        toolName: "Remove Solid Background",
+        pagePath: "/remove-solid-background",
+        what: "Remove a solid-colour background from an image.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pixels within the tolerance of the background colour become transparent, with a soft edge." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/replace-color","/image-to-base64"],
+    },
+    "/replace-color": {
+        toolName: "Replace Color",
+        pagePath: "/replace-color",
+        what: "Replace one colour in an image with another.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pixels near the chosen colour are shifted to the new colour while keeping their shading." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-to-base64","/image-dimensions"],
+    },
+    "/image-to-base64": {
+        toolName: "Image To Base64",
+        pagePath: "/image-to-base64",
+        what: "Convert an image to a Base64 data URL, CSS, HTML or Markdown snippet.",
+        steps: [
+            "Choose an image.",
+            "Pick the output format.",
+            "Copy the result."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The original file bytes are Base64-encoded exactly, without re-compressing the image." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-dimensions","/image-histogram"],
+    },
+    "/image-dimensions": {
+        toolName: "Image Dimensions",
+        pagePath: "/image-dimensions",
+        what: "Check an image's width, height, aspect ratio, megapixels and file size.",
+        steps: [
+            "Choose an image.",
+            "Read its dimensions and details."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is decoded locally to read its pixel size and check for transparency." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-histogram","/image-to-ascii"],
+    },
+    "/image-histogram": {
+        toolName: "Image Histogram",
+        pagePath: "/image-histogram",
+        what: "See the brightness and RGB histograms of an image and check its exposure.",
+        steps: [
+            "Choose an image.",
+            "Read the histograms and exposure summary."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Every visible pixel is counted into 256 bins per channel; the bars show the distribution and the summary flags clipping." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-to-ascii","/webp-to-png"],
+    },
+    "/image-to-ascii": {
+        toolName: "Image To ASCII",
+        pagePath: "/image-to-ascii",
+        what: "Convert a picture into ASCII art text.",
+        steps: [
+            "Choose an image.",
+            "Set the width and character set.",
+            "Copy the ASCII art."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is split into cells (twice as tall as wide, to match text) and each cell's brightness picks a character." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/webp-to-png","/webp-to-jpg"],
+    },
     "/text-diff": {
         toolName: "Text Diff",
         pagePath: "/text-diff",

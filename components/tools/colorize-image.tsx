@@ -1,12 +1,24 @@
 "use client";
 
-import { ComingSoonTool } from "@/components/tool-kit/coming-soon";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "color",
+        "label": "Tint colour",
+        "defaultValue": "#ff6600",
+        "kind": "color"
+    },
+    {
+        "id": "amount",
+        "label": "Strength (%)",
+        "defaultValue": "60",
+        "kind": "range",
+        "min": 0,
+        "max": 100
+    }
+];
 
 export function ColorizeImagePage() {
-    return (
-        <ComingSoonTool
-            name="Colorize Image"
-            description="Colorize Image edits images in this tab. Nothing is uploaded."
-        />
-    );
+    return <ImageFilterTool name="Colorize Image" description="Tint an image with any colour." controls={CONTROLS} filter="colorize" />;
 }

@@ -1,16 +1,26 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { imageFlipper } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "direction",
+        "label": "Flip",
+        "defaultValue": "horizontal",
+        "kind": "select",
+        "options": [
+            {
+                "value": "horizontal",
+                "label": "Horizontal (mirror)"
+            },
+            {
+                "value": "vertical",
+                "label": "Vertical (upside down)"
+            }
+        ]
+    }
+];
 
 export function ImageFlipperPage() {
-    return (
-        <FileTool
-            name="Image Flipper"
-            description="Image Flipper edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => imageFlipper(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Image Flipper" description="Flip images horizontally or vertically." controls={CONTROLS} filter="flip" />;
 }

@@ -1,16 +1,18 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { thresholdImage } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "level",
+        "label": "Threshold",
+        "defaultValue": "128",
+        "kind": "range",
+        "min": 0,
+        "max": 255
+    }
+];
 
 export function ThresholdImagePage() {
-    return (
-        <FileTool
-            name="Threshold Image"
-            description="Threshold Image edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => thresholdImage(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Threshold Image" description="Convert an image to pure black and white at a brightness threshold." controls={CONTROLS} filter="threshold" />;
 }

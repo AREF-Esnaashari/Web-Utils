@@ -1,16 +1,9 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { invertColors } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [];
 
 export function InvertColorsPage() {
-    return (
-        <FileTool
-            name="Invert Colors"
-            description="Invert Colors edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => invertColors(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Invert Colors" description="Invert the colours of an image to make a negative." controls={CONTROLS} filter="invert" />;
 }

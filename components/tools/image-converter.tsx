@@ -1,16 +1,9 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { imageConverter } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [];
 
 export function ImageConverterPage() {
-    return (
-        <FileTool
-            name="Image Converter"
-            description="Image Converter edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => imageConverter(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Image Converter" description="Convert images between PNG, JPG and WebP in your browser." controls={CONTROLS} defaultFormat="webp" />;
 }

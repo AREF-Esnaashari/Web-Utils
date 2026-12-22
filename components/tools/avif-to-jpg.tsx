@@ -1,16 +1,9 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { avifToJpg } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [];
 
 export function AvifToJpgPage() {
-    return (
-        <FileTool
-            name="AVIF To JPG"
-            description="AVIF To JPG edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => avifToJpg(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="AVIF To JPG" description="Convert AVIF images to JPG in your browser. Files stay on this device." controls={CONTROLS} outputFormat="jpeg" />;
 }

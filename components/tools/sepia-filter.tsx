@@ -1,16 +1,18 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { sepiaFilter } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "amount",
+        "label": "Intensity (%)",
+        "defaultValue": "100",
+        "kind": "range",
+        "min": 0,
+        "max": 100
+    }
+];
 
 export function SepiaFilterPage() {
-    return (
-        <FileTool
-            name="Sepia Filter"
-            description="Sepia Filter edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => sepiaFilter(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Sepia Filter" description="Give photos a warm, antique sepia tone." controls={CONTROLS} filter="sepia" />;
 }

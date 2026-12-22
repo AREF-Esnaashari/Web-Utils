@@ -1,16 +1,24 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { imageDithering } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "levels",
+        "label": "Levels",
+        "defaultValue": "2",
+        "kind": "range",
+        "min": 2,
+        "max": 16
+    },
+    {
+        "id": "color",
+        "label": "Keep colour",
+        "defaultValue": "false",
+        "kind": "checkbox"
+    }
+];
 
 export function ImageDitheringPage() {
-    return (
-        <FileTool
-            name="Image Dithering"
-            description="Image Dithering edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => imageDithering(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Image Dithering" description="Dither images to a few colours with Floyd-Steinberg error diffusion." controls={CONTROLS} filter="dither" />;
 }

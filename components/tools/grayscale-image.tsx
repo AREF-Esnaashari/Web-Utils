@@ -1,16 +1,18 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { grayscaleImage } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "amount",
+        "label": "Intensity (%)",
+        "defaultValue": "100",
+        "kind": "range",
+        "min": 0,
+        "max": 100
+    }
+];
 
 export function GrayscaleImagePage() {
-    return (
-        <FileTool
-            name="Grayscale Image"
-            description="Grayscale Image edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => grayscaleImage(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Grayscale Image" description="Turn photos black and white with adjustable intensity." controls={CONTROLS} filter="grayscale" />;
 }

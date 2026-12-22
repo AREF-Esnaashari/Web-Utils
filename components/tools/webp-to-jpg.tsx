@@ -1,16 +1,9 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { webpToJpg } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [];
 
 export function WebpToJpgPage() {
-    return (
-        <FileTool
-            name="WEBP To JPG"
-            description="WEBP To JPG edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => webpToJpg(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="WebP To JPG" description="Convert WebP images to JPG in your browser. Files stay on this device." controls={CONTROLS} outputFormat="jpeg" />;
 }

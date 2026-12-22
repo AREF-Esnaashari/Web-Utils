@@ -1,8 +1,14 @@
 import { ImageHistogramPage } from "@/components/tools/image-histogram";
+import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
+import { ToolHelp } from "@/components/tool-kit/tool-seo-section";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("image-histogram");
 
 export default function Page() {
-    return <ImageHistogramPage />;
+    return (
+        <ToolPageShell toolSlot={<ImageHistogramPage />}>
+            <ToolHelp path="/image-histogram" />
+        </ToolPageShell>
+    );
 }
