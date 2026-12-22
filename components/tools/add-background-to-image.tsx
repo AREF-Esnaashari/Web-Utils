@@ -1,16 +1,16 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { addBackgroundToImage } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "color",
+        "label": "Background colour",
+        "defaultValue": "#ffffff",
+        "kind": "color"
+    }
+];
 
 export function AddBackgroundToImagePage() {
-    return (
-        <FileTool
-            name="Add Background To Image"
-            description="Add Background To Image edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => addBackgroundToImage(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="Add Background To Image" description="Fill transparent areas of a PNG with a solid colour." controls={CONTROLS} filter="background" />;
 }

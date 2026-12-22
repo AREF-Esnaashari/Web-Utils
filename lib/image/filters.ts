@@ -4,6 +4,8 @@
  * same in the image worker and in tests.
  */
 
+import { applyFrame } from "./frames";
+
 export interface RgbaImage {
     width: number;
     height: number;
@@ -17,6 +19,7 @@ export const FILTER_NAMES = [
     "duotone", "vignette", "film-grain", "blur", "sharpen", "emboss", "edge-detection", "pixelate", "sketch", "dither",
     "remove-white", "remove-color", "replace-color", "square", "rounded-corners", "rotate", "flip", "preset",
     "white-balance", "levels", "grade", "denoise", "chroma-key", "circle", "border", "polaroid", "resize", "effect",
+    "crop-ratio", "background", "window", "device", "split", "social", "profile", "cvd",
 ] as const;
 
 export type FilterName = (typeof FILTER_NAMES)[number];
@@ -502,6 +505,33 @@ export function applyFilter(name: FilterName, img: RgbaImage, p: FilterParams = 
                 out[di + 3] = src[si + 3];
             }
             return { width: w, height: h, pixels: out };
+        }
+        case "crop-ratio":
+        case "background":
+        case "window":
+        case "device":
+        case "split":
+        case "social":
+        case "profile":
+            return applyFrame(name, img, p);
+        case "cvd": {
+            // Machado et al. (2009) matrices at full severity, applied in linear RGB.
+            const M: Record<string, number[]> = {
+                protanopia: [0.152286, 1.052583, -0.204868, 0.114503, 0.786281, 0.099216, -0.003882, -0.048116, 1.051998],
+                deuteranopia: [0.367322, 0.860646, -0.227968, 0.280085, 0.672501, 0.047413, -0.01182, 0.04294, 0.968881],
+                tritanopia: [1.255528, -0.076749, -0.178779, -0.078411, 0.930809, 0.147602, 0.004733, 0.691367, 0.3039],
+                achromatopsia: [0.2126, 0.7152, 0.0722, 0.2126, 0.7152, 0.0722, 0.2126, 0.7152, 0.0722],
+            };
+            const m = M[String(p.type ?? "deuteranopia")];
+            if (!m) throw new Error("Choose a colour vision type.");
+            const k = num(p, "severity", 100) / 100;
+            const toLin = new Float64Array(256).map((_, i) => { const c = i / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+            const toSrgb = (v: number) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.max(0, v) ** (1 / 2.4) - 0.055);
+            return mapPixels(img, (r, g, b, a) => {
+                const [lr, lg, lb] = [toLin[r], toLin[g], toLin[b]];
+                const out = [0, 1, 2].map((row) => m[row * 3] * lr + m[row * 3 + 1] * lg + m[row * 3 + 2] * lb);
+                return [toSrgb(lr + (out[0] - lr) * k), toSrgb(lg + (out[1] - lg) * k), toSrgb(lb + (out[2] - lb) * k), a];
+            });
         }
         case "white-balance": {
             let sr = 0, sg = 0, sb = 0, nPx = 0;

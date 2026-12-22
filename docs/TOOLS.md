@@ -826,6 +826,22 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **Palette From Image** (/palette-from-image): Generate a colour palette from a photo as CSS, JSON or Tailwind. Processing stays in the browser.
 - **Image Metadata Viewer** (/image-metadata-viewer): View EXIF, GPS and text metadata inside JPG, PNG and WebP files. Processing stays in the browser.
 - **EXIF Viewer** (/exif-viewer): Read camera, lens, exposure and GPS EXIF data from photos. Processing stays in the browser.
+- **Image Cropper** (/image-cropper): Crop images to an exact aspect ratio such as 1:1, 16:9 or 4:5. Processing stays in the browser.
+- **Add Background To Image** (/add-background-to-image): Fill transparent areas of a PNG with a solid colour. Processing stays in the browser.
+- **Mac Window Frame** (/mac-window-frame): Wrap screenshots in a macOS-style window with traffic-light buttons. Processing stays in the browser.
+- **Windows Window Frame** (/windows-window-frame): Wrap screenshots in a Windows-style window with minimise, maximise and close buttons. Processing stays in the browser.
+- **Browser Mockup** (/browser-mockup): Put a screenshot inside a browser window with an address bar. Processing stays in the browser.
+- **Phone Mockup** (/phone-mockup): Place a screenshot inside a phone or tablet frame. Processing stays in the browser.
+- **Laptop Mockup** (/laptop-mockup): Place a screenshot on a laptop screen. Processing stays in the browser.
+- **Split Image In Half** (/split-image-in-half): Cut an image into left and right or top and bottom halves. Processing stays in the browser.
+- **Social Image Resizer** (/social-image-resizer): Resize images to exact Instagram, Facebook, X, LinkedIn, YouTube and Pinterest sizes. Processing stays in the browser.
+- **Profile Picture Maker** (/profile-picture-maker): Make round or square profile pictures with an optional coloured ring. Processing stays in the browser.
+- **Color Blindness Simulator** (/color-blindness-simulator): See how an image looks with protanopia, deuteranopia, tritanopia or achromatopsia. Processing stays in the browser.
+- **PNG To ICO** (/png-to-ico): Convert PNG images to Windows ICO icons with several sizes. Processing stays in the browser.
+- **Image To ICO** (/image-to-ico): Convert JPG, PNG or WebP images to ICO icon files. Processing stays in the browser.
+- **Favicon Generator** (/favicon-generator): Make a favicon.ico with 16, 32 and 48 pixel sizes from any image. Processing stays in the browser.
+- **BCRYPT Generator** (/bcrypt-generator): Hash passwords with bcrypt or check a password against a bcrypt hash. Processing stays in the browser.
+- **ARGON2 Hash** (/argon2-hash): Hash passwords with Argon2id, Argon2i or Argon2d, or verify an Argon2 hash. Processing stays in the browser.
 - **Tip Calculator** (/tip-calculator): Work out the tip, the total and each person's share of a bill. Processing stays in the browser.
 - **Simple Interest Calculator** (/simple-interest-calculator): Calculate simple interest and the total amount from principal, rate and time. Processing stays in the browser.
 - **Savings Goal Calculator** (/savings-goal-calculator): Find the monthly deposit needed to reach a savings goal by a target date. Processing stays in the browser.

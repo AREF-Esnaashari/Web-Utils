@@ -1,16 +1,9 @@
 "use client";
 
-import { FileTool } from "@/components/tool-kit/file-tool";
-import { pngToIco } from "@/lib/tools/image";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [];
 
 export function PngToIcoPage() {
-    return (
-        <FileTool
-            name="PNG To ICO"
-            description="PNG To ICO edits images in this tab. Nothing is uploaded."
-            accept="image/*"
-            multiple={false}
-            runTool={(files, fields, text) => pngToIco(files, fields, text)}
-        />
-    );
+    return <ImageFilterTool name="PNG To ICO" description="Convert PNG images to Windows ICO icons with several sizes." controls={CONTROLS} outputFormat="ico" />;
 }

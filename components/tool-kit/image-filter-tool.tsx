@@ -19,15 +19,16 @@ export interface ImageControl {
     options?: { value: string; label: string }[];
 }
 
-type OutputFormat = "png" | "jpeg" | "webp";
+type OutputFormat = "png" | "jpeg" | "webp" | "ico";
 
 const MAX_PIXELS = 40_000_000;
 const INPUT_CLASS =
     "block w-full rounded-md border bg-background p-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const BUTTON_CLASS =
     "rounded-md border px-3 py-1.5 text-sm hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50";
-const MIME: Record<OutputFormat, string> = { png: "image/png", jpeg: "image/jpeg", webp: "image/webp" };
-const EXT: Record<OutputFormat, string> = { png: "png", jpeg: "jpg", webp: "webp" };
+const MIME: Record<OutputFormat, string> = { png: "image/png", jpeg: "image/jpeg", webp: "image/webp", ico: "image/x-icon" };
+const ICO_SIZES = [16, 32, 48, 256];
+const EXT: Record<OutputFormat, string> = { png: "png", jpeg: "jpg", webp: "webp", ico: "ico" };
 
 async function decode(file: File): Promise<RgbaImage> {
     let bitmap: ImageBitmap;
@@ -79,6 +80,7 @@ export function ImageFilterTool({
     filter = "none",
     controls = [],
     outputFormat,
+    icoSizes = ICO_SIZES,
     defaultFormat = "png",
     report,
     reportFile,
@@ -90,6 +92,8 @@ export function ImageFilterTool({
     /** Fixed output format (converters). */
     outputFormat?: OutputFormat;
     defaultFormat?: OutputFormat;
+    /** Icon sizes packed into the file when the output is ICO. */
+    icoSizes?: number[];
     /** Text output computed from the decoded image instead of an edited image. */
     report?: (img: RgbaImage, values: Record<string, string>, file: File) => string | Promise<string>;
     reportFile?: string;
@@ -161,19 +165,42 @@ export function ImageFilterTool({
         canvas.getContext("2d")?.putImageData(new ImageData(new Uint8ClampedArray(result.pixels), result.width, result.height), 0, 0);
     }, [result]);
 
+    const save = (blob: Blob) => {
+        if (!file) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${file.name.replace(/\.[^.]+$/, "")}${filter === "none" ? "" : `-${filter}`}.${EXT[format]}`;
+        a.click();
+        URL.revokeObjectURL(url);
+    };
+
+    const downloadIco = async (img: RgbaImage) => {
+        const [{ applyFilter }, { buildIco }] = await Promise.all([import("@/lib/image/filters"), import("@/lib/image/frames")]);
+        const square = applyFilter("square", img, { mode: "pad" });
+        const entries = await Promise.all(
+            icoSizes.map(async (size) => {
+                const icon = applyFilter("resize", square, { mode: "exact", width: size, height: size, keepAspect: false });
+                const blob = await new Promise<Blob | null>((done) => toCanvas(icon).toBlob(done, "image/png"));
+                if (!blob) throw new Error("This browser cannot export PNG.");
+                return { size, png: new Uint8Array(await blob.arrayBuffer()) };
+            }),
+        );
+        save(new Blob([buildIco(entries) as BlobPart], { type: MIME.ico }));
+    };
+
     const download = () => {
         if (!result || !file) return;
+        if (format === "ico") {
+            downloadIco(result).catch((e: Error) => setError(e.message));
+            return;
+        }
         const canvas = toCanvas(result, format === "jpeg" ? background : undefined);
         canvas.toBlob(
             (blob) => {
                 if (!blob) return setError(`This browser cannot export ${format.toUpperCase()}. Choose another format.`);
                 if (format === "webp" && blob.type !== "image/webp") return setError("This browser cannot encode WebP; choose PNG or JPG.");
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement("a");
-                a.href = url;
-                a.download = `${file.name.replace(/\.[^.]+$/, "")}${filter === "none" ? "" : `-${filter}`}.${EXT[format]}`;
-                a.click();
-                URL.revokeObjectURL(url);
+                save(blob);
             },
             MIME[format],
             format === "png" ? undefined : quality,
@@ -291,7 +318,7 @@ export function ImageFilterTool({
                         <div className="flex flex-wrap items-end gap-3">
                             {outputFormat ? (
                                 <p className="text-sm">
-                                    Output: <strong>{outputFormat.toUpperCase()}</strong> · {result.width} × {result.height}
+                                    Output: <strong>{outputFormat.toUpperCase()}</strong> · {outputFormat === "ico" ? `${icoSizes.join(", ")} px` : `${result.width} × ${result.height}`}
                                 </p>
                             ) : (
                                 <div className="space-y-1">
@@ -303,7 +330,7 @@ export function ImageFilterTool({
                                     </select>
                                 </div>
                             )}
-                            {format !== "png" ? (
+                            {format !== "png" && format !== "ico" ? (
                                 <div className="space-y-1">
                                     <Label htmlFor={`${baseId}-q`}>Quality {Math.round(quality * 100)}%</Label>
                                     <input id={`${baseId}-q`} type="range" min={0.4} max={1} step={0.01} value={quality} onChange={(e) => setQuality(Number(e.target.value))} />

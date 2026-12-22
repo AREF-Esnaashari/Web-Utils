@@ -608,5 +608,21 @@
   "dominant-color-extractor",
   "palette-from-image",
   "image-metadata-viewer",
-  "exif-viewer"
+  "exif-viewer",
+  "image-cropper",
+  "add-background-to-image",
+  "mac-window-frame",
+  "windows-window-frame",
+  "browser-mockup",
+  "phone-mockup",
+  "laptop-mockup",
+  "split-image-in-half",
+  "social-image-resizer",
+  "profile-picture-maker",
+  "color-blindness-simulator",
+  "png-to-ico",
+  "image-to-ico",
+  "favicon-generator",
+  "bcrypt-generator",
+  "argon2-hash"
 ]

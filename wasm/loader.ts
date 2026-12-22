@@ -71,10 +71,16 @@ const sqlLoader = createLoader(() => import("./pkg/sql/sql.js"));
 
 export const getSqlWasm = () => sqlLoader.load();
 
+/** bcrypt and Argon2 from the Rust crate `crates/kdf`. */
+const kdfLoader = createLoader(() => import("./pkg/kdf/kdf.js"));
+
+export const getKdfWasm = () => kdfLoader.load();
+
 /** Test-only: drop cached modules so the next call loads again. */
 export function resetWasmModule() {
     passwordLoader.reset();
     hashLoader.reset();
     bruteForceLoader.reset();
     sqlLoader.reset();
+    kdfLoader.reset();
 }

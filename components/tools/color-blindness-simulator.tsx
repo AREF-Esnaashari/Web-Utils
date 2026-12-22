@@ -1,15 +1,42 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { colorBlindnessSimulator } from "@/lib/tools/design";
+import { ImageFilterTool, type ImageControl } from "@/components/tool-kit/image-filter-tool";
+
+const CONTROLS: ImageControl[] = [
+    {
+        "id": "type",
+        "label": "Colour vision",
+        "defaultValue": "deuteranopia",
+        "kind": "select",
+        "options": [
+            {
+                "value": "protanopia",
+                "label": "Protanopia (no red cones)"
+            },
+            {
+                "value": "deuteranopia",
+                "label": "Deuteranopia (no green cones)"
+            },
+            {
+                "value": "tritanopia",
+                "label": "Tritanopia (no blue cones)"
+            },
+            {
+                "value": "achromatopsia",
+                "label": "Achromatopsia (no colour)"
+            }
+        ]
+    },
+    {
+        "id": "severity",
+        "label": "Severity (%)",
+        "defaultValue": "100",
+        "kind": "range",
+        "min": 0,
+        "max": 100
+    }
+];
 
 export function ColorBlindnessSimulatorPage() {
-    return (
-        <FormTool
-            name="Color Blindness Simulator"
-            description="Color Blindness Simulator generates CSS or design output in this browser."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => colorBlindnessSimulator(fields)}
-        />
-    );
+    return <ImageFilterTool name="Color Blindness Simulator" description="See how an image looks with protanopia, deuteranopia, tritanopia or achromatopsia." controls={CONTROLS} filter="cvd" />;
 }

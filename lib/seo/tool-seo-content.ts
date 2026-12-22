@@ -29,6 +29,294 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/image-cropper": {
+        toolName: "Image Cropper",
+        pagePath: "/image-cropper",
+        what: "Crop images to an exact aspect ratio such as 1:1, 16:9 or 4:5.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The largest area with the chosen ratio is cut from the image, anchored at the start, centre or end." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/add-background-to-image","/mac-window-frame"],
+    },
+    "/add-background-to-image": {
+        toolName: "Add Background To Image",
+        pagePath: "/add-background-to-image",
+        what: "Fill transparent areas of a PNG with a solid colour.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Each pixel is alpha-composited over the background colour, so semi-transparent edges blend smoothly." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/mac-window-frame","/windows-window-frame"],
+    },
+    "/mac-window-frame": {
+        toolName: "Mac Window Frame",
+        pagePath: "/mac-window-frame",
+        what: "Wrap screenshots in a macOS-style window with traffic-light buttons.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The screenshot is placed under a drawn title bar with red, yellow and green buttons, rounded corners and a soft shadow." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/windows-window-frame","/browser-mockup"],
+    },
+    "/windows-window-frame": {
+        toolName: "Windows Window Frame",
+        pagePath: "/windows-window-frame",
+        what: "Wrap screenshots in a Windows-style window with minimise, maximise and close buttons.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The screenshot is placed under a drawn title bar with the three window buttons on the right." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/browser-mockup","/phone-mockup"],
+    },
+    "/browser-mockup": {
+        toolName: "Browser Mockup",
+        pagePath: "/browser-mockup",
+        what: "Put a screenshot inside a browser window with an address bar.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "A browser frame with window buttons and an address bar is drawn around the screenshot." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/phone-mockup","/laptop-mockup"],
+    },
+    "/phone-mockup": {
+        toolName: "Phone Mockup",
+        pagePath: "/phone-mockup",
+        what: "Place a screenshot inside a phone or tablet frame.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The screenshot becomes the screen of a drawn device with a bezel, rounded corners and, on phones, a camera notch." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/laptop-mockup","/split-image-in-half"],
+    },
+    "/laptop-mockup": {
+        toolName: "Laptop Mockup",
+        pagePath: "/laptop-mockup",
+        what: "Place a screenshot on a laptop screen.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The screenshot is set into a laptop lid with a bezel and camera dot, above a lighter base." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/split-image-in-half","/social-image-resizer"],
+    },
+    "/split-image-in-half": {
+        toolName: "Split Image In Half",
+        pagePath: "/split-image-in-half",
+        what: "Cut an image into left and right or top and bottom halves.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is cut at its middle; pick each half in turn and download it." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/social-image-resizer","/profile-picture-maker"],
+    },
+    "/social-image-resizer": {
+        toolName: "Social Image Resizer",
+        pagePath: "/social-image-resizer",
+        what: "Resize images to exact Instagram, Facebook, X, LinkedIn, YouTube and Pinterest sizes.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is cropped (or padded) to the slot's aspect ratio and resampled to its exact pixel size." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/profile-picture-maker","/color-blindness-simulator"],
+    },
+    "/profile-picture-maker": {
+        toolName: "Profile Picture Maker",
+        pagePath: "/profile-picture-maker",
+        what: "Make round or square profile pictures with an optional coloured ring.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is centre-cropped to a square, resized, masked to the shape and drawn inside the ring." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/color-blindness-simulator","/png-to-ico"],
+    },
+    "/color-blindness-simulator": {
+        toolName: "Color Blindness Simulator",
+        pagePath: "/color-blindness-simulator",
+        what: "See how an image looks with protanopia, deuteranopia, tritanopia or achromatopsia.",
+        steps: [
+            "Choose an image.",
+            "Adjust the settings and check the preview.",
+            "Download as PNG, JPG or WebP."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Pixels are converted to linear RGB and multiplied by the Machado (2009) simulation matrix for the chosen type, blended by severity." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/png-to-ico","/image-to-ico"],
+    },
+    "/png-to-ico": {
+        toolName: "PNG To ICO",
+        pagePath: "/png-to-ico",
+        what: "Convert PNG images to Windows ICO icons with several sizes.",
+        steps: [
+            "Choose an image.",
+            "Check the preview.",
+            "Download the .ico file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is padded to a square and resized to 16, 32, 48 and 256 pixels; each size is stored as a PNG inside one ICO file." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-to-ico","/favicon-generator"],
+    },
+    "/image-to-ico": {
+        toolName: "Image To ICO",
+        pagePath: "/image-to-ico",
+        what: "Convert JPG, PNG or WebP images to ICO icon files.",
+        steps: [
+            "Choose an image.",
+            "Check the preview.",
+            "Download the .ico file."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is padded to a square and stored at seven sizes from 16 to 256 pixels, as PNG entries in one ICO file." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/favicon-generator","/image-cropper"],
+    },
+    "/favicon-generator": {
+        toolName: "Favicon Generator",
+        pagePath: "/favicon-generator",
+        what: "Make a favicon.ico with 16, 32 and 48 pixel sizes from any image.",
+        steps: [
+            "Choose a square logo or image.",
+            "Check the preview.",
+            "Download favicon.ico and place it at your site root."
+        ],
+        errors: [
+            { title: "Check your input", description: "Paste or type your input; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The image is padded to a square and resized to 16, 32 and 48 pixels, which browsers pick from for tabs, bookmarks and shortcuts." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/image-cropper","/add-background-to-image"],
+    },
+    "/bcrypt-generator": {
+        toolName: "BCRYPT Generator",
+        pagePath: "/bcrypt-generator",
+        what: "Hash passwords with bcrypt or check a password against a bcrypt hash.",
+        steps: [
+            "Enter a password and pick a cost.",
+            "Press Run.",
+            "Copy the $2b$ hash, or switch to verify mode to check one."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Hashing runs in a Rust bcrypt implementation compiled to WebAssembly, with a random 16-byte salt from crypto.getRandomValues. Each cost step doubles the work." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/argon2-hash"],
+    },
+    "/argon2-hash": {
+        toolName: "ARGON2 Hash",
+        pagePath: "/argon2-hash",
+        what: "Hash passwords with Argon2id, Argon2i or Argon2d, or verify an Argon2 hash.",
+        steps: [
+            "Enter a password and the cost settings.",
+            "Press Run.",
+            "Copy the PHC-format hash, or verify one."
+        ],
+        errors: [
+            { title: "Check your input", description: "Check the fields; the message under the form explains what to fix." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "The RustCrypto Argon2 implementation runs as WebAssembly. Defaults follow the OWASP minimum of 19 MiB memory and 2 iterations." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/bcrypt-generator"],
+    },
     "/auto-white-balance": {
         toolName: "Auto White Balance",
         pagePath: "/auto-white-balance",
