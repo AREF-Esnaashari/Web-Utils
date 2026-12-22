@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/rule-of-72",
-    title: "Rule Of 72",
-    description: "Rule Of 72 runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "Rule of 72 Calculator",
+    description: "Estimate how many years an investment takes to double at a given annual return. Free, private and runs in your browser with no signup.",
     keywords: [
         "rule of 72",
         "rule",
@@ -21,10 +21,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Handle invoices, money and office tasks with Rule Of 72",
+        "Rule of 72 estimate",
+        "Exact doubling time",
+        "Rule of 114 tripling time",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Inputs never leave your device",
         "Free, no signup",
     ],
 };
