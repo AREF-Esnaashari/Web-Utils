@@ -1,8 +1,14 @@
 import { ParagraphCounterPage } from "@/components/tools/paragraph-counter";
+import { ToolPageShell } from "@/components/tool-kit/tool-page-shell";
+import { ToolHelp } from "@/components/tool-kit/tool-seo-section";
 import { catalogMetadata } from "@/lib/catalog";
 
 export const metadata = catalogMetadata("paragraph-counter");
 
 export default function Page() {
-    return <ParagraphCounterPage />;
+    return (
+        <ToolPageShell toolSlot={<ParagraphCounterPage />}>
+            <ToolHelp path="/paragraph-counter" />
+        </ToolPageShell>
+    );
 }

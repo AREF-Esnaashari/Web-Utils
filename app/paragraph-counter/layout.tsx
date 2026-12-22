@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/paragraph-counter",
     title: "Paragraph Counter",
-    description: "Paragraph Counter runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Count paragraphs separated by blank lines or single line breaks, with words per paragraph. Free, private and runs in your browser with no signup.",
     keywords: [
         "paragraph counter",
         "paragraph",
@@ -20,10 +20,11 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Paragraph Counter",
+        "Paragraphs split by blank lines or line breaks",
+        "Words and sentences totals",
+        "Average, longest and shortest paragraph",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Text never leaves your device",
         "Free, no signup",
     ],
 };
