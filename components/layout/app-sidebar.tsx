@@ -8,12 +8,12 @@ import {
     HelpCircle,
     ChevronRight,
     Search,
-    Github,
     Star,
     MessagesSquare,
     Heart,
     PanelLeftClose,
 } from "lucide-react";
+import { Github } from "@/components/ui/github-icon";
 import { Logo } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
 

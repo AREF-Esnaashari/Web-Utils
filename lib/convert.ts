@@ -1,4 +1,4 @@
-import yaml from "js-yaml";
+import * as yaml from "js-yaml";
 import { csvToRecords, stringifyCsv } from "@/lib/csv";
 import { parseMultipleJson } from "@/lib/json-parser";
 export interface Conversion {

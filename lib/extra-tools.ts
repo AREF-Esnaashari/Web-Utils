@@ -279,7 +279,7 @@ export async function yamlJsonConvert(fields: Fields): Promise<string> {
         return yaml.dump(data, { indent: Number(fields.indent || 2), lineWidth: -1, noRefs: true });
     }
     try {
-        const docs = yaml.loadAll(text, undefined, { schema: yaml.JSON_SCHEMA });
+        const docs = yaml.loadAll(text, { schema: yaml.JSON_SCHEMA });
         return docs.length === 1 ? JSON.stringify(docs[0], null, Number(fields.indent || 2)) : JSON.stringify(docs, null, Number(fields.indent || 2));
     } catch (e) {
         throw new Error(`Invalid YAML: ${(e as Error).message.split("\n")[0]}`);

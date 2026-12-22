@@ -1,6 +1,7 @@
 "use client";
 
-import { Github, MessagesSquare, Star } from "lucide-react";
+import { MessagesSquare, Star } from "lucide-react";
+import { Github } from "@/components/ui/github-icon";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useI18n } from "@/components/layout/locale-provider";

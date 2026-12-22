@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { PreviewPane } from '@/components/preview-pane/preview-pane';
 import { ContainerProps, Format } from '@/lib/constants/formats';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { formatSql, formatWithPrettier } from '@/lib/format-code';
 import {
     escapeJsonString,
