@@ -9719,6 +9719,28 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         relatedHrefs: ["/qr", "/barcode-generator", "/secret-key-generator"],
     },
 
+    "/barcode-scanner": {
+        toolName: "Barcode Scanner",
+        pagePath: "/barcode-scanner",
+        what: "Barcode Scanner decodes 1D retail and inventory barcodes (EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, ITF, and Codabar) directly inside your browser from your camera, uploaded PNG/JPEG/WebP files, or clipboard screenshots. It feature-detects the native BarcodeDetector API and lazy-loads ZXing locally when needed, validating GS1 Mod-10 check digits without uploading a single frame.",
+        steps: [
+            "Upload or drop a PNG, JPEG, or WebP barcode image, press Ctrl+V to paste a screenshot, or switch to Live Camera and click Start Camera.",
+            "Optionally filter which of the 8 supported 1D barcode formats to detect.",
+            "Inspect the decoded value, detected symbology, decoder engine, and GS1 check-digit validation status.",
+            "Copy the decoded result, review optional in-memory session history, or click Scan Again / Stop Camera.",
+        ],
+        errors: [
+            { title: "No 1D barcode found in image", description: "Ensure the bars and white quiet zones are crisp, evenly lit, and unobscured, and check that the target format is enabled below." },
+            { title: "Unsupported or oversized image file", description: "Choose or paste a non-empty PNG, JPEG, or WebP image under 20 MB." },
+            { title: "Camera permission or context error", description: "Allow camera permissions in browser site settings, verify a camera is connected, and ensure the page runs on HTTPS or localhost." },
+        ],
+        faqs: [
+            { question: "Which barcode formats are supported?", answer: "EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, ITF (including GTIN-14 check-digit validation), and Codabar." },
+            { question: "How does decoding work offline without a server?", answer: "The scanner uses the browser BarcodeDetector API when all selected formats are supported, or lazy-loads the ZXing 1D decoder in memory on your device." },
+            { question: "Are camera frames or uploaded images stored anywhere?", answer: "No. Frames and images are processed purely in browser memory and released immediately on stop, reset, or tab close." },
+        ],
+        relatedHrefs: ["/barcode-generator", "/qr", "/webcam-photo"],
+    },
     "/qr-code-scanner": {
         toolName: "QR Code Scanner",
         pagePath: "/qr-code-scanner",

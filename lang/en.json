@@ -269,6 +269,10 @@
       "title": "System Design Diagram Tool – Architecture Diagram Maker",
       "description": "Drag load balancers, services, databases, caches and queues onto a canvas, connect them, and export architecture diagrams as SVG."
     },
+    "/barcode-scanner": {
+      "title": "Barcode Scanner – Online 1D Barcode Reader",
+      "description": "Scan 1D barcodes (EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, ITF, and Codabar) from your camera, uploaded images, or clipboard paste locally in your browser."
+    },
     "/docs": {
       "title": "API & System Docs",
       "description": "Technical API documentation and system architecture references for the Web Utils ecosystem."

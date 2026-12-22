@@ -36,6 +36,7 @@ import {
     Archive,
     Music,
     Code2,
+    ScanBarcode,
 } from 'lucide-react';
 import { PREVIEWABLE_FORMATS, routeForFormat } from '@/lib/constants/formats';
 import { seoForFormat } from '@/lib/format-labels';
@@ -887,6 +888,16 @@ const CORE_TOOLS: Tool[] = [
         category: "core",
         status: "Available",
         icon: Network,
+        isNew: true
+    },
+    {
+        id: "barcode-scanner",
+        name: "Barcode Scanner",
+        description: "Scan 1D barcodes (EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, ITF, Codabar) from your camera, uploaded images, or clipboard paste locally in your browser",
+        href: "/barcode-scanner",
+        category: "business",
+        status: "Available",
+        icon: ScanBarcode,
         isNew: true
     }
 ];
