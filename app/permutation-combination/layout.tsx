@@ -3,8 +3,8 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 
 const SPEC: ToolSeoSpec = {
     path: "/permutation-combination",
-    title: "Permutation Combination",
-    description: "Permutation Combination runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    title: "Permutation and Combination Calculator",
+    description: "Calculate nPr, nCr and arrangements with repetition exactly, even for large n. Free and runs in your browser.",
     keywords: [
         "permutation combination",
         "permutation",
@@ -20,10 +20,9 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Calculate instantly with Permutation Combination",
+        "Calculate nPr, nCr and arrangements with repetition exactly, even for large n.",
+        "Updates as you type",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
         "Free, no signup",
     ],
 };

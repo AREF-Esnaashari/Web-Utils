@@ -1,15 +1,21 @@
 "use client";
 
-import { FormTool } from "@/components/tool-kit/form-tool";
-import { permutationCombination } from "@/lib/tools/calc";
+import { CalculatorTool, type CalculatorField } from "@/components/tool-kit/calculator-tool";
+import { calculatePermutationCombination } from "@/lib/math-calc";
+
+const FIELDS: CalculatorField[] = [
+    {
+        id: "n",
+        label: "n (total items)",
+        defaultValue: "10"
+    },
+    {
+        id: "r",
+        label: "r (chosen)",
+        defaultValue: "3"
+    }
+];
 
 export function PermutationCombinationPage() {
-    return (
-        <FormTool
-            name="Permutation Combination"
-            description="Permutation Combination calculates the result in this browser. Nothing is uploaded."
-            fields={[{"id":"a","label":"Value","type":"number","placeholder":"100"},{"id":"b","label":"Second value / rate","type":"number","placeholder":"10"},{"id":"c","label":"Years / extra","type":"number","placeholder":"1"}]}
-            calculate={(fields) => permutationCombination(fields)}
-        />
-    );
+    return <CalculatorTool name="Permutation and Combination Calculator" description="Calculate nPr, nCr and arrangements with repetition exactly, even for large n." fields={FIELDS} compute={calculatePermutationCombination} />;
 }
