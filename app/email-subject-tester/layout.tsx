@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/email-subject-tester",
     title: "Email Subject Tester",
-    description: "Email Subject Tester runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Score an email subject line for length, truncation, spam words, caps, punctuation and emoji. Free, private and runs in your browser.",
     keywords: [
         "email subject tester",
         "email",
@@ -21,9 +21,10 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Build social and marketing assets with Email Subject Tester",
+        "Score and grade",
+        "Mobile and desktop truncation",
+        "Spam phrase and caps checks",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
         "Nothing is uploaded",
         "Free, no signup",
     ],
