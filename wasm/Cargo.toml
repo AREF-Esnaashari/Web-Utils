@@ -3,5 +3,16 @@ members = [
     "crates/password",
     "crates/hash",
     "crates/brute_force",
+    "crates/sql",
 ]
 resolver = "2"
+
+# Size-optimise only the SQLite crate and its C build (cc follows the package opt-level).
+[profile.release.package.sql]
+opt-level = "z"
+
+[profile.release.package.sqlite-wasm-rs]
+opt-level = "z"
+
+[profile.release.package.rusqlite]
+opt-level = "z"

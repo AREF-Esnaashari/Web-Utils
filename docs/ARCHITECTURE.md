@@ -14,7 +14,7 @@ Traditional web utility sites often rely on server-side processing, introducing 
   ├── Sandboxed Execution Engine
   │     ├── Pyodide (Python in WebAssembly)
   │     ├── JS-Interpreter (Sandboxed AST interpreter)
-  │     └── sql-wasm (SQLite WASM)
+  │     └── SQLite (Rust crate `wasm/crates/sql`, loaded via `wasm/loader.ts`)
   ├── Background workers (`lib/workers/tool-worker.ts`)
   │     ├── Image pixel ops / export
   │     └── Password cracker (Rust WASM)
@@ -32,11 +32,13 @@ No code, database schemas, uploaded images, or credentials ever leave the client
 ## 🧩 Technology Stack Breakdown
 
 ### 1. Framework & Application Layer
+
 - **Next.js 16 (App Router)**: Utilizing React Server Components for static shells, layout metadata, and JSON-LD structured data, while scoping interactivity to `"use client"` feature boundaries.
 - **Turbopack**: Fast local development compilation and optimized static site generation (`output: "export"` capable).
 - **TypeScript**: Strict type enforcement across all tool registries, AST data structures, and canvas pipeline options.
 
 ### 2. UI & Interaction Layer
+
 - **Tailwind CSS**: Utility-first responsive styling with custom CSS variables for theme switching.
 - **Radix UI Primitives**: Accessible dialogs, dropdowns, sliders, tabs, tooltips, and popovers.
 - **Lucide Icons**: Standardized, lightweight iconography.
@@ -44,12 +46,14 @@ No code, database schemas, uploaded images, or credentials ever leave the client
 - **Sonner**: Toast notification system.
 
 ### 3. Editor & Execution Runtimes
+
 - **Monaco Editor (`@monaco-editor/react`)**: The editor behind Visual Studio Code, loaded dynamically to minimize initial bundle size. Provides syntax highlighting, bracket matching, and formatting shortcuts.
 - **Pyodide**: Full CPython runtime compiled to WebAssembly. Executes Python code in-browser and leverages `sys.settrace` to record step-by-step frame transitions and heap object states.
 - **JS-Interpreter**: Isolated JavaScript interpreter written in JavaScript. Walks code AST nodes step-by-step to capture scope changes and variable states without `eval()` security risks.
 - **React Flow (`@xyflow/react`)**: Node-based graph canvas used for dynamic ER diagram visualization and heap memory pointers.
 
 ### 4. Media Processing Layer
+
 - **HTML5 Canvas 2D**: Performs pixel-level manipulation, image filters (brightness, contrast, saturation, grayscale), freeform crops, and rotations.
 - **MediaRecorder API**: Captures canvas animation streams to encode in-browser WebM and MP4 video recordings.
 
@@ -87,9 +91,9 @@ Web-Utils/
 │   └── *.ts                    # Pure logic for individual tools, unit-tested in tests/unit/
 ├── data/  types/               # Static data, ambient declarations
 ├── tests/unit/                 # Vitest, including architecture.test.ts
-├── scripts/  extension/  wasm/ # Build scripts, browser/editor extensions, Rust crate
+├── scripts/  extension/  wasm/ # Build scripts, browser/editor extensions, WASM crates and loaders
 ├── docs/                       # Architecture, structure, workers, WASM, performance
-└── public/                     # Static assets, sql-wasm, ads.txt
+└── public/                     # Static assets, ads.txt
 ```
 
 ### Enforced Dependency Direction

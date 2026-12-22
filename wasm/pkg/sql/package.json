@@ -1,0 +1,15 @@
+{
+  "name": "sql",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "sql_bg.wasm",
+    "sql.js",
+    "sql.d.ts"
+  ],
+  "main": "sql.js",
+  "types": "sql.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

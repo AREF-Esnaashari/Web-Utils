@@ -47,3 +47,26 @@ Edition, crate type (`cdylib`), and dependencies live in `wasm/Cargo.toml`. Do n
 ## CI
 
 CI does **not** rebuild the crate. It typechecks and unit-tests the TypeScript loader and the cracker job (`tests/unit/password-crack.test.ts`) against a fake WASM object, so a Rust toolchain is not required on the runner. Rebuild `wasm/pkg` locally when `wasm/src` changes and include the generated files in the pull request.
+
+## SQLite (`crates/sql`)
+
+`crates/sql` wraps real SQLite through [rusqlite](https://crates.io/crates/rusqlite). On `wasm32-unknown-unknown`, `libsqlite3-sys` compiles SQLite via `sqlite-wasm-rs`, which brings its own small libc shim, so no WASI SDK is needed. The output lives in `wasm/pkg/sql/` and is loaded with `getSqlWasm()` from `wasm/loader.ts`. It is kept separate from `getWasmModule()` because the module is about 1 MB (460 KB gzipped) and only SQL tools need it.
+
+```ts
+const { SqlBinding } = await getSqlWasm();
+const db = new SqlBinding(); // or SqlBinding.fromBytes(fileBytes)
+const results = JSON.parse(db.exec("SELECT 1 AS one")); // [{ columns, rows, truncated }]
+const bytes = db.export(); // .sqlite file
+db.free();
+```
+
+Building it needs a clang with the WebAssembly backend. On Windows the MSYS2 clang lacks it, so point cc at the official LLVM build:
+
+```bash
+cd wasm/crates/sql
+export CC_wasm32_unknown_unknown="C:/Program Files/LLVM/bin/clang.exe" AR_wasm32_unknown_unknown="C:/Program Files/LLVM/bin/llvm-ar.exe"
+wasm-pack build --target web --release --out-dir ../../pkg/sql
+rm ../../pkg/sql/.gitignore ../../pkg/sql/README.md
+```
+
+`wasm-opt` is turned off for this crate because it crashes on the SQLite bulk-memory code; the workspace `Cargo.toml` sets `opt-level = "z"` for `sql`, `rusqlite` and `sqlite-wasm-rs` instead. `tests/unit/sql-wasm.test.ts` loads the committed `sql_bg.wasm` to check the build.

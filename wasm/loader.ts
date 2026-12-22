@@ -62,9 +62,19 @@ export async function getWasmModule(): Promise<WasmModule> {
     };
 }
 
+/**
+ * SQLite from the Rust crate `crates/sql` (rusqlite). Kept out of
+ * getWasmModule() because the module is about 1 MB and only SQL tools need it.
+ * Usage: `const { SqlBinding } = await getSqlWasm(); const db = new SqlBinding();`
+ */
+const sqlLoader = createLoader(() => import("./pkg/sql/sql.js"));
+
+export const getSqlWasm = () => sqlLoader.load();
+
 /** Test-only: drop cached modules so the next call loads again. */
 export function resetWasmModule() {
     passwordLoader.reset();
     hashLoader.reset();
     bruteForceLoader.reset();
+    sqlLoader.reset();
 }
