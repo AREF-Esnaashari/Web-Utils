@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/line-counter",
     title: "Line Counter",
-    description: "Line Counter runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Count total, non-empty, empty and unique lines, plus line lengths. Free, private and runs in your browser with no signup.",
     keywords: [
         "line counter",
         "line",
@@ -20,10 +20,12 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Process text with Line Counter",
+        "Total, non-empty and empty lines",
+        "Unique line count",
+        "Longest and average line length",
+        "Handles Windows and Unix line endings",
         "Runs entirely in your browser",
-        "Files and inputs never leave your device",
-        "Nothing is uploaded",
+        "Text never leaves your device",
         "Free, no signup",
     ],
 };

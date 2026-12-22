@@ -1,14 +1,19 @@
 "use client";
 
-import { TextTool } from "@/components/tool-kit/text-tool";
-import { lineCounter } from "@/lib/tools/text";
+import { LiveTextTool, type LiveTextResult } from "@/components/tool-kit/live-text-tool";
+import { lineStats } from "@/lib/text-stats";
+
+function compute(text: string): LiveTextResult {
+    return ({ kind: "stats", rows: lineStats(text) });
+}
 
 export function LineCounterPage() {
     return (
-        <TextTool
+        <LiveTextTool
             name="Line Counter"
-            description="Line Counter transforms pasted text on this device."
-            transform={(text, fields) => lineCounter(text, fields)}
+            description="Count total, non-empty, empty and unique lines, plus line lengths."
+            compute={compute}
+            filename="line-count.txt"
         />
     );
 }
