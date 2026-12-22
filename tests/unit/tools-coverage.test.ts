@@ -27,6 +27,7 @@ const UNIT_TEST_FOR_TOOL: Record<string, string> = {
     "ai-image-checker": "tests/unit/ai-provenance.test.ts",
     "image-color-blindness-preview": "tests/unit/image-color-blindness-preview.test.ts",
     "system-design": "tests/unit/system-design.test.ts",
+    "barcode-scanner": "tests/unit/barcode-scanner.test.ts",
     "catalog-merge-pdf": "tests/unit/pdf-ops.test.ts",
     "catalog-split-pdf": "tests/unit/pdf-ops.test.ts",
     "catalog-rotate-pdf": "tests/unit/pdf-ops.test.ts",
