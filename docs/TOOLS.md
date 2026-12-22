@@ -451,3 +451,11 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **EAN-13 Barcode Generator** (/ean-13-barcode): Create EAN-13 barcodes with an automatic check digit and download them as SVG or PNG. Processing stays in the browser.
 - **UPC-A Barcode Generator** (/upc-a-barcode): Create UPC-A barcodes with an automatic check digit and download them as SVG or PNG. Processing stays in the browser.
 - **vCard QR Code Generator** (/vcard-qr-code): Turn contact details into a vCard QR code that phones can save as a contact. Processing stays in the browser.
+- **Percentage Change Calculator** (/percentage-change-calculator): Find the percentage increase or decrease between two values, plus the percentage difference. Processing stays in the browser.
+- **Circle Calculator** (/circle-calculator): Calculate a circle's radius, diameter, circumference and area from any one of them. Processing stays in the browser.
+- **GCD and LCM Calculator** (/gcd-lcm-calculator): Find the greatest common divisor and least common multiple of two or more whole numbers. Processing stays in the browser.
+- **Factorial Calculator** (/factorial-calculator): Calculate n! exactly for whole numbers up to 5000, with digit and trailing-zero counts. Processing stays in the browser.
+- **Modulo Calculator** (/modulo-calculator): Calculate a mod n with floored, truncated and Euclidean conventions for any whole numbers. Processing stays in the browser.
+- **Logarithm Calculator** (/logarithm-calculator): Calculate the logarithm of a number in any base, plus natural log, log10 and log2. Processing stays in the browser.
+- **Quadratic Equation Solver** (/quadratic-equation-solver): Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and vertex. Processing stays in the browser.
+- **Permutation and Combination Calculator** (/permutation-combination): Calculate nPr, nCr and arrangements with repetition exactly, even for large n. Processing stays in the browser.

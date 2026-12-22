@@ -29,6 +29,150 @@ export interface ToolSeoContent {
 // path. Kept separate from the page components so the copy can be reviewed
 // and updated without touching the tool UI itself.
 export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
+    "/percentage-change-calculator": {
+        toolName: "Percentage Change Calculator",
+        pagePath: "/percentage-change-calculator",
+        what: "Find the percentage increase or decrease between two values, plus the percentage difference. Results update as you type.",
+        steps: [
+            "Enter the values.",
+            "Read the result cards.",
+            "Change any input to recalculate.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form says which value to fix." },
+        ],
+        faqs: [
+            { question: "What does the Percentage Change Calculator calculate?", answer: "Find the percentage increase or decrease between two values, plus the percentage difference." },
+            { question: "Is anything uploaded?", answer: "No. Calculations run in your browser." },
+        ],
+        relatedHrefs: ["/circle-calculator", "/gcd-lcm-calculator"],
+    },
+    "/circle-calculator": {
+        toolName: "Circle Calculator",
+        pagePath: "/circle-calculator",
+        what: "Calculate a circle's radius, diameter, circumference and area from any one of them. Results update as you type.",
+        steps: [
+            "Enter the values.",
+            "Read the result cards.",
+            "Change any input to recalculate.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form says which value to fix." },
+        ],
+        faqs: [
+            { question: "What does the Circle Calculator calculate?", answer: "Calculate a circle's radius, diameter, circumference and area from any one of them." },
+            { question: "Is anything uploaded?", answer: "No. Calculations run in your browser." },
+        ],
+        relatedHrefs: ["/gcd-lcm-calculator", "/factorial-calculator"],
+    },
+    "/gcd-lcm-calculator": {
+        toolName: "GCD and LCM Calculator",
+        pagePath: "/gcd-lcm-calculator",
+        what: "Find the greatest common divisor and least common multiple of two or more whole numbers. Results update as you type.",
+        steps: [
+            "Enter the values.",
+            "Read the result cards.",
+            "Change any input to recalculate.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form says which value to fix." },
+        ],
+        faqs: [
+            { question: "What does the GCD and LCM Calculator calculate?", answer: "Find the greatest common divisor and least common multiple of two or more whole numbers." },
+            { question: "Is anything uploaded?", answer: "No. Calculations run in your browser." },
+        ],
+        relatedHrefs: ["/factorial-calculator", "/modulo-calculator"],
+    },
+    "/factorial-calculator": {
+        toolName: "Factorial Calculator",
+        pagePath: "/factorial-calculator",
+        what: "Calculate n! exactly for whole numbers up to 5000, with digit and trailing-zero counts. Results update as you type.",
+        steps: [
+            "Enter the values.",
+            "Read the result cards.",
+            "Change any input to recalculate.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form says which value to fix." },
+        ],
+        faqs: [
+            { question: "What does the Factorial Calculator calculate?", answer: "Calculate n! exactly for whole numbers up to 5000, with digit and trailing-zero counts." },
+            { question: "Is anything uploaded?", answer: "No. Calculations run in your browser." },
+        ],
+        relatedHrefs: ["/modulo-calculator", "/logarithm-calculator"],
+    },
+    "/modulo-calculator": {
+        toolName: "Modulo Calculator",
+        pagePath: "/modulo-calculator",
+        what: "Calculate a mod n with floored, truncated and Euclidean conventions for any whole numbers. Results update as you type.",
+        steps: [
+            "Enter the values.",
+            "Read the result cards.",
+            "Change any input to recalculate.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form says which value to fix." },
+        ],
+        faqs: [
+            { question: "What does the Modulo Calculator calculate?", answer: "Calculate a mod n with floored, truncated and Euclidean conventions for any whole numbers." },
+            { question: "Is anything uploaded?", answer: "No. Calculations run in your browser." },
+        ],
+        relatedHrefs: ["/logarithm-calculator", "/quadratic-equation-solver"],
+    },
+    "/logarithm-calculator": {
+        toolName: "Logarithm Calculator",
+        pagePath: "/logarithm-calculator",
+        what: "Calculate the logarithm of a number in any base, plus natural log, log10 and log2. Results update as you type.",
+        steps: [
+            "Enter the values.",
+            "Read the result cards.",
+            "Change any input to recalculate.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form says which value to fix." },
+        ],
+        faqs: [
+            { question: "What does the Logarithm Calculator calculate?", answer: "Calculate the logarithm of a number in any base, plus natural log, log10 and log2." },
+            { question: "Is anything uploaded?", answer: "No. Calculations run in your browser." },
+        ],
+        relatedHrefs: ["/quadratic-equation-solver", "/permutation-combination"],
+    },
+    "/quadratic-equation-solver": {
+        toolName: "Quadratic Equation Solver",
+        pagePath: "/quadratic-equation-solver",
+        what: "Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and vertex. Results update as you type.",
+        steps: [
+            "Enter the values.",
+            "Read the result cards.",
+            "Change any input to recalculate.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form says which value to fix." },
+        ],
+        faqs: [
+            { question: "What does the Quadratic Equation Solver calculate?", answer: "Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and vertex." },
+            { question: "Is anything uploaded?", answer: "No. Calculations run in your browser." },
+        ],
+        relatedHrefs: ["/permutation-combination", "/percentage-change-calculator"],
+    },
+    "/permutation-combination": {
+        toolName: "Permutation and Combination Calculator",
+        pagePath: "/permutation-combination",
+        what: "Calculate nPr, nCr and arrangements with repetition exactly, even for large n. Results update as you type.",
+        steps: [
+            "Enter the values.",
+            "Read the result cards.",
+            "Change any input to recalculate.",
+        ],
+        errors: [
+            { title: "Check your input", description: "The message under the form says which value to fix." },
+        ],
+        faqs: [
+            { question: "What does the Permutation and Combination Calculator calculate?", answer: "Calculate nPr, nCr and arrangements with repetition exactly, even for large n." },
+            { question: "Is anything uploaded?", answer: "No. Calculations run in your browser." },
+        ],
+        relatedHrefs: ["/percentage-change-calculator", "/circle-calculator"],
+    },
     "/fancy-text-generator": {
         toolName: "Fancy Text Generator",
         pagePath: "/fancy-text-generator",

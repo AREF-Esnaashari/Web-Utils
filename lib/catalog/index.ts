@@ -8,6 +8,14 @@ const BY_SLUG = new Map(TOOLBOX_CATALOG.map((entry) => [entry.slug, entry]));
 
 
 const DEDICATED_CATALOG_PAGES = new Set([
+    "percentage-change-calculator",
+    "circle-calculator",
+    "gcd-lcm-calculator",
+    "factorial-calculator",
+    "modulo-calculator",
+    "logarithm-calculator",
+    "quadratic-equation-solver",
+    "permutation-combination",
     "fancy-text-generator",
     "caption-formatter",
     "hashtag-suggester",
