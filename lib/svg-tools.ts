@@ -194,191 +194,148 @@ export function transformPath(fields: Fields): string {
     ].join("\n");
 }
 
-/* ---------- sprites ---------- */
+/* ---------- SVG to React component ---------- */
 
-/* ---------- SVG to React Component ---------- */
-
-export function svgToReactComponent(
-    files: SvgFile[],
-    fields: Fields = {}
-): SvgResult {
-    if (files.length !== 1) {
-        throw new Error("Choose exactly one SVG file.");
-    }
-
-    const file = files[0];
-    const svg = strFromU8(file.bytes);
-
-    const componentName = fields.componentName?.trim() || "SvgIcon";
-
-    if (!/^[A-Z][A-Za-z0-9]*$/.test(componentName)) {
-        throw new Error(
-            "Component name must start with an uppercase letter and contain only letters and numbers."
-        );
-    }
-
-    if (typeof DOMParser === "undefined") {
-        throw new Error("SVG conversion requires a browser environment.");
-    }
-
-    const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
-
-    const parserError = doc.querySelector("parsererror");
-
-    if (parserError) {
-        throw new Error("This SVG file is invalid. Please upload a valid SVG file.");
-    }
-
-    const root = doc.documentElement;
-
-    if (root.localName !== "svg") {
-        throw new Error("The selected file does not contain an SVG root element.");
-    }
-
-    // Reject potentially unsafe SVG content.
-    if (root.querySelector("script, foreignObject")) {
-        throw new Error("SVG files containing script or foreignObject are not supported.");
-    }
-
-    const attributesToReact: Record<string, string> = {
-        class: "className",
-        for: "htmlFor",
-        tabindex: "tabIndex",
-        "xlink:href": "xlinkHref",
-        "xml:space": "xmlSpace",
-        "xml:lang": "xmlLang",
-        "xml:base": "xmlBase",
-    };
-
-    function toReactAttribute(name: string): string {
-        if (/^(aria|data)-/.test(name)) {
-          return name;
-        }
-        if (attributesToReact[name]) {
-            return attributesToReact[name];
-        }
-
-        return name.replace(/[-:]([a-z])/g, (_, char: string) => char.toUpperCase());
-    }
-
-    function convertStyle(style: string): string {
-        const entries = style
-            .split(";")
-            .map((item) => item.trim())
-            .filter(Boolean)
-            .map((item) => {
-                const separator = item.indexOf(":");
-
-                if (separator === -1) return null;
-
-                const property = item.slice(0, separator).trim();
-                const value = item.slice(separator + 1).trim();
-
-                if (!property || !value) return null;
-
-                const key = property.startsWith("--")
-                    ? `[${JSON.stringify(property)}]`
-                    : property.replace(/-([a-z])/g, (_, char: string) =>
-                          char.toUpperCase()
-                      );
-
-                return `${key}: ${JSON.stringify(value)}`;
-            })
-            .filter(Boolean);
-
-        return `{ ${entries.join(", ")} }`;
-    }
-
-    function convertNode(node: Node, depth = 2): string {
-        const indent = "    ".repeat(depth);
-
-        if (node.nodeType === Node.TEXT_NODE) {
-            const value = node.textContent ?? "";
-
-            if (!value.trim()) return "";
-
-            return `${indent}{${JSON.stringify(value)}}`;
-        }
-
-        if (node.nodeType !== Node.ELEMENT_NODE) {
-            return "";
-        }
-
-        const element = node as Element;
-        const tagName = element.tagName;
-
-        const attributes = Array.from(element.attributes)
-            .map((attribute) => {
-                const { name, value } = attribute;
-
-                // Remove XML namespace declarations from JSX.
-                if (name === "xmlns" || name.startsWith("xmlns:")) {
-                    return "";
-                }
-
-                // Reject event handlers and external references.
-                if (/^on/i.test(name)) {
-                    throw new Error(
-                        `SVG event attribute "${name}" is not supported.`
-                    );
-                }
-
-                if (
-                    /^(href|xlink:href)$/i.test(name) &&
-                    !value.startsWith("#")
-                ) {
-                    throw new Error(
-                        "External SVG references are not supported."
-                    );
-                }
-
-                const reactName = toReactAttribute(name);
-
-                if (name === "style") {
-                    return `style={${convertStyle(value)}}`;
-                }
-
-                return `${reactName}=${JSON.stringify(value)}`;
-            })
-            .filter(Boolean);
-
-        const props = attributes.length
-            ? " " + attributes.join(" ")
-            : "";
-
-        const children = Array.from(element.childNodes)
-            .map((child) => convertNode(child, depth + 1))
-            .filter(Boolean);
-
-        if (children.length === 0) {
-            return `${indent}<${tagName}${props} />`;
-        }
-
-        return [
-            `${indent}<${tagName}${props}>`,
-            ...children,
-            `${indent}</${tagName}>`,
-        ].join("\n");
-    }
-
-const jsx = convertNode(root, 2).replace(/^(\s*<svg\b)/, '$1 {...props}');
-
-  const output = [
-    'import type { SVGProps } from "react";',
-    '',
-    `export default function ${componentName}(`,
-    '    props: SVGProps<SVGSVGElement>',
-    ') {',
-    '    return (',
-    `        ${jsx.replace(/^ {8}/gm, '        ').replace(/^<svg/, '<svg {...props}')}`,
-    '    );',
-    '}',
-  ].join('\n');
-
-    return {
-        text: output,
-    };
+interface SvgNode {
+    tag: string;
+    attrs: [string, string][];
+    children: (SvgNode | string)[];
 }
+
+const REACT_ATTRS: Record<string, string> = {
+    class: "className",
+    for: "htmlFor",
+    tabindex: "tabIndex",
+    "xlink:href": "xlinkHref",
+    "xml:space": "xmlSpace",
+    "xml:lang": "xmlLang",
+    "xml:base": "xmlBase",
+    "xmlns:xlink": "xmlnsXlink",
+};
+
+function decodeEntities(s: string): string {
+    return s.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (m, e: string) => {
+        const k = e.toLowerCase();
+        if (k[0] === "#") {
+            const code = k[1] === "x" ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10);
+            return Number.isFinite(code) && code <= 0x10ffff ? String.fromCodePoint(code) : m;
+        }
+        return { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" }[k] ?? m;
+    });
+}
+
+/** Parse SVG markup into a small element tree. Throws on unbalanced tags or a non-svg root. */
+function parseSvgTree(svg: string): SvgNode {
+    const src = svg
+        .replace(/^\uFEFF/, "")
+        .replace(/<\?[\s\S]*?\?>/g, "")
+        .replace(/<!DOCTYPE[^[>]*(\[[\s\S]*?\])?\s*>/gi, "")
+        .replace(/<!--[\s\S]*?-->/g, "");
+    const root: SvgNode = { tag: "#root", attrs: [], children: [] };
+    const stack: SvgNode[] = [root];
+    const token = /<!\[CDATA\[([\s\S]*?)\]\]>|<\/([A-Za-z][\w:.-]*)\s*>|<([A-Za-z][\w:.-]*)((?:\s+[^\s=/>]+(?:\s*=\s*(?:"[^"]*"|'[^']*'))?)*)\s*(\/?)>|([^<]+)|(<)/g;
+    for (const m of src.matchAll(token)) {
+        const parent = stack[stack.length - 1];
+        if (m[1] !== undefined) parent.children.push(m[1]);
+        else if (m[2]) {
+            if (stack.length === 1 || parent.tag !== m[2]) throw new Error(`Unexpected closing tag </${m[2]}>. Check that the SVG is well formed.`);
+            stack.pop();
+        } else if (m[3]) {
+            const attrs: [string, string][] = [];
+            for (const a of (m[4] ?? "").matchAll(/([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'))?/g)) {
+                attrs.push([a[1], decodeEntities(a[2] ?? a[3] ?? "")]);
+            }
+            const node: SvgNode = { tag: m[3], attrs, children: [] };
+            parent.children.push(node);
+            if (!m[5]) stack.push(node);
+        } else if (m[6] !== undefined) parent.children.push(decodeEntities(m[6]));
+        else throw new Error("The SVG contains a stray '<'. Check that the SVG is well formed.");
+    }
+    if (stack.length > 1) throw new Error(`Missing closing tag for <${stack[stack.length - 1].tag}>. Check that the SVG is well formed.`);
+    const elements = root.children.filter((c): c is SvgNode => typeof c !== "string");
+    if (root.children.some((c) => typeof c === "string" && c.trim())) throw new Error("Text found outside the <svg> element.");
+    if (elements.length !== 1 || elements[0].tag.replace(/^\w+:/, "") !== "svg") throw new Error("The file must contain a single <svg> root element.");
+    return elements[0];
+}
+
+function reactAttrName(name: string): string {
+    if (/^(aria|data)-/.test(name)) return name;
+    return REACT_ATTRS[name] ?? name.replace(/[-:]([a-z])/g, (_, c: string) => c.toUpperCase());
+}
+
+function styleObject(style: string): string {
+    const entries = style
+        .split(";")
+        .map((part) => {
+            const i = part.indexOf(":");
+            if (i === -1) return null;
+            const prop = part.slice(0, i).trim();
+            const value = part.slice(i + 1).trim();
+            if (!prop || !value) return null;
+            const key = prop.startsWith("--") ? JSON.stringify(prop) : prop.toLowerCase().replace(/^-ms-/, "ms-").replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
+            return `${key}: ${JSON.stringify(value)}`;
+        })
+        .filter(Boolean);
+    return `{{ ${entries.join(", ")} }}`;
+}
+
+const UNSAFE_TAGS = new Set(["script"]);
+
+function jsxAttr(name: string, value: string): string | null {
+    // Namespace declarations are implied by JSX, and inline event handlers or javascript: URLs are dropped.
+    if (name === "xmlns" || (name.startsWith("xmlns:") && name !== "xmlns:xlink")) return null;
+    if (/^on/i.test(name)) return null;
+    if (/(^|:)href$/i.test(name) && /^\s*javascript:/i.test(value)) return null;
+    if (name === "style") return `style=${styleObject(value)}`;
+    const key = reactAttrName(name);
+    return /["\\{}\n]/.test(value) ? `${key}={${JSON.stringify(value)}}` : `${key}="${value}"`;
+}
+
+function nodeToJsx(node: SvgNode, depth: number, rootProps: string | null): string[] {
+    const pad = "  ".repeat(depth);
+    const attrs = node.attrs.map(([k, v]) => jsxAttr(k, v)).filter((a): a is string => a !== null);
+    if (rootProps) attrs.push(rootProps);
+    const open = `${pad}<${node.tag}${attrs.length ? " " + attrs.join(" ") : ""}`;
+    const children: string[] = [];
+    for (const child of node.children) {
+        if (typeof child === "string") {
+            const text = node.tag === "style" ? child.trim() : child.replace(/\s+/g, " ").trim();
+            if (text) children.push(`${pad}  {${JSON.stringify(text)}}`);
+        } else if (!UNSAFE_TAGS.has(child.tag)) {
+            children.push(...nodeToJsx(child, depth + 1, null));
+        }
+    }
+    if (!children.length) return [`${open} />`];
+    return [`${open}>`, ...children, `${pad}</${node.tag}>`];
+}
+
+/** Convert SVG markup into the source of a React function component that spreads its props onto the root <svg>. */
+export function svgToReact(svg: string, opts: { componentName?: string; typescript?: boolean } = {}): string {
+    const name = (opts.componentName ?? "").trim() || "SvgIcon";
+    if (!/^[A-Z][A-Za-z0-9]*$/.test(name)) throw new Error("The component name must start with an uppercase letter and use only letters and digits.");
+    const tree = parseSvgTree(svg);
+    const typescript = opts.typescript ?? true;
+    const jsx = nodeToJsx(tree, 2, "{...props}").join("\n");
+    const signature = typescript ? `props: SVGProps<SVGSVGElement>` : "props";
+    return [
+        ...(typescript ? ['import type { SVGProps } from "react";', ""] : []),
+        `export default function ${name}(${signature}) {`,
+        "  return (",
+        jsx,
+        "  );",
+        "}",
+        "",
+    ].join("\n");
+}
+
+export function svgToReactComponent(files: SvgFile[], fields: Fields = {}): SvgResult {
+    if (files.length !== 1) throw new Error("Choose one SVG file.");
+    const typescript = fields.language !== "jsx";
+    const text = svgToReact(strFromU8(files[0].bytes), { componentName: fields.componentName, typescript });
+    return { text };
+}
+
+/* ---------- sprites ---------- */
 
 export function buildSprite(files: SvgFile[], fields: Fields = {}): SvgResult {
     if (!files.length) throw new Error("Choose one or more SVG files.");

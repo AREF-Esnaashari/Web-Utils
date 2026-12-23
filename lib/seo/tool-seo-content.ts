@@ -3827,6 +3827,26 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
         ],
         relatedHrefs: ["/svg-path-editor","/svg-to-png"],
     },
+    "/svg-to-react-component": {
+        toolName: "SVG To React Component",
+        pagePath: "/svg-to-react-component",
+        what: "Convert an SVG file into a React function component in TypeScript or JavaScript.",
+        steps: [
+            "Choose an SVG file.",
+            "Set the component name and language.",
+            "Copy the generated component into your project."
+        ],
+        errors: [
+            { title: "The SVG is not well formed", description: "Every tag must be closed and the file must have a single <svg> root element. Re-export the file from your design tool and try again." },
+            { title: "Invalid component name", description: "Use a name that starts with an uppercase letter and has only letters and digits, such as ArrowIcon." },
+        ],
+        faqs: [
+            { question: "How does it work?", answer: "Attributes become JSX props (class to className, stroke-width to strokeWidth), inline styles become style objects, and the props you pass are spread onto the root <svg>." },
+            { question: "Are scripts kept?", answer: "No. <script> elements, inline event handlers and javascript: links are removed from the output." },
+            { question: "Does my data leave my device?", answer: "No. Everything runs locally in your browser." },
+        ],
+        relatedHrefs: ["/svg-optimizer","/svg-sprite-builder"],
+    },
     "/svg-to-png": {
         toolName: "SVG To PNG",
         pagePath: "/svg-to-png",

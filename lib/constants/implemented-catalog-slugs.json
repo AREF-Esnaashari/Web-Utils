@@ -641,6 +641,7 @@
   "svg-path-editor",
   "svg-sprite-builder",
   "svg-to-png",
+  "svg-to-react-component",
   "svg-to-jpg",
   "svg-to-webp",
   "file-checksum",

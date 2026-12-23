@@ -858,6 +858,7 @@ Searchable HTTP header reference with an inspector for pasted header blocks.
 - **SVG Path Editor** (/svg-path-editor): Scale, move and round SVG path data and get its bounds. Processing stays in the browser.
 - **SVG Sprite Builder** (/svg-sprite-builder): Combine SVG icons into one sprite with <symbol> elements. Processing stays in the browser.
 - **SVG To PNG** (/svg-to-png): Convert SVG to PNG at any scale. Processing stays in the browser.
+- **SVG To React Component** (/svg-to-react-component): Convert an SVG file into a React component in TypeScript or JavaScript. Processing stays in the browser.
 - **SVG To JPG** (/svg-to-jpg): Convert SVG to JPG with a background colour. Processing stays in the browser.
 - **SVG To WEBP** (/svg-to-webp): Convert SVG to WebP images. Processing stays in the browser.
 - **File Checksum** (/file-checksum): Compute CRC32, SHA-1, SHA-256, SHA-384 and SHA-512 checksums of files. Processing stays in the browser.

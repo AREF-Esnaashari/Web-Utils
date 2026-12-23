@@ -4,7 +4,7 @@ import { ToolSeoLayout, toolMetadata, type ToolSeoSpec } from "@/lib/seo/tool-se
 const SPEC: ToolSeoSpec = {
     path: "/svg-to-react-component",
     title: "SVG To React Component",
-    description: "SVG To React Component runs in your browser. Files stay on this device. Free, private, runs 100% in your browser with no file uploads.",
+    description: "Convert an SVG file into a typed React component with props spread onto the root <svg>. Free, private, runs 100% in your browser with no file uploads.",
     keywords: [
         "svg to react component",
         "svg",
@@ -22,7 +22,9 @@ const SPEC: ToolSeoSpec = {
     ],
     applicationCategory: "UtilitiesApplication",
     featureList: [
-        "Design and preview with SVG To React Component",
+        "Convert SVG attributes and inline styles to JSX",
+        "TypeScript or JavaScript output",
+        "Props spread onto the root <svg>",
         "Runs entirely in your browser",
         "Files and inputs never leave your device",
         "Nothing is uploaded",

@@ -16,9 +16,9 @@ import { IMPLEMENTED_CATALOG_SLUGS, TOOLS } from "@/lib/constants/tools";
 describe("catalog tools", () => {
     it("keeps locale ids and dedicated pages out of generated slugs", () => {
         const slugs = catalogStaticSlugs();
-        expect(slugs.length).toBeGreaterThan(0);
         expect(slugs).not.toContain("merge-pdf");
-        expect(slugs).toContain("svg-to-react-component");
+        expect(slugs).not.toContain("svg-to-react-component");
+        expect(slugs.filter((slug) => IMPLEMENTED_CATALOG_SLUGS.has(slug))).toEqual([]);
         for (const locale of LOCALES) {
             expect(slugs).not.toContain(locale.id);
         }
@@ -33,7 +33,7 @@ describe("catalog tools", () => {
         const ready = catalogTools.filter((tool) => tool.status === "Available");
         const soon = catalogTools.filter((tool) => tool.status === "Coming Soon");
         expect(ready.every((tool) => IMPLEMENTED_CATALOG_SLUGS.has(tool.href.slice(1)))).toBe(true);
-        expect(soon.length).toBeGreaterThan(0);
+        expect(soon.filter((tool) => IMPLEMENTED_CATALOG_SLUGS.has(tool.href.slice(1)))).toEqual([]);
         expect(ready.length).toBe(IMPLEMENTED_CATALOG_SLUGS.size);
     });
 
@@ -79,11 +79,17 @@ describe("catalog tools", () => {
     });
 
     it("keeps Coming Soon catalog pages out of search and ads", () => {
-        expect(isThinCatalogPath("/svg-to-react-component")).toBe(true);
+        // Every slug still served by the generic catalog route is a thin Coming Soon page.
+        for (const slug of catalogStaticSlugs()) {
+            expect(isThinCatalogPath(`/${slug}`), slug).toBe(true);
+            expect(catalogMetadata(slug).robots, slug).toMatchObject({ index: false, follow: false });
+            expect(isAdsInventoryPath(`/${slug}`), slug).toBe(false);
+        }
+        expect(isThinCatalogPath("/svg-to-react-component")).toBe(false);
         expect(isThinCatalogPath("/word-counter")).toBe(false);
         expect(isThinCatalogPath("/editor")).toBe(false);
         expect(isThinCatalogPath("/")).toBe(false);
-        expect(catalogMetadata("svg-to-react-component").robots).toMatchObject({ index: false, follow: false });
+        expect(catalogMetadata("svg-to-react-component").robots).toMatchObject({ index: true, follow: true });
         expect(catalogMetadata("word-counter").robots).toMatchObject({ index: true, follow: true });
         expect(
             toolMetadata({
@@ -95,27 +101,30 @@ describe("catalog tools", () => {
                 featureList: ["Edit code"],
             }).robots,
         ).toMatchObject({ index: true, follow: true });
-        expect(
-            toolMetadata({
-                path: "/svg-to-react-component",
-                title: "Body Fat Calculator",
-                description: "Coming soon",
-                keywords: ["body fat"],
-                applicationCategory: "UtilitiesApplication",
-                featureList: ["Coming soon"],
-            }).robots,
-        ).toMatchObject({ index: false, follow: false });
+        for (const slug of catalogStaticSlugs()) {
+            expect(
+                toolMetadata({
+                    path: `/${slug}`,
+                    title: "Coming soon",
+                    description: "Coming soon",
+                    keywords: [slug],
+                    applicationCategory: "UtilitiesApplication",
+                    featureList: ["Coming soon"],
+                }).robots,
+                slug,
+            ).toMatchObject({ index: false, follow: false });
+        }
         expect(isAdsInventoryPath("/")).toBe(true);
         expect(isAdsInventoryPath("/word-counter")).toBe(true);
         expect(isAdsInventoryPath("/editor")).toBe(true);
-        expect(isAdsInventoryPath("/svg-to-react-component")).toBe(false);
+        expect(isAdsInventoryPath("/svg-to-react-component")).toBe(true);
         expect(isAdsInventoryPath("/settings")).toBe(false);
         const rules = robots().rules;
         const rule = Array.isArray(rules) ? rules[0] : rules;
         const disallow = rule.disallow;
         const disallowed = Array.isArray(disallow) ? disallow : [disallow];
         // noindex pages must stay crawlable so Google can read their meta tag.
-        expect(disallowed).not.toContain("/svg-to-react-component");
+        for (const slug of catalogStaticSlugs()) expect(disallowed).not.toContain(`/${slug}`);
         expect(disallowed).not.toContain("/settings");
         expect(disallowed).not.toContain("/documentation");
         expect(disallowed).not.toContain("/word-counter");

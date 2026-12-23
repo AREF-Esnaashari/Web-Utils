@@ -25,7 +25,6 @@ describe("AdSense readiness", () => {
 
     it("never serves ads on Coming Soon placeholders", () => {
         const comingSoon = TOOLS.filter((tool) => tool.status !== "Available" && tool.id.startsWith("catalog-"));
-        expect(comingSoon.length).toBeGreaterThan(0);
         expect(comingSoon.filter((tool) => isAdsInventoryPath(tool.href)).map((tool) => tool.href)).toEqual([]);
     });
 
